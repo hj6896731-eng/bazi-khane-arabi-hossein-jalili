@@ -1,0 +1,54 @@
+name: ارسال بازی دانش‌آموز
+description: دانش‌آموز مشخصات و لینک بازی ساخته‌شده را برای بررسی معلم می‌فرستد.
+title: "[ارسال بازی] "
+body:
+  - type: input
+    id: student_name
+    attributes:
+      label: نام و نام خانوادگی
+      placeholder: نام و نام خانوادگی دانش‌آموز
+    validations:
+      required: true
+  - type: dropdown
+    id: grade
+    attributes:
+      label: پایه تحصیلی
+      options:
+        - هفتم
+        - هشتم
+        - نهم
+    validations:
+      required: true
+  - type: input
+    id: class_name
+    attributes:
+      label: کلاس
+      placeholder: مثلاً ۹/۱
+    validations:
+      required: true
+  - type: input
+    id: school
+    attributes:
+      label: نام مدرسه
+      placeholder: نام مدرسه
+    validations:
+      required: true
+  - type: input
+    id: game_name
+    attributes:
+      label: نام بازی
+      placeholder: نام بازی ساخته‌شده
+    validations:
+      required: true
+  - type: input
+    id: game_url
+    attributes:
+      label: لینک اجرای بازی
+      description: لینک کامل بازی که با https:// یا http:// شروع شود.
+      placeholder: https://example.com/game
+    validations:
+      required: true
+  - type: markdown
+    attributes:
+      value: |
+        **توجه:** بازی پس از ارسال فوراً منتشر نمی‌شود. ابتدا معلم آن را بررسی می‌کند و فقط در صورت تأیید در بازی‌خانه نمایش داده خواهد شد.
