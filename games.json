@@ -1,0 +1,192 @@
+{
+  "games": [
+    {
+      "name": "ماجراجویی در دنیای زبان عربی",
+      "creator": "امیر علی زارع",
+      "grade": "9",
+      "url": "https://amirexiled1300-star.github.io/arabi-game-new/",
+      "class": "۹/۱",
+      "school": "آیت الله مشکینی"
+    },
+    {
+      "name": "امر ساز",
+      "creator": "امیر حسین جباری",
+      "grade": "9",
+      "class": "۹/۱",
+      "school": "آیت اللّه مشکینی",
+      "url": "https://amirhoseynjabbari.github.io/amrsaz/amrsaz.html",
+      "source_issue": 2
+    },
+    {
+      "name": "فعل امر (هواپیما)",
+      "creator": "علی غنی پور",
+      "grade": "9",
+      "class": "۹/۳",
+      "school": "آیت اللّه مشکینی",
+      "url": "http://aliflightgame2026.vercel.app/",
+      "source_issue": 3
+    },
+    {
+      "name": "فعل امر",
+      "creator": "حسین یزدیان",
+      "grade": "9",
+      "class": "۹/۱",
+      "school": "آیت اللّه مشکینی",
+      "url": "https://psh41781-svg.github.io/bazi-khane-arabi-hossein-jalili/games/uploads/yazdian-fel-amr/",
+      "source_issue": 5
+    },
+    {
+      "name": "آکادمی طلایی",
+      "creator": "مهدی جدید اسلامی",
+      "grade": "9",
+      "class": "۹/۱",
+      "school": "آیت‌ اللّه مشکینی",
+      "url": "https://psh41781-svg.github.io/bazi-khane-arabi-hossein-jalili/games/uploads/jadid-eslami/index.html",
+      "source_issue": 6
+    },
+    {
+      "name": "فعل امر",
+      "creator": "رازقی و عابدینی",
+      "grade": "9",
+      "class": "۹/۲",
+      "school": "آیت اللّه مشکینی",
+      "url": "https://mohammadrazeghi1.github.io/Arabic_game_1/",
+      "source_issue": 7
+    },
+    {
+      "name": "نبرد واژه ها",
+      "creator": "محمد یاسین حسن پور",
+      "grade": "9",
+      "class": "۹/۲",
+      "school": "آیت اللّه مشکینی",
+      "url": "https://psh41781-svg.github.io/bazi-khane-arabi-hossein-jalili/games/uploads/hasan-pour/index.html",
+      "source_issue": 8
+    },
+    {
+      "name": "ضمائر منفصل و فعل ماضی",
+      "creator": "امیر علی بهرامی",
+      "grade": "8",
+      "class": "۸/۱",
+      "school": "دانش پژوه ۱",
+      "url": "http://www.wordwall.net/resource/124480037",
+      "source_issue": 11
+    },
+    {
+      "name": "اسم اشاره",
+      "creator": "حسین جلیلی",
+      "grade": "7",
+      "class": ".",
+      "school": ".",
+      "url": "https://wordwall.net/resource/101498463",
+      "source_issue": 12
+    },
+    {
+      "name": "کلمات پرسشی",
+      "creator": "حسین جلیلی",
+      "grade": "7",
+      "class": ".",
+      "school": ".",
+      "url": "https://wordwall.net/resource/103624639",
+      "source_issue": 13
+    },
+    {
+      "name": "مکالمه",
+      "creator": "حسین جلیلی",
+      "grade": "7",
+      "class": ".",
+      "school": ".",
+      "url": "https://wordwall.net/resource/92755622/untitled1",
+      "source_issue": 14
+    },
+    {
+      "name": "مکالمه ( حدس کلمات)",
+      "creator": "حسین جلیلی",
+      "grade": "7",
+      "class": ".",
+      "school": ".",
+      "url": "https://wordwall.net/resource/92751276/",
+      "source_issue": 15
+    },
+    {
+      "name": "مکالمه",
+      "creator": "حسین جلیلی",
+      "grade": "8",
+      "class": ".",
+      "school": ".",
+      "url": "https://wordwall.net/resource/103713812",
+      "source_issue": 16
+    },
+    {
+      "name": "مذکر و مؤنث",
+      "creator": "زهرا ملکی",
+      "grade": "7",
+      "class": ".",
+      "school": ".",
+      "url": "https://wordwall.net/resource/29863287",
+      "source_issue": 17
+    },
+    {
+      "name": "ضمائر منفصل و فعل ماضی",
+      "creator": "حسین جلیلی",
+      "grade": "7",
+      "class": ".",
+      "school": ".",
+      "url": "https://www.educaplay.com/learning-resources/24099530-learning_resource.html",
+      "source_issue": 18
+    },
+    {
+      "name": "ضمائر منفصل و فعل مضارع",
+      "creator": "حسین جلیلی",
+      "grade": "8",
+      "class": ".",
+      "school": ".",
+      "url": "https://www.educaplay.com/learning-resources/27056577-learning_resource.html",
+      "source_issue": 19
+    },
+    {
+      "name": "فعل امر( موش کوب )",
+      "creator": ".",
+      "grade": "9",
+      "class": ".",
+      "school": ".",
+      "url": "https://wordwall.net/resource/28437992",
+      "source_issue": 20
+    },
+    {
+      "name": "فعل امر (تشخیصی)",
+      "creator": ".",
+      "grade": "9",
+      "class": ".",
+      "school": ".",
+      "url": "https://wordwall.net/resource/28507197",
+      "source_issue": 21
+    },
+    {
+      "name": "اسم اشاره",
+      "creator": "زهرا ملکی",
+      "grade": "7",
+      "class": ".",
+      "school": ".",
+      "url": "https://wordwall.net/resource/23389160",
+      "source_issue": 22
+    },
+    {
+      "name": "تشخیص فعل مضارع (سرعتی)",
+      "creator": "عسکری نجفی",
+      "grade": "8",
+      "class": ".",
+      "school": ".",
+      "url": "https://wordwall.net/play/99833/516/173",
+      "source_issue": 23
+    },
+    {
+      "name": "مأموریت عربی",
+      "creator": "حاجیان و روستایی",
+      "grade": "9",
+      "class": "۹/۱. &  ۹/۲",
+      "school": "آیت اللّه مشکینی",
+      "url": "https://psh41781-svg.github.io/bazi-khane-arabi-hossein-jalili/games/uploads/hajian-roostaei/ma-mooriyat-arabi/index.html",
+      "source_issue": 24
+    }
+  ]
+}
