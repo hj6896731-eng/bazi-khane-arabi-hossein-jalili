@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>آکادمی طلایی عربی نهم</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#090909;color:#f8e6a0;font-family:Tahoma,Arial,sans-serif;padding:16px}
+#app{max-width:760px;margin:auto;background:#090909;border:1px solid #80611c;border-radius:20px;padding:16px;box-shadow:0 0 30px #b58b2420}
+.head{text-align:center;padding:12px 0 20px}.head h1{font-size:25px;margin:8px 0;color:#ffdc76}.sub{color:#c3b17e;font-size:12px}
+.panel{background:linear-gradient(145deg,#191711,#0e0e0c);border:1px solid #6d531e;border-radius:15px;padding:15px;margin:12px 0}
+label{display:block;color:#d9c58d;font-size:13px;margin:10px 0 6px}input,select{width:100%;background:#080808;color:#ffe7a1;border:1px solid #72591e;border-radius:10px;padding:12px;font:inherit}
+button{font:inherit;cursor:pointer;border-radius:11px;border:1px solid #a9822a;padding:11px 14px;background:#d6a839;color:#17120a;font-weight:bold;transition:.18s}button:hover{transform:translateY(-2px);filter:brightness(1.12)}button:disabled{opacity:.35;cursor:not-allowed;transform:none}.secondary{background:#17150f;color:#f4d879;border-color:#6f5723}.wide{width:100%;margin-top:10px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.stats{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:13px;color:#e5cc7e}.heart{font-size:22px;letter-spacing:3px;color:#ff5757}.question{font-size:20px;line-height:1.9;text-align:center;padding:12px 2px;color:#fff0bd}.answers{display:grid;gap:9px}.answers button{background:#17150f;color:#f8e6a0;border:1px solid #59451d;text-align:right;font-weight:normal;line-height:1.6}.answers button.correct{background:#18351f;border-color:#54b86a;color:#c6ffd1}.answers button.wrong{background:#391a16;border-color:#e35b4e;color:#ffd0c9}.bar{height:7px;background:#292319;border-radius:9px;overflow:hidden;margin:12px 0}.bar span{display:block;height:100%;background:linear-gradient(90deg,#9b701d,#ffe17b);transition:width .3s}.hidden{display:none!important}.notice{font-size:13px;color:#d4bd7b;line-height:1.7}.scorebig{text-align:center;font-size:34px;color:#ffe080;font-weight:bold}.badge{display:inline-block;border:1px solid #6c511b;border-radius:30px;padding:4px 10px;color:#f6d776;font-size:12px}table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:9px 5px;border-bottom:1px solid #40331a;text-align:right}th{color:#d8b957}.gold{color:#ffd76a}.spark{animation:shine 2s infinite alternate}@keyframes shine{from{text-shadow:0 0 3px #d5a533}to{text-shadow:0 0 18px #ffda6a}}@media(max-width:420px){body{padding:6px}#app{padding:11px}.question{font-size:18px}}
+</style></head>
+<body><main id="app">
+<div class="head"><div class="spark" style="font-size:30px">✦</div><h1>آکادمی طلایی عربی نهم</h1><div class="sub">GOLD QUIZ · درس‌های ۱ تا ۳ · چالش دانش‌آموزی</div></div>
+<section id="setup" class="panel"><span class="badge">شروع مأموریت</span><label>نام بازیکن</label><input id="player" maxlength="24" placeholder="نام یا لقب خودت را وارد کن"><label>انتخاب درس</label><select id="lesson"><option value="1">درس ۱ · مرور</option><option value="2">درس ۲ · العبور الآمن</option><option value="3">درس ۳ · جسر الصداقة</option><option value="all">همشون · درس ۱ تا ۳</option></select><label>تعداد سؤال</label><select id="count"></select><p class="notice">۳ قلب ❤️ · هر پاسخ درست امتیاز می‌دهد · برای نجات قلب می‌توانی از امتیازهایت خرج کنی.</p><button id="start" class="wide">شروع بازی ✦</button></section>
+<section id="game" class="panel hidden"><div class="stats"><span id="qnum"></span><span id="points"></span><span id="hearts" class="heart"></span></div><div class="bar"><span id="progress" style="width:0%"></span></div><div id="qtext" class="question"></div><div id="answers" class="answers"></div><div id="feedback" class="notice" style="margin-top:12px;min-height:28px"></div><button id="next" class="wide hidden"></button></section>
+<section id="revive" class="panel hidden"><div class="head"><div style="font-size:34px">🖤</div><h1>قلب‌ها تمام شدند!</h1><div class="sub">با امتیازهایت دوباره به بازی برگرد</div></div><p class="notice">هر قلب جدید ۱۰۰ امتیاز هزینه دارد.</p><div class="grid"><button data-buy="1">۱ قلب · ۱۰۰ امتیاز</button><button data-buy="2">۲ قلب · ۲۰۰ امتیاز</button><button data-buy="3">۳ قلب · ۳۰۰ امتیاز</button></div><button id="finish" class="wide secondary">ثبت کارنامه و پایان</button></section>
+<section id="result" class="panel hidden"><div class="head"><div class="spark" style="font-size:32px">🏆</div><h1>کارنامهٔ طلایی</h1><div class="sub">نتیجهٔ مأموریت تو</div></div><div class="scorebig" id="finalscore"></div><div class="sub" style="text-align:center">امتیاز نهایی این بازی</div><div class="stats" style="margin-top:15px"><span id="correctstat"></span><span id="wrongstat"></span></div><div class="panel"><div class="gold" style="font-weight:bold;margin-bottom:8px">جدول بازیکنان و امتیازها</div><div id="board"></div></div><div class="notice">امتیاز این بازی به امتیازهای ذخیره‌شده اضافه شد. جدول روی همین مرورگر باقی می‌ماند.</div><button id="again" class="wide">بازی دوباره ✦</button><button id="resetboard" class="wide secondary">پاک کردن جدول این دستگاه</button></section>
+</main>
+<script>
+const $=id=>document.getElementById(id),store='arabic9_goldquiz_v1';
+const qs=[
+[1,'معنی «الْخَریف» چیست؟',['بهار','پاییز','تابستان','زمستان'],1,'الخریف یعنی پاییز.'],
+[1,'«هُما» برای چه کسانی به کار می‌رود؟',['یک نفر','دو نفر','سه نفر یا بیشتر','فقط مؤنث جمع'],1,'هما ضمیر مثنّی، یعنی آن دو است.'],
+[1,'معنی «نَحنُ» کدام است؟',['من','تو','ما','آن‌ها'],2,'نحن یعنی ما.'],
+[1,'«ذَهَبَ» چه زمانی است؟',['ماضی','مضارع','امر','مصدر'],0,'ذهب یعنی رفت؛ فعل ماضی است.'],
+[1,'معنی «یَکتُبونَ» چیست؟',['نوشتند','می‌نویسند (آن‌ها مذکر)','بنویس','نوشته‌شده'],1,'یکتبون فعل مضارع جمع مذکر است.'],
+[1,'«ما ذَهَبَ» چه معنی دارد؟',['رفت','نمی‌رود','نرفت','خواهد رفت'],2,'ما + فعل ماضی، منفی گذشته می‌سازد.'],
+[1,'«سَأَذهَبُ» یعنی چه؟',['رفتم','می‌روم / خواهم رفت','برو','نرفتم'],1,'سَـ بر سر مضارع نشانهٔ آینده است.'],
+[2,'عنوان «اَلْعُبورُ الْآمِنُ» چه معنی دارد؟',['دوستی پایدار','عبور ایمن','مدرسهٔ جدید','راه دشوار'],1,'العبور الآمن یعنی عبور ایمن.'],
+[2,'شخصیت اصلی داستان عبور ایمن چه نام دارد؟',['سعید','حمید','سجّاد','حسین'],2,'شخصیت اصلی داستان عبور ایمن، سجّاد است.'],
+[2,'«مَمَرُّ الْمُشاة» یعنی چه؟',['پارک خودرو','گذرگاه عابران پیاده','چراغ قرمز','ایستگاه اتوبوس'],1,'ممر المشاة گذرگاه عابر پیاده است.'],
+[2,'حروف اصلی «کاتِب» کدام‌اند؟',['ک ا ت','ک ت ب','ا ت ب','ک ا ب'],1,'کاتب از ریشهٔ ک ت ب است.'],
+[2,'وزن کلمهٔ «ضارِب» چیست؟',['مَفعول','فاعِل','فَعیل','مَفعَل'],1,'ضارب بر وزن فاعل است.'],
+[2,'«مَکتوب» بر چه وزنی است؟',['فاعِل','مَفعول','فَعّال','فَعیل'],1,'مکتوب بر وزن مفعول است.'],
+[2,'اسم بر وزن «فاعِل» معمولاً بر چه چیزی دلالت دارد؟',['انجام‌دهندهٔ کار','کار انجام‌شده','زمان آینده','مکان'],0,'فاعل معمولاً انجام‌دهندهٔ کار را نشان می‌دهد.'],
+[2,'در «مَعلوم» حروف اصلی کدام‌اند؟',['م ل م','ع ل م','م ع و','ع و م'],1,'حروف اصلی معلوم: ع ل م؛ میم آغازین زائد است.'],
+[3,'«جِسرُ الصَّداقة» یعنی چه؟',['راه مدرسه','پل دوستی','خانهٔ برادر','دیوار بلند'],1,'جسر الصداقة یعنی پل دوستی.'],
+[3,'در داستان جسر الصداقة، از نجّار چه خواسته شد؟',['ساختن قایق','ساختن دیوار','ساختن خانه','ساختن درخت'],1,'از نجار خواسته شد میان دو مزرعه دیوار بسازد.'],
+[3,'نجّار به جای دیوار چه ساخت؟',['دروازه','جاده','پل','حصار'],2,'نجار پل ساخت و دو برادر را آشتی داد.'],
+[3,'معنی فعل امر «اِجْلِسْ» چیست؟',['نشست','می‌نشیند','بنشین','ننشست'],2,'اجلس فعل امر مخاطب مذکر مفرد است.'],
+[3,'فعل امر مؤنثِ «اُکْتُبْ» کدام است؟',['کَتَبَ','اُکْتُبي','یَکتُبُ','اُکْتُبوا'],1,'برای خطاب به دختر: اُکتبی، یعنی بنویس.']
+];
+for(let i=1;i<=20;i++){let o=document.createElement('option');o.value=i;o.textContent=i+' سؤال';$('count').append(o)}
+let list=[],idx=0,score=0,hearts=3,correct=0,wrong=0,player='',answered=false;
+function read(){try{return JSON.parse(localStorage.getItem(store))||{players:[],runs:0}}catch{return{players:[],runs:0}}}
+function save(d){try{localStorage.setItem(store,JSON.stringify(d))}catch{}}
+function show(id){['setup','game','revive','result'].forEach(x=>$(x).classList.toggle('hidden',x!==id))}
+$('start').onclick=()=>{player=$('player').value.trim()||'بازیکن طلایی';let lesson=$('lesson').value;list=qs.filter(q=>lesson==='all'||q[0]===+lesson).sort(()=>Math.random()-.5).slice(0,+$('count').value);idx=score=correct=wrong=0;hearts=3;show('game');render()};
+function render(){answered=false;$('next').classList.add('hidden');$('feedback').textContent='';$('qnum').textContent=`سؤال ${idx+1} از ${list.length}`;$('points').textContent='امتیاز: '+score;$('hearts').textContent='♥'.repeat(hearts)+'♡'.repeat(3-hearts);$('progress').style.width=idx/list.length*100+'%';$('qtext').textContent=list[idx][1];$('answers').innerHTML='';list[idx][2].forEach((v,j)=>{let b=document.createElement('button');b.textContent=['الف','ب','ج','د'][j]+' ـ '+v;b.onclick=()=>answer(j,b);$('answers').append(b)})}
+function answer(j,btn){if(answered)return;answered=true;let q=list[idx];[...$('answers').children].forEach((b,k)=>{b.disabled=true;if(k===q[3])b.classList.add('correct')});if(j===q[3]){score+=10;correct++;$('feedback').textContent='آفرین! پاسخ درست بود. +۱۰ امتیاز ✨'}else{btn.classList.add('wrong');wrong++;hearts--;$('feedback').textContent='پاسخ درست: '+q[2][q[3]]+' — '+q[4]+' یک قلب کم شد.'}$('points').textContent='امتیاز: '+score;$('hearts').textContent='♥'.repeat(Math.max(0,hearts))+'♡'.repeat(3-Math.max(0,hearts));$('next').classList.remove('hidden');$('next').textContent=hearts<=0?'ادامه / خرید قلب':idx===list.length-1?'دیدن کارنامه 🏆':'سؤال بعدی ←'}
+$('next').onclick=()=>{if(hearts<=0){show('revive');return}idx++;if(idx>=list.length)finish();else render()};
+document.querySelectorAll('[data-buy]').forEach(b=>b.onclick=()=>{let n=+b.dataset.buy,cost=n*100;if(score<cost){alert('امتیاز کافی نیست؛ هر قلب ۱۰۰ امتیاز است.');return}score-=cost;hearts=Math.min(3,n);show('game');render()});
+$('finish').onclick=finish;
+function finish(){let d=read();d.runs++;let old=d.players.find(p=>p.name===player);if(old){old.score+=score;old.games++;old.last=score}else d.players.push({name:player,score,games:1,last:score});d.players.sort((a,b)=>b.score-a.score);save(d);$('finalscore').textContent=score+' امتیاز';$('correctstat').textContent='پاسخ درست: '+correct;$('wrongstat').textContent='پاسخ نادرست: '+wrong;$('board').innerHTML='<table><thead><tr><th>رتبه</th><th>بازیکن</th><th>کل امتیاز</th><th>بازی</th></tr></thead><tbody>'+d.players.slice(0,30).map((p,i)=>`<tr><td>${i+1}</td><td>${esc(p.name)}</td><td class="gold">${p.score}</td><td>${p.games}</td></tr>`).join('')+'</tbody></table><p class="sub">شرکت‌کنندگان ثبت‌شده: '+d.players.length+' · بازی‌های ثبت‌شده: '+d.runs+'</p>';show('result')}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+$('again').onclick=()=>show('setup');$('resetboard').onclick=()=>{if(confirm('تمام امتیازها و جدول این مرورگر پاک شود؟')){localStorage.removeItem(store);$('board').textContent='جدول پاک شد.'}};
+</script></body></html>
