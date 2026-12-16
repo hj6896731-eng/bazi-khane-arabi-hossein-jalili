@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101d35">
+<title>کارگاه فعل امر | حسین یزدیان</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap');
+:root{--navy:#101d35;--navy2:#182b4d;--gold:#d8b56d;--gold2:#f0d99d;--paper:#fbfaf6;--ink:#17243a;--muted:#718096;--line:#e6e1d5;--green:#237a58;--red:#b45345}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;padding:26px 16px 40px;background:radial-gradient(ellipse at 15% 0%,#e8e1d1 0,transparent 35%),linear-gradient(135deg,#e9e7e0,#f4f2ec 55%,#e4e1d8);font-family:Vazirmatn,Tahoma,sans-serif;color:var(--ink)}
+button,input{font:inherit}.shell{max-width:920px;margin:auto}
+.brandline{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 4px 13px;color:#536078;font-size:12px;font-weight:700}
+.brandline .seal{display:flex;align-items:center;gap:8px}.sealmark{width:30px;height:30px;border:1px solid #b89b60;border-radius:50%;display:grid;place-items:center;color:#98783c;font-size:15px}
+.brandline .creator{letter-spacing:.1px}
+.panel{background:var(--paper);border:1px solid #d8d1c1;border-radius:24px;overflow:hidden;box-shadow:0 25px 70px #1b2a401c}
+.hero{position:relative;overflow:hidden;padding:34px 38px 29px;background:linear-gradient(115deg,#0e1a30,#1a3153 65%,#263e60);color:#fff}
+.hero:before{content:"";position:absolute;left:-80px;top:-170px;width:360px;height:360px;border:1px solid #d8b56d35;border-radius:50%;box-shadow:0 0 0 28px #d8b56d0b,0 0 0 58px #d8b56d08}
+.hero:after{content:"";position:absolute;left:65px;top:-110px;width:220px;height:220px;border:1px solid #d8b56d25;border-radius:50%}
+.hero-inner{position:relative;z-index:1}.topline{display:flex;justify-content:space-between;align-items:center;gap:12px}.eyebrow{font-size:12px;color:var(--gold2);font-weight:700}.tag{border:1px solid #d8b56d66;color:#f2dfb2;padding:6px 12px;border-radius:30px;font-size:11px}
+h1{font-size:clamp(27px,5vw,39px);font-weight:900;margin:22px 0 5px;line-height:1.5}.subtitle{margin:0;color:#d5deea;font-size:14px}
+.stats{display:flex;gap:9px;flex-wrap:wrap;margin-top:22px}.stat{border:1px solid #ffffff22;background:#ffffff0d;border-radius:10px;padding:8px 12px;font-size:11px;color:#e8edf5}
+.content{padding:28px 34px 30px}.screen{max-width:680px;margin:auto}
+.section-kicker{color:#9b7c43;font-size:12px;font-weight:800;display:flex;align-items:center;gap:8px;margin-bottom:7px}
+.section-title{font-size:22px;font-weight:900;margin:0 0 8px;color:var(--navy)}
+.lead{color:var(--muted);font-size:13px;line-height:2;margin:0 0 22px}
+.name-label{display:block;font-size:13px;font-weight:800;margin:0 0 8px}
+.name-input{width:100%;height:52px;border:1px solid #d9d2c4;background:#fff;border-radius:12px;padding:0 15px;outline:none;color:var(--ink);transition:.2s}
+.name-input:focus{border-color:#b99a5b;box-shadow:0 0 0 3px #d8b56d25}
+.hint{font-size:11px;color:#87909e;margin-top:8px}
+.primary,.secondary{border:0;border-radius:12px;padding:12px 20px;font-weight:800;cursor:pointer;transition:.18s}
+.primary{background:linear-gradient(110deg,#1a3153,#29496d);color:#fff;box-shadow:0 7px 17px #152a4826}
+.primary:hover{transform:translateY(-1px);box-shadow:0 10px 20px #152a4830}.primary:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.secondary{background:#eeeae0;color:#46536a}
+.full{width:100%;margin-top:20px}
+.quiz-head{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:12px}
+.progress-copy{font-size:12px;font-weight:800;color:#526078}.counter{background:#f0ece2;border:1px solid #e3dccd;padding:7px 12px;border-radius:30px;color:#6f5a34;font-size:11px;font-weight:800}
+.progress{height:7px;background:#e9e5dc;border-radius:20px;overflow:hidden;margin-bottom:22px}.progress>div{height:100%;width:0;background:linear-gradient(90deg,#b89a5c,#e2c987);border-radius:20px;transition:width .3s}
+.question-card{background:#fff;border:1px solid var(--line);border-radius:17px;padding:22px}
+.question-top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
+.question-label{font-size:11px;color:#9b7c43;font-weight:900}
+.timer-pill{display:flex;align-items:center;gap:7px;padding:6px 11px;border-radius:30px;background:#f5f1e8;color:#705b34;font-size:12px;font-weight:900;font-variant-numeric:tabular-nums}
+.timer-pill.urgent{background:#fff0ed;color:#b45345}.timer-track{height:4px;background:#eee9df;border-radius:20px;overflow:hidden;margin:-4px 0 18px}.timer-track span{display:block;height:100%;width:100%;background:#b99a5b;transition:width 1s linear}.timer-track span.urgent{background:#c46a58}
+.question-card h2{font-size:clamp(17px,3.5vw,22px);line-height:2;margin:0 0 17px;color:#1c2b43}
+.options{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.option{display:flex;align-items:center;gap:11px;text-align:right;padding:12px 13px;border:1px solid #e4e0d7;background:#fdfcf9;border-radius:12px;cursor:pointer;min-height:55px;color:#26354c;font-size:14px;transition:.16s}
+.option:hover:not(:disabled){border-color:#b99a5b;background:#faf7ef;transform:translateY(-1px)}
+.option.selected{border-color:#ad8c4e;background:#f7f1e4;box-shadow:0 0 0 2px #d8b56d25}
+.option:disabled{cursor:default;opacity:.86}.letter{display:grid;place-items:center;flex:0 0 28px;height:28px;border-radius:8px;background:#eeeae0;color:#80683b;font-weight:900;font-size:12px}
+.option.selected .letter{background:#b99a5b;color:white}
+.actions{display:flex;gap:10px;margin-top:17px;flex-wrap:wrap}.actions .primary{flex:1}
+.feedback{margin-top:15px;padding:13px 15px;border-radius:12px;line-height:1.9;font-size:13px}.good{background:#edf6f0;border:1px solid #c9e3d1;color:#236647}.bad{background:#fbf0ed;border:1px solid #ecd0c8;color:#9e493e}
+.toolbox{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:22px;padding-top:17px;border-top:1px solid var(--line);font-size:11px;color:#7b8492}
+.music{display:flex;align-items:center;gap:7px}.music input{accent-color:#9b7c43;width:16px;height:16px}
+.result{text-align:center;padding:8px 0 20px}.medal{font-size:49px}.score{font-size:43px;font-weight:900;color:var(--green);margin:2px}.result-name{color:#6c7788;font-size:13px}
+.result-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:20px 0}.result-stat{background:#f4f1e9;border:1px solid #e6dfd0;border-radius:12px;padding:12px}.result-stat b{display:block;font-size:20px;color:#263b5a}.result-stat span{font-size:11px;color:#7a8492}
+.review{display:grid;gap:9px;margin-top:20px;text-align:right}.review h3{font-size:16px;margin:0 0 3px}.review article{border:1px solid #e7e2d8;background:#fff;padding:12px 14px;border-radius:12px;line-height:1.9;font-size:12px}.right{color:#237a58}.wrong{color:#b45345}
+.leaderboard{margin-top:25px;border:1px solid #e4ddcf;background:#fff;border-radius:15px;overflow:hidden}
+.leader-head{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;background:#f3f0e8;border-bottom:1px solid #e4ddcf}.leader-head h3{font-size:15px;margin:0;color:#233653}.leader-head span{font-size:10px;color:#8a7958}
+.leader-row{display:grid;grid-template-columns:42px 1fr auto;align-items:center;gap:10px;padding:11px 15px;border-bottom:1px solid #f0ede6;font-size:12px}.leader-row:last-child{border-bottom:0}.rank{width:28px;height:28px;border-radius:9px;background:#f1eee6;display:grid;place-items:center;font-weight:900;color:#80683b}.rank.top{background:#efe2bd;color:#805d1c}.leader-name{font-weight:800}.leader-detail{font-size:10px;color:#87909e;margin-top:2px}.leader-score{font-weight:900;color:#29496d;font-variant-numeric:tabular-nums}
+.empty-board{text-align:center;padding:18px;color:#89919e;font-size:12px}
+.bottom-note{text-align:center;color:#778092;font-size:11px;margin:15px 0}
+@media(max-width:600px){body{padding:12px 9px 25px}.hero{padding:25px 20px}.content{padding:22px 16px}.question-card{padding:16px}.options{grid-template-columns:1fr}.brandline{font-size:10px}.result-grid{gap:6px}.result-stat{padding:10px 5px}.result-stat b{font-size:17px}}
+@media print{body{background:white;padding:0}.brandline,.toolbox,.actions{display:none!important}.panel{box-shadow:none;border:0}.hero{print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<div class="shell">
+  <div class="brandline"><div class="seal"><span class="sealmark">✦</span><span>آموزش تعاملی عربی · پایه نهم</span></div><span class="creator">طراحی و اجرا: حسین یزدیان</span></div>
+  <main class="panel">
+    <header class="hero"><div class="hero-inner">
+      <div class="topline"><span class="eyebrow">سامانه سنجش و یادگیری</span><span class="tag">کارگاه آموزشی</span></div>
+      <h1>کارگاه فعل امر</h1><p class="subtitle">دانش خود را بسنجید، پیشرفت کنید و در جدول برترین‌ها بدرخشید.</p>
+      <div class="stats"><span class="stat">✦ ۱۵ پرسش آموزشی</span><span class="stat">◈ زمان هر پرسش: ۲۰ ثانیه</span><span class="stat">🏅 امتیاز از ۱۵</span></div>
+    </div></header>
+    <section class="content" id="welcome">
+      <div class="screen">
+        <div class="section-kicker">✦ خوش آمدید</div><h2 class="section-title">آماده‌ی یک رقابت علمی هستید؟</h2>
+        <p class="lead">برای ثبت نتیجه در جدول رتبه‌بندی، می‌توانید نام خود را وارد کنید. وارد کردن نام اختیاری است؛ در صورت خالی گذاشتن، نتیجه با عنوان «دانش‌آموز ناشناس» ثبت می‌شود.</p>
+        <label class="name-label" for="playerName">نام و نام خانوادگی (اختیاری)</label>
+        <input class="name-input" id="playerName" maxlength="32" autocomplete="name" placeholder="مثلاً: علی رضایی">
+        <div class="hint">هر پرسش ۲۰ ثانیه فرصت دارد. پس از پایان زمان، پرسش بدون پاسخ ثبت می‌شود.</div>
+        <button class="primary full" id="start">شروع کارگاه و ورود به رقابت ←</button>
+        <div class="leaderboard" id="welcomeBoard"></div>
+      </div>
+    </section>
+    <section class="content" id="quiz" hidden>
+      <div class="screen">
+        <div class="quiz-head"><span class="progress-copy">مسیر یادگیری</span><span class="counter" id="counter">پرسش ۱ از ۱۵</span></div>
+        <div class="progress"><div id="fill"></div></div>
+        <div class="question-card">
+          <div class="question-top"><span class="question-label">پرسش این مرحله</span><span class="timer-pill" id="timerPill">◷ <span id="timeLeft">۲۰</span> ثانیه</span></div>
+          <div class="timer-track"><span id="timerBar"></span></div>
+          <h2 id="question"></h2><div class="options" id="options"></div>
+          <div id="feedback" aria-live="polite"></div>
+          <div class="actions"><button class="primary" id="submit" disabled>ثبت پاسخ و بررسی</button><button class="secondary" id="next" hidden>پرسش بعد ←</button></div>
+        </div>
+        <div class="toolbox"><label class="music">♫ <input type="checkbox" id="music" checked> موسیقی ملایم</label><span id="playerLabel"></span></div>
+      </div>
+    </section>
+    <section class="content" id="result" hidden></section>
+  </main>
+  <div class="bottom-note">کارگاه فعل امر · عربی نهم · سازنده: حسین یزدیان</div>
+</div>
+<script>
+const qs=[
+{q:"کدام فعل امر برای مفرد مؤنث مخاطب است؟",o:["اُکْتُبْ","اُکْتُبي","اُکْتُبوا","اُکْتُبْنَ"],a:1,e:"اُکْتُبي برای مفرد مؤنث مخاطب است."},
+{q:"فعل امر «اِذْهَبْ» برای کدام مخاطب است؟",o:["مفرد مذکر مخاطب","مفرد مؤنث مخاطب","جمع مذکر مخاطب","مثنی مخاطب"],a:0,e:"اِذْهَبْ یعنی برو؛ خطاب به یک مخاطب مذکر."},
+{q:"کدام گزینه فعل امر برای دو مخاطب است؟",o:["اِجْلِسْ","اِجْلِسي","اِجْلِسا","اِجْلِسوا"],a:2,e:"اِجْلِسا برای مثنی مخاطب است."},
+{q:"فعل امر مناسب برای «شما مردان بنویسید» کدام است؟",o:["اُکْتُبْ","اُکْتُبي","اُکْتُبوا","اُکْتُبْنَ"],a:2,e:"اُکْتُبوا برای جمع مذکر مخاطب است."},
+{q:"کدام گزینه فعل امر برای جمع مؤنث است؟",o:["اِذْهَبوا","اِذْهَبي","اِذْهَبْنَ","اِذْهَبْ"],a:2,e:"اِذْهَبْنَ برای جمع مؤنث مخاطب است."},
+{q:"معنی فعل امر «اِفْتَحْ» چیست؟",o:["باز کرد","باز می‌کند","باز کن","باز نکن"],a:2,e:"اِفْتَحْ یعنی باز کن."},
+{q:"کدام گزینه فعل امر نیست؟",o:["اِقْرَأْ","اِسْمَعْ","یَکْتُبُ","اِجْلِسْ"],a:2,e:"یَکْتُبُ فعل مضارع است، نه امر."},
+{q:"فعل امر مناسب برای یک دختر: «بنشین» کدام است؟",o:["اِجْلِسْ","اِجْلِسي","اِجْلِسا","اِجْلِسوا"],a:1,e:"اِجْلِسي برای مفرد مؤنث مخاطب است."},
+{q:"کدام گزینه به معنی «بخوانید» برای جمع مذکر است؟",o:["اِقْرَأْ","اِقْرَئي","اِقْرَآ","اِقْرَؤوا"],a:3,e:"اِقْرَؤوا برای جمع مذکر مخاطب است."},
+{q:"فعل امر «اِسْمَعي» خطاب به چه کسی است؟",o:["مفرد مذکر مخاطب","مفرد مؤنث مخاطب","مثنی مذکر مخاطب","جمع مذکر مخاطب"],a:1,e:"اِسْمَعي برای مفرد مؤنث مخاطب است."},
+{q:"کدام گزینه برای خطاب به دو نفر مناسب است؟",o:["اِفْهَمْ","اِفْهَمي","اِفْهَما","اِفْهَموا"],a:2,e:"اِفْهَما برای دو مخاطب است."},
+{q:"کدام فعل امر به معنی «بروید» برای جمع مؤنث است؟",o:["اِذْهَبي","اِذْهَبوا","اِذْهَبْنَ","اِذْهَبْ"],a:2,e:"اِذْهَبْنَ یعنی شما زنان بروید."},
+{q:"کدام گزینه برای مفرد مذکر مخاطب به کار می‌رود؟",o:["اِشْرَبْ","اِشْرَبي","اِشْرَبا","اِشْرَبوا"],a:0,e:"اِشْرَبْ برای یک مخاطب مذکر است."},
+{q:"فعل امر مناسب برای «شما دو نفر بنوشید» کدام است؟",o:["اِشْرَبْ","اِشْرَبي","اِشْرَبا","اِشْرَبْنَ"],a:2,e:"اِشْرَبا برای مثنی مخاطب است."},
+{q:"در کدام گزینه هر دو فعل امر هستند؟",o:["یَذْهَبُ ـ یَکْتُبُ","اِذْهَبْ ـ اُکْتُبْ","ذَهَبَ ـ کَتَبَ","یَجْلِسُ ـ اِجْلِسْ"],a:1,e:"اِذْهَبْ و اُکْتُبْ هر دو فعل امر هستند."}
+];
+const el=id=>document.getElementById(id);
+const BOARD_KEY="arabic_fel_amr_leaderboard_v1";
+let i=0,chosen=null,answers=[],audio=null,music=true,musicTimer=null,musicNote=0;
+let playerName="دانش‌آموز ناشناس",questionTimer=null,seconds=20,locked=false,startedAt=0;
+function tone(f=540,d=.16){if(!music)return;try{audio=audio||new(window.AudioContext||window.webkitAudioContext)();if(audio.state==="suspended")audio.resume();let o=audio.createOscillator(),g=audio.createGain();o.type="sine";o.frequency.value=f;g.gain.setValueAtTime(.0001,audio.currentTime);g.gain.exponentialRampToValueAtTime(.025,audio.currentTime+.025);g.gain.exponentialRampToValueAtTime(.0001,audio.currentTime+d);o.connect(g);g.connect(audio.destination);o.start();o.stop(audio.currentTime+d+.02)}catch(e){}}
+function musicLoop(){if(musicTimer)clearInterval(musicTimer);let ns=[523,659,784,659,587,698,784,659];musicTimer=setInterval(()=>{if(music)tone(ns[musicNote++%ns.length],.2)},850)}
+function getBoard(){try{let x=JSON.parse(localStorage.getItem(BOARD_KEY)||"[]");return Array.isArray(x)?x:[]}catch(e){return[]}}
+function saveBoard(entry){let board=getBoard();board.push(entry);board.sort((a,b)=>b.score-a.score||a.duration-b.duration||a.date-b.date);try{localStorage.setItem(BOARD_KEY,JSON.stringify(board.slice(0,100)))}catch(e){}}
+function renderBoard(targetId){let board=getBoard().slice(0,10),target=el(targetId);if(!board.length){target.innerHTML='<div class="leader-head"><h3>🏆 جدول برترین‌ها</h3><span>۱۰ نتیجه برتر</span></div><div class="empty-board">هنوز نتیجه‌ای ثبت نشده است؛ اولین نفر باشید!</div>';return}
+target.innerHTML='<div class="leader-head"><h3>🏆 جدول برترین‌ها</h3><span>۱۰ نتیجه برتر</span></div>'+board.map((r,n)=>`<div class="leader-row"><span class="rank ${n<3?"top":""}">${n+1}</span><div><div class="leader-name">${escapeHtml(r.name)}</div><div class="leader-detail">${new Date(r.date).toLocaleDateString("fa-IR")} · ${r.duration} ثانیه</div></div><div class="leader-score">${r.score} / ۱۵</div></div>`).join("");
+}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function startGame(){playerName=el("playerName").value.trim()||"دانش‌آموز ناشناس";i=0;answers=[];startedAt=Date.now();el("welcome").hidden=true;el("result").hidden=true;el("quiz").hidden=false;el("playerLabel").textContent="شرکت‌کننده: "+playerName;draw();musicLoop()}
+function stopQuestionTimer(){if(questionTimer){clearInterval(questionTimer);questionTimer=null}}
+function startQuestionTimer(){stopQuestionTimer();seconds=20;updateTimer();questionTimer=setInterval(()=>{seconds--;updateTimer();if(seconds<=0){stopQuestionTimer();timeExpired()}},1000)}
+function updateTimer(){el("timeLeft").textContent=seconds;el("timerBar").style.width=(seconds/20*100)+"%";let urgent=seconds<=5;el("timerPill").classList.toggle("urgent",urgent);el("timerBar").classList.toggle("urgent",urgent)}
+function draw(){chosen=null;locked=false;el("feedback").innerHTML="";el("submit").hidden=false;el("submit").disabled=true;el("next").hidden=true;el("counter").textContent=`پرسش ${i+1} از ۱۵`;el("fill").style.width=`${i/15*100}%`;el("question").textContent=qs[i].q;el("options").innerHTML="";
+qs[i].o.forEach((v,n)=>{let b=document.createElement("button");b.type="button";b.className="option";b.innerHTML=`<span class="letter">${["الف","ب","ج","د"][n]}</span><span></span>`;b.querySelector("span:last-child").textContent=v;b.onclick=()=>{if(locked)return;chosen=n;document.querySelectorAll(".option").forEach(x=>x.classList.remove("selected"));b.classList.add("selected");el("submit").disabled=false};el("options").append(b)});startQuestionTimer()}
+function showFeedback(timedOut=false){if(locked)return;locked=true;stopQuestionTimer();let q=qs[i],ok=!timedOut&&chosen===q.a;answers[i]=timedOut?null:chosen;el("feedback").innerHTML=`<div class="feedback ${ok?"good":"bad"}"><b>${timedOut?"زمان پاسخ‌گویی به پایان رسید.":ok?"آفرین! پاسخ درست است.":"این بار درست نبود؛ با دقت یاد بگیر."}</b><br>پاسخ صحیح: <strong>${q.o[q.a]}</strong><br>${q.e}</div>`;document.querySelectorAll(".option").forEach(x=>x.disabled=true);el("submit").hidden=true;el("next").hidden=false;el("next").textContent=i===14?"دیدن نتیجه نهایی":"پرسش بعد ←";tone(ok?784:330,.28)}
+function timeExpired(){if(locked)return;showFeedback(true)}
+el("submit").onclick=()=>{if(chosen===null||locked)return;showFeedback(false)};
+el("next").onclick=()=>{if(i<14){i++;draw()}else finish()};
+function finish(){stopQuestionTimer();el("quiz").hidden=true;el("result").hidden=false;let s=answers.filter((a,n)=>a===qs[n].a).length,elapsed=Math.max(1,Math.round((Date.now()-startedAt)/1000));saveBoard({name:playerName,score:s,duration:elapsed,date:Date.now()});let pct=Math.round(s/15*100);
+el("result").innerHTML=`<div class="screen"><div class="result"><div class="medal">🏆</div><h2 class="section-title">کارگاه به پایان رسید!</h2><div class="result-name">${escapeHtml(playerName)}</div><div class="score">${s} از ۱۵</div><b>درصد موفقیت: ${pct}٪</b><div class="result-grid"><div class="result-stat"><b>${s}</b><span>پاسخ صحیح</span></div><div class="result-stat"><b>${15-s}</b><span>پاسخ نادرست / بی‌پاسخ</span></div><div class="result-stat"><b>${elapsed}</b><span>ثانیه زمان کل</span></div></div></div><div class="review"><h3>گزارش پاسخ‌ها</h3>${qs.map((q,n)=>{let ok=answers[n]===q.a,ans=answers[n]===null?"بدون پاسخ":q.o[answers[n]];return `<article><b>پرسش ${n+1} · <span class="${ok?"right":"wrong"}">${ok?"پاسخ درست":answers[n]===null?"بدون پاسخ":"نیاز به تمرین"}</span></b><br>${q.q}<br>پاسخ شما: ${escapeHtml(ans)}<br><span class="right">پاسخ صحیح: ${q.o[q.a]}</span><br>${q.e}</article>`}).join("")}</div><div id="resultBoard" class="leaderboard"></div><div class="actions"><button class="primary" id="again">شرکت دوباره در کارگاه</button><button class="secondary" id="print">چاپ گزارش</button></div><p class="hint">رتبه‌بندی روی همین مرورگر و همین دستگاه ذخیره می‌شود.</p></div>`;
+renderBoard("resultBoard");el("again").onclick=()=>{el("result").hidden=true;el("welcome").hidden=false;renderBoard("welcomeBoard");window.scrollTo({top:0,behavior:"smooth"})};el("print").onclick=()=>window.print();tone(784,.35)}
+el("start").onclick=startGame;
+el("playerName").addEventListener("keydown",e=>{if(e.key==="Enter")startGame()});
+el("music").onchange=e=>{music=e.target.checked;if(music)musicLoop();else if(musicTimer)clearInterval(musicTimer)};
+renderBoard("welcomeBoard");musicLoop();
+</script>
+</body>
+</html>
