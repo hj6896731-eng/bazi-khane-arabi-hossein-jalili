@@ -53,6 +53,14 @@ body[data-theme="pink"] .main-card,body[data-theme="pink"] .submission-form{back
 body[data-theme="pink"] .small-card,body[data-theme="pink"] .grade{background:linear-gradient(120deg,#76204f,#87366f)}
 body[data-theme="pink"] .small-card:hover,body[data-theme="pink"] .grade:hover{border-color:#ff8acb}
 /* Compact block layout for approved games */
+.search-panel{margin-top:22px;padding:22px;border:1px solid #65619a;border-radius:22px;background:linear-gradient(145deg,#151b3b,#142c38);box-shadow:0 12px 30px #02061744}
+.game-filters{display:grid;grid-template-columns:minmax(0,2fr) minmax(130px,1fr) minmax(150px,1fr);gap:12px;margin:0 0 16px}
+.filter-field{display:grid;gap:6px;color:#e7e8fb;font-size:13px;font-weight:700}
+.filter-field input,.filter-field select{width:100%;min-height:46px;border:1px solid #69739e;border-radius:11px;padding:9px 12px;background:#0d1532;color:#fff;font:500 14px Vazirmatn,sans-serif;outline:none}
+.filter-field input:focus,.filter-field select:focus{border-color:var(--green);box-shadow:0 0 0 3px #32d6a022}
+.filter-field input::placeholder{color:#8791b5}
+.grade-filters{grid-template-columns:minmax(0,2fr) minmax(170px,1fr);margin:0 0 14px}
+.game-topic{display:inline-flex;align-items:center;padding:2px 8px;border:1px solid #b18cff66;border-radius:20px;color:#d9caff;font-size:10px;font-weight:700}
 .game-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,225px),1fr));gap:10px;align-items:stretch}
 .game-card{min-width:0;min-height:160px;padding:12px 14px;border:1px solid #65619a;border-radius:15px;background:linear-gradient(145deg,#1d2050,#132f3b);display:flex;flex-direction:column;align-items:flex-start;gap:6px;text-align:right;box-shadow:0 8px 18px #02061733;transition:transform .2s,border-color .2s,box-shadow .2s}
 .game-card:hover{transform:translateY(-2px);border-color:var(--green);box-shadow:0 12px 22px #02061755}
@@ -68,6 +76,7 @@ body[data-theme="violet"] .game-card{background:linear-gradient(145deg,#2d1d49,#
 body[data-theme="emerald"] .game-card{background:linear-gradient(145deg,#173b32,#17483e);border-color:#568d78}
 body[data-theme="cherry"] .game-card{background:linear-gradient(145deg,#581027,#65183c);border-color:#a94363}
 body[data-theme="pink"] .game-card{background:linear-gradient(145deg,#76204f,#87366f);border-color:#d85b9d}
+@media(max-width:680px){.game-filters,.grade-filters{grid-template-columns:1fr}.search-panel{padding:16px}.filter-field input,.filter-field select{min-height:44px}}
 @media(max-width:520px){.game-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.game-card{min-height:150px;padding:10px;border-radius:13px;gap:5px}.game-title{font-size:13px}.game-creator{font-size:11px}.game-details{font-size:10px}.game-launch{width:100%;padding:6px 4px;font-size:10px}}
 </style></head>
 <body><main class="wrap">
@@ -79,6 +88,15 @@ body[data-theme="pink"] .game-card{background:linear-gradient(145deg,#76204f,#87
     <button class="small-card" type="button" onclick="show('submission')"><div class="ico">↗</div><div><strong>ارسال بازی</strong><span>مشخصات و لینک بازی‌ات را برای معلم بفرست</span></div></button>
     <button class="small-card" onclick="show('champions')"><div class="ico">✦</div><div><strong>قهرمانان بازی</strong><span>سازندگان بازی‌های برتر</span></div></button>
   </div>
+  <section class="search-panel" aria-labelledby="globalSearchTitle">
+    <div class="page-head"><h2 id="globalSearchTitle">جست‌وجوی همهٔ بازی‌ها</h2><p>نام بازی یا موضوع را بنویس و در صورت نیاز پایه را محدود کن.</p></div>
+    <div class="game-filters">
+      <label class="filter-field filter-wide">جست‌وجو<input id="globalSearchInput" type="search" placeholder="مثلاً فعل امر، مکالمه، اسم اشاره…"></label>
+      <label class="filter-field">پایه<select id="globalGradeFilter"><option value="">همهٔ پایه‌ها</option><option value="7">هفتم</option><option value="8">هشتم</option><option value="9">نهم</option></select></label>
+      <label class="filter-field">موضوع<select id="globalTopicFilter"><option value="">همهٔ موضوع‌ها</option></select></label>
+    </div>
+    <div id="globalSearchResults" class="empty"><strong>در حال دریافت بازی‌ها…</strong></div>
+  </section>
 </section>
 <section id="submission" class="view">
   <button class="back" onclick="show('home')">→ بازگشت به صفحهٔ اول</button>
@@ -98,7 +116,10 @@ body[data-theme="pink"] .game-card{background:linear-gradient(145deg,#76204f,#87
 <section id="grades" class="view"><button class="back" onclick="show('home')">→ بازگشت به صفحهٔ اول</button><div class="page-head"><h2>انتخاب پایه</h2><p>پایهٔ تحصیلی خودت را انتخاب کن</p></div><div class="grades">
 <button class="grade" onclick="openGrade('هفتم')"><b>۷</b>عربی هفتم</button><button class="grade" onclick="openGrade('هشتم')"><b>۸</b>عربی هشتم</button><button class="grade" onclick="openGrade('نهم')"><b>۹</b>عربی نهم</button>
 </div></section>
-<section id="gradeGames" class="view"><button class="back" onclick="show('grades')">→ بازگشت به انتخاب پایه</button><div class="page-head"><h2 id="gradeTitle">بازی‌های عربی</h2></div><div id="gradeGameList" class="empty"><strong>در حال دریافت بازی‌ها…</strong></div></section>
+<section id="gradeGames" class="view"><button class="back" onclick="show('grades')">→ بازگشت به انتخاب پایه</button><div class="page-head"><h2 id="gradeTitle">بازی‌های عربی</h2></div><div class="game-filters grade-filters">
+<label class="filter-field filter-wide">جست‌وجو در این پایه<input id="gradeSearchInput" type="search" placeholder="نام بازی یا موضوع…"></label>
+<label class="filter-field">موضوع<select id="gradeTopicFilter"><option value="">همهٔ موضوع‌ها</option></select></label>
+</div><div id="gradeGameList" class="empty"><strong>در حال دریافت بازی‌ها…</strong></div></section>
 <section id="champions" class="view"><button class="back" onclick="show('home')">→ بازگشت به صفحهٔ اول</button><div class="page-head"><h2>قهرمانان بازی</h2><p>دانش‌آموزانی که با خلاقیت خود بازی آموزشی ساخته‌اند</p></div><div id="championList" class="empty"><strong>در حال دریافت سازندگان…</strong></div></section>
 </main>
 <footer class="wrap" style="text-align:center;padding-top:0;color:#7783aa;font-size:11px"></footer>
@@ -109,24 +130,56 @@ const gradeNames={"7":"هفتم","8":"هشتم","9":"نهم"};
 function show(id){document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));document.getElementById(id).classList.add('active');window.scrollTo({top:0,behavior:'smooth'})}
 function openGrade(g){document.getElementById('gradeTitle').textContent='بازی‌های عربی '+g;renderGrade(g);show('gradeGames')}
 function safeUrl(value){try{const u=new URL(value);return ['http:','https:'].includes(u.protocol)?u.href:null}catch{return null}}
+function normalizeSearch(value){return String(value||'').toLocaleLowerCase('fa').replace(/[يى]/g,'ی').replace(/ك/g,'ک').replace(/[\u064B-\u065F\u0670]/g,'').trim()}
+function gameMatches(game,query,topic,grade){
+ const q=normalizeSearch(query),t=String(topic||'');
+ const gradeOk=!grade||String(game.grade)===String(grade);
+ const topicOk=!t||String(game.topic||'آموزش جامع')===t;
+ const searchable=normalizeSearch([game.name,game.topic,game.creator].join(' '));
+ return gradeOk&&topicOk&&(!q||searchable.includes(q));
+}
 function makeGameCard(game){
  const card=document.createElement('article');card.className='game-card';
  const title=document.createElement('strong');title.className='game-title';title.textContent=game.name||'بازی آموزشی';
  const creator=document.createElement('p');creator.className='game-creator';creator.append(document.createTextNode('سازنده: '));const creatorName=document.createElement('strong');creatorName.textContent=game.creator||'ثبت نشده';creator.append(creatorName);
  const grade=document.createElement('span');grade.className='game-grade';grade.textContent='پایه '+(gradeNames[String(game.grade)]||game.grade||'');
+ const topic=document.createElement('span');topic.className='game-topic';topic.textContent=game.topic||'آموزش جامع';
  const details=document.createElement('p');details.className='game-details';
  const className=String(game.class||game.className||'').trim();
  const school=String(game.school||'').trim();
- if(className){const row=document.createElement('span');row.textContent='کلاس: '+className;details.append(row)}
- if(school){const row=document.createElement('span');row.textContent='مدرسه: '+school;details.append(row)}
+ if(className&&className!=='.'){const row=document.createElement('span');row.textContent='کلاس: '+className;details.append(row)}
+ if(school&&school!=='.'){const row=document.createElement('span');row.textContent='مدرسه: '+school;details.append(row)}
  const link=document.createElement('a');link.className='game-launch';link.textContent='اجرای بازی ←';link.href=safeUrl(game.url)||'#';link.target='_blank';link.rel='noopener noreferrer';
- card.append(grade,title,creator);if(details.childNodes.length)card.append(details);card.append(link);return card;
+ card.append(grade,title,topic,creator);if(details.childNodes.length)card.append(details);card.append(link);return card;
+}
+function renderGameResults(box,items,emptyTitle,emptyText){
+ box.replaceChildren();
+ if(!items.length){box.className='empty';const strong=document.createElement('strong');strong.textContent=emptyTitle;box.append(strong,document.createTextNode(emptyText));return}
+ box.className='game-grid';items.forEach(x=>box.append(makeGameCard(x)));
 }
 function renderGrade(g){
- const box=document.getElementById('gradeGameList');box.replaceChildren();
- const items=approvedGames.filter(x=>String(x.grade)===({'هفتم':'7','هشتم':'8','نهم':'9'}[g]||g));
- if(!items.length){box.className='empty';box.innerHTML='<strong>هنوز بازی‌ای ثبت نشده است</strong>بازی‌های تأییدشدهٔ این پایه پس از ثبت معلم نمایش داده می‌شوند.';return}
- box.className='game-grid';items.forEach(x=>box.append(makeGameCard(x)));
+ const box=document.getElementById('gradeGameList');
+ const query=document.getElementById('gradeSearchInput')?.value||'';
+ const topic=document.getElementById('gradeTopicFilter')?.value||'';
+ const items=approvedGames.filter(x=>gameMatches(x,query,topic,({'هفتم':'7','هشتم':'8','نهم':'9'}[g]||g)));
+ renderGameResults(box,items,'بازی‌ای پیدا نشد','عبارت جست‌وجو یا موضوع دیگری را امتحان کن.');
+}
+function renderGlobalSearch(){
+ const box=document.getElementById('globalSearchResults');if(!box)return;
+ const query=document.getElementById('globalSearchInput')?.value||'';
+ const grade=document.getElementById('globalGradeFilter')?.value||'';
+ const topic=document.getElementById('globalTopicFilter')?.value||'';
+ const items=approvedGames.filter(x=>gameMatches(x,query,topic,grade));
+ renderGameResults(box,items,'بازی‌ای پیدا نشد','فیلترها را تغییر بده یا عبارت دیگری جست‌وجو کن.');
+}
+function populateTopicFilters(){
+ const topics=[...new Set(approvedGames.map(x=>String(x.topic||'آموزش جامع')).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'fa'));
+ ['globalTopicFilter','gradeTopicFilter'].forEach(id=>{
+  const select=document.getElementById(id);if(!select)return;
+  const previous=select.value;select.replaceChildren(new Option('همهٔ موضوع‌ها',''));
+  topics.forEach(topic=>select.add(new Option(topic,topic)));
+  if(topics.includes(previous))select.value=previous;
+ });
 }
 function renderChampions(){
  const box=document.getElementById('championList');box.replaceChildren();
@@ -139,7 +192,7 @@ async function loadTeacherDestination(){
  const a=document.getElementById("teacherDestinationLink");if(a){a.href=teacherDestination;a.textContent="ارتباط با معلم در ایتا";}
 }
 async function loadGames(){
- try{const r=await fetch('./games.json?updated='+Date.now(),{cache:'no-store'});if(!r.ok)throw new Error('load');const data=await r.json();approvedGames=Array.isArray(data.games)?data.games:(Array.isArray(data)?data:[]);approvedGames=approvedGames.filter(x=>x&&x.name&&safeUrl(x.url)&&['7','8','9'].includes(String(x.grade)));renderChampions();const active=document.getElementById('gradeGames');if(active.classList.contains('active')){const t=document.getElementById('gradeTitle').textContent.replace('بازی‌های عربی ','');renderGrade(t)}}catch(e){document.getElementById('championList').textContent='دریافت فهرست بازی‌ها ممکن نشد. کمی بعد دوباره تلاش کنید.';document.getElementById('gradeGameList').textContent='دریافت بازی‌ها ممکن نشد.'}
+ try{const r=await fetch('./games.json?updated='+Date.now(),{cache:'no-store'});if(!r.ok)throw new Error('load');const data=await r.json();approvedGames=Array.isArray(data.games)?data.games:(Array.isArray(data)?data:[]);approvedGames=approvedGames.filter(x=>x&&x.name&&safeUrl(x.url)&&['7','8','9'].includes(String(x.grade)));populateTopicFilters();renderChampions();renderGlobalSearch();const active=document.getElementById('gradeGames');if(active.classList.contains('active')){const t=document.getElementById('gradeTitle').textContent.replace('بازی‌های عربی ','');renderGrade(t)}}catch(e){document.getElementById('championList').textContent='دریافت فهرست بازی‌ها ممکن نشد. کمی بعد دوباره تلاش کنید.';document.getElementById('gradeGameList').textContent='دریافت بازی‌ها ممکن نشد.'}
 }
 document.getElementById('gameSubmissionForm').addEventListener('submit',function(event){
  event.preventDefault();
@@ -172,6 +225,11 @@ function applyTheme(theme){
 }
 document.querySelectorAll('[data-theme-choice]').forEach(button=>button.addEventListener('click',()=>applyTheme(button.dataset.themeChoice)));
 try{applyTheme(localStorage.getItem('baziKhaneTheme')||'default')}catch(e){applyTheme('default')}
+document.getElementById('globalSearchInput').addEventListener('input',renderGlobalSearch);
+document.getElementById('globalGradeFilter').addEventListener('change',renderGlobalSearch);
+document.getElementById('globalTopicFilter').addEventListener('change',renderGlobalSearch);
+document.getElementById('gradeSearchInput').addEventListener('input',()=>{const title=document.getElementById('gradeTitle').textContent.replace('بازی‌های عربی ','');renderGrade(title)});
+document.getElementById('gradeTopicFilter').addEventListener('change',()=>{const title=document.getElementById('gradeTitle').textContent.replace('بازی‌های عربی ','');renderGrade(title)});
 loadTeacherDestination();
 loadGames();
 </script><!-- student page: teacher controls are on teacher.html -->
