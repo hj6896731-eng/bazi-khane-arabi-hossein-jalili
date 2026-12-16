@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b1024">
+<title>بازی‌خانه عربی (حسین جلیلی)</title>
+<style>
+:root{color-scheme:dark;--bg:#090e20;--panel:#151d39;--line:#34436d;--cyan:#32e2dc;--purple:#9670ff;--ink:#f5f7ff;--muted:#aab6d5}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;color:var(--ink);font-family:Tahoma,"Segoe UI",sans-serif;background:radial-gradient(ellipse at 12% 0%,#38256c88,transparent 35%),radial-gradient(ellipse at 90% 15%,#087e8980,transparent 32%),linear-gradient(145deg,#080d1e,#111631 55%,#090f23)}
+button,input,select{font:inherit}.wrap{width:min(1120px,calc(100% - 28px));margin:auto}
+header{padding:27px 0 15px;text-align:center}.brand{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border:1px solid #6d64b866;border-radius:30px;background:#171c3dcc;color:#c9c1ff;font-size:12px;font-weight:bold}
+h1{font-size:clamp(27px,5vw,43px);margin:13px 0 6px;letter-spacing:-1px}.subtitle{color:#b6c4e6;margin:0;font-size:14px}
+.hero{position:relative;overflow:hidden;isolation:isolate;min-height:290px;border:1px solid #6b71b9aa;border-radius:28px;padding:clamp(23px,5vw,48px);background:radial-gradient(circle at 78% 45%,#2d8eaa55,transparent 25%),radial-gradient(circle at 18% 20%,#8556d966,transparent 30%),linear-gradient(115deg,#18254c,#25205a 52%,#075a68);box-shadow:0 22px 65px #0006}
+.hero:before,.hero:after{content:"";position:absolute;z-index:-1;border:1px solid #b6eaff33;border-radius:50%;transform:rotate(-25deg)}.hero:before{width:360px;height:180px;left:-80px;top:-40px}.hero:after{width:300px;height:150px;right:-60px;bottom:-75px}
+.hero-content{max-width:620px}.eyebrow{display:inline-block;color:#8ff9ee;background:#42e5d51c;border:1px solid #60f1e655;border-radius:30px;padding:7px 12px;font-size:12px;font-weight:bold}
+.hero h2{font-size:clamp(28px,5vw,46px);line-height:1.45;margin:15px 0 8px}.hero p{color:#d1dcf5;line-height:1.9;margin:0 0 20px;max-width:520px}
+.hero-actions{display:flex;gap:10px;flex-wrap:wrap}.btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;border:0;border-radius:12px;padding:12px 19px;font-weight:bold;cursor:pointer}.primary{background:linear-gradient(110deg,#26c9c9,#3787ed);color:#06152a;box-shadow:0 8px 24px #18c9d544}.ghost{background:#ffffff12;border:1px solid #ffffff30;color:#f5f7ff}
+.hero-art{position:absolute;left:5%;top:50%;transform:translateY(-50%);width:clamp(120px,24vw,245px);height:clamp(120px,24vw,245px);border-radius:34px;background:linear-gradient(145deg,#ffffff18,#ffffff05);border:1px solid #ffffff35;display:grid;place-items:center;box-shadow:inset 0 1px #ffffff25,0 20px 50px #05091c66;rotate:-8deg}
+.hero-art span{font-size:clamp(65px,12vw,115px);filter:drop-shadow(0 12px 18px #0007)}
+.toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:27px 2px 14px}.toolbar h2{margin:0;font-size:20px}.muted{color:var(--muted);font-size:12px;line-height:1.8}
+select,input{color:var(--ink);background:#101831;border:1px solid var(--line);border-radius:11px;padding:10px 12px;min-width:0}
+.games{display:grid;grid-template-columns:repeat(auto-fill,minmax(225px,1fr));gap:14px}.game{position:relative;overflow:hidden;background:linear-gradient(145deg,#20264d,#172f50 65%,#07535f);border:1px solid #536a9a;border-radius:18px;padding:17px;min-height:158px;box-shadow:0 10px 28px #0003}.game:before{content:"";position:absolute;inset:0 0 auto;height:3px;background:linear-gradient(90deg,var(--cyan),#4788ef,var(--purple))}
+.game h3{margin:3px 0 9px;font-size:17px;overflow-wrap:anywhere}.creator{font-size:13px;color:#d4e8ff;margin-bottom:10px}.grade{display:inline-block;font-size:11px;color:#a8fffa;background:#ffffff12;border:1px solid #ffffff24;border-radius:20px;padding:5px 9px}.url{direction:ltr;text-align:left;color:#c5d5f3;font-size:10px;overflow-wrap:anywhere;margin-top:10px;opacity:.72}
+.play{background:linear-gradient(110deg,#24c7c9,#3787ed);color:#07162a;padding:10px 14px;margin-top:13px}.empty,.notice{background:#151d39;border:1px dashed #46557e;border-radius:16px;padding:26px;text-align:center;color:var(--muted);line-height:2;grid-column:1/-1}
+.side-cards{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin:26px 0 30px}.side-card{min-height:112px;display:flex;align-items:center;gap:14px;padding:17px;border-radius:19px;text-decoration:none;color:var(--ink);border:1px solid #ffffff24;box-shadow:0 12px 30px #0003;transition:transform .18s,border-color .18s}.side-card:hover{transform:translateY(-3px);border-color:#8ceee5aa}.maker{background:linear-gradient(115deg,#38276b,#59409a)}.heroes{background:linear-gradient(115deg,#07565f,#087d83)}.side-icon{flex:0 0 48px;width:48px;height:48px;display:grid;place-items:center;border-radius:14px;background:#ffffff18;font-size:25px}.side-card strong{display:block;font-size:15px;margin-bottom:5px}.side-card small{display:block;color:#e0e7ff;font-size:11px;line-height:1.7}
+#champions{display:none;margin:-10px 0 26px;padding:15px;border:1px solid var(--line);border-radius:16px;background:#121a33}#champions.open{display:block}.creator-chip{display:inline-block;margin:5px;padding:7px 11px;border-radius:20px;background:#ffffff12;color:#d9e7ff;font-size:12px}
+footer{text-align:center;color:#7785a8;font-size:11px;padding:5px 12px 25px}footer button{border:0;background:none;color:#8291b5;text-decoration:underline;cursor:pointer;font-size:11px}
+.panel{display:none;background:linear-gradient(145deg,#191e3b,#14182f);border:1px solid var(--line);border-radius:18px;padding:18px;margin:18px 0}.panel.visible{display:block}.panel h2{margin:0;font-size:18px}.formgrid{display:grid;grid-template-columns:1fr 1fr 1fr 1.5fr auto;gap:9px;align-items:end}.field label{display:block;color:var(--muted);font-size:12px;margin:0 0 7px}.field input,.field select{width:100%}.loginrow{display:flex;gap:9px;flex-wrap:wrap}.loginrow input{flex:1;min-width:190px}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}button.secondary{background:#ffffff12;color:#d8e6ff;border:1px solid #ffffff1b;border-radius:10px;padding:10px 14px;cursor:pointer}.admin{background:linear-gradient(120deg,#6e50c8,#8b68e9);color:white;border:0;border-radius:10px;padding:10px 14px;cursor:pointer}.danger{background:#5b263c;color:#ffd9e0;border:0;border-radius:10px;padding:10px 14px;cursor:pointer}.hidden{display:none!important}
+@media(max-width:760px){.hero-art{opacity:.22;left:-20px}.hero-content{position:relative;z-index:1}.formgrid{grid-template-columns:1fr 1fr}.formgrid button{grid-column:1/-1}}
+@media(max-width:480px){header{padding-top:20px}.hero{min-height:260px;border-radius:21px}.side-cards{gap:9px}.side-card{padding:12px;gap:9px;min-height:105px}.side-icon{width:39px;height:39px;flex-basis:39px;font-size:21px}.side-card strong{font-size:13px}.side-card small{font-size:10px}.formgrid{grid-template-columns:1fr}.formgrid button{grid-column:auto}}
+</style>
+</head>
+<body>
+<header class="wrap"><div class="brand">✦ کلاس استاد جلیلی</div><h1>بازی‌خانه عربی</h1><p class="subtitle">بازی کن، یاد بگیر، قهرمان شو!</p></header>
+<main class="wrap">
+<section class="hero">
+<div class="hero-content"><span class="eyebrow">ARABIC GAME ZONE</span><h2>وقتشه مهارتت رو<br>به چالش بکشی!</h2><p>بازی‌های هیجان‌انگیز عربی رو انتخاب کن، رکورد بزن و مرحله‌به‌مرحله قوی‌تر شو.</p><div class="hero-actions"><a class="btn primary" href="#game-list">ورود به بازی‌ها <span aria-hidden="true">←</span></a><a class="btn ghost" href="#side-cards">بیشتر ببین</a></div></div>
+<div class="hero-art" aria-hidden="true"><span>🎮</span></div>
+</section>
+<div class="toolbar" id="game-list"><div><h2>انتخاب بازی</h2><span class="muted" id="count">در حال دریافت بازی‌ها…</span></div><label class="muted">پایه تحصیلی <select id="gradeFilter"><option value="all">همه پایه‌ها</option><option value="7">هفتم</option><option value="8">هشتم</option><option value="9">نهم</option></select></label></div>
+<section class="games" id="games"><div class="notice">در حال آماده‌سازی بازی‌ها…</div></section>
+<section class="side-cards" id="side-cards">
+<a class="side-card maker" href="https://eitaa.com/jalili_hossein" target="_blank" rel="noopener noreferrer"><span class="side-icon">🚀</span><span><strong>بازی‌ساز شو</strong><small>بازی ساختی؟ لینکش رو برای معلم بفرست.</small></span></a>
+<button class="side-card heroes" id="championsToggle" type="button"><span class="side-icon">🏆</span><span><strong>قهرمانان بازی</strong><small>با سازندگان بازی‌های این مجموعه آشنا شو.</small></span></button>
+</section>
+<section id="champions"><strong>سازندگان بازی‌ها</strong><div id="creatorList" class="muted">هنوز سازنده‌ای ثبت نشده است.</div></section>
+<section class="panel" id="teacherPanel">
+<div class="toolbar"><h2>مدیریت بازی‌خانه</h2><button class="secondary" id="loginToggle">ورود معلم</button></div>
+<div id="loginBox" class="hidden"><div class="loginrow"><input id="password" type="password" autocomplete="current-password" placeholder="رمز مدیریت"><button class="admin" id="loginBtn">ورود</button></div><p class="muted" id="loginMsg">این بخش مخصوص معلم است.</p></div>
+<div id="editor" class="hidden"><div class="formgrid"><div class="field"><label for="name">نام بازی</label><input id="name" maxlength="70" placeholder="نام بازی"></div><div class="field"><label for="creator">سازنده بازی</label><input id="creator" maxlength="70" placeholder="نام سازنده"></div><div class="field"><label for="grade">پایه</label><select id="grade"><option value="7">هفتم</option><option value="8">هشتم</option><option value="9">نهم</option></select></div><div class="field"><label for="url">لینک اجرای بازی</label><input id="url" type="url" placeholder="https://..."></div><button class="admin" id="saveBtn">افزودن بازی</button></div><div class="actions"><button class="secondary" id="cancelBtn">انصراف از ویرایش</button><button class="secondary" id="logoutBtn">خروج معلم</button></div><p class="muted" id="editorMsg">فقط بازی‌های انتخاب‌شده توسط معلم در فهرست عمومی نمایش داده می‌شوند.</p></div>
+</section>
+</main>
+<footer>بازی‌خانه عربی (حسین جلیلی) · <button id="teacherToggle" type="button">ورود معلم</button></footer>
+<script>
+(()=>{'use strict';
+const $=id=>document.getElementById(id);let games=[],editingId=null,admin=false;const grades={'7':'هفتم','8':'هشتم','9':'نهم'};
+const api=async(path,opt={})=>{const r=await fetch('/api'+path,{credentials:'same-origin',...opt,headers:{'Content-Type':'application/json',...(opt.headers||{})}});let d={};try{d=await r.json()}catch{}if(!r.ok)throw Error(d.error||'درخواست انجام نشد');return d};
+const validUrl=s=>{try{const u=new URL(s.trim());return ['http:','https:'].includes(u.protocol)?u.href:null}catch{return null}};
+function render(){const root=$('games'),f=$('gradeFilter').value;root.replaceChildren();const list=games.filter(g=>f==='all'||String(g.grade)===f);$('count').textContent=list.length+' بازی';if(!list.length){const e=document.createElement('div');e.className='empty';e.textContent='هنوز بازی‌ای برای این پایه ثبت نشده است.';root.append(e);renderCreators();return}
+for(const g of list){const card=document.createElement('article');card.className='game';const h=document.createElement('h3');h.textContent='🕹️ '+g.name;const c=document.createElement('div');c.className='creator';c.textContent='سازنده: '+(g.creator||'مشخص نشده');const b=document.createElement('span');b.className='grade';b.textContent='پایه '+(grades[String(g.grade)]||'نامشخص');const u=document.createElement('div');u.className='url';u.textContent=g.url;const p=document.createElement('a');p.className='btn play';p.textContent='▶ اجرای بازی';p.href=g.url;p.target='_blank';p.rel='noopener noreferrer';card.append(h,c,b,u,p);
+if(admin){const a=document.createElement('div');a.className='actions';const ed=document.createElement('button');ed.className='secondary';ed.textContent='ویرایش';ed.onclick=()=>beginEdit(g);const rm=document.createElement('button');rm.className='danger';rm.textContent='حذف';rm.onclick=()=>removeGame(g.id);a.append(ed,rm);card.append(a)}root.append(card)}
+renderCreators()}
+function renderCreators(){const names=[...new Set(games.map(g=>(g.creator||'').trim()).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'fa'));const root=$('creatorList');root.replaceChildren();if(!names.length){root.textContent='هنوز سازنده‌ای ثبت نشده است.';return}for(const n of names){const s=document.createElement('span');s.className='creator-chip';s.textContent='✦ '+n;root.append(s)}}
+async function load(){try{const d=await api('/games');games=d.games||[];render()}catch{$('games').replaceChildren();const e=document.createElement('div');e.className='notice';e.textContent='دریافت فهرست بازی‌ها ناموفق بود. اتصال را بررسی و صفحه را دوباره بارگذاری کنید.';$('games').append(e);$('count').textContent='خطا در دریافت فهرست'}}
+function setAdmin(v){admin=v;$('editor').classList.toggle('hidden',!v);$('loginBox').classList.toggle('hidden',v);$('loginToggle').textContent=v?'مدیریت فعال است':'ورود معلم';render()}
+function clearForm(){editingId=null;['name','creator','url'].forEach(x=>$(x).value='');$('grade').value='7';$('saveBtn').textContent='افزودن بازی'}
+function beginEdit(g){editingId=g.id;$('name').value=g.name;$('creator').value=g.creator||'';$('url').value=g.url;$('grade').value=String(g.grade);$('saveBtn').textContent='ذخیره تغییرات';$('name').focus()}
+async function removeGame(id){if(!confirm('این بازی از فهرست مشترک حذف شود؟'))return;try{await api('/games/'+encodeURIComponent(id),{method:'DELETE'});await load()}catch(e){alert(e.message)}}
+$('gradeFilter').onchange=render;
+$('championsToggle').onclick=()=>{$('champions').classList.toggle('open');if($('champions').classList.contains('open'))$('champions').scrollIntoView({behavior:'smooth',block:'nearest'})};
+$('teacherToggle').onclick=()=>{$('teacherPanel').classList.toggle('visible');$('teacherPanel').scrollIntoView({behavior:'smooth',block:'nearest'})};
+$('loginToggle').onclick=()=>$('loginBox').classList.toggle('hidden');
+$('loginBtn').onclick=async()=>{try{await api('/login',{method:'POST',body:JSON.stringify({password:$('password').value})});$('password').value='';$('loginMsg').textContent='ورود موفق بود.';setAdmin(true)}catch{$('loginMsg').textContent='ورود ناموفق بود؛ رمز را بررسی کنید.'}};
+$('password').onkeydown=e=>{if(e.key==='Enter')$('loginBtn').click()};
+$('logoutBtn').onclick=async()=>{try{await api('/logout',{method:'POST',body:'{}'})}finally{clearForm();setAdmin(false)}};
+$('cancelBtn').onclick=clearForm;
+$('saveBtn').onclick=async()=>{const name=$('name').value.trim(),creator=$('creator').value.trim(),grade=$('grade').value,url=validUrl($('url').value);if(!name||!url){alert('نام بازی و لینک معتبر http یا https را وارد کنید.');return}const data={name,creator,grade,url};try{if(editingId)await api('/games/'+encodeURIComponent(editingId),{method:'PUT',body:JSON.stringify(data)});else await api('/games',{method:'POST',body:JSON.stringify(data)});clearForm();await load()}catch(e){$('editorMsg').textContent=e.message}};
+load();
+})();
+</script>
+</body></html>
