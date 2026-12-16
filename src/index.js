@@ -1,0 +1,22 @@
+const COOKIE="__Host-bazi_admin",SESSION_SECONDS=43200;
+const json=(data,status=200,headers={})=>new Response(JSON.stringify(data),{status,headers:{"content-type":"application/json; charset=utf-8","cache-control":"no-store",...headers}});
+const cookieVal=(r,n)=>(r.headers.get("Cookie")||"").split(";").map(x=>x.trim()).find(x=>x.startsWith(n+"="))?.slice(n.length+1);
+const enc=b=>btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
+const dec=s=>Uint8Array.from(atob(s.replace(/-/g,"+").replace(/_/g,"/")+"=".repeat((4-s.length%4)%4)),c=>c.charCodeAt(0));
+async function hmac(v,s){const k=await crypto.subtle.importKey("raw",new TextEncoder().encode(s),{name:"HMAC",hash:"SHA-256"},false,["sign"]);return enc(await crypto.subtle.sign("HMAC",k,new TextEncoder().encode(v)))}
+async function issue(secret){const p=enc(new TextEncoder().encode(JSON.stringify({exp:Math.floor(Date.now()/1000)+SESSION_SECONDS,role:"admin"})));return p+"."+await hmac(p,secret)}
+async function authorized(r,secret){try{const t=cookieVal(r,COOKIE);if(!t||!secret)return false;const [p,s]=t.split(".");if(!p||!s)return false;const k=await crypto.subtle.importKey("raw",new TextEncoder().encode(secret),{name:"HMAC",hash:"SHA-256"},false,["verify"]);if(!await crypto.subtle.verify("HMAC",k,dec(s),new TextEncoder().encode(p)))return false;const d=JSON.parse(new TextDecoder().decode(dec(p)));return d.role==="admin"&&d.exp>Math.floor(Date.now()/1000)}catch{return false}}
+const cookie=(v,age)=>`${COOKIE}=${v}; Path=/; HttpOnly; Secure; SameSite=Strict; Max-Age=${age}`;
+const originOK=r=>!r.headers.get("Origin")||r.headers.get("Origin")===new URL(r.url).origin;
+async function readBody(r){try{return await r.json()}catch{throw Error("دادهٔ ارسالی معتبر نیست.")}}
+function clean(x){const name=String(x.name||"").trim().slice(0,70),creator=String(x.creator||"").trim().slice(0,70),grade=String(x.grade||"");let url;try{const u=new URL(String(x.url||""));if(!["http:","https:"].includes(u.protocol))throw 0;url=u.href}catch{throw Error("پیوند بازی معتبر نیست.")}if(!name)throw Error("نام بازی الزامی است.");if(!["7","8","9"].includes(grade))throw Error("پایه معتبر نیست.");return{name,creator,grade,url}}
+export default{async fetch(request,env){const u=new URL(request.url),p=u.pathname,m=request.method;
+if(p.startsWith("/api/")){
+if(m==="GET"&&p==="/api/games"){const {results=[]}=await env.DB.prepare("SELECT id,name,creator,grade,url,created_at FROM games ORDER BY created_at DESC").all();return json({games:results})}
+if(m==="POST"&&p==="/api/login"){if(!originOK(request))return json({error:"درخواست نامعتبر است."},403);if(!env.ADMIN_PASSWORD||!env.SESSION_SECRET)return json({error:"تنظیمات مدیر هنوز کامل نشده است."},503);const b=await readBody(request);if(typeof b.password!=="string"||b.password.length>256)return json({error:"رمز نادرست است."},401);const a=new Uint8Array(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(b.password))),z=new Uint8Array(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(env.ADMIN_PASSWORD)));let diff=0;for(let i=0;i<a.length;i++)diff|=a[i]^z[i];if(diff)return json({error:"رمز نادرست است."},401);return json({ok:true},200,{"set-cookie":cookie(await issue(env.SESSION_SECRET),SESSION_SECONDS)})}
+if(m==="POST"&&p==="/api/logout")return json({ok:true},200,{"set-cookie":cookie("",0)});
+if(["POST","PUT","DELETE"].includes(m)&&p.startsWith("/api/games")){if(!originOK(request))return json({error:"درخواست نامعتبر است."},403);if(!await authorized(request,env.SESSION_SECRET))return json({error:"ابتدا وارد مدیریت شوید."},401);
+if(p==="/api/games"&&m==="POST"){const g=clean(await readBody(request)),id=crypto.randomUUID();await env.DB.prepare("INSERT INTO games(id,name,creator,grade,url) VALUES(?,?,?,?,?)").bind(id,g.name,g.creator,g.grade,g.url).run();return json({ok:true,id},201)}
+const match=p.match(/^\/api\/games\/([0-9a-f-]{36})$/i);if(!match)return json({error:"مسیر درخواست پیدا نشد."},404);const id=match[1];if(m==="DELETE"){await env.DB.prepare("DELETE FROM games WHERE id=?").bind(id).run();return json({ok:true})}const g=clean(await readBody(request));await env.DB.prepare("UPDATE games SET name=?,creator=?,grade=?,url=? WHERE id=?").bind(g.name,g.creator,g.grade,g.url,id).run();return json({ok:true})}
+return json({error:"مسیر پیدا نشد."},404)}
+return env.ASSETS.fetch(request)}};
