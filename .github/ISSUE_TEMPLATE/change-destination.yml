@@ -1,0 +1,16 @@
+name: تغییر مقصد دریافت بازی‌ها
+description: معلم لینک آیدی، گروه یا کانال ایتا را برای دریافت بازی‌های دانش‌آموزان تغییر می‌دهد.
+title: "[تنظیم مقصد ایتا] "
+body:
+  - type: input
+    id: destination_url
+    attributes:
+      label: لینک مقصد جدید
+      description: لینک کامل مقصد ایتا را وارد کن؛ برای نمونه https://eitaa.com/YourID
+      placeholder: https://eitaa.com/YourID
+    validations:
+      required: true
+  - type: markdown
+    attributes:
+      value: |
+        پس از ثبت درخواست، با حساب مالک مخزن در همین درخواست عبارت `/set-destination` را ارسال کن تا مقصد جدید در صفحه دانش‌آموزان اعمال شود. درخواست‌های دیگران تغییری ایجاد نمی‌کنند.
