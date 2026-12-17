@@ -4,27 +4,209 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>مدیریت دبیر | بازی‌خانه عربی</title>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;700;800;900&display=swap');
-*{box-sizing:border-box}body{margin:0;min-height:100vh;padding:28px 16px;font-family:Vazirmatn,Tahoma,sans-serif;color:#f7f7ff;background:radial-gradient(ellipse at 10% 5%,#38246c88,transparent 35%),linear-gradient(145deg,#070b20,#101431 60%,#090f27)}
-main{max-width:760px;margin:auto}.panel{margin-top:24px;padding:clamp(22px,5vw,42px);border:1px solid #8271ce77;border-radius:26px;background:linear-gradient(130deg,#171d49,#173b40);box-shadow:0 25px 70px #02061799}
-h1{margin:0;text-align:center;font-size:clamp(28px,6vw,42px);background:linear-gradient(90deg,#d9caff,#8cf0cf);-webkit-background-clip:text;background-clip:text;color:transparent}
-p{color:#c3c9e2;line-height:2;text-align:center}.actions{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:26px 0}
-a{display:block;text-align:center;text-decoration:none;padding:17px 12px;border:1px solid #6ce8bd88;border-radius:15px;background:#111b38;color:#a8f4dc;font-weight:800}
-a:hover{background:#1d3150;border-color:#9af3d5}
-.note{padding:14px;border:1px solid #8e78d866;border-radius:14px;background:#11152f;color:#c5c9e2;font-size:13px;line-height:2}
-.back{display:block;margin:20px auto 0;width:max-content;border:0;background:transparent;color:#9af3d5;text-decoration:underline}
-@media(max-width:560px){.actions{grid-template-columns:1fr}}
-</style></head>
-<body><main>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap');
+:root{color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;padding:24px 14px 40px;font-family:Vazirmatn,Tahoma,sans-serif;color:#f7f7ff;background:radial-gradient(ellipse at 10% 5%,#38246c88,transparent 35%),linear-gradient(145deg,#070b20,#101431 60%,#090f27)}
+main{max-width:820px;margin:auto}
+.panel{margin:12px auto;padding:clamp(18px,4vw,34px);border:1px solid #8271ce77;border-radius:24px;background:linear-gradient(130deg,#171d49,#173b40);box-shadow:0 25px 70px #02061799}
+h1{margin:0;text-align:center;font-size:clamp(27px,6vw,39px);background:linear-gradient(90deg,#d9caff,#8cf0cf);-webkit-background-clip:text;background-clip:text;color:transparent}
+.intro{color:#c3c9e2;line-height:2;text-align:center;margin:10px auto 24px;max-width:650px}
+form{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.field{display:grid;gap:7px;min-width:0}
+.field.full{grid-column:1/-1}
+label{color:#e7e8fb;font-size:14px;font-weight:700}
+input,select{width:100%;min-height:48px;border:1px solid #69739e;border-radius:11px;padding:10px 13px;background:#0d1532;color:#fff;font:500 15px Vazirmatn,Tahoma,sans-serif;outline:none}
+input:focus,select:focus{border-color:#32d6a0;box-shadow:0 0 0 3px #32d6a022}
+input::placeholder{color:#8791b5}
+.hint{margin:0;color:#aebbd7;font-size:12px;line-height:1.9}
+.school-picker{position:relative}
+.suggestions{position:absolute;z-index:20;top:calc(100% + 6px);right:0;left:0;max-height:270px;overflow:auto;padding:6px;border:1px solid #69739e;border-radius:12px;background:#101a38;box-shadow:0 16px 35px #020617bb}
+.suggestions[hidden]{display:none}
+.suggestion{display:flex;width:100%;align-items:center;justify-content:space-between;gap:12px;padding:10px 11px;border:0;border-radius:8px;background:transparent;color:#f7f7ff;text-align:right;font:500 14px Vazirmatn,Tahoma,sans-serif;cursor:pointer}
+.suggestion:hover,.suggestion:focus{background:#20345a;outline:none}
+.count{flex:0 0 auto;color:#8cebd0;font-size:11px}
+.no-match{padding:10px;color:#c3c9e2;font-size:12px}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+button.primary{width:100%;min-height:50px;border:0;border-radius:12px;padding:12px 18px;background:linear-gradient(100deg,#32d6a0,#9af3d5);color:#071b25;font:900 15px Vazirmatn,sans-serif;cursor:pointer}
+button.primary:hover{filter:brightness(1.05)}
+.error{grid-column:1/-1;margin:0;color:#ffb5bd;font-size:13px;line-height:1.8}
+.note{margin-top:18px;padding:13px 15px;border:1px solid #8e78d866;border-radius:13px;background:#11152f;color:#c5c9e2;font-size:12px;line-height:2}
+.links{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:20px}
+.links a{display:block;text-decoration:none;padding:10px 14px;border:1px solid #6ce8bd88;border-radius:12px;background:#111b38;color:#a8f4dc;font-weight:700;font-size:13px}
+@media(max-width:600px){form{grid-template-columns:1fr}.field.full{grid-column:auto}.panel{padding:18px}.intro{font-size:13px}}
+</style>
+</head>
+<body>
+<main>
 <section class="panel">
-<h1>مدیریت دبیر</h1>
-<p>از همین فرم، هم بازی خودت و هم بازی دانش‌آموز را ثبت کن. نوع سازنده را در ابتدای فرم انتخاب می‌کنی؛ فرم و روند تأیید برای هر دو یکی است.</p>
-<div class="actions">
-<a href="https://github.com/hj6896731-eng/bazi-khane-arabi-hossein-jalili/issues/new?template=game-submission.yml" target="_blank" rel="noopener noreferrer">ثبت بازی جدید</a>
-<a href="https://github.com/hj6896731-eng/bazi-khane-arabi-hossein-jalili/issues" target="_blank" rel="noopener noreferrer">بررسی درخواست‌ها</a>
-<a href="https://eitaa.com/JaliliTakalifarabi" target="_blank" rel="noopener noreferrer">ارتباط با دبیر در ایتا</a>
-<a href="https://github.com/hj6896731-eng/bazi-khane-arabi-hossein-jalili/tree/feature/game-search-topic-filters" target="_blank" rel="noopener noreferrer">مشاهده مخزن آزمایشی</a>
+<h1>پنل ثبت بازی دبیر</h1>
+<p class="intro">اطلاعات بازی را یک‌بار اینجا وارد کن. نام مدرسه‌های پرتکرار از بازی‌های تأییدشده پیشنهاد می‌شوند؛ اگر مدرسه تازه‌ای است، نامش را خودت بنویس.</p>
+<form id="gameForm" novalidate>
+  <div class="field">
+    <label for="authorType">نوع سازنده بازی</label>
+    <select id="authorType" name="authorType" required>
+      <option value="دانش‌آموز" selected>دانش‌آموز</option>
+      <option value="دبیر">دبیر</option>
+    </select>
+  </div>
+  <div class="field">
+    <label for="creatorName">نام و نام خانوادگی سازنده</label>
+    <input id="creatorName" name="creatorName" required maxlength="120" placeholder="نام دبیر یا دانش‌آموز">
+  </div>
+  <div class="field">
+    <label for="grade">پایه تحصیلی</label>
+    <select id="grade" name="grade" required>
+      <option value="">انتخاب پایه</option>
+      <option value="هفتم">هفتم</option>
+      <option value="هشتم">هشتم</option>
+      <option value="نهم">نهم</option>
+    </select>
+  </div>
+  <div class="field">
+    <label for="className">کلاس</label>
+    <input id="className" name="className" maxlength="60" placeholder="مثلاً ۹/۱">
+    <p class="hint" id="classHint">برای بازی دانش‌آموز الزامی است؛ برای بازی دبیر اختیاری است.</p>
+  </div>
+  <div class="field full">
+    <label for="schoolName">نام مدرسه</label>
+    <div class="school-picker">
+      <input id="schoolName" name="schoolName" maxlength="160" autocomplete="off" placeholder="برای دیدن مدارس پرتکرار، این کادر را لمس کن" aria-autocomplete="list" aria-controls="schoolSuggestions" aria-expanded="false">
+      <div class="suggestions" id="schoolSuggestions" role="listbox" hidden></div>
+    </div>
+    <p class="hint" id="schoolHint">مدارس پرتکرار از فهرست بازی‌های قبلاً تأییدشده نمایش داده می‌شوند. نام جدید را هم می‌توانی تایپ کنی.</p>
+  </div>
+  <div class="field">
+    <label for="gameName">نام بازی</label>
+    <input id="gameName" name="gameName" required maxlength="160" placeholder="عنوان بازی">
+  </div>
+  <div class="field">
+    <label for="topic">موضوع بازی</label>
+    <input id="topic" name="topic" required maxlength="160" placeholder="مثلاً فعل امر یا اسم اشاره">
+  </div>
+  <div class="field full">
+    <label for="gameUrl">لینک اجرای بازی</label>
+    <input id="gameUrl" name="gameUrl" type="url" required maxlength="1000" placeholder="https://...">
+  </div>
+  <p class="error" id="formError" hidden></p>
+  <div class="field full">
+    <button class="primary" type="submit">ادامه و ثبت درخواست در گیت‌هاب</button>
+  </div>
+</form>
+<div class="note">پس از زدن دکمه، فرم ثبت گیت‌هاب با اطلاعات واردشده باز می‌شود. فقط کافی است یک‌بار اطلاعات را بررسی و درخواست را ارسال کنی. پس از بررسی دبیر، بازی با دستور <bdi dir="ltr">/approve</bdi> تأیید و به فهرست بازی‌خانه اضافه می‌شود. نام مدرسه‌های تازه بعد از تأیید بازی در پیشنهادهای بعدی ظاهر خواهند شد.</div>
+<div class="links">
+  <a href="https://github.com/hj6896731-eng/bazi-khane-arabi-hossein-jalili/issues" target="_blank" rel="noopener noreferrer">بررسی درخواست‌ها</a>
+  <a href="https://eitaa.com/JaliliTakalifarabi" target="_blank" rel="noopener noreferrer">ارتباط در ایتا</a>
+  <a href="./index.html">بازگشت به بازی‌خانه</a>
 </div>
-<div class="note">مراحل ثبت: نوع سازنده را انتخاب کن، اطلاعات بازی را وارد و درخواست را ثبت کن. پس از بررسی، با حساب مالک مخزن در همان درخواست دستور <bdi dir="ltr">/approve</bdi> را ارسال کن. بازی به‌صورت خودکار به فهرست اضافه می‌شود. برای بازی دانش‌آموز، نام مدرسه و کلاس الزامی است؛ برای بازی دبیر این دو کادر اختیاری‌اند.</div>
-<a class="back" href="./index.html">بازگشت به بازی‌خانه</a>
-</section></main></body></html>
+</section>
+</main>
+<script>
+const REPO='https://github.com/hj6896731-eng/bazi-khane-arabi-hossein-jalili';
+const form=document.getElementById('gameForm');
+const authorType=document.getElementById('authorType');
+const classInput=document.getElementById('className');
+const schoolInput=document.getElementById('schoolName');
+const classHint=document.getElementById('classHint');
+const schoolHint=document.getElementById('schoolHint');
+const suggestions=document.getElementById('schoolSuggestions');
+const errorBox=document.getElementById('formError');
+let schoolItems=[];
+
+function normalizeSchool(value){
+ return String(value||'').normalize('NFKC')
+  .replace(/[\u064B-\u065F\u0670\u0640]/g,'')
+  .replace(/[يى]/g,'ی').replace(/ك/g,'ک')
+  .replace(/[\u200c\u200f\u202a-\u202e]/g,' ')
+  .replace(/\s+/g,' ').trim().toLocaleLowerCase('fa');
+}
+function updateRequirements(){
+ const student=authorType.value==='دانش‌آموز';
+ classInput.required=student;
+ schoolInput.required=student;
+ classHint.textContent=student?'برای بازی دانش‌آموز الزامی است.':'برای بازی دبیر اختیاری است.';
+ schoolHint.textContent=student?'مدارس پرتکرار از بازی‌های قبلاً تأییدشده پیشنهاد می‌شوند؛ نام جدید را هم می‌توانی تایپ کنی.':'در صورت تمایل، مدرسه را از فهرست انتخاب کن یا نام تازه‌ای بنویس.';
+}
+authorType.addEventListener('change',updateRequirements);
+updateRequirements();
+
+function showSuggestions(){
+ const query=normalizeSchool(schoolInput.value);
+ const matches=schoolItems.filter(item=>!query||normalizeSchool(item.name).includes(query)).slice(0,15);
+ suggestions.replaceChildren();
+ if(!matches.length){
+  const empty=document.createElement('div');empty.className='no-match';empty.textContent='موردی پیدا نشد؛ می‌توانی نام مدرسه جدید را تایپ کنی.';suggestions.append(empty);
+ }else{
+  matches.forEach(item=>{
+   const button=document.createElement('button');
+   button.type='button';button.className='suggestion';button.setAttribute('role','option');
+   const name=document.createElement('span');name.textContent=item.name;
+   const count=document.createElement('span');count.className='count';count.textContent=item.count+' بازی';
+   button.append(name,count);
+   button.addEventListener('click',()=>{schoolInput.value=item.name;hideSuggestions();schoolInput.focus();});
+   suggestions.append(button);
+  });
+ }
+ suggestions.hidden=false;schoolInput.setAttribute('aria-expanded','true');
+}
+function hideSuggestions(){suggestions.hidden=true;schoolInput.setAttribute('aria-expanded','false');}
+schoolInput.addEventListener('focus',showSuggestions);
+schoolInput.addEventListener('input',showSuggestions);
+schoolInput.addEventListener('keydown',event=>{
+ if(event.key==='Escape'){hideSuggestions();return;}
+ if(event.key==='ArrowDown'&&!suggestions.hidden){const first=suggestions.querySelector('button');if(first){event.preventDefault();first.focus();}}
+});
+document.addEventListener('click',event=>{if(!event.target.closest('.school-picker'))hideSuggestions();});
+suggestions.addEventListener('keydown',event=>{
+ if(event.key==='Escape'){hideSuggestions();schoolInput.focus();}
+});
+async function loadSchools(){
+ try{
+  const response=await fetch('./games.json?school-list='+Date.now(),{cache:'no-store'});
+  if(!response.ok)throw new Error('games list unavailable');
+  const data=await response.json();
+  const games=Array.isArray(data.games)?data.games:(Array.isArray(data)?data:[]);
+  const groups=new Map(),seen=new Set();
+  for(const game of games){
+   const school=String(game&&game.school||'').trim();
+   if(!school||['.','-','نامشخص'].includes(school))continue;
+   const key=normalizeSchool(school);
+   if(!key)continue;
+   const unique=game.source_issue?'issue:'+game.source_issue:'game:'+normalizeSchool(game.url||game.name)+'|'+key;
+   if(seen.has(unique))continue;
+   seen.add(unique);
+   const item=groups.get(key)||{name:school,count:0};
+   item.count++;
+   if(item.count===1||school.length<item.name.length)item.name=school;
+   groups.set(key,item);
+  }
+  schoolItems=[...groups.values()].sort((a,b)=>b.count-a.count||a.name.localeCompare(b.name,'fa'));
+ }catch(e){schoolItems=[];}
+}
+form.addEventListener('submit',event=>{
+ event.preventDefault();
+ errorBox.hidden=true;
+ const student=authorType.value==='دانش‌آموز';
+ const values={
+  author_type:authorType.value,
+  creator_name:document.getElementById('creatorName').value.trim(),
+  grade:document.getElementById('grade').value,
+  class_name:classInput.value.trim(),
+  school:schoolInput.value.trim(),
+  game_name:document.getElementById('gameName').value.trim(),
+  topic:document.getElementById('topic').value.trim(),
+  game_url:document.getElementById('gameUrl').value.trim()
+ };
+ let validUrl=false;
+ try{const parsed=new URL(values.game_url);validUrl=['http:','https:'].includes(parsed.protocol);}catch(e){}
+ if(!values.creator_name||!values.grade||!values.game_name||!values.topic||!validUrl||(student&&(!values.class_name||!values.school))){
+  errorBox.textContent='لطفاً همه اطلاعات الزامی را کامل کن و لینک بازی را با http:// یا https:// وارد کن.';
+  errorBox.hidden=false;return;
+ }
+ const params=new URLSearchParams({template:'game-submission.yml',title:'[ثبت بازی] '+values.game_name,...values});
+ window.location.href=REPO+'/issues/new?'+params.toString();
+});
+loadSchools();
+</script>
+</body>
+</html>
