@@ -145,6 +145,8 @@ function openGrade(g){document.getElementById('gradeTitle').textContent='باز�
 function safeUrl(value){try{const u=new URL(value);return ['http:','https:'].includes(u.protocol)?u.href:null}catch{return null}}
 function normalizeSearch(value){return String(value||'').toLocaleLowerCase('fa').replace(/[يى]/g,'ی').replace(/ك/g,'ک').replace(/[\u064B-\u065F\u0670]/g,'').trim()}
 function isColleagueGame(game){
+ const authorType=String(game.author_type||'').trim();
+ if(authorType==='teacher'||authorType==='student')return false;
  const className=String(game.class||game.className||'').trim();
  const school=String(game.school||'').trim();
  const hasClass=!!className&&className!=='.';
@@ -164,7 +166,7 @@ function makeGameCard(game){
  const card=document.createElement('article');card.className='game-card';
  const title=document.createElement('strong');title.className='game-title';title.textContent=game.name||'بازی آموزشی';
  const creator=document.createElement('p');creator.className='game-creator';creator.append(document.createTextNode('سازنده: '));const creatorName=document.createElement('strong');creatorName.textContent=game.creator||'ثبت نشده';creator.append(creatorName);
- const authorType=document.createElement('span');authorType.className='game-author-type';authorType.textContent=normalizeSearch(game.creator)==='حسین جلیلی'?'بازی دبیر':'بازی دانش‌آموز';
+ const authorType=document.createElement('span');authorType.className='game-author-type';authorType.textContent=game.author_type==='teacher'?'بازی دبیر':game.author_type==='student'?'بازی دانش‌آموز':(normalizeSearch(game.creator)==='حسین جلیلی'?'بازی دبیر':'بازی دانش‌آموز');
  const grade=document.createElement('span');grade.className='game-grade';grade.textContent='پایه '+(gradeNames[String(game.grade)]||game.grade||'');
  const topic=document.createElement('span');topic.className='game-topic';topic.textContent=game.topic||'آموزش جامع';
  const details=document.createElement('p');details.className='game-details';
