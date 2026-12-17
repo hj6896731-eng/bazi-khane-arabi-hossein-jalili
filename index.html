@@ -81,6 +81,15 @@ body[data-theme="cherry"] .game-card{background:linear-gradient(145deg,#581027,#
 body[data-theme="pink"] .game-card{background:linear-gradient(145deg,#76204f,#87366f);border-color:#d85b9d}
 @media(max-width:680px){.game-filters,.grade-filters{grid-template-columns:1fr}.search-panel{padding:16px}.filter-field input,.filter-field select{min-height:44px}}
 @media(max-width:520px){.game-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.game-card{min-height:150px;padding:10px;border-radius:13px;gap:5px}.game-title{font-size:13px}.game-creator{font-size:11px}.game-details{font-size:10px}.game-launch{width:100%;padding:6px 4px;font-size:10px}}
+/* Always-available return control on long grade game lists */
+#gradeGames{padding-bottom:92px}
+.back-dock{position:fixed;z-index:1000;left:0;right:0;bottom:0;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(180deg,transparent,#080d25ee 30%);display:none;justify-content:center;pointer-events:none}
+.back-dock.visible{display:flex}
+.back-dock .back{pointer-events:auto;margin:0;width:min(520px,100%);min-height:48px;border-color:#32d6a0;background:linear-gradient(100deg,#32d6a0,#9af3d5);color:#071b25;font-weight:800;box-shadow:0 8px 26px #02061788}
+body[data-theme="violet"] .back-dock{background:linear-gradient(180deg,transparent,#130d24ee 30%)}
+body[data-theme="emerald"] .back-dock{background:linear-gradient(180deg,transparent,#071b18ee 30%)}
+body[data-theme="cherry"] .back-dock{background:linear-gradient(180deg,transparent,#210610ee 30%)}
+body[data-theme="pink"] .back-dock{background:linear-gradient(180deg,transparent,#260d20ee 30%)}
 </style></head>
 <body><main class="wrap">
 <header class="brand"><h1>بازی‌خانه عربی</h1><span class="credit">طراح و سازنده: حسین جلیلی</span><p>بازی کن، یاد بگیر، قهرمان شو!</p>
@@ -119,18 +128,19 @@ body[data-theme="pink"] .game-card{background:linear-gradient(145deg,#76204f,#87
 <section id="grades" class="view"><button class="back" onclick="show('home')">→ بازگشت به صفحهٔ اول</button><div class="page-head"><h2>انتخاب پایه</h2><p>پایهٔ تحصیلی خودت را انتخاب کن</p></div><div class="grades">
 <button class="grade" onclick="openGrade('هفتم')"><b>۷</b>عربی هفتم</button><button class="grade" onclick="openGrade('هشتم')"><b>۸</b>عربی هشتم</button><button class="grade" onclick="openGrade('نهم')"><b>۹</b>عربی نهم</button>
 </div></section>
-<section id="gradeGames" class="view"><button class="back" onclick="show('grades')">→ بازگشت به انتخاب پایه</button><div class="page-head"><h2 id="gradeTitle">بازی‌های عربی</h2></div><div class="game-filters grade-filters">
+<section id="gradeGames" class="view"><div class="page-head"><h2 id="gradeTitle">بازی‌های عربی</h2></div><div class="game-filters grade-filters">
 <label class="filter-field filter-wide">جست‌وجو در این پایه<input id="gradeSearchInput" type="search" placeholder="نام بازی یا موضوع…"></label>
 <label class="filter-field">موضوع<select id="gradeTopicFilter"><option value="">همهٔ موضوع‌ها</option></select></label>
 </div><div id="gradeGameList" class="empty"><strong>در حال دریافت بازی‌ها…</strong></div></section>
 <section id="champions" class="view"><button class="back" onclick="show('home')">→ بازگشت به صفحهٔ اول</button><div class="page-head"><h2>قهرمانان بازی</h2><p>دانش‌آموزانی که با خلاقیت خود بازی آموزشی ساخته‌اند</p></div><div id="championList" class="empty"><strong>در حال دریافت سازندگان…</strong></div></section>
 </main>
+<div id="gradeBackDock" class="back-dock" aria-label="بازگشت"><button class="back" type="button" onclick="show('grades')">بازگشت به انتخاب پایه</button></div>
 <footer class="wrap" style="text-align:center;padding-top:0;color:#7783aa;font-size:11px"></footer>
 <script>
 let approvedGames=[];
 let teacherDestination="https://eitaa.com/JaliliTakalifarabi";
 const gradeNames={"7":"هفتم","8":"هشتم","9":"نهم"};
-function show(id){document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));document.getElementById(id).classList.add('active');window.scrollTo({top:0,behavior:'smooth'})}
+function show(id){document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));document.getElementById(id).classList.add('active');const dock=document.getElementById('gradeBackDock');if(dock)dock.classList.toggle('visible',id==='gradeGames');window.scrollTo({top:0,behavior:'smooth'})}
 function openGrade(g){document.getElementById('gradeTitle').textContent='بازی‌های عربی '+g;renderGrade(g);show('gradeGames')}
 function safeUrl(value){try{const u=new URL(value);return ['http:','https:'].includes(u.protocol)?u.href:null}catch{return null}}
 function normalizeSearch(value){return String(value||'').toLocaleLowerCase('fa').replace(/[يى]/g,'ی').replace(/ك/g,'ک').replace(/[\u064B-\u065F\u0670]/g,'').trim()}
