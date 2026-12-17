@@ -175,7 +175,7 @@ function makeGameCard(game){
  if(className&&className!=='.'){const row=document.createElement('span');row.textContent='کلاس: '+className;details.append(row)}
  if(school&&school!=='.'){const row=document.createElement('span');row.textContent='مدرسه: '+school;details.append(row)}
  const link=document.createElement('a');link.className='game-launch';link.textContent='اجرای بازی ←';link.href=safeUrl(game.url)||'#';link.target='_blank';link.rel='noopener noreferrer';
- card.append(grade,title,topic,creator,authorType);if(details.childNodes.length)card.append(details);card.append(link);return card;
+ card.append(grade,title,topic,creator,authorType);if(details.childNodes.length)card.append(details);card.append(link);const feedbackButton=document.createElement('button');feedbackButton.type='button';feedbackButton.className='feedback-open';feedbackButton.textContent='امتیاز و نظر';feedbackButton.addEventListener('click',()=>window.openGameFeedback?.(game));card.append(feedbackButton);return card;
 }
 function renderGameResults(box,items,emptyTitle,emptyText){
  box.replaceChildren();
@@ -257,5 +257,8 @@ document.getElementById('gradeSearchInput').addEventListener('input',()=>{const 
 document.getElementById('gradeTopicFilter').addEventListener('change',()=>{const title=document.getElementById('gradeTitle').textContent.replace('بازی‌های عربی ','');renderGrade(title)});
 loadTeacherDestination();
 loadGames();
-</script><!-- student page: teacher controls are on teacher.html -->
+</script>
+<script src="./feedback-config.js"></script>
+<script type="module" src="./feedback.js"></script>
+<!-- student page: teacher controls are on teacher.html -->
 </body></html>
