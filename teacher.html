@@ -180,7 +180,8 @@ async function loadSchools(){
    if(item.count===1||school.length<item.name.length)item.name=school;
    groups.set(key,item);
   }
-  schoolItems=[...groups.values()].sort((a,b)=>b.count-a.count||a.name.localeCompare(b.name,'fa'));\n  if(document.activeElement===schoolInput)showSuggestions();
+  schoolItems=[...groups.values()].sort((a,b)=>b.count-a.count||a.name.localeCompare(b.name,'fa'));
+  if(document.activeElement===schoolInput)showSuggestions();
  }catch(e){schoolItems=[];}
 }
 form.addEventListener('submit',event=>{
