@@ -119,6 +119,7 @@ body[data-theme="pink"] .back-dock{background:linear-gradient(180deg,transparent
     <label>کلاس<input name="className" required maxlength="40" placeholder="مثلاً ۹/۱"></label>
     <label>نام مدرسه<input name="school" required maxlength="120" placeholder="نام مدرسه"></label>
     <label>نام بازی<input name="gameName" required maxlength="120" placeholder="نام بازی ساخته‌شده"></label>
+    <label>موضوع آموزشی بازی<input name="gameTopic" maxlength="120" placeholder="مثلاً فعل امر، ضمائر، مکالمه (اختیاری)"></label>
     <label>لینک اجرای بازی<input name="gameUrl" type="url" required inputmode="url" placeholder="https://example.com/game" dir="ltr"></label>
     <button class="enter submit-game" type="submit">ارسال مشخصات در ایتا ←</button>
     <p class="form-note">پیام آماده کپی می‌شود و پیوی معلم باز می‌شود؛ آن را در کادر گفتگو جای‌گذاری و ارسال کن. مقصد فعلی معلم: <a id="teacherDestinationLink" href="https://eitaa.com/JaliliTakalifarabi" target="_blank" rel="noopener" style="color:#9af3d5">ارتباط با معلم در ایتا</a>. بازی پس از بررسی و تأیید معلم منتشر می‌شود.</p>
@@ -237,15 +238,19 @@ document.getElementById('gameSubmissionForm').addEventListener('submit',function
  const gameUrl=safeUrl(String(data.get('gameUrl')||'').trim());
  const error=document.getElementById('submissionError');
  if(!gameUrl){error.hidden=false;error.textContent='لطفاً لینک معتبر بازی را وارد کن.';return}
+ const field=(name)=>String(data.get(name)||'').trim()||'ثبت نشده';
  const message=[
-  'درخواست بررسی بازی جدید در بازی‌خانه عربی',
-  'مقصد ارسال بازی: '+teacherDestination,
-  'نام و نام خانوادگی: '+String(data.get('studentName')||'').trim(),
-  'پایه تحصیلی: '+String(data.get('grade')||''),
-  'کلاس: '+String(data.get('className')||'').trim(),
-  'نام مدرسه: '+String(data.get('school')||'').trim(),
-  'نام بازی: '+String(data.get('gameName')||'').trim(),
-  'لینک اجرای بازی: '+gameUrl
+  '🎮 درخواست بررسی بازی جدید در بازی‌خانه عربی',
+  '━━━━━━━━━━━━━━━━━━',
+  '👤 نام و نام خانوادگی: '+field('studentName'),
+  '📚 پایه تحصیلی: '+field('grade'),
+  '🏫 کلاس: '+field('className'),
+  '🏢 نام مدرسه: '+field('school'),
+  '🎯 نام بازی: '+field('gameName'),
+  '📌 موضوع آموزشی: '+field('gameTopic'),
+  '🔗 لینک اجرای بازی: '+(gameUrl||'ثبت نشده'),
+  '━━━━━━━━━━━━━━━━━━',
+  '📨 مقصد ارسال: '+teacherDestination
  ].join('\\n');
  // Copy the prepared message, then open the teacher's direct Eitaa conversation.
  // The generic share endpoint may open Eitaa's home screen on some Android clients.
