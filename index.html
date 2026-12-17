@@ -131,6 +131,15 @@ function show(id){document.querySelectorAll('.view').forEach(v=>v.classList.remo
 function openGrade(g){document.getElementById('gradeTitle').textContent='بازی‌های عربی '+g;renderGrade(g);show('gradeGames')}
 function safeUrl(value){try{const u=new URL(value);return ['http:','https:'].includes(u.protocol)?u.href:null}catch{return null}}
 function normalizeSearch(value){return String(value||'').toLocaleLowerCase('fa').replace(/[يى]/g,'ی').replace(/ك/g,'ک').replace(/[\u064B-\u065F\u0670]/g,'').trim()}
+function isColleagueGame(game){
+ const className=String(game.class||game.className||'').trim();
+ const school=String(game.school||'').trim();
+ const hasClass=!!className&&className!=='.';
+ const hasSchool=!!school&&school!=='.';
+ const creator=normalizeSearch(game.creator||'');
+ return !hasClass&&!hasSchool&&creator!=='حسین جلیلی';
+}
+function getIntroGames(){return approvedGames.filter(game=>!isColleagueGame(game))}
 function gameMatches(game,query,topic,grade){
  const q=normalizeSearch(query),t=String(topic||'');
  const gradeOk=!grade||String(game.grade)===String(grade);
@@ -161,7 +170,7 @@ function renderGrade(g){
  const box=document.getElementById('gradeGameList');
  const query=document.getElementById('gradeSearchInput')?.value||'';
  const topic=document.getElementById('gradeTopicFilter')?.value||'';
- const items=approvedGames.filter(x=>gameMatches(x,query,topic,({'هفتم':'7','هشتم':'8','نهم':'9'}[g]||g)));
+ const items=getIntroGames().filter(x=>gameMatches(x,query,topic,({'هفتم':'7','هشتم':'8','نهم':'9'}[g]||g)));
  renderGameResults(box,items,'بازی‌ای پیدا نشد','عبارت جست‌وجو یا موضوع دیگری را امتحان کن.');
 }
 function renderGlobalSearch(){
@@ -169,11 +178,11 @@ function renderGlobalSearch(){
  const query=document.getElementById('globalSearchInput')?.value||'';
  const grade=document.getElementById('globalGradeFilter')?.value||'';
  const topic=document.getElementById('globalTopicFilter')?.value||'';
- const items=approvedGames.filter(x=>gameMatches(x,query,topic,grade));
+ const items=getIntroGames().filter(x=>gameMatches(x,query,topic,grade));
  renderGameResults(box,items,'بازی‌ای پیدا نشد','فیلترها را تغییر بده یا عبارت دیگری جست‌وجو کن.');
 }
 function populateTopicFilters(){
- const topics=[...new Set(approvedGames.map(x=>String(x.topic||'آموزش جامع')).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'fa'));
+ const topics=[...new Set(getIntroGames().map(x=>String(x.topic||'آموزش جامع')).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'fa'));
  ['globalTopicFilter','gradeTopicFilter'].forEach(id=>{
   const select=document.getElementById(id);if(!select)return;
   const previous=select.value;select.replaceChildren(new Option('همهٔ موضوع‌ها',''));
@@ -183,7 +192,7 @@ function populateTopicFilters(){
 }
 function renderChampions(){
  const box=document.getElementById('championList');box.replaceChildren();
- const names=[...new Set(approvedGames.map(x=>(x.creator||'').trim()).filter(Boolean))];
+ const names=[...new Set(getIntroGames().filter(x=>{const cl=String(x.class||x.className||'').trim(),sc=String(x.school||'').trim();return (cl&&cl!=='.')||(sc&&sc!=='.')}).map(x=>(x.creator||'').trim()).filter(Boolean))];
  if(!names.length){box.className='empty';box.innerHTML='<strong>هنوز سازنده‌ای ثبت نشده است</strong>پس از ثبت بازی‌های تأییدشده، نام سازندگان اینجا نمایش داده می‌شود.';return}
  box.className='empty';box.style.textAlign='right';names.forEach(n=>{const chip=document.createElement('span');chip.className='creator-chip';chip.textContent='🏆 '+n;box.append(chip)});
 }
