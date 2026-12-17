@@ -121,7 +121,7 @@ body[data-theme="pink"] .back-dock{background:linear-gradient(180deg,transparent
     <label>نام بازی<input name="gameName" required maxlength="120" placeholder="نام بازی ساخته‌شده"></label>
     <label>لینک اجرای بازی<input name="gameUrl" type="url" required inputmode="url" placeholder="https://example.com/game" dir="ltr"></label>
     <button class="enter submit-game" type="submit">ارسال مشخصات در ایتا ←</button>
-    <p class="form-note">پیام آماده در ایتا باز می‌شود. مقصد فعلی معلم: <a id="teacherDestinationLink" href="https://eitaa.com/JaliliTakalifarabi" target="_blank" rel="noopener" style="color:#9af3d5">ارتباط با معلم در ایتا</a>. بازی پس از بررسی و تأیید معلم منتشر می‌شود.</p>
+    <p class="form-note">پیام آماده کپی می‌شود و پیوی معلم باز می‌شود؛ آن را در کادر گفتگو جای‌گذاری و ارسال کن. مقصد فعلی معلم: <a id="teacherDestinationLink" href="https://eitaa.com/JaliliTakalifarabi" target="_blank" rel="noopener" style="color:#9af3d5">ارتباط با معلم در ایتا</a>. بازی پس از بررسی و تأیید معلم منتشر می‌شود.</p>
     <p id="submissionError" class="form-error" role="alert" hidden></p>
   </form>
 </section>
@@ -247,10 +247,16 @@ document.getElementById('gameSubmissionForm').addEventListener('submit',function
   'نام بازی: '+String(data.get('gameName')||'').trim(),
   'لینک اجرای بازی: '+gameUrl
  ].join('\\n');
- const shareUrl='https://eitaa.com/share/url?url=&text='+encodeURIComponent(message);
- const opened=window.open(shareUrl,'_blank','noopener');
- if(!opened){window.location.href=shareUrl}
+ // Copy the prepared message, then open the teacher's direct Eitaa conversation.
+ // The generic share endpoint may open Eitaa's home screen on some Android clients.
  error.hidden=true;
+ const destination=safeUrl(teacherDestination)||'https://eitaa.com/JaliliTakalifarabi';
+ const openConversation=()=>{window.location.href=destination};
+ if(navigator.clipboard&&navigator.clipboard.writeText){
+  navigator.clipboard.writeText(message).then(openConversation).catch(openConversation);
+ }else{
+  openConversation();
+ }
 });
 function applyTheme(theme){
  const allowed=['default','violet','emerald','cherry','pink'];
