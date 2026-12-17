@@ -252,16 +252,32 @@ document.getElementById('gameSubmissionForm').addEventListener('submit',function
   '━━━━━━━━━━━━━━━━━━',
   '📨 مقصد ارسال: '+teacherDestination
  ].join('\\n');
- // Copy the prepared message, then open the teacher's direct Eitaa conversation.
- // The generic share endpoint may open Eitaa's home screen on some Android clients.
+ // Copy synchronously during the tap, then navigate immediately to the teacher's direct Eitaa chat.
+ // Waiting for the asynchronous Clipboard API can lose Android's user-activation window.
  error.hidden=true;
  const destination=safeUrl(teacherDestination)||'https://eitaa.com/JaliliTakalifarabi';
- const openConversation=()=>{window.location.href=destination};
- if(navigator.clipboard&&navigator.clipboard.writeText){
-  navigator.clipboard.writeText(message).then(openConversation).catch(openConversation);
- }else{
-  openConversation();
+ let copied=false;
+ const copyBox=document.createElement('textarea');
+ copyBox.value=message;
+ copyBox.setAttribute('readonly','');
+ copyBox.style.position='fixed';
+ copyBox.style.top='0';
+ copyBox.style.left='-9999px';
+ copyBox.style.opacity='0';
+ document.body.appendChild(copyBox);
+ copyBox.focus();
+ copyBox.select();
+ try{copied=document.execCommand('copy')}catch(e){copied=false}
+ copyBox.remove();
+ if(!copied&&navigator.clipboard&&navigator.clipboard.writeText){
+  // Start the modern clipboard write as a fallback, without delaying navigation.
+  navigator.clipboard.writeText(message).catch(()=>{});
  }
+ if(!copied){
+  error.hidden=false;
+  error.textContent='اگر پیام کپی نشد، پس از ورود به گفت‌وگوی معلم، متن را دستی کپی یا دوباره از سایت ارسال کن.';
+ }
+ window.location.assign(destination);
 });
 function applyTheme(theme){
  const allowed=['default','violet','emerald','cherry','pink'];
