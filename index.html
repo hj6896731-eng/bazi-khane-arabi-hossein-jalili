@@ -187,6 +187,17 @@ function renderGrade(g){
  const query=document.getElementById('gradeSearchInput')?.value||'';
  const topic=document.getElementById('gradeTopicFilter')?.value||'';
  const items=getIntroGames().filter(x=>gameMatches(x,query,topic,({'هفتم':'7','هشتم':'8','نهم':'9'}[g]||g)));
+ if(String(g)==='نهم'||String(g)==='9'){
+  const priority=[
+   'https://amirexiled1300-star.github.io/arabi-game-new/',
+   'https://psh41781-svg.github.io/bazi-khane-arabi-hossein-jalili/games/uploads/hajian-roostaei/ma-mooriyat-arabi/index.html',
+   'https://amirhoseynjabbari.github.io/amrsaz/amrsaz.html'
+  ];
+  items.sort((a,b)=>{
+   const ai=priority.indexOf(a.url),bi=priority.indexOf(b.url);
+   return (ai<0?priority.length:ai)-(bi<0?priority.length:bi);
+  });
+ }
  renderGameResults(box,items,'بازی‌ای پیدا نشد','عبارت جست‌وجو یا موضوع دیگری را امتحان کن.');
 }
 function renderGlobalSearch(){
