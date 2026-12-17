@@ -46,7 +46,7 @@ jobs:
             try { const u = new URL(gameUrl); if (['http:', 'https:'].includes(u.protocol)) safeUrl = u.href; } catch {}
             const studentDetailsMissing = authorType === 'student' && (!className || !school);
             if (!authorType || !creator || !grade || !name || !topic || !safeUrl || studentDetailsMissing) {
-              await github.rest.issues.createComment({ \${...context.repo}, issue_number: issue.number, body: 'این درخواست منتشر نشد؛ نوع سازنده یا یکی از اطلاعات الزامی ناقص است. برای بازی دانش‌آموز، نام مدرسه و کلاس هم باید تکمیل شود. اطلاعات را اصلاح کن و پس از بررسی دوباره دستور \`/approve\` را ثبت کن.' });
+              await github.rest.issues.createComment({ ...context.repo, issue_number: issue.number, body: 'این درخواست منتشر نشد؛ نوع سازنده یا یکی از اطلاعات الزامی ناقص است. برای بازی دانش‌آموز، نام مدرسه و کلاس هم باید تکمیل شود. اطلاعات را اصلاح کن و پس از بررسی دوباره دستور `/approve` را ثبت کن.' });
               core.setFailed('Invalid game submission');
               return;
             }
@@ -54,7 +54,7 @@ jobs:
             const data = JSON.parse(fs.readFileSync(file, 'utf8'));
             data.games = Array.isArray(data.games) ? data.games : [];
             if (data.games.some(game => Number(game.source_issue) === issue.number || game.url === safeUrl)) {
-              await github.rest.issues.createComment({ \${...context.repo}, issue_number: issue.number, body: 'این بازی قبلاً در فهرست ثبت شده است؛ از ثبت تکراری جلوگیری شد.' });
+              await github.rest.issues.createComment({ ...context.repo, issue_number: issue.number, body: 'این بازی قبلاً در فهرست ثبت شده است؛ از ثبت تکراری جلوگیری شد.' });
               return;
             }
             data.games.push({
@@ -75,5 +75,5 @@ jobs:
             execFileSync('git', ['add', file]);
             execFileSync('git', ['commit', '-m', 'Publish approved game from issue #' + issue.number]);
             execFileSync('git', ['push']);
-            await github.rest.issues.createComment({ \${...context.repo}, issue_number: issue.number, body: 'بازی با موفقیت در بازی‌خانه ثبت شد. پس از انتشار خودکار، با برچسب نوع سازنده در پایه مربوط نمایش داده می‌شود. 🏆' });
-            await github.rest.issues.update({ \${...context.repo}, issue_number: issue.number, state: 'closed', state_reason: 'completed' });
+            await github.rest.issues.createComment({ ...context.repo, issue_number: issue.number, body: 'بازی با موفقیت در بازی‌خانه ثبت شد. پس از انتشار خودکار، با برچسب نوع سازنده در پایه مربوط نمایش داده می‌شود. 🏆' });
+            await github.rest.issues.update({ ...context.repo, issue_number: issue.number, state: 'closed', state_reason: 'completed' });
