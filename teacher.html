@@ -42,6 +42,8 @@ button.primary:hover{filter:brightness(1.05)}
 .management-card span{font-size:12px;line-height:2;color:#c5cce4}
 .management-card em{font-style:normal;font-size:12px;font-weight:800;color:#fff}
 .management-note{margin-top:0}
+#gameFormView[hidden]{display:none}
+.form-back{margin:0 0 16px;padding:12px 16px;border:1px solid #9af3d5;border-radius:12px;background:#1b3150;color:#fff;font:inherit;font-weight:700;cursor:pointer}
 @media(max-width:760px){.management-grid{grid-template-columns:1fr}.management-card{min-height:0}}
 
 </style>
@@ -50,6 +52,7 @@ button.primary:hover{filter:brightness(1.05)}
 <main>
 <section class="panel">
 <h1>پنل مدیریت دبیر</h1>
+<div id="dashboardView">
 <p class="intro">هر سه ابزار اصلی بازی‌خانه از همین صفحه در دسترس است: تنظیم مقصد دریافت پیام‌ها، بررسی درخواست‌ها و ثبت بازی جدید.</p>
 <nav class="management-grid" aria-label="بخش‌های مدیریت بازی‌خانه">
   <a class="management-card" href="https://github.com/hj6896731-eng/bazi-khane-arabi-hossein-jalili/issues/new?template=change-destination.yml" target="_blank" rel="noopener noreferrer">
@@ -69,6 +72,9 @@ button.primary:hover{filter:brightness(1.05)}
   </a>
 </nav>
 <div class="note management-note">پس از ارسال فرم تغییر مقصد، در صفحه درخواست با حساب مالک مخزن عبارت <bdi dir="ltr">/set-destination</bdi> را ثبت کن. برای انتشار بازی تأییدشده نیز از دستور <bdi dir="ltr">/approve</bdi> استفاده کن.</div>
+</div>
+<section id="gameFormView" hidden>
+<button class="form-back" id="backToDashboard" type="button">← بازگشت به پنل مدیریت</button>
 <form id="gameForm" novalidate>
   <div class="field">
     <label for="authorType">نوع سازنده بازی</label>
@@ -121,6 +127,7 @@ button.primary:hover{filter:brightness(1.05)}
   </div>
 </form>
 <div class="note">پس از زدن دکمه، فرم ثبت گیت‌هاب با اطلاعات واردشده باز می‌شود. فقط کافی است یک‌بار اطلاعات را بررسی و درخواست را ارسال کنی. پس از بررسی دبیر، بازی با دستور <bdi dir="ltr">/approve</bdi> تأیید و به فهرست بازی‌خانه اضافه می‌شود. نام مدرسه‌های تازه بعد از تأیید بازی در پیشنهادهای بعدی ظاهر خواهند شد.</div>
+</section>
 <div class="links">
   <a href="https://eitaa.com/JaliliTakalifarabi" target="_blank" rel="noopener noreferrer">ارتباط در ایتا</a>
   <a href="./index.html">بازگشت به بازی‌خانه</a>
@@ -130,6 +137,19 @@ button.primary:hover{filter:brightness(1.05)}
 <script>
 const REPO='https://github.com/hj6896731-eng/bazi-khane-arabi-hossein-jalili';
 const form=document.getElementById('gameForm');
+const dashboardView=document.getElementById('dashboardView');
+const gameFormView=document.getElementById('gameFormView');
+document.querySelector('a.management-card[href="#gameForm"]').addEventListener('click',event=>{
+ event.preventDefault();
+ dashboardView.hidden=true;
+ gameFormView.hidden=false;
+ window.scrollTo({top:0,behavior:'smooth'});
+});
+document.getElementById('backToDashboard').addEventListener('click',()=>{
+ gameFormView.hidden=true;
+ dashboardView.hidden=false;
+ window.scrollTo({top:0,behavior:'smooth'});
+});
 const authorType=document.getElementById('authorType');
 const classInput=document.getElementById('className');
 const schoolInput=document.getElementById('schoolName');
