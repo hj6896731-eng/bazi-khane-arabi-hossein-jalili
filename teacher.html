@@ -35,13 +35,40 @@ button.primary:hover{filter:brightness(1.05)}
 .links{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:20px}
 .links a{display:block;text-decoration:none;padding:10px 14px;border:1px solid #6ce8bd88;border-radius:12px;background:#111b38;color:#a8f4dc;font-weight:700;font-size:13px}
 @media(max-width:600px){form{grid-template-columns:1fr}.field.full{grid-column:auto}.panel{padding:18px}.intro{font-size:13px}}
+.management-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:20px 0 22px}
+.management-card{display:flex;flex-direction:column;justify-content:space-between;gap:12px;min-width:0;min-height:184px;padding:17px 15px;border:1px solid #6ce8bd88;border-radius:15px;background:linear-gradient(145deg,#111b38,#15294a);color:#f7f7ff;text-decoration:none;transition:transform .18s,border-color .18s,background .18s}
+.management-card:hover{transform:translateY(-3px);border-color:#9af3d5;background:linear-gradient(145deg,#18254a,#17433f)}
+.management-card strong{font-size:15px;line-height:1.8;color:#a8f4dc}
+.management-card span{font-size:12px;line-height:2;color:#c5cce4}
+.management-card em{font-style:normal;font-size:12px;font-weight:800;color:#fff}
+.management-note{margin-top:0}
+@media(max-width:760px){.management-grid{grid-template-columns:1fr}.management-card{min-height:0}}
+
 </style>
 </head>
 <body>
 <main>
 <section class="panel">
-<h1>پنل ثبت بازی دبیر</h1>
-<p class="intro">اطلاعات بازی را یک‌بار اینجا وارد کن. نام مدرسه‌های پرتکرار از بازی‌های تأییدشده پیشنهاد می‌شوند؛ اگر مدرسه تازه‌ای است، نامش را خودت بنویس.</p>
+<h1>پنل مدیریت دبیر</h1>
+<p class="intro">هر سه ابزار اصلی بازی‌خانه از همین صفحه در دسترس است: تنظیم مقصد دریافت پیام‌ها، بررسی درخواست‌ها و ثبت بازی جدید.</p>
+<nav class="management-grid" aria-label="بخش‌های مدیریت بازی‌خانه">
+  <a class="management-card" href="https://github.com/hj6896731-eng/bazi-khane-arabi-hossein-jalili/issues/new?template=change-destination.yml" target="_blank" rel="noopener noreferrer">
+    <strong>۱. تنظیم مقصد دریافت پیام‌ها</strong>
+    <span>شناسه یا لینک گفت‌وگو، گروه یا کانال ایتا را تعیین کن تا پیام بازی‌های ارسالی دانش‌آموزان به مقصد موردنظر هدایت شود.</span>
+    <em>باز کردن فرم تنظیم مقصد ←</em>
+  </a>
+  <a class="management-card" href="https://github.com/hj6896731-eng/bazi-khane-arabi-hossein-jalili/issues?q=is%3Aissue+is%3Aopen" target="_blank" rel="noopener noreferrer">
+    <strong>۲. بررسی درخواست‌های بازی</strong>
+    <span>درخواست‌های ثبت‌شده را ببین و پس از بررسی، برای انتشار بازی مورد تأیید در همان درخواست دستور <bdi dir="ltr">/approve</bdi> را ثبت کن.</span>
+    <em>مشاهده درخواست‌های باز ←</em>
+  </a>
+  <a class="management-card" href="#gameForm">
+    <strong>۳. ثبت بازی جدید</strong>
+    <span>بازی دبیر یا دانش‌آموز را با مشخصات، پایه، موضوع و لینک اجرا ثبت کن. پیشنهاد مدارس پرتکرار نیز در فرم فعال است.</span>
+    <em>رفتن به فرم ثبت بازی ←</em>
+  </a>
+</nav>
+<div class="note management-note">پس از ارسال فرم تغییر مقصد، در صفحه درخواست با حساب مالک مخزن عبارت <bdi dir="ltr">/set-destination</bdi> را ثبت کن. برای انتشار بازی تأییدشده نیز از دستور <bdi dir="ltr">/approve</bdi> استفاده کن.</div>
 <form id="gameForm" novalidate>
   <div class="field">
     <label for="authorType">نوع سازنده بازی</label>
@@ -95,7 +122,6 @@ button.primary:hover{filter:brightness(1.05)}
 </form>
 <div class="note">پس از زدن دکمه، فرم ثبت گیت‌هاب با اطلاعات واردشده باز می‌شود. فقط کافی است یک‌بار اطلاعات را بررسی و درخواست را ارسال کنی. پس از بررسی دبیر، بازی با دستور <bdi dir="ltr">/approve</bdi> تأیید و به فهرست بازی‌خانه اضافه می‌شود. نام مدرسه‌های تازه بعد از تأیید بازی در پیشنهادهای بعدی ظاهر خواهند شد.</div>
 <div class="links">
-  <a href="https://github.com/hj6896731-eng/bazi-khane-arabi-hossein-jalili/issues" target="_blank" rel="noopener noreferrer">بررسی درخواست‌ها</a>
   <a href="https://eitaa.com/JaliliTakalifarabi" target="_blank" rel="noopener noreferrer">ارتباط در ایتا</a>
   <a href="./index.html">بازگشت به بازی‌خانه</a>
 </div>
