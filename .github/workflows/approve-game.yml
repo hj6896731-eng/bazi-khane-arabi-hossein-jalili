@@ -30,7 +30,7 @@ jobs:
               const start = body.indexOf(marker);
               if (start < 0) return '';
               const rest = body.slice(start + marker.length).trimStart();
-              const end = rest.indexOf('\\n### ');
+              const end = rest.indexOf('\n### ');
               const value = (end < 0 ? rest : rest.slice(0, end)).trim();
               return ['', 'none', '_no response_'].includes(value.toLowerCase()) ? '' : value;
             };
@@ -71,7 +71,7 @@ jobs:
               url: safeUrl,
               source_issue: issue.number
             });
-            fs.writeFileSync(file, JSON.stringify(data, null, 2) + '\\n');
+            fs.writeFileSync(file, JSON.stringify(data, null, 2) + '\n');
             const { execFileSync } = require('child_process');
             execFileSync('git', ['config', 'user.name', 'github-actions[bot]']);
             execFileSync('git', ['config', 'user.email', '41898282+github-actions[bot]@users.noreply.github.com']);
