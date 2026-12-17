@@ -68,6 +68,9 @@ body[data-theme="pink"] .small-card:hover,body[data-theme="pink"] .grade:hover{b
 .game-creator{margin:0;color:var(--muted);font-size:12px;line-height:1.55;overflow-wrap:anywhere;font-weight:400}
 .game-creator{font-weight:800;color:var(--white)}
 .game-creator strong{font-weight:800;color:var(--white)}
+.game-author-type{display:inline-flex;align-items:center;width:max-content;padding:2px 9px;border:1px solid #32d6a066;border-radius:20px;background:#32d6a018;color:#9af3d5;font-size:10px;font-weight:800;line-height:1.7}
+body[data-theme="violet"] .game-author-type{border-color:#b18cff88;background:#b18cff18;color:#e0ceff}
+body[data-theme="cherry"] .game-author-type,body[data-theme="pink"] .game-author-type{border-color:#ff789b88;background:#ff789b18;color:#ffd0dd}
 .game-details{margin:0;color:var(--muted);font-size:11px;line-height:1.5;overflow-wrap:anywhere}
 .game-details span{display:block}
 .game-grade{display:inline-flex;padding:2px 8px;border:1px solid #32d6a055;border-radius:20px;color:var(--mint);font-size:10px;font-weight:500}
@@ -151,6 +154,7 @@ function makeGameCard(game){
  const card=document.createElement('article');card.className='game-card';
  const title=document.createElement('strong');title.className='game-title';title.textContent=game.name||'بازی آموزشی';
  const creator=document.createElement('p');creator.className='game-creator';creator.append(document.createTextNode('سازنده: '));const creatorName=document.createElement('strong');creatorName.textContent=game.creator||'ثبت نشده';creator.append(creatorName);
+ const authorType=document.createElement('span');authorType.className='game-author-type';authorType.textContent=normalizeSearch(game.creator)==='حسین جلیلی'?'بازی دبیر':'بازی دانش‌آموز';
  const grade=document.createElement('span');grade.className='game-grade';grade.textContent='پایه '+(gradeNames[String(game.grade)]||game.grade||'');
  const topic=document.createElement('span');topic.className='game-topic';topic.textContent=game.topic||'آموزش جامع';
  const details=document.createElement('p');details.className='game-details';
@@ -159,7 +163,7 @@ function makeGameCard(game){
  if(className&&className!=='.'){const row=document.createElement('span');row.textContent='کلاس: '+className;details.append(row)}
  if(school&&school!=='.'){const row=document.createElement('span');row.textContent='مدرسه: '+school;details.append(row)}
  const link=document.createElement('a');link.className='game-launch';link.textContent='اجرای بازی ←';link.href=safeUrl(game.url)||'#';link.target='_blank';link.rel='noopener noreferrer';
- card.append(grade,title,topic,creator);if(details.childNodes.length)card.append(details);card.append(link);return card;
+ card.append(grade,title,topic,creator,authorType);if(details.childNodes.length)card.append(details);card.append(link);return card;
 }
 function renderGameResults(box,items,emptyTitle,emptyText){
  box.replaceChildren();
