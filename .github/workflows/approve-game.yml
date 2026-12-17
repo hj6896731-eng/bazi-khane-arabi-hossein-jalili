@@ -28,20 +28,25 @@ jobs:
               if (start < 0) return '';
               const rest = body.slice(start + marker.length).trimStart();
               const end = rest.indexOf('\n### ');
-              return (end < 0 ? rest : rest.slice(0, end)).trim();
+              const value = (end < 0 ? rest : rest.slice(0, end)).trim();
+              return ['', 'none', '_no response_'].includes(value.toLowerCase()) ? '' : value;
             };
-            const studentName = field('نام و نام خانوادگی');
+            const authorLabel = field('نوع سازنده بازی');
+            const authorType = authorLabel === 'دبیر' ? 'teacher' : authorLabel === 'دانش‌آموز' ? 'student' : '';
+            const creator = field('نام دبیر یا دانش‌آموز سازنده');
             const gradeText = field('پایه تحصیلی');
             const className = field('کلاس');
             const school = field('نام مدرسه');
             const name = field('نام بازی');
+            const topic = field('موضوع بازی');
             const gameUrl = field('لینک اجرای بازی');
             const gradeMap = { 'هفتم': '7', 'هشتم': '8', 'نهم': '9', '7': '7', '8': '8', '9': '9' };
             const grade = gradeMap[gradeText];
             let safeUrl = null;
             try { const u = new URL(gameUrl); if (['http:', 'https:'].includes(u.protocol)) safeUrl = u.href; } catch {}
-            if (!studentName || !grade || !className || !school || !name || !safeUrl) {
-              await github.rest.issues.createComment({ ...context.repo, issue_number: issue.number, body: 'این درخواست منتشر نشد؛ یکی از کادرها ناقص است یا لینک معتبر نیست. لطفاً اطلاعات را اصلاح کنید و دوباره پس از بررسی معلم دستور `/approve` را ثبت کنید.' });
+            const studentDetailsMissing = authorType === 'student' && (!className || !school);
+            if (!authorType || !creator || !grade || !name || !topic || !safeUrl || studentDetailsMissing) {
+              await github.rest.issues.createComment({ \${...context.repo}, issue_number: issue.number, body: 'این درخواست منتشر نشد؛ نوع سازنده یا یکی از اطلاعات الزامی ناقص است. برای بازی دانش‌آموز، نام مدرسه و کلاس هم باید تکمیل شود. اطلاعات را اصلاح کن و پس از بررسی دوباره دستور \`/approve\` را ثبت کن.' });
               core.setFailed('Invalid game submission');
               return;
             }
@@ -49,10 +54,20 @@ jobs:
             const data = JSON.parse(fs.readFileSync(file, 'utf8'));
             data.games = Array.isArray(data.games) ? data.games : [];
             if (data.games.some(game => Number(game.source_issue) === issue.number || game.url === safeUrl)) {
-              await github.rest.issues.createComment({ ...context.repo, issue_number: issue.number, body: 'این بازی قبلاً در فهرست ثبت شده است؛ از ثبت تکراری جلوگیری شد.' });
+              await github.rest.issues.createComment({ \${...context.repo}, issue_number: issue.number, body: 'این بازی قبلاً در فهرست ثبت شده است؛ از ثبت تکراری جلوگیری شد.' });
               return;
             }
-            data.games.push({ name, creator: studentName, grade, class: className, school, url: safeUrl, source_issue: issue.number });
+            data.games.push({
+              name,
+              creator,
+              author_type: authorType,
+              grade,
+              class: className,
+              school,
+              topic,
+              url: safeUrl,
+              source_issue: issue.number
+            });
             fs.writeFileSync(file, JSON.stringify(data, null, 2) + '\n');
             const { execFileSync } = require('child_process');
             execFileSync('git', ['config', 'user.name', 'github-actions[bot]']);
@@ -60,5 +75,5 @@ jobs:
             execFileSync('git', ['add', file]);
             execFileSync('git', ['commit', '-m', 'Publish approved game from issue #' + issue.number]);
             execFileSync('git', ['push']);
-            await github.rest.issues.createComment({ ...context.repo, issue_number: issue.number, body: 'بازی با موفقیت در بازی‌خانه منتشر شد. پس از چند لحظه در پایه مربوط نمایش داده می‌شود. 🏆' });
-            await github.rest.issues.update({ ...context.repo, issue_number: issue.number, state: 'closed', state_reason: 'completed' });
+            await github.rest.issues.createComment({ \${...context.repo}, issue_number: issue.number, body: 'بازی با موفقیت در بازی‌خانه ثبت شد. پس از انتشار خودکار، با برچسب نوع سازنده در پایه مربوط نمایش داده می‌شود. 🏆' });
+            await github.rest.issues.update({ \${...context.repo}, issue_number: issue.number, state: 'closed', state_reason: 'completed' });
