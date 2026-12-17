@@ -1,12 +1,22 @@
-name: ارسال بازی دانش‌آموز
-description: دانش‌آموز مشخصات و لینک بازی ساخته‌شده را برای بررسی معلم می‌فرستد.
-title: "[ارسال بازی] "
+name: ثبت بازی جدید
+description: دبیر، بازی خودش یا بازی دانش‌آموز را برای بررسی و انتشار ثبت می‌کند.
+title: "[ثبت بازی] "
 body:
-  - type: input
-    id: student_name
+  - type: dropdown
+    id: author_type
     attributes:
-      label: نام و نام خانوادگی
-      placeholder: نام و نام خانوادگی دانش‌آموز
+      label: نوع سازنده بازی
+      description: مشخص کن این بازی ساختهٔ دبیر است یا دانش‌آموز.
+      options:
+        - دبیر
+        - دانش‌آموز
+    validations:
+      required: true
+  - type: input
+    id: creator_name
+    attributes:
+      label: نام دبیر یا دانش‌آموز سازنده
+      placeholder: نام و نام خانوادگی سازنده
     validations:
       required: true
   - type: dropdown
@@ -23,32 +33,41 @@ body:
     id: class_name
     attributes:
       label: کلاس
+      description: برای بازی دانش‌آموز الزامی است؛ برای بازی دبیر می‌توانی خالی بگذاری.
       placeholder: مثلاً ۹/۱
     validations:
-      required: true
+      required: false
   - type: input
     id: school
     attributes:
       label: نام مدرسه
+      description: برای بازی دانش‌آموز الزامی است؛ برای بازی دبیر می‌توانی خالی بگذاری.
       placeholder: نام مدرسه
     validations:
-      required: true
+      required: false
   - type: input
     id: game_name
     attributes:
       label: نام بازی
-      placeholder: نام بازی ساخته‌شده
+      placeholder: عنوان بازی
+    validations:
+      required: true
+  - type: input
+    id: topic
+    attributes:
+      label: موضوع بازی
+      placeholder: مثلاً فعل امر، اسم اشاره یا ضمائر
     validations:
       required: true
   - type: input
     id: game_url
     attributes:
       label: لینک اجرای بازی
-      description: لینک کامل بازی که با https:// یا http:// شروع شود.
+      description: لینک کامل و قابل دسترس بازی که با https:// یا http:// شروع شود.
       placeholder: https://example.com/game
     validations:
       required: true
   - type: markdown
     attributes:
       value: |
-        **توجه:** بازی پس از ارسال فوراً منتشر نمی‌شود. ابتدا معلم آن را بررسی می‌کند و فقط در صورت تأیید در بازی‌خانه نمایش داده خواهد شد.
+        **توجه:** ثبت درخواست به معنی انتشار فوری نیست. پس از بررسی دبیر، فقط با دستور تأیید مالک مخزن بازی منتشر می‌شود.
