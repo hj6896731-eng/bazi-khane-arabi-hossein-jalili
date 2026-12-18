@@ -126,6 +126,55 @@ body[data-theme="pink"] .back-dock{background:linear-gradient(180deg,transparent
 body[data-theme="violet"] .game-card.honor-gold{border-color:#e8bd54}
 body[data-theme="emerald"] .game-card.honor-gold{border-color:#e8bd54}
 @media(max-width:520px){.honor-label{font-size:9px;padding:2px 7px}.honor-reason{font-size:10px}}
+
+/* True raised block cards: visible thickness even without hover */
+.game-card{
+  border-width:1px 1px 5px!important;
+  border-style:solid!important;
+  border-bottom-color:#070d24!important;
+  border-radius:15px 15px 13px 13px!important;
+  background-image:linear-gradient(155deg,#ffffff16 0%,transparent 38%,#02081720 100%),linear-gradient(145deg,#252b61,#142f40)!important;
+  box-shadow:
+    0 2px 0 #090f2a,
+    0 5px 0 #070d24,
+    0 8px 0 #050a1d,
+    0 13px 18px #02061788,
+    inset 0 2px 0 #ffffff35,
+    inset 1px 0 0 #ffffff18,
+    inset -1px 0 0 #00000030!important;
+  transform:perspective(1000px) rotateX(1deg) translateY(-1px)!important;
+  transition:transform .22s ease,box-shadow .22s ease,filter .22s ease!important;
+}
+.game-card:hover{
+  transform:perspective(1000px) rotateX(2deg) translateY(-5px)!important;
+  box-shadow:
+    0 2px 0 #090f2a,
+    0 5px 0 #070d24,
+    0 8px 0 #050a1d,
+    0 19px 25px #020617aa,
+    0 0 0 1px #9af3d544,
+    inset 0 2px 0 #ffffff55,
+    inset 1px 0 0 #ffffff22!important;
+}
+.game-card .game-launch{
+  border-bottom:3px solid #071b25!important;
+  box-shadow:0 2px 0 #06131c,0 5px 9px #02061766!important;
+}
+.game-card.honor-gold{
+  border-bottom-color:#7b5718!important;
+  box-shadow:0 2px 0 #8b641c,0 5px 0 #563a10,0 8px 0 #39270d,0 14px 22px #d49a2677,inset 0 2px 0 #fff8!important;
+}
+.game-card.honor-silver{
+  border-bottom-color:#354252!important;
+  box-shadow:0 2px 0 #66778a,0 5px 0 #354252,0 8px 0 #1d2938,0 14px 22px #91a4ba77,inset 0 2px 0 #fff9!important;
+}
+body[data-theme="violet"] .game-card:not(.honor-gold):not(.honor-silver){background-image:linear-gradient(155deg,#ffffff18,transparent 38%,#02081722),linear-gradient(145deg,#493064,#1b3c4b)!important;border-bottom-color:#100c20!important;box-shadow:0 2px 0 #21132f,0 5px 0 #100c20,0 8px 0 #0b0917,0 13px 18px #05020c99,inset 0 2px 0 #ffffff35!important}
+body[data-theme="emerald"] .game-card:not(.honor-gold):not(.honor-silver){background-image:linear-gradient(155deg,#ffffff18,transparent 38%,#02081722),linear-gradient(145deg,#245b49,#174039)!important;border-bottom-color:#071b18!important;box-shadow:0 2px 0 #10382d,0 5px 0 #071b18,0 8px 0 #061511,0 13px 18px #020c0999,inset 0 2px 0 #ffffff35!important}
+body[data-theme="cherry"] .game-card:not(.honor-gold):not(.honor-silver){background-image:linear-gradient(155deg,#ffffff18,transparent 38%,#02081722),linear-gradient(145deg,#8b2444,#5a1736)!important;border-bottom-color:#210610!important;box-shadow:0 2px 0 #581027,0 5px 0 #210610,0 8px 0 #17040b,0 13px 18px #10020a99,inset 0 2px 0 #ffffff35!important}
+body[data-theme="pink"] .game-card:not(.honor-gold):not(.honor-silver){background-image:linear-gradient(155deg,#ffffff18,transparent 38%,#02081722),linear-gradient(145deg,#a53278,#76204f)!important;border-bottom-color:#260d20!important;box-shadow:0 2px 0 #76204f,0 5px 0 #260d20,0 8px 0 #190816,0 13px 18px #10020d99,inset 0 2px 0 #ffffff35!important}
+@media(max-width:520px){.game-card{transform:perspective(900px) rotateX(.6deg)!important}.game-card:hover{transform:perspective(900px) translateY(-3px)!important}}
+@media(prefers-reduced-motion:reduce){.game-card{transition:none!important}}
+
 </style></head>
 <body><main class="wrap">
 <header class="brand"><h1>بازی‌خانه عربی</h1><span class="credit">طراح و سازنده: حسین جلیلی</span><p>بازی کن، یاد بگیر، قهرمان شو!</p>
