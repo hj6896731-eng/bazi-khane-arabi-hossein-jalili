@@ -79,6 +79,11 @@ body[data-theme="violet"] .game-card{background:linear-gradient(145deg,#2d1d49,#
 body[data-theme="emerald"] .game-card{background:linear-gradient(145deg,#173b32,#17483e);border-color:#568d78}
 body[data-theme="cherry"] .game-card{background:linear-gradient(145deg,#581027,#65183c);border-color:#a94363}
 body[data-theme="pink"] .game-card{background:linear-gradient(145deg,#76204f,#87366f);border-color:#d85b9d}
+/* Keep honor treatments visible above every theme card style */
+body .game-card.honor-gold{background:linear-gradient(145deg,#59431c,#302a20)!important;border:2px solid #f0c75e!important;box-shadow:0 0 0 1px #f0c75e66,0 10px 24px #d49a2655,inset 0 1px #fff3!important}
+body .game-card.honor-silver{background:linear-gradient(145deg,#465365,#293443)!important;border:2px solid #d5deea!important;box-shadow:0 0 0 1px #d5deea66,0 10px 24px #91a4ba55,inset 0 1px #fff3!important}
+body[data-theme="violet"] .game-card.honor-gold,body[data-theme="emerald"] .game-card.honor-gold,body[data-theme="cherry"] .game-card.honor-gold,body[data-theme="pink"] .game-card.honor-gold{border-color:#f0c75e!important}
+body[data-theme="violet"] .game-card.honor-silver,body[data-theme="emerald"] .game-card.honor-silver,body[data-theme="cherry"] .game-card.honor-silver,body[data-theme="pink"] .game-card.honor-silver{border-color:#d5deea!important}
 @media(max-width:680px){.game-filters,.grade-filters{grid-template-columns:1fr}.search-panel{padding:16px}.filter-field input,.filter-field select{min-height:44px}}
 @media(max-width:520px){.game-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.game-card{min-height:150px;padding:10px;border-radius:13px;gap:5px}.game-title{font-size:13px}.game-creator{font-size:11px}.game-details{font-size:10px}.game-launch{width:100%;padding:6px 4px;font-size:10px}}
 /* Always-available return control on long grade game lists */
@@ -99,8 +104,7 @@ body[data-theme="pink"] .back-dock{background:linear-gradient(180deg,transparent
 .honor-silver .honor-label{color:#e3eaf3;background:#71809644;border:1px solid #b9c5d5}
 .honor-reason-toggle{border:0;background:transparent;color:#f5d98e;font:700 11px Vazirmatn;cursor:pointer;padding:4px 0;text-align:right}
 .honor-reason{margin:0;padding:8px 10px;border-right:2px solid #e8bd54;border-radius:7px;background:#e8bd5412;color:#f7e8c1;font-size:11px;line-height:1.9}
-.honor-guide{margin:0 0 16px;padding:13px 15px;border:1px solid #8e78d866;border-radius:14px;background:#11152f;color:#dce4f6;font-size:12px;line-height:2}
-.honor-guide strong{color:#ffe3a0}
+.honor-guide-toggle{display:block;width:max-content;max-width:100%;margin:0 0 10px;padding:5px 0;border:0;background:transparent;color:#ffe3a0;font:700 12px Vazirmatn,sans-serif;text-align:right;text-decoration:underline;text-underline-offset:4px;cursor:pointer}.honor-guide{margin:0 0 16px;padding:11px 13px;border:1px solid #8e78d866;border-radius:12px;background:#11152f;color:#dce4f6;font-size:12px;line-height:2}.honor-guide[hidden]{display:none}
 body[data-theme="violet"] .game-card.honor-gold{border-color:#e8bd54}
 body[data-theme="emerald"] .game-card.honor-gold{border-color:#e8bd54}
 @media(max-width:520px){.honor-label{font-size:9px;padding:2px 7px}.honor-reason{font-size:10px}}
@@ -143,7 +147,7 @@ body[data-theme="emerald"] .game-card.honor-gold{border-color:#e8bd54}
 <section id="grades" class="view"><button class="back" onclick="show('home')">→ بازگشت به صفحهٔ اول</button><div class="page-head"><h2>انتخاب پایه</h2><p>پایهٔ تحصیلی خودت را انتخاب کن</p></div><div class="grades">
 <button class="grade" onclick="openGrade('هفتم')"><b>۷</b>عربی هفتم</button><button class="grade" onclick="openGrade('هشتم')"><b>۸</b>عربی هشتم</button><button class="grade" onclick="openGrade('نهم')"><b>۹</b>عربی نهم</button>
 </div></section>
-<section id="gradeGames" class="view"><div class="page-head"><h2 id="gradeTitle">بازی‌های عربی</h2></div><div class="honor-guide"><strong>چطور یک بازی ویژه می‌شود؟</strong><br>خلاقیت در طراحی، محتوای آموزشی درست و عمیق، تنوع مرحله‌ها، اجرای بی‌اشکال، توجه به بازخورد و اصلاح‌های پی‌درپی و پیگیری سازنده از معیارهای انتخاب هستند. نشان به کیفیت و روند تکمیل خودِ بازی تعلق دارد و هر بازی می‌تواند با بهترشدن، این نشان را به دست بیاورد.</div><div class="game-filters grade-filters">
+<section id="gradeGames" class="view"><div class="page-head"><h2 id="gradeTitle">بازی‌های عربی</h2></div><button class="honor-guide-toggle" type="button" aria-expanded="false" onclick="const p=this.nextElementSibling;p.hidden=!p.hidden;this.setAttribute('aria-expanded',String(!p.hidden))">چطور یک بازی ویژه شود؟</button><div class="honor-guide" hidden>خلاقیت در طراحی، محتوای آموزشی درست و عمیق، تنوع مرحله‌ها، اجرای بی‌اشکال، توجه به بازخورد و اصلاح‌های پی‌درپی و پیگیری سازنده از معیارهای انتخاب هستند. نشان به کیفیت و روند تکمیل خودِ بازی تعلق دارد و هر بازی می‌تواند با بهترشدن، این نشان را به دست بیاورد.</div><div class="game-filters grade-filters">
 <label class="filter-field filter-wide">جست‌وجو در این پایه<input id="gradeSearchInput" type="search" placeholder="نام بازی یا موضوع…"></label>
 <label class="filter-field">موضوع<select id="gradeTopicFilter"><option value="">همهٔ موضوع‌ها</option></select></label>
 </div><div id="gradeGameList" class="empty"><strong>در حال دریافت بازی‌ها…</strong></div></section>
