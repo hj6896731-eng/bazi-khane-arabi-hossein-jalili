@@ -175,6 +175,83 @@ body[data-theme="pink"] .game-card:not(.honor-gold):not(.honor-silver){backgroun
 @media(max-width:520px){.game-card{transform:perspective(900px) rotateX(.6deg)!important}.game-card:hover{transform:perspective(900px) translateY(-3px)!important}}
 @media(prefers-reduced-motion:reduce){.game-card{transition:none!important}}
 
+
+
+/* Prototype: sculpted 3D surfaces — one regular card + honor cards */
+.game-grid>.game-card:nth-child(2):not(.honor-gold):not(.honor-silver){
+  border:1px solid #c5d0ff!important;
+  border-right:7px solid #101936!important;
+  border-bottom:10px solid #080f26!important;
+  border-radius:17px 15px 13px 15px!important;
+  background:
+    linear-gradient(132deg,#ffffff38 0%,#ffffff12 18%,transparent 42%,#050b1d55 100%),
+    linear-gradient(145deg,#5968b5 0%,#343f83 46%,#172e46 100%)!important;
+  box-shadow:
+    2px 3px 0 #111a3d,
+    5px 7px 0 #080f26,
+    9px 13px 0 #050a1b,
+    0 22px 28px #000a,
+    inset 0 2px 0 #ffffff8a,
+    inset 2px 0 0 #ffffff35,
+    inset -3px -4px 8px #03081788!important;
+  transform:perspective(850px) rotateX(3deg) rotateY(-2deg) translateY(-2px)!important;
+  filter:saturate(1.16) contrast(1.04);
+}
+.game-grid>.game-card:nth-child(2):not(.honor-gold):not(.honor-silver):before{
+  inset:1px 2px auto 2px!important;height:43%!important;
+  background:linear-gradient(160deg,#ffffff42,transparent 72%)!important;
+  opacity:1!important;border-radius:14px 12px 45% 25%!important;
+}
+.game-grid>.game-card:nth-child(2):not(.honor-gold):not(.honor-silver):hover{
+  transform:perspective(850px) rotateX(1deg) rotateY(-1deg) translateY(-7px)!important;
+  box-shadow:2px 3px 0 #111a3d,5px 7px 0 #080f26,9px 13px 0 #050a1b,0 30px 36px #000c,inset 0 2px 0 #ffffffaa!important;
+}
+.game-card.honor-gold{
+  border:1px solid #fff0ae!important;
+  border-right:8px solid #9a6818!important;
+  border-bottom:11px solid #68420e!important;
+  border-radius:17px 15px 13px 15px!important;
+  background:
+    linear-gradient(132deg,#fffbdc88 0%,#fff0a933 17%,transparent 43%,#4a2c0870 100%),
+    radial-gradient(ellipse at 18% 0%,#fff5b8 0%,transparent 43%),
+    linear-gradient(145deg,#f6d979 0%,#c58a27 43%,#704511 100%)!important;
+  color:#2c1b05!important;
+  box-shadow:
+    2px 3px 0 #9c6a19,
+    5px 8px 0 #68420e,
+    9px 14px 0 #3c260c,
+    0 24px 32px #000b,
+    0 0 26px #ffd45b77,
+    inset 0 2px 0 #fffbdc,
+    inset 2px 0 0 #fff2b866,
+    inset -4px -5px 9px #5a360c88!important;
+  transform:perspective(850px) rotateX(3deg) rotateY(-2deg) translateY(-2px)!important;
+}
+.game-card.honor-gold:before{
+  inset:1px 2px auto 2px!important;height:45%!important;
+  background:linear-gradient(160deg,#fffde8aa, #fff4bd33 42%,transparent 82%)!important;
+  opacity:1!important;border-radius:14px 12px 45% 25%!important;
+}
+.game-card.honor-gold .game-title,
+.game-card.honor-gold .game-creator,
+.game-card.honor-gold .game-creator strong,
+.game-card.honor-gold .game-details{color:#2c1b05!important;text-shadow:0 1px #fff4}
+.game-card.honor-gold .game-topic,
+.game-card.honor-gold .game-grade{color:#54350c!important;border-color:#80551099!important;background:#fff0b866!important}
+.game-card.honor-gold .game-author-type{color:#4a3008!important;border-color:#80551099!important;background:#fff4cf99!important}
+.game-card.honor-gold .honor-label{color:#4a2d05!important;background:linear-gradient(100deg,#fff0a8,#d69b31)!important;border-color:#fff0ae!important;box-shadow:inset 0 1px #fff}
+.game-card.honor-gold .honor-reason-toggle{color:#4a2d05!important;background:#fff1b8!important;border-color:#805510!important}
+.game-card.honor-gold .honor-reason{color:#4a2d05!important;background:#fff2c9!important;border-color:#805510}
+.game-card.honor-gold .game-launch{background:linear-gradient(180deg,#fff5c9,#d69b31)!important;color:#3a2508!important;border-bottom-color:#805510!important}
+.game-card.honor-gold:hover{
+  transform:perspective(850px) rotateX(1deg) rotateY(-1deg) translateY(-7px)!important;
+  box-shadow:2px 3px 0 #9c6a19,5px 8px 0 #68420e,9px 14px 0 #3c260c,0 32px 38px #000c,0 0 34px #ffd45b99,inset 0 2px 0 #fff!important;
+}
+@media(max-width:520px){
+ .game-grid>.game-card:nth-child(2):not(.honor-gold):not(.honor-silver),
+ .game-card.honor-gold{transform:perspective(850px) rotateX(2deg) translateY(-1px)!important}
+}
+
 </style></head>
 <body><main class="wrap">
 <header class="brand"><h1>بازی‌خانه عربی</h1><span class="credit">طراح و سازنده: حسین جلیلی</span><p>بازی کن، یاد بگیر، قهرمان شو!</p>
