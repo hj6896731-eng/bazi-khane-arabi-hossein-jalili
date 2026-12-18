@@ -313,7 +313,7 @@ document.getElementById('honorForm').addEventListener('submit',event=>{
  if(!gameUrl){error.textContent='ابتدا یک بازی را انتخاب کن.';error.hidden=false;return;}
  if(level!=='remove'&&!selected.length){error.textContent='برای ثبت نشان، دست‌کم یک دلیل را تیک بزن.';error.hidden=false;return;}
  const gameName=honorGameSelect.selectedOptions[0]?.textContent||'بازی';
- const body=['### Game URL',gameUrl,'','### Honor level',level,'','### Selected reasons',...(selected.length?selected.map(x=>'- [x] '+x):['بدون نشان']),'','### Teacher note',note||'ثبت نشده','','درخواست از پنل مدیریت دبیر بازی‌خانه عربی ارسال شده است.'].join('\\n');
+ const body=['### Game URL',gameUrl,'','### Honor level',level,'','### Selected reasons',...(selected.length?selected.map(x=>'- [x] '+x):['بدون نشان']),'','### Teacher note',note||'ثبت نشده','','درخواست از پنل مدیریت دبیر بازی‌خانه عربی ارسال شده است.'].join('\n');
  const params=new URLSearchParams({title:'[نشان بازی] '+gameName,body});
  window.location.href=REPO+'/issues/new?'+params.toString();
 });
