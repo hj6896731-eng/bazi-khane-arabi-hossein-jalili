@@ -55,6 +55,24 @@ button.primary:hover{filter:brightness(1.05)}
 .reason-option input{width:18px;min-height:18px;margin:3px 0 0;accent-color:#32d6a0;flex:0 0 auto}
 textarea{width:100%;min-height:90px;border:1px solid #69739e;border-radius:11px;padding:10px 13px;background:#0d1532;color:#fff;font:500 14px Vazirmatn,Tahoma,sans-serif;resize:vertical}
 @media(max-width:600px){.honor-form,.reason-list{grid-template-columns:1fr}.honor-form .field.full{grid-column:auto}}
+
+.command-copy-row{display:flex;align-items:center;flex-wrap:wrap;gap:9px;margin-top:12px;padding-top:10px;border-top:1px solid #6c78a655}
+.command-copy-row code{padding:7px 12px;border:1px solid #6ce8bd55;border-radius:8px;background:#09152c;color:#a8f4dc;font-size:13px;font-weight:800}
+.copy-command{border:1px solid #6ce8bd88;border-radius:9px;background:linear-gradient(100deg,#1d735f,#246c71);color:#fff;padding:8px 13px;font:700 12px Vazirmatn,Tahoma,sans-serif;cursor:pointer}
+.copy-command:hover{filter:brightness(1.15)}
+.copy-feedback{font-size:12px;color:#8ef0c8}
+.honor-picker-field{gap:10px}
+.honor-search-meta{display:flex;justify-content:space-between;flex-wrap:wrap;gap:5px;color:#aebbd7;font-size:11px}
+.honor-game-results{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;max-height:430px;overflow:auto;padding:3px 3px 8px}
+.honor-game-card{display:flex;flex-direction:column;align-items:stretch;gap:6px;min-width:0;padding:13px 14px;border:1px solid #596b99;border-radius:13px;background:linear-gradient(145deg,#131e40,#182e45);color:#f7f7ff;text-align:right;font-family:Vazirmatn,Tahoma,sans-serif;cursor:pointer;transition:border-color .15s,background .15s,transform .15s}
+.honor-game-card:hover{border-color:#72e8c2;background:linear-gradient(145deg,#1c3156,#195044);transform:translateY(-1px)}
+.honor-game-card[aria-selected="true"]{border:2px solid #6ce8bd;background:linear-gradient(145deg,#174b48,#174b65);box-shadow:0 0 0 3px #32d6a022}
+.honor-game-title{font-size:13px;font-weight:800;line-height:1.8;color:#f1f5ff}
+.honor-game-meta{font-size:11px;color:#b9c8e5;line-height:1.8}
+.honor-game-topic{align-self:flex-start;border-radius:20px;padding:3px 8px;background:#27365b;color:#b4f1de;font-size:10px}
+.honor-selected-game{padding:12px 14px;border:1px solid #6ce8bd88;border-radius:12px;background:#123d3b;color:#c7ffeb;font-size:12px;line-height:1.9}
+.honor-empty{grid-column:1/-1;padding:20px;text-align:center;border:1px dashed #69739e;border-radius:12px;color:#c3c9e2;font-size:13px}
+@media(max-width:600px){.honor-game-results{grid-template-columns:1fr}.command-copy-row{align-items:flex-start}}
 </style>
 </head>
 <body>
@@ -140,21 +158,31 @@ textarea{width:100%;min-height:90px;border:1px solid #69739e;border-radius:11px;
     <button class="primary" type="submit">ادامه و ثبت درخواست در گیت‌هاب</button>
   </div>
 </form>
-<div class="note">پس از زدن دکمه، فرم ثبت گیت‌هاب با اطلاعات واردشده باز می‌شود. فقط کافی است یک‌بار اطلاعات را بررسی و درخواست را ارسال کنی. پس از بررسی دبیر، بازی با دستور <bdi dir="ltr">/approve</bdi> تأیید و به فهرست بازی‌خانه اضافه می‌شود. نام مدرسه‌های تازه بعد از تأیید بازی در پیشنهادهای بعدی ظاهر خواهند شد.</div>
+<div class="note">پس از زدن دکمه، فرم ثبت گیت‌هاب با اطلاعات واردشده باز می‌شود. فقط کافی است اطلاعات را بررسی و درخواست را ارسال کنی. پس از بررسی، فرمان زیر را در دیدگاه همان درخواست ثبت کن تا بازی به فهرست اضافه شود.
+ <div class="command-copy-row"><code dir="ltr">/approve</code><button type="button" class="copy-command" data-copy-command="/approve">کپی فرمان تأیید بازی</button><span class="copy-feedback" aria-live="polite"></span></div>
+ نام مدرسه‌های تازه بعد از تأیید بازی در پیشنهادهای بعدی ظاهر خواهند شد.</div>
 </section>
 <section id="honorFormView" hidden>
 <button class="form-back" id="backFromHonor" type="button">← بازگشت به پنل مدیریت</button>
 <h2 style="margin:0 0 8px;color:#a8f4dc">مدیریت نشان و دلیل بازی</h2>
 <p class="intro" style="margin:0 0 20px">بازی را انتخاب کن و دلیل‌های مناسب را تیک بزن. درخواست پس از ارسال، برای تأیید نهایی خودت آماده می‌شود.</p>
 <form id="honorForm" class="honor-form" novalidate>
- <div class="field full"><label for="honorGame">انتخاب بازی</label><select id="honorGame" required><option value="">در حال دریافت فهرست بازی‌ها…</option></select></div>
+ <div class="field full honor-picker-field">
+  <label for="honorGameSearch">جست‌وجو و انتخاب بازی</label>
+  <input id="honorGameSearch" type="search" autocomplete="off" placeholder="نام بازی، سازنده، پایه، مدرسه یا موضوع را بنویس…" aria-controls="honorGameResults">
+  <div class="honor-search-meta"><span id="honorResultCount">در حال بارگذاری بازی‌ها…</span><span>برای انتخاب، روی کارت بازی بزن</span></div>
+  <div id="honorGameResults" class="honor-game-results" role="listbox" aria-label="فهرست بازی‌ها"></div>
+  <div id="honorSelectedGame" class="honor-selected-game" hidden></div>
+  <select id="honorGame" required hidden><option value="">یک بازی را انتخاب کن</option></select>
+ </div>
  <div class="field full"><label for="honorLevel">نشان بازی</label><select id="honorLevel" required><option value="gold">طلایی</option><option value="silver">نقره‌ای</option><option value="remove">بدون نشان (حذف نشان قبلی)</option></select></div>
  <div class="field full"><label>دلایل دریافت نشان (چند مورد قابل انتخاب است)</label><div class="reason-list" id="honorReasons"></div></div>
  <div class="field full"><label for="honorNote">توضیح اختصاصی دبیر (اختیاری)</label><textarea id="honorNote" maxlength="700" placeholder="اگر نکته ویژه‌ای درباره این بازی داری، اینجا بنویس…"></textarea></div>
  <p class="error" id="honorError" hidden></p>
  <div class="field full"><button class="primary" type="submit">ارسال درخواست تأیید نشان ←</button></div>
 </form>
-<div class="note">پس از باز شدن درخواست در گیت‌هاب، آن را بررسی و با نوشتن دستور <bdi dir="ltr">/honor-approve</bdi> در بخش دیدگاه همان درخواست، ثبت نهایی کن. بدون این تأیید، نشان سایت تغییر نمی‌کند.</div>
+<div class="note">پس از باز شدن درخواست در گیت‌هاب، آن را بررسی و فرمان زیر را در دیدگاه همان درخواست ثبت کن. بدون این تأیید، نشان سایت تغییر نمی‌کند.
+ <div class="command-copy-row"><code dir="ltr">/honor-approve</code><button type="button" class="copy-command" data-copy-command="/honor-approve">کپی فرمان تأیید نشان</button><span class="copy-feedback" aria-live="polite"></span></div></div>
 </section>
 <div class="links">
   <a href="https://eitaa.com/JaliliTakalifarabi" target="_blank" rel="noopener noreferrer">ارتباط در ایتا</a>
@@ -282,6 +310,41 @@ form.addEventListener('submit',event=>{
  window.location.href=REPO+'/issues/new?'+params.toString();
 });
 
+
+const honorSearch=document.getElementById('honorGameSearch');
+const honorResults=document.getElementById('honorGameResults');
+const honorResultCount=document.getElementById('honorResultCount');
+const honorSelectedBox=document.getElementById('honorSelectedGame');
+let allHonorGames=[];
+function normalizeHonorSearch(value){return String(value||'').toLocaleLowerCase('fa').replace(/[يى]/g,'ی').replace(/ك/g,'ک').replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[\u064B-\u065F\u0670]/g,'').replace(/\s+/g,' ').trim();}
+function selectHonorGame(game){
+ honorGameSelect.value=game.url;
+ [...honorResults.querySelectorAll('.honor-game-card')].forEach(card=>card.setAttribute('aria-selected',String(card.dataset.url===game.url)));
+ honorSelectedBox.hidden=false;
+ honorSelectedBox.textContent='بازی انتخاب‌شده: '+(game.name||'بدون نام')+' — '+(game.creator||'سازنده نامشخص')+' — پایه '+(game.grade||'ثبت‌نشده');
+}
+function renderHonorGames(){
+ const query=normalizeHonorSearch(honorSearch.value);
+ const filtered=allHonorGames.filter(game=>!query||normalizeHonorSearch([game.name,game.creator,game.grade,game.school,game.class,game.topic].join(' ')).includes(query));
+ honorResultCount.textContent=query?('یافت‌شده: '+filtered.length+' بازی'):('مجموع بازی‌ها: '+allHonorGames.length);
+ honorResults.replaceChildren();
+ const visible=filtered.slice(0,80);
+ if(!visible.length){const empty=document.createElement('div');empty.className='honor-empty';empty.textContent='بازی‌ای با این مشخصات پیدا نشد. عبارت دیگری جست‌وجو کن.';honorResults.append(empty);return;}
+ visible.forEach(game=>{
+  const card=document.createElement('button');card.type='button';card.className='honor-game-card';card.setAttribute('role','option');card.setAttribute('aria-selected',String(honorGameSelect.value===game.url));card.dataset.url=game.url;
+  const title=document.createElement('span');title.className='honor-game-title';title.textContent=game.name||'بازی بدون نام';
+  const meta=document.createElement('span');meta.className='honor-game-meta';meta.textContent=(game.creator||'سازنده نامشخص')+' · پایه '+(game.grade||'ثبت‌نشده')+(game.class?' · کلاس '+game.class:'')+(game.school?' · '+game.school:'');
+  card.append(title,meta);
+  if(game.topic){const topic=document.createElement('span');topic.className='honor-game-topic';topic.textContent=game.topic;card.append(topic);}
+  card.addEventListener('click',()=>selectHonorGame(game));
+  honorResults.append(card);
+ });
+ if(filtered.length>visible.length){const more=document.createElement('div');more.className='honor-empty';more.textContent='۸۰ نتیجه نخست نمایش داده شده‌اند؛ برای محدودکردن فهرست، جست‌وجوی دقیق‌تری بنویس.';honorResults.append(more);}
+ const selected=allHonorGames.find(game=>game.url===honorGameSelect.value);
+ if(selected){honorSelectedBox.hidden=false;honorSelectedBox.textContent='بازی انتخاب‌شده: '+(selected.name||'بدون نام')+' — '+(selected.creator||'سازنده نامشخص')+' — پایه '+(selected.grade||'ثبت‌نشده');}
+}
+honorSearch.addEventListener('input',renderHonorGames);
+
 const honorView=document.getElementById('honorFormView');
 const dashboard=document.getElementById('dashboardView');
 const gameView=document.getElementById('gameFormView');
@@ -304,8 +367,15 @@ document.getElementById('openHonorForm').addEventListener('click',async event=>{
 document.getElementById('backFromHonor').addEventListener('click',()=>{honorView.hidden=true;dashboard.hidden=false;window.scrollTo({top:0,behavior:'smooth'})});
 async function loadHonorGames(){
  if(honorGameSelect.dataset.loaded==='yes')return;
- honorGameSelect.replaceChildren(new Option('در حال دریافت فهرست بازی‌ها…',''));
- try{const response=await fetch('./games.json?honor-list='+Date.now(),{cache:'no-store'});if(!response.ok)throw new Error('games');const data=await response.json();const games=Array.isArray(data.games)?data.games:(Array.isArray(data)?data:[]);games.sort((a,b)=>String(a.name||'').localeCompare(String(b.name||''),'fa'));honorGameSelect.replaceChildren(new Option('یک بازی را انتخاب کن',''));games.forEach(game=>{if(!game.url)return;const option=new Option((game.name||'بازی بدون نام')+' — '+(game.creator||'سازنده نامشخص')+' — پایه '+(game.grade||'ثبت‌نشده'),game.url);honorGameSelect.add(option)});honorGameSelect.dataset.loaded='yes';}catch(error){honorGameSelect.replaceChildren(new Option('بارگذاری بازی‌ها ناموفق بود؛ صفحه را دوباره باز کن',''));}
+ honorResultCount.textContent='در حال بارگذاری بازی‌ها…';
+ try{
+  const response=await fetch('./games.json?honor-list='+Date.now(),{cache:'no-store'});if(!response.ok)throw new Error('games');
+  const data=await response.json();allHonorGames=(Array.isArray(data.games)?data.games:(Array.isArray(data)?data:[])).filter(game=>game.url);
+  allHonorGames.sort((a,b)=>String(a.name||'').localeCompare(String(b.name||''),'fa'));
+  honorGameSelect.replaceChildren(new Option('یک بازی را انتخاب کن',''));
+  allHonorGames.forEach(game=>honorGameSelect.add(new Option((game.name||'بازی بدون نام')+' — '+(game.creator||'سازنده نامشخص'),game.url)));
+  honorGameSelect.dataset.loaded='yes';renderHonorGames();
+ }catch(error){honorResultCount.textContent='بارگذاری بازی‌ها ناموفق بود؛ صفحه را دوباره باز کن.';honorResults.replaceChildren();}
 }
 document.getElementById('honorForm').addEventListener('submit',event=>{
  event.preventDefault();const error=document.getElementById('honorError');error.hidden=true;
@@ -317,6 +387,16 @@ document.getElementById('honorForm').addEventListener('submit',event=>{
  const params=new URLSearchParams({title:'[نشان بازی] '+gameName,body});
  window.location.href=REPO+'/issues/new?'+params.toString();
 });
+
+
+document.querySelectorAll('.copy-command').forEach(button=>button.addEventListener('click',async()=>{
+ const command=button.dataset.copyCommand;const feedback=button.parentElement.querySelector('.copy-feedback');
+ try{
+  if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(command);}
+  else{const field=document.createElement('textarea');field.value=command;field.style.position='fixed';field.style.opacity='0';document.body.append(field);field.select();const ok=document.execCommand('copy');field.remove();if(!ok)throw new Error('copy');}
+  feedback.textContent='کپی شد ✓';button.textContent='کپی شد ✓';
+ }catch(error){feedback.textContent='کپی خودکار ممکن نشد؛ فرمان را انتخاب و کپی کن.';}
+}));
 
 loadSchools();
 </script>
