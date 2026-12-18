@@ -175,6 +175,133 @@ body[data-theme="pink"] .game-card:not(.honor-gold):not(.honor-silver){backgroun
 @media(max-width:520px){.game-card{transform:perspective(900px) rotateX(.6deg)!important}.game-card:hover{transform:perspective(900px) translateY(-3px)!important}}
 @media(prefers-reduced-motion:reduce){.game-card{transition:none!important}}
 
+/* Approved 3D card direction: sculpted surfaces for every card */
+.game-card{
+ position:relative!important;isolation:isolate;overflow:hidden;
+ border:1px solid #d6e1ff!important;
+ border-right:8px solid #101936!important;
+ border-bottom:10px solid #080f26!important;
+ border-radius:17px 15px 13px 15px!important;
+ background:
+  linear-gradient(132deg,#ffffff38 0%,#ffffff12 18%,transparent 42%,#050b1d55 100%),
+  linear-gradient(145deg,#5968b5 0%,#343f83 46%,#172e46 100%)!important;
+ color:#f8f8ff;
+ box-shadow:2px 3px 0 #111a3d,5px 7px 0 #080f26,9px 13px 0 #050a1b,
+  0 22px 28px #000a,inset 0 2px 0 #ffffff8a,inset 2px 0 0 #ffffff35,
+  inset -3px -4px 8px #03081788!important;
+ transform:perspective(850px) rotateX(3deg) rotateY(-2deg) translateY(-2px)!important;
+ transition:transform .24s ease,box-shadow .24s ease,filter .24s ease!important;
+}
+.game-card:before{
+ content:"";position:absolute;z-index:0;pointer-events:none;
+ inset:1px 2px auto 2px;height:43%;
+ background:linear-gradient(160deg,#ffffff42,transparent 72%)!important;
+ opacity:1!important;border-radius:14px 12px 45% 25%!important;
+}
+.game-card:after{
+ content:"";position:absolute;z-index:0;pointer-events:none;
+ width:110px;height:110px;top:-62px;left:-42px;border-radius:50%;
+ background:radial-gradient(circle,#ffffff55,transparent 70%);filter:blur(4px);
+}
+.game-card>*{position:relative;z-index:1}
+.game-card .game-launch{
+ border-bottom:4px solid #071b25!important;
+ box-shadow:0 3px 0 #06131c,0 7px 12px #02061766!important;
+}
+.game-card:hover{
+ transform:perspective(850px) rotateX(1deg) rotateY(-1deg) translateY(-7px)!important;
+ box-shadow:2px 3px 0 #111a3d,5px 7px 0 #080f26,9px 13px 0 #050a1b,
+  0 30px 36px #000c,inset 0 2px 0 #ffffffaa!important;
+ filter:saturate(1.12) brightness(1.04);
+}
+.game-card.honor-gold{
+ border:1px solid #fff0ae!important;border-right:8px solid #9a6818!important;
+ border-bottom:11px solid #68420e!important;
+ background:
+  linear-gradient(132deg,#fffbdc99 0%,#fff0a944 17%,transparent 43%,#4a2c0870 100%),
+  radial-gradient(ellipse at 18% 0%,#fff5b8 0%,transparent 43%),
+  linear-gradient(145deg,#f9e89b 0%,#edc75d 25%,#c58a27 62%,#704511 100%)!important;
+ color:#2c1b05!important;
+ box-shadow:2px 3px 0 #9c6a19,5px 8px 0 #68420e,9px 14px 0 #3c260c,
+  0 24px 32px #000b,0 0 30px #ffd45b88,inset 0 2px 0 #fffbdc,
+  inset 2px 0 0 #fff2b866,inset -4px -5px 9px #5a360c88!important;
+}
+.game-card.honor-gold:before{
+ height:46%;background:linear-gradient(160deg,#fffde8bb,#fff4bd44 42%,transparent 82%)!important;
+}
+.game-card.honor-gold:after{background:radial-gradient(circle,#fff3b899,transparent 70%)}
+.game-card.honor-gold .game-title,.game-card.honor-gold .game-creator,
+.game-card.honor-gold .game-creator strong,.game-card.honor-gold .game-details{
+ color:#2c1b05!important;text-shadow:0 1px #fff5;
+}
+.game-card.honor-gold .game-topic,.game-card.honor-gold .game-grade{
+ color:#54350c!important;border-color:#80551099!important;background:#fff0b899!important;
+}
+.game-card.honor-gold .game-author-type{color:#4a3008!important;border-color:#80551099!important;background:#fff4cfcc!important}
+.game-card.honor-gold .honor-label{color:#4a2d05!important;background:linear-gradient(100deg,#fff0a8,#d69b31)!important;border-color:#fff0ae!important;box-shadow:inset 0 1px #fff}
+.game-card.honor-gold .honor-reason-toggle{color:#4a2d05!important;background:#fff1b8!important;border-color:#805510!important}
+.game-card.honor-gold .honor-reason{color:#4a2d05!important;background:#fff2c9!important;border-color:#805510}
+.game-card.honor-gold .game-launch{background:linear-gradient(180deg,#fff8d8,#e8b746)!important;color:#3a2508!important;border-bottom-color:#805510!important}
+.game-card.honor-gold:hover{
+ transform:perspective(850px) rotateX(1deg) rotateY(-1deg) translateY(-7px)!important;
+ box-shadow:2px 3px 0 #9c6a19,5px 8px 0 #68420e,9px 14px 0 #3c260c,
+  0 32px 38px #000c,0 0 38px #ffd45bbb,inset 0 2px 0 #fff!important;
+}
+.game-card.honor-silver{
+ border:1px solid #ffffff!important;border-right:8px solid #536274!important;
+ border-bottom:11px solid #354252!important;
+ background:
+  linear-gradient(132deg,#ffffffbb 0%,#ffffff44 18%,transparent 44%,#26364b66 100%),
+  radial-gradient(ellipse at 18% 0%,#ffffff 0%,transparent 45%),
+  linear-gradient(145deg,#f4f7fc 0%,#cbd5e1 43%,#718096 100%)!important;
+ color:#263244!important;
+ box-shadow:2px 3px 0 #66778a,5px 8px 0 #354252,9px 14px 0 #1d2938,
+  0 24px 32px #000a,0 0 24px #d5deea77,inset 0 2px 0 #fff,
+  inset 2px 0 0 #fff9,inset -4px -5px 9px #35425266!important;
+}
+.game-card.honor-silver:before{background:linear-gradient(160deg,#ffffffdd,#ffffff55 42%,transparent 82%)!important}
+.game-card.honor-silver:after{background:radial-gradient(circle,#ffffffbb,transparent 70%)}
+.game-card.honor-silver .game-title,.game-card.honor-silver .game-creator,
+.game-card.honor-silver .game-creator strong,.game-card.honor-silver .game-details{color:#263244!important}
+.game-card.honor-silver .game-topic,.game-card.honor-silver .game-grade{
+ color:#344256!important;border-color:#64748b99!important;background:#ffffff99!important;
+}
+.game-card.honor-silver .game-author-type{color:#344256!important;border-color:#64748b99!important;background:#ffffffbb!important}
+.game-card.honor-silver .honor-label{color:#263244!important;background:linear-gradient(100deg,#fff,#aebdce)!important;border-color:#64748b!important}
+.game-card.honor-silver .honor-reason-toggle{color:#263244!important;background:#ffffffbb!important;border-color:#64748b!important}
+.game-card.honor-silver .honor-reason{color:#263244!important;background:#ffffffbb!important;border-color:#64748b}
+.game-card.honor-silver .game-launch{background:linear-gradient(180deg,#ffffff,#9eafc3)!important;color:#263244!important;border-bottom-color:#536274!important}
+.game-card.honor-silver:hover{
+ transform:perspective(850px) rotateX(1deg) rotateY(-1deg) translateY(-7px)!important;
+ box-shadow:2px 3px 0 #66778a,5px 8px 0 #354252,9px 14px 0 #1d2938,
+  0 32px 38px #000c,0 0 32px #d5deea99,inset 0 2px 0 #fff!important;
+}
+body[data-theme="violet"] .game-card:not(.honor-gold):not(.honor-silver){
+ background:linear-gradient(132deg,#ffffff38,transparent 42%),linear-gradient(145deg,#7654a0,#493064 52%,#1b3c4b)!important;
+ border-right-color:#241532!important;border-bottom-color:#100c20!important;
+ box-shadow:2px 3px 0 #39264c,5px 7px 0 #21132f,9px 13px 0 #100c20,0 22px 28px #05020c99,inset 0 2px 0 #ffffff55!important;
+}
+body[data-theme="emerald"] .game-card:not(.honor-gold):not(.honor-silver){
+ background:linear-gradient(132deg,#ffffff38,transparent 42%),linear-gradient(145deg,#43866b,#245b49 52%,#174039)!important;
+ border-right-color:#10382d!important;border-bottom-color:#071b18!important;
+ box-shadow:2px 3px 0 #245b49,5px 7px 0 #10382d,9px 13px 0 #071b18,0 22px 28px #020c0999,inset 0 2px 0 #ffffff55!important;
+}
+body[data-theme="cherry"] .game-card:not(.honor-gold):not(.honor-silver){
+ background:linear-gradient(132deg,#ffffff38,transparent 42%),linear-gradient(145deg,#b33a60,#8b2444 52%,#5a1736)!important;
+ border-right-color:#581027!important;border-bottom-color:#210610!important;
+}
+body[data-theme="pink"] .game-card:not(.honor-gold):not(.honor-silver){
+ background:linear-gradient(132deg,#ffffff38,transparent 42%),linear-gradient(145deg,#d65aa2,#a53278 52%,#76204f)!important;
+ border-right-color:#76204f!important;border-bottom-color:#260d20!important;
+}
+@media(max-width:520px){
+ .game-card,.game-card.honor-gold,.game-card.honor-silver{transform:perspective(850px) rotateX(2deg) translateY(-1px)!important}
+ .game-card:hover,.game-card.honor-gold:hover,.game-card.honor-silver:hover{transform:perspective(850px) translateY(-4px)!important}
+ .game-card>*{transform:none!important}
+}
+@media(prefers-reduced-motion:reduce){.game-card,.game-card:hover{transition:none!important;transform:none!important}}
+
+
 </style></head>
 <body><main class="wrap">
 <header class="brand"><h1>بازی‌خانه عربی</h1><span class="credit">طراح و سازنده: حسین جلیلی</span><p>بازی کن، یاد بگیر، قهرمان شو!</p>
