@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "schools": {
+    "آیت الله مشکینی": 1,
+    "دانش پژوه ۱": 2
+  },
+  "games": {
+    "https://amirexiled1300-star.github.io/arabi-game-new/": {
+      "level": "gold",
+      "reason": "این بازی به‌دلیل طراحی گسترده و ارائهٔ یک مسیر آموزشی جامع، در کنار خلاقیت و پیگیری برای تکمیل اثر، در گروه بازی‌های برجسته قرار گرفته است."
+    },
+    "https://psh41781-svg.github.io/bazi-khane-arabi-hossein-jalili/games/uploads/hajian-roostaei/ma-mooriyat-arabi/index.html": {
+      "level": "gold",
+      "reason": "این اثر حاصل طراحی و کار گروهیِ زمان‌بر و پرداخت چندمرحله‌ای است؛ تلاش برای ساخت تجربه‌ای کامل‌تر و اصلاح و تکمیل بازی، دلیل انتخاب آن به‌عنوان اثر برجسته است."
+    }
+  }
+}
