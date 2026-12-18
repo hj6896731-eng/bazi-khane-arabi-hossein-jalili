@@ -96,6 +96,24 @@ body[data-theme="emerald"] .back-dock{background:linear-gradient(180deg,transpar
 body[data-theme="cherry"] .back-dock{background:linear-gradient(180deg,transparent,#210610ee 30%)}
 body[data-theme="pink"] .back-dock{background:linear-gradient(180deg,transparent,#260d20ee 30%)}
 
+/* Layered, lively game cards */
+.game-card{position:relative;isolation:isolate;overflow:hidden;transform:perspective(900px) translateZ(0);transform-style:preserve-3d;border-color:#8790bd;box-shadow:0 3px 0 #070d24,0 9px 18px #02061766,inset 0 1px #ffffff22;transition:transform .28s cubic-bezier(.2,.75,.25,1),box-shadow .28s,border-color .28s,filter .28s}
+.game-card:before{content:"";position:absolute;z-index:-1;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(135deg,#ffffff18 0%,transparent 34%,transparent 68%,#8cebd012 100%);opacity:.85}
+.game-card:after{content:"";position:absolute;z-index:-1;width:145px;height:145px;top:-85px;left:-65px;border-radius:50%;pointer-events:none;background:radial-gradient(circle,#a9b8ff35,transparent 70%);filter:blur(5px);transition:transform .35s,opacity .35s}
+.game-card:hover{transform:perspective(900px) translateY(-7px) rotateX(2deg) rotateY(-1deg) scale(1.012);border-color:#9af3d5;box-shadow:0 4px 0 #070d24,0 19px 32px #02061799,0 0 0 1px #9af3d522,inset 0 1px #ffffff44;filter:saturate(1.08)}
+.game-card:hover:after{transform:translate(24px,18px) scale(1.2);opacity:1}
+.game-card>*{position:relative;z-index:1;transform:translateZ(9px)}
+.game-card .game-launch{box-shadow:0 4px 0 #071b25aa,0 8px 15px #02061755;transition:transform .2s,box-shadow .2s,filter .2s}
+.game-card .game-launch:hover{transform:translateY(-2px) translateZ(13px);box-shadow:0 6px 0 #071b25aa,0 12px 19px #02061766;filter:brightness(1.06)}
+.game-card.honor-gold{box-shadow:0 4px 0 #39270d,0 13px 27px #d49a2655,0 0 22px #e8bd5422,inset 0 1px #fff8!important}
+.game-card.honor-gold:before{background:linear-gradient(135deg,#fff5c744 0%,#f0c75e12 28%,transparent 62%,#ffe8a522 100%)}
+.game-card.honor-gold:after{background:radial-gradient(circle,#ffe7a966,transparent 70%)}
+.game-card.honor-silver{box-shadow:0 4px 0 #1d2938,0 13px 27px #91a4ba66,0 0 20px #d5deea22,inset 0 1px #fff9!important}
+.game-card.honor-silver:before{background:linear-gradient(135deg,#ffffff55 0%,#d5deea12 30%,transparent 65%,#ffffff22 100%)}
+.game-card.honor-silver:after{background:radial-gradient(circle,#ffffff77,transparent 70%)}
+@media(max-width:520px){.game-card:hover{transform:translateY(-4px) scale(1.008)}.game-card>*{transform:none}}
+@media(prefers-reduced-motion:reduce){.game-card,.game-card:after,.game-card .game-launch{transition:none}.game-card:hover{transform:none}}
+
 /* Honors and school priority — experimental */
 .game-card.honor-gold{border:2px solid #e8bd54;box-shadow:0 0 0 1px #e8bd5433,0 10px 24px #d49a2630}
 .game-card.honor-silver{border:2px solid #b9c5d5;box-shadow:0 0 0 1px #b9c5d533,0 10px 24px #91a4ba22}
