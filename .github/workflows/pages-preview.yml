@@ -24,7 +24,7 @@ jobs:
       - name: Prepare static website
         run: |
           mkdir -p _site
-          cp index.html teacher.html games.json settings.json _site/
+          cp index.html teacher.html games.json settings.json game-honors.json _site/
           cp -R games _site/games
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
