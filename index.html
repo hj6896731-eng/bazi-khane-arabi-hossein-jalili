@@ -182,9 +182,17 @@ function getSchoolPriority(game){
  for(const [name,level] of entries){if(normalizeSchoolKey(name)===school)return Number(level)||99}
  return 99;
 }
+function getCreatorGroup(game){
+ const authorType=String(game.author_type||'').trim();
+ if(authorType==='colleague')return 2;
+ if(authorType==='teacher'||normalizeSearch(game.creator)==='حسین جلیلی')return 0;
+ return 1;
+}
 function sortGames(items){
  const manual=['https://amirexiled1300-star.github.io/arabi-game-new/','https://psh41781-svg.github.io/bazi-khane-arabi-hossein-jalili/games/uploads/hajian-roostaei/ma-mooriyat-arabi/index.html','https://amirhoseynjabbari.github.io/amrsaz/amrsaz.html'];
  return items.sort((a,b)=>{
+  const groupDiff=getCreatorGroup(a)-getCreatorGroup(b);
+  if(groupDiff)return groupDiff;
   const ah=getGameHonor(a)?.level==='gold'?0:getGameHonor(a)?.level==='silver'?1:2;
   const bh=getGameHonor(b)?.level==='gold'?0:getGameHonor(b)?.level==='silver'?1:2;
   if(ah!==bh)return ah-bh;
