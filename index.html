@@ -102,7 +102,7 @@ body[data-theme="pink"] .back-dock{background:linear-gradient(180deg,transparent
 .honor-label{display:inline-flex;align-items:center;gap:5px;width:max-content;padding:3px 9px;border-radius:20px;font-size:10px;font-weight:900}
 .honor-gold .honor-label{color:#ffe3a0;background:#8b641c44;border:1px solid #e8bd54}
 .honor-silver .honor-label{color:#e3eaf3;background:#71809644;border:1px solid #b9c5d5}
-.honor-reason-toggle{border:0;background:transparent;color:#f5d98e;font:700 11px Vazirmatn;cursor:pointer;padding:4px 0;text-align:right}
+.honor-reason-toggle{display:inline-flex;align-items:center;gap:6px;align-self:flex-start;border:1px solid #e8bd5480;border-radius:8px;background:#e8bd5418;color:#ffe3a0;font:700 11px Vazirmatn;cursor:pointer;padding:7px 10px;text-align:right}.honor-reason-toggle:focus-visible{outline:2px solid #ffe3a0;outline-offset:2px}
 .honor-reason{margin:0;padding:8px 10px;border-right:2px solid #e8bd54;border-radius:7px;background:#e8bd5412;color:#f7e8c1;font-size:11px;line-height:1.9}
 .honor-guide-toggle{display:block;width:max-content;max-width:100%;margin:0 0 10px;padding:5px 0;border:0;background:transparent;color:#ffe3a0;font:700 12px Vazirmatn,sans-serif;text-align:right;text-decoration:underline;text-underline-offset:4px;cursor:pointer}.honor-guide{margin:0 0 16px;padding:11px 13px;border:1px solid #8e78d866;border-radius:12px;background:#11152f;color:#dce4f6;font-size:12px;line-height:2}.honor-guide[hidden]{display:none}
 body[data-theme="violet"] .game-card.honor-gold{border-color:#e8bd54}
@@ -219,7 +219,7 @@ function makeGameCard(game){
   const badge=document.createElement('span');badge.className='honor-label';badge.textContent=honor.level==='gold'?'★ نشان طلایی':'◆ نشان نقره‌ای';card.append(badge);
   const toggle=document.createElement('button');toggle.type='button';toggle.className='honor-reason-toggle';toggle.textContent='چرا این بازی نشان گرفته؟';
   const reason=document.createElement('p');reason.className='honor-reason';reason.hidden=true;reason.textContent=honor.reason||'این بازی به‌دلیل کیفیت آموزشی، خلاقیت و روند تکمیل آن انتخاب شده است.';
-  toggle.addEventListener('click',()=>{reason.hidden=!reason.hidden;toggle.textContent=reason.hidden?'چرا این بازی نشان گرفته؟':'بستن توضیح'});card.append(toggle,reason);
+  toggle.addEventListener('click',(event)=>{event.preventDefault();event.stopPropagation();reason.hidden=!reason.hidden;toggle.textContent=reason.hidden?'چرا این بازی نشان گرفته؟':'بستن توضیح';toggle.setAttribute('aria-expanded',String(!reason.hidden))});toggle.setAttribute('aria-expanded','false');card.append(toggle,reason);
  }
  const link=document.createElement('a');link.className='game-launch';link.textContent='اجرای بازی ←';link.href=safeUrl(game.url)||'#';link.target='_blank';link.rel='noopener noreferrer';card.append(link);
  return card;
