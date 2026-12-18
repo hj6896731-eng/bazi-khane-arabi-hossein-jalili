@@ -69,6 +69,7 @@ body[data-theme="emerald"] .game-card{background:linear-gradient(145deg,#173b32,
 body[data-theme="cherry"] .game-card{background:linear-gradient(145deg,#581027,#65183c);border-color:#a94363}
 body[data-theme="pink"] .game-card{background:linear-gradient(145deg,#76204f,#87366f);border-color:#d85b9d}
 @media(max-width:520px){.game-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.game-card{min-height:150px;padding:10px;border-radius:13px;gap:5px}.game-title{font-size:13px}.game-creator{font-size:11px}.game-details{font-size:10px}.game-launch{width:100%;padding:6px 4px;font-size:10px}}
+.gold-entry{border-color:#b88a35;background:linear-gradient(120deg,#392b12,#4a3917)}.gold-entry .ico{background:#d6a52b33;color:#ffd76a}.gold-entry strong{color:#ffe19a}.gold-entry:hover{border-color:#ffd76a;background:linear-gradient(120deg,#4b3710,#5b4518)}.gold-game-card{border-color:#c99b3e;background:linear-gradient(145deg,#443313,#28213a);box-shadow:0 8px 24px #d49b2522}.gold-game-card:hover{border-color:#ffdb70;box-shadow:0 12px 28px #d49b2544}.gold-mark{display:inline-flex;color:#ffdc76;font-size:11px;font-weight:900;padding:2px 8px;border:1px solid #d5a83f88;border-radius:20px;background:#d5a83f1a}
 </style></head>
 <body><main class="wrap">
 <header class="brand"><h1>بازی‌خانه عربی</h1><span class="credit">طراح و سازنده: حسین جلیلی</span><p>بازی کن، یاد بگیر، قهرمان شو!</p>
@@ -78,6 +79,7 @@ body[data-theme="pink"] .game-card{background:linear-gradient(145deg,#76204f,#87
   <div class="bottom">
     <button class="small-card" type="button" onclick="show('submission')"><div class="ico">↗</div><div><strong>ارسال بازی</strong><span>مشخصات و لینک بازی‌ات را برای معلم بفرست</span></div></button>
     <button class="small-card" onclick="show('champions')"><div class="ico">✦</div><div><strong>قهرمانان بازی</strong><span>سازندگان بازی‌های برتر</span></div></button>
+     <button class="small-card gold-entry" onclick="show('goldGames')"><div class="ico">⭐</div><div><strong>بازی‌های طلایی</strong><span>بازی‌های ویژه و منتخب</span></div></button>
   </div>
 </section>
 <section id="submission" class="view">
@@ -100,6 +102,7 @@ body[data-theme="pink"] .game-card{background:linear-gradient(145deg,#76204f,#87
 </div></section>
 <section id="gradeGames" class="view"><button class="back" onclick="show('grades')">→ بازگشت به انتخاب پایه</button><div class="page-head"><h2 id="gradeTitle">بازی‌های عربی</h2></div><div id="gradeGameList" class="empty"><strong>در حال دریافت بازی‌ها…</strong></div></section>
 <section id="champions" class="view"><button class="back" onclick="show('home')">→ بازگشت به صفحهٔ اول</button><div class="page-head"><h2>قهرمانان بازی</h2><p>دانش‌آموزانی که با خلاقیت خود بازی آموزشی ساخته‌اند</p></div><div id="championList" class="empty"><strong>در حال دریافت سازندگان…</strong></div></section>
+<section id="goldGames" class="view"><button class="back" onclick="show('home')">→ بازگشت به صفحهٔ اول</button><div class="page-head"><h2>⭐ بازی‌های طلایی</h2><p>بازی‌های ویژه و منتخب</p></div><div id="goldGameList" class="empty"><strong>در حال دریافت بازی‌ها…</strong></div></section>
 </main>
 <footer class="wrap" style="text-align:center;padding-top:0;color:#7783aa;font-size:11px"></footer>
 <script>
@@ -124,11 +127,17 @@ function makeGameCard(game){
 }
 function renderGrade(g){
  const box=document.getElementById('gradeGameList');box.replaceChildren();
- const items=approvedGames.filter(x=>String(x.grade)===({'هفتم':'7','هشتم':'8','نهم':'9'}[g]||g));
+ const items=approvedGames.filter(x=>!x.special&&String(x.grade)===({'هفتم':'7','هشتم':'8','نهم':'9'}[g]||g));
  if(!items.length){box.className='empty';box.innerHTML='<strong>هنوز بازی‌ای ثبت نشده است</strong>بازی‌های تأییدشدهٔ این پایه پس از ثبت معلم نمایش داده می‌شوند.';return}
  box.className='game-grid';items.forEach(x=>box.append(makeGameCard(x)));
 }
-function renderChampions(){
+function renderGoldGames(){
+  const box=document.getElementById('goldGameList');if(!box)return;box.replaceChildren();
+  const items=approvedGames.filter(x=>x.special===true);
+  if(!items.length){box.className='empty';box.textContent='هنوز بازی طلایی ثبت نشده است.';return}
+  box.className='game-grid';items.forEach(x=>{const card=makeGameCard(x);card.classList.add('gold-game-card');const mark=document.createElement('span');mark.className='gold-mark';mark.textContent='⭐ بازی طلایی';card.prepend(mark);box.append(card)});
+ }
+ function renderChampions(){
  const box=document.getElementById('championList');box.replaceChildren();
  const names=[...new Set(approvedGames.map(x=>(x.creator||'').trim()).filter(Boolean))];
  if(!names.length){box.className='empty';box.innerHTML='<strong>هنوز سازنده‌ای ثبت نشده است</strong>پس از ثبت بازی‌های تأییدشده، نام سازندگان اینجا نمایش داده می‌شود.';return}
@@ -139,7 +148,7 @@ async function loadTeacherDestination(){
  const a=document.getElementById("teacherDestinationLink");if(a){a.href=teacherDestination;a.textContent="ارتباط با معلم در ایتا";}
 }
 async function loadGames(){
- try{const r=await fetch('./games.json?updated='+Date.now(),{cache:'no-store'});if(!r.ok)throw new Error('load');const data=await r.json();approvedGames=Array.isArray(data.games)?data.games:(Array.isArray(data)?data:[]);approvedGames=approvedGames.filter(x=>x&&x.name&&safeUrl(x.url)&&['7','8','9'].includes(String(x.grade)));renderChampions();const active=document.getElementById('gradeGames');if(active.classList.contains('active')){const t=document.getElementById('gradeTitle').textContent.replace('بازی‌های عربی ','');renderGrade(t)}}catch(e){document.getElementById('championList').textContent='دریافت فهرست بازی‌ها ممکن نشد. کمی بعد دوباره تلاش کنید.';document.getElementById('gradeGameList').textContent='دریافت بازی‌ها ممکن نشد.'}
+ try{const r=await fetch('./games.json?updated='+Date.now(),{cache:'no-store'});if(!r.ok)throw new Error('load');const data=await r.json();approvedGames=Array.isArray(data.games)?data.games:(Array.isArray(data)?data:[]);approvedGames=approvedGames.filter(x=>x&&x.name&&safeUrl(x.url)&&['7','8','9'].includes(String(x.grade)));renderChampions();renderGoldGames();const active=document.getElementById('gradeGames');if(active.classList.contains('active')){const t=document.getElementById('gradeTitle').textContent.replace('بازی‌های عربی ','');renderGrade(t)}}catch(e){document.getElementById('championList').textContent='دریافت فهرست بازی‌ها ممکن نشد. کمی بعد دوباره تلاش کنید.';document.getElementById('gradeGameList').textContent='دریافت بازی‌ها ممکن نشد.'}
 }
 document.getElementById('gameSubmissionForm').addEventListener('submit',function(event){
  event.preventDefault();
