@@ -46,6 +46,15 @@ button.primary:hover{filter:brightness(1.05)}
 .form-back{margin:0 0 16px;padding:12px 16px;border:1px solid #9af3d5;border-radius:12px;background:#1b3150;color:#fff;font:inherit;font-weight:700;cursor:pointer}
 @media(max-width:760px){.management-grid{grid-template-columns:1fr}.management-card{min-height:0}}
 
+
+#honorFormView[hidden]{display:none}
+.honor-form{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.honor-form .field.full{grid-column:1/-1}
+.reason-list{display:grid;grid-template-columns:1fr 1fr;gap:9px;padding:13px;border:1px solid #69739e;border-radius:13px;background:#0d1532}
+.reason-option{display:flex;align-items:flex-start;gap:9px;color:#e7e8fb;font-size:13px;line-height:1.8;cursor:pointer}
+.reason-option input{width:18px;min-height:18px;margin:3px 0 0;accent-color:#32d6a0;flex:0 0 auto}
+textarea{width:100%;min-height:90px;border:1px solid #69739e;border-radius:11px;padding:10px 13px;background:#0d1532;color:#fff;font:500 14px Vazirmatn,Tahoma,sans-serif;resize:vertical}
+@media(max-width:600px){.honor-form,.reason-list{grid-template-columns:1fr}.honor-form .field.full{grid-column:auto}}
 </style>
 </head>
 <body>
@@ -65,10 +74,10 @@ button.primary:hover{filter:brightness(1.05)}
     <span>درخواست‌های ثبت‌شده را ببین و پس از بررسی، برای انتشار بازی مورد تأیید در همان درخواست دستور <bdi dir="ltr">/approve</bdi> را ثبت کن.</span>
     <em>مشاهده درخواست‌های باز ←</em>
   </a>
-  <a class="management-card" href="https://github.com/hj6896731-eng/bazi-khane-arabi-hossein-jalili/edit/feature/game-honors-school-priority-test/game-honors.json" target="_blank" rel="noopener noreferrer">
+  <a class="management-card" href="#honorForm" id="openHonorForm">
     <strong>۴. نشان بازی‌ها و اولویت مدارس</strong>
-    <span>سطح مدارس، نشان طلایی/نقره‌ای بازی‌ها و دلیل انتخاب هر بازی را از فایل تنظیمات این نسخه آزمایشی مدیریت کن.</span>
-    <em>باز کردن تنظیمات این نسخه ←</em>
+    <span>بازی را انتخاب کن، نشان آن را تعیین کن و دلیل‌های دریافت نشان را فقط با تیک‌زدن مشخص کن.</span>
+    <em>مدیریت نشان بازی‌ها ←</em>
   </a>
   <a class="management-card" href="#gameForm">
     <strong>۳. ثبت بازی جدید</strong>
@@ -132,6 +141,20 @@ button.primary:hover{filter:brightness(1.05)}
   </div>
 </form>
 <div class="note">پس از زدن دکمه، فرم ثبت گیت‌هاب با اطلاعات واردشده باز می‌شود. فقط کافی است یک‌بار اطلاعات را بررسی و درخواست را ارسال کنی. پس از بررسی دبیر، بازی با دستور <bdi dir="ltr">/approve</bdi> تأیید و به فهرست بازی‌خانه اضافه می‌شود. نام مدرسه‌های تازه بعد از تأیید بازی در پیشنهادهای بعدی ظاهر خواهند شد.</div>
+</section>
+<section id="honorFormView" hidden>
+<button class="form-back" id="backFromHonor" type="button">← بازگشت به پنل مدیریت</button>
+<h2 style="margin:0 0 8px;color:#a8f4dc">مدیریت نشان و دلیل بازی</h2>
+<p class="intro" style="margin:0 0 20px">بازی را انتخاب کن و دلیل‌های مناسب را تیک بزن. درخواست پس از ارسال، برای تأیید نهایی خودت آماده می‌شود.</p>
+<form id="honorForm" class="honor-form" novalidate>
+ <div class="field full"><label for="honorGame">انتخاب بازی</label><select id="honorGame" required><option value="">در حال دریافت فهرست بازی‌ها…</option></select></div>
+ <div class="field full"><label for="honorLevel">نشان بازی</label><select id="honorLevel" required><option value="gold">طلایی</option><option value="silver">نقره‌ای</option><option value="remove">بدون نشان (حذف نشان قبلی)</option></select></div>
+ <div class="field full"><label>دلایل دریافت نشان (چند مورد قابل انتخاب است)</label><div class="reason-list" id="honorReasons"></div></div>
+ <div class="field full"><label for="honorNote">توضیح اختصاصی دبیر (اختیاری)</label><textarea id="honorNote" maxlength="700" placeholder="اگر نکته ویژه‌ای درباره این بازی داری، اینجا بنویس…"></textarea></div>
+ <p class="error" id="honorError" hidden></p>
+ <div class="field full"><button class="primary" type="submit">ارسال درخواست تأیید نشان ←</button></div>
+</form>
+<div class="note">پس از باز شدن درخواست در گیت‌هاب، آن را بررسی و با نوشتن دستور <bdi dir="ltr">/honor-approve</bdi> در بخش دیدگاه همان درخواست، ثبت نهایی کن. بدون این تأیید، نشان سایت تغییر نمی‌کند.</div>
 </section>
 <div class="links">
   <a href="https://eitaa.com/JaliliTakalifarabi" target="_blank" rel="noopener noreferrer">ارتباط در ایتا</a>
@@ -258,6 +281,43 @@ form.addEventListener('submit',event=>{
  const params=new URLSearchParams({template:'game-submission.yml',title:'[ثبت بازی] '+values.game_name,...values});
  window.location.href=REPO+'/issues/new?'+params.toString();
 });
+
+const honorView=document.getElementById('honorFormView');
+const dashboard=document.getElementById('dashboardView');
+const gameView=document.getElementById('gameFormView');
+const honorGameSelect=document.getElementById('honorGame');
+const honorReasonsBox=document.getElementById('honorReasons');
+const honorReasons=[
+ 'خلاقیت و ایده‌پردازی در طراحی بازی',
+ 'ارتباط دقیق با محتوای کتاب درسی',
+ 'عمق و کیفیت آموزشی مناسب',
+ 'تنوع سؤال‌ها و مراحل بازی',
+ 'طراحی گرافیکی و ظاهری جذاب',
+ 'اجرای روان و بدون اشکال',
+ 'استفاده از روش‌های جذاب برای یادگیری',
+ 'تلاش و پیگیری در اصلاح و تکمیل بازی',
+ 'داشتن مراحل چالش‌برانگیز و هدفمند',
+ 'ابتکار در شیوه آموزش و ارزشیابی'
+];
+honorReasons.forEach((reason,index)=>{const label=document.createElement('label');label.className='reason-option';const input=document.createElement('input');input.type='checkbox';input.value=reason;input.name='honorReason';const span=document.createElement('span');span.textContent=reason;label.append(input,span);honorReasonsBox.append(label)});
+document.getElementById('openHonorForm').addEventListener('click',async event=>{event.preventDefault();dashboard.hidden=true;gameView.hidden=true;honorView.hidden=false;window.scrollTo({top:0,behavior:'smooth'});await loadHonorGames()});
+document.getElementById('backFromHonor').addEventListener('click',()=>{honorView.hidden=true;dashboard.hidden=false;window.scrollTo({top:0,behavior:'smooth'})});
+async function loadHonorGames(){
+ if(honorGameSelect.dataset.loaded==='yes')return;
+ honorGameSelect.replaceChildren(new Option('در حال دریافت فهرست بازی‌ها…',''));
+ try{const response=await fetch('./games.json?honor-list='+Date.now(),{cache:'no-store'});if(!response.ok)throw new Error('games');const data=await response.json();const games=Array.isArray(data.games)?data.games:(Array.isArray(data)?data:[]);games.sort((a,b)=>String(a.name||'').localeCompare(String(b.name||''),'fa'));honorGameSelect.replaceChildren(new Option('یک بازی را انتخاب کن',''));games.forEach(game=>{if(!game.url)return;const option=new Option((game.name||'بازی بدون نام')+' — '+(game.creator||'سازنده نامشخص')+' — پایه '+(game.grade||'ثبت‌نشده'),game.url);honorGameSelect.add(option)});honorGameSelect.dataset.loaded='yes';}catch(error){honorGameSelect.replaceChildren(new Option('بارگذاری بازی‌ها ناموفق بود؛ صفحه را دوباره باز کن',''));}
+}
+document.getElementById('honorForm').addEventListener('submit',event=>{
+ event.preventDefault();const error=document.getElementById('honorError');error.hidden=true;
+ const gameUrl=honorGameSelect.value;const level=document.getElementById('honorLevel').value;const selected=[...honorReasonsBox.querySelectorAll('input:checked')].map(input=>input.value);const note=document.getElementById('honorNote').value.trim();
+ if(!gameUrl){error.textContent='ابتدا یک بازی را انتخاب کن.';error.hidden=false;return;}
+ if(level!=='remove'&&!selected.length){error.textContent='برای ثبت نشان، دست‌کم یک دلیل را تیک بزن.';error.hidden=false;return;}
+ const gameName=honorGameSelect.selectedOptions[0]?.textContent||'بازی';
+ const body=['### Game URL',gameUrl,'','### Honor level',level,'','### Selected reasons',...(selected.length?selected.map(x=>'- [x] '+x):['بدون نشان']),'','### Teacher note',note||'ثبت نشده','','درخواست از پنل مدیریت دبیر بازی‌خانه عربی ارسال شده است.'].join('\\n');
+ const params=new URLSearchParams({title:'[نشان بازی] '+gameName,body});
+ window.location.href=REPO+'/issues/new?'+params.toString();
+});
+
 loadSchools();
 </script>
 </body>
