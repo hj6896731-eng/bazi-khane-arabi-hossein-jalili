@@ -200,21 +200,25 @@ function getGameHonor(game){return (honorSettings.games||{})[safeUrl(game.url)||
 function makeGameCard(game){
  const honor=getGameHonor(game);
  const card=document.createElement('article');card.className='game-card'+(honor?.level==='gold'?' honor-gold':honor?.level==='silver'?' honor-silver':'');
+ const grade=document.createElement('span');grade.className='game-grade';grade.textContent='پایه '+(gradeNames[String(game.grade)]||game.grade||'');
  const title=document.createElement('strong');title.className='game-title';title.textContent=game.name||'بازی آموزشی';
+ const topic=document.createElement('span');topic.className='game-topic';topic.textContent=game.topic||'آموزش جامع';
  const creator=document.createElement('p');creator.className='game-creator';creator.append(document.createTextNode('سازنده: '));const creatorName=document.createElement('strong');creatorName.textContent=game.creator||'ثبت نشده';creator.append(creatorName);
  const authorType=document.createElement('span');authorType.className='game-author-type';authorType.textContent=game.author_type==='teacher'?'بازی دبیر':game.author_type==='student'?'بازی دانش‌آموز':(normalizeSearch(game.creator)==='حسین جلیلی'?'بازی دبیر':'بازی دانش‌آموز');
- const grade=document.createElement('span');grade.className='game-grade';grade.textContent='پایه '+(gradeNames[String(game.grade)]||game.grade||'');
- const topic=document.createElement('span');topic.className='game-topic';topic.textContent=game.topic||'آموزش جامع';
  const details=document.createElement('p');details.className='game-details';
  const className=String(game.class||game.className||'').trim();
  const school=String(game.school||'').trim();
  if(className&&className!=='.'){const row=document.createElement('span');row.textContent='کلاس: '+className;details.append(row)}
  if(school&&school!=='.'){const row=document.createElement('span');row.textContent='مدرسه: '+school;details.append(row)}
- if(honor?.level){const badge=document.createElement('span');badge.className='honor-label';badge.textContent=honor.level==='gold'?'★ نشان طلایی':'◆ نشان نقره‌ای';card.append(badge)}
- const reason=document.createElement('p');reason.className='honor-reason';reason.hidden=true;reason.textContent=honor?.reason||'این بازی به‌دلیل کیفیت آموزشی، خلاقیت و روند تکمیل آن انتخاب شده است.';
- if(honor?.level){const toggle=document.createElement('button');toggle.type='button';toggle.className='honor-reason-toggle';toggle.textContent='چرا این بازی نشان گرفته؟';toggle.addEventListener('click',()=>{reason.hidden=!reason.hidden;toggle.textContent=reason.hidden?'چرا این بازی نشان گرفته؟':'بستن توضیح'});card.append(toggle,reason)}
- const link=document.createElement('a');link.className='game-launch';link.textContent='اجرای بازی ←';link.href=safeUrl(game.url)||'#';link.target='_blank';link.rel='noopener noreferrer';
- card.append(grade,title,topic,creator,authorType);if(details.childNodes.length)card.append(details);card.append(link);return card;
+ card.append(grade,title,topic,creator,authorType);if(details.childNodes.length)card.append(details);
+ if(honor?.level){
+  const badge=document.createElement('span');badge.className='honor-label';badge.textContent=honor.level==='gold'?'★ نشان طلایی':'◆ نشان نقره‌ای';card.append(badge);
+  const toggle=document.createElement('button');toggle.type='button';toggle.className='honor-reason-toggle';toggle.textContent='چرا این بازی نشان گرفته؟';
+  const reason=document.createElement('p');reason.className='honor-reason';reason.hidden=true;reason.textContent=honor.reason||'این بازی به‌دلیل کیفیت آموزشی، خلاقیت و روند تکمیل آن انتخاب شده است.';
+  toggle.addEventListener('click',()=>{reason.hidden=!reason.hidden;toggle.textContent=reason.hidden?'چرا این بازی نشان گرفته؟':'بستن توضیح'});card.append(toggle,reason);
+ }
+ const link=document.createElement('a');link.className='game-launch';link.textContent='اجرای بازی ←';link.href=safeUrl(game.url)||'#';link.target='_blank';link.rel='noopener noreferrer';card.append(link);
+ return card;
 }
 function renderGameResults(box,items,emptyTitle,emptyText){
  box.replaceChildren();
