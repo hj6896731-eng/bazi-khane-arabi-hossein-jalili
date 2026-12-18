@@ -90,6 +90,20 @@ body[data-theme="violet"] .back-dock{background:linear-gradient(180deg,transpare
 body[data-theme="emerald"] .back-dock{background:linear-gradient(180deg,transparent,#071b18ee 30%)}
 body[data-theme="cherry"] .back-dock{background:linear-gradient(180deg,transparent,#210610ee 30%)}
 body[data-theme="pink"] .back-dock{background:linear-gradient(180deg,transparent,#260d20ee 30%)}
+
+/* Honors and school priority — experimental */
+.game-card.honor-gold{border:2px solid #e8bd54;box-shadow:0 0 0 1px #e8bd5433,0 10px 24px #d49a2630}
+.game-card.honor-silver{border:2px solid #b9c5d5;box-shadow:0 0 0 1px #b9c5d533,0 10px 24px #91a4ba22}
+.honor-label{display:inline-flex;align-items:center;gap:5px;width:max-content;padding:3px 9px;border-radius:20px;font-size:10px;font-weight:900}
+.honor-gold .honor-label{color:#ffe3a0;background:#8b641c44;border:1px solid #e8bd54}
+.honor-silver .honor-label{color:#e3eaf3;background:#71809644;border:1px solid #b9c5d5}
+.honor-reason-toggle{border:0;background:transparent;color:#f5d98e;font:700 11px Vazirmatn;cursor:pointer;padding:4px 0;text-align:right}
+.honor-reason{margin:0;padding:8px 10px;border-right:2px solid #e8bd54;border-radius:7px;background:#e8bd5412;color:#f7e8c1;font-size:11px;line-height:1.9}
+.honor-guide{margin:0 0 16px;padding:13px 15px;border:1px solid #8e78d866;border-radius:14px;background:#11152f;color:#dce4f6;font-size:12px;line-height:2}
+.honor-guide strong{color:#ffe3a0}
+body[data-theme="violet"] .game-card.honor-gold{border-color:#e8bd54}
+body[data-theme="emerald"] .game-card.honor-gold{border-color:#e8bd54}
+@media(max-width:520px){.honor-label{font-size:9px;padding:2px 7px}.honor-reason{font-size:10px}}
 </style></head>
 <body><main class="wrap">
 <header class="brand"><h1>بازی‌خانه عربی</h1><span class="credit">طراح و سازنده: حسین جلیلی</span><p>بازی کن، یاد بگیر، قهرمان شو!</p>
@@ -129,7 +143,7 @@ body[data-theme="pink"] .back-dock{background:linear-gradient(180deg,transparent
 <section id="grades" class="view"><button class="back" onclick="show('home')">→ بازگشت به صفحهٔ اول</button><div class="page-head"><h2>انتخاب پایه</h2><p>پایهٔ تحصیلی خودت را انتخاب کن</p></div><div class="grades">
 <button class="grade" onclick="openGrade('هفتم')"><b>۷</b>عربی هفتم</button><button class="grade" onclick="openGrade('هشتم')"><b>۸</b>عربی هشتم</button><button class="grade" onclick="openGrade('نهم')"><b>۹</b>عربی نهم</button>
 </div></section>
-<section id="gradeGames" class="view"><div class="page-head"><h2 id="gradeTitle">بازی‌های عربی</h2></div><div class="game-filters grade-filters">
+<section id="gradeGames" class="view"><div class="page-head"><h2 id="gradeTitle">بازی‌های عربی</h2></div><div class="honor-guide"><strong>چطور یک بازی ویژه می‌شود؟</strong><br>خلاقیت در طراحی، محتوای آموزشی درست و عمیق، تنوع مرحله‌ها، اجرای بی‌اشکال، توجه به بازخورد و اصلاح‌های پی‌درپی و پیگیری سازنده از معیارهای انتخاب هستند. نشان به کیفیت و روند تکمیل خودِ بازی تعلق دارد و هر بازی می‌تواند با بهترشدن، این نشان را به دست بیاورد.</div><div class="game-filters grade-filters">
 <label class="filter-field filter-wide">جست‌وجو در این پایه<input id="gradeSearchInput" type="search" placeholder="نام بازی یا موضوع…"></label>
 <label class="filter-field">موضوع<select id="gradeTopicFilter"><option value="">همهٔ موضوع‌ها</option></select></label>
 </div><div id="gradeGameList" class="empty"><strong>در حال دریافت بازی‌ها…</strong></div></section>
@@ -139,6 +153,7 @@ body[data-theme="pink"] .back-dock{background:linear-gradient(180deg,transparent
 <footer class="wrap" style="text-align:center;padding-top:0;color:#7783aa;font-size:11px"></footer>
 <script>
 let approvedGames=[];
+let honorSettings={schools:{},games:{}};
 let teacherDestination="https://eitaa.com/JaliliTakalifarabi";
 const gradeNames={"7":"هفتم","8":"هشتم","9":"نهم"};
 function show(id){document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));document.getElementById(id).classList.add('active');const dock=document.getElementById('gradeBackDock');if(dock)dock.classList.toggle('visible',id==='gradeGames');window.scrollTo({top:0,behavior:'smooth'})}
@@ -156,6 +171,24 @@ function isColleagueGame(game){
  return !hasClass&&!hasSchool&&creator!=='حسین جلیلی';
 }
 function getIntroGames(){return approvedGames.filter(game=>!isColleagueGame(game))}
+function normalizeSchoolKey(value){return normalizeSearch(value).replace(/[\u200c\sـ]/g,'').replace(/[أإآ]/g,'ا').replace(/ۀ/g,'ه')}
+function getSchoolPriority(game){
+ const school=normalizeSchoolKey(game.school||'');
+ const entries=Object.entries(honorSettings.schools||{});
+ for(const [name,level] of entries){if(normalizeSchoolKey(name)===school)return Number(level)||99}
+ return 99;
+}
+function sortGames(items){
+ const manual=['https://amirexiled1300-star.github.io/arabi-game-new/','https://psh41781-svg.github.io/bazi-khane-arabi-hossein-jalili/games/uploads/hajian-roostaei/ma-mooriyat-arabi/index.html','https://amirhoseynjabbari.github.io/amrsaz/amrsaz.html'];
+ return items.sort((a,b)=>{
+  const ah=getGameHonor(a)?.level==='gold'?0:getGameHonor(a)?.level==='silver'?1:2;
+  const bh=getGameHonor(b)?.level==='gold'?0:getGameHonor(b)?.level==='silver'?1:2;
+  if(ah!==bh)return ah-bh;
+  const sp=getSchoolPriority(a)-getSchoolPriority(b);if(sp)return sp;
+  const ai=manual.indexOf(a.url),bi=manual.indexOf(b.url);
+  return (ai<0?manual.length:ai)-(bi<0?manual.length:bi);
+ });
+}
 function gameMatches(game,query,topic,grade){
  const q=normalizeSearch(query),t=String(topic||'');
  const gradeOk=!grade||String(game.grade)===String(grade);
@@ -163,8 +196,10 @@ function gameMatches(game,query,topic,grade){
  const searchable=normalizeSearch([game.name,game.topic,game.creator].join(' '));
  return gradeOk&&topicOk&&(!q||searchable.includes(q));
 }
+function getGameHonor(game){return (honorSettings.games||{})[safeUrl(game.url)||'']||null}
 function makeGameCard(game){
- const card=document.createElement('article');card.className='game-card';
+ const honor=getGameHonor(game);
+ const card=document.createElement('article');card.className='game-card'+(honor?.level==='gold'?' honor-gold':honor?.level==='silver'?' honor-silver':'');
  const title=document.createElement('strong');title.className='game-title';title.textContent=game.name||'بازی آموزشی';
  const creator=document.createElement('p');creator.className='game-creator';creator.append(document.createTextNode('سازنده: '));const creatorName=document.createElement('strong');creatorName.textContent=game.creator||'ثبت نشده';creator.append(creatorName);
  const authorType=document.createElement('span');authorType.className='game-author-type';authorType.textContent=game.author_type==='teacher'?'بازی دبیر':game.author_type==='student'?'بازی دانش‌آموز':(normalizeSearch(game.creator)==='حسین جلیلی'?'بازی دبیر':'بازی دانش‌آموز');
@@ -175,6 +210,9 @@ function makeGameCard(game){
  const school=String(game.school||'').trim();
  if(className&&className!=='.'){const row=document.createElement('span');row.textContent='کلاس: '+className;details.append(row)}
  if(school&&school!=='.'){const row=document.createElement('span');row.textContent='مدرسه: '+school;details.append(row)}
+ if(honor?.level){const badge=document.createElement('span');badge.className='honor-label';badge.textContent=honor.level==='gold'?'★ نشان طلایی':'◆ نشان نقره‌ای';card.append(badge)}
+ const reason=document.createElement('p');reason.className='honor-reason';reason.hidden=true;reason.textContent=honor?.reason||'این بازی به‌دلیل کیفیت آموزشی، خلاقیت و روند تکمیل آن انتخاب شده است.';
+ if(honor?.level){const toggle=document.createElement('button');toggle.type='button';toggle.className='honor-reason-toggle';toggle.textContent='چرا این بازی نشان گرفته؟';toggle.addEventListener('click',()=>{reason.hidden=!reason.hidden;toggle.textContent=reason.hidden?'چرا این بازی نشان گرفته؟':'بستن توضیح'});card.append(toggle,reason)}
  const link=document.createElement('a');link.className='game-launch';link.textContent='اجرای بازی ←';link.href=safeUrl(game.url)||'#';link.target='_blank';link.rel='noopener noreferrer';
  card.append(grade,title,topic,creator,authorType);if(details.childNodes.length)card.append(details);card.append(link);return card;
 }
@@ -187,18 +225,7 @@ function renderGrade(g){
  const box=document.getElementById('gradeGameList');
  const query=document.getElementById('gradeSearchInput')?.value||'';
  const topic=document.getElementById('gradeTopicFilter')?.value||'';
- const items=getIntroGames().filter(x=>gameMatches(x,query,topic,({'هفتم':'7','هشتم':'8','نهم':'9'}[g]||g)));
- if(String(g)==='نهم'||String(g)==='9'){
-  const priority=[
-   'https://amirexiled1300-star.github.io/arabi-game-new/',
-   'https://psh41781-svg.github.io/bazi-khane-arabi-hossein-jalili/games/uploads/hajian-roostaei/ma-mooriyat-arabi/index.html',
-   'https://amirhoseynjabbari.github.io/amrsaz/amrsaz.html'
-  ];
-  items.sort((a,b)=>{
-   const ai=priority.indexOf(a.url),bi=priority.indexOf(b.url);
-   return (ai<0?priority.length:ai)-(bi<0?priority.length:bi);
-  });
- }
+ const items=sortGames(getIntroGames().filter(x=>gameMatches(x,query,topic,({'هفتم':'7','هشتم':'8','نهم':'9'}[g]||g))));
  renderGameResults(box,items,'بازی‌ای پیدا نشد','عبارت جست‌وجو یا موضوع دیگری را امتحان کن.');
 }
 function renderGlobalSearch(){
@@ -206,7 +233,7 @@ function renderGlobalSearch(){
  const query=document.getElementById('globalSearchInput')?.value||'';
  const grade=document.getElementById('globalGradeFilter')?.value||'';
  const topic=document.getElementById('globalTopicFilter')?.value||'';
- const items=getIntroGames().filter(x=>gameMatches(x,query,topic,grade));
+ const items=sortGames(getIntroGames().filter(x=>gameMatches(x,query,topic,grade)));
  renderGameResults(box,items,'بازی‌ای پیدا نشد','فیلترها را تغییر بده یا عبارت دیگری جست‌وجو کن.');
 }
 function populateTopicFilters(){
@@ -228,8 +255,11 @@ async function loadTeacherDestination(){
  try{const r=await fetch("./settings.json?updated="+Date.now(),{cache:"no-store"});if(!r.ok)throw new Error("settings");const s=await r.json();const u=new URL(String(s.destinationUrl||""));if(u.protocol!=="https:"||u.hostname!=="eitaa.com")throw new Error("destination");teacherDestination=u.href;}catch(e){teacherDestination="https://eitaa.com/JaliliTakalifarabi";}
  const a=document.getElementById("teacherDestinationLink");if(a){a.href=teacherDestination;a.textContent="ارتباط با معلم در ایتا";}
 }
+async function loadHonorSettings(){
+ try{const r=await fetch('./game-honors.json?updated='+Date.now(),{cache:'no-store'});if(!r.ok)throw new Error('honors');honorSettings=await r.json()}catch(e){honorSettings={schools:{},games:{}}}
+}
 async function loadGames(){
- try{const r=await fetch('./games.json?updated='+Date.now(),{cache:'no-store'});if(!r.ok)throw new Error('load');const data=await r.json();approvedGames=Array.isArray(data.games)?data.games:(Array.isArray(data)?data:[]);approvedGames=approvedGames.filter(x=>x&&x.name&&safeUrl(x.url)&&['7','8','9'].includes(String(x.grade)));populateTopicFilters();renderChampions();renderGlobalSearch();const active=document.getElementById('gradeGames');if(active.classList.contains('active')){const t=document.getElementById('gradeTitle').textContent.replace('بازی‌های عربی ','');renderGrade(t)}}catch(e){document.getElementById('championList').textContent='دریافت فهرست بازی‌ها ممکن نشد. کمی بعد دوباره تلاش کنید.';document.getElementById('gradeGameList').textContent='دریافت بازی‌ها ممکن نشد.'}
+ try{await loadHonorSettings();const r=await fetch('./games.json?updated='+Date.now(),{cache:'no-store'});if(!r.ok)throw new Error('load');const data=await r.json();approvedGames=Array.isArray(data.games)?data.games:(Array.isArray(data)?data:[]);approvedGames=approvedGames.filter(x=>x&&x.name&&safeUrl(x.url)&&['7','8','9'].includes(String(x.grade)));populateTopicFilters();renderChampions();renderGlobalSearch();const active=document.getElementById('gradeGames');if(active.classList.contains('active')){const t=document.getElementById('gradeTitle').textContent.replace('بازی‌های عربی ','');renderGrade(t)}}catch(e){document.getElementById('championList').textContent='دریافت فهرست بازی‌ها ممکن نشد. کمی بعد دوباره تلاش کنید.';document.getElementById('gradeGameList').textContent='دریافت بازی‌ها ممکن نشد.'}
 }
 document.getElementById('gameSubmissionForm').addEventListener('submit',function(event){
  event.preventDefault();
