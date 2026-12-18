@@ -57,3 +57,4 @@ function finish(){let d=read();d.runs++;let old=d.players.find(p=>p.name===playe
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 $('again').onclick=()=>show('setup');$('resetboard').onclick=()=>{if(confirm('تمام امتیازها و جدول این مرورگر پاک شود؟')){localStorage.removeItem(store);$('board').textContent='جدول پاک شد.'}};
 </script></body></html>
+<!-- Private-to-public publishing test marker; no visual or gameplay effect. -->
