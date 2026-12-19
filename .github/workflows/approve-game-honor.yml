@@ -1,6 +1,8 @@
 name: Apply approved game honor
 
 on:
+  issues:
+    types: [opened]
   issue_comment:
     types: [created]
 
@@ -10,7 +12,7 @@ permissions:
 
 jobs:
   apply-honor:
-    if: github.event.issue.pull_request == null && github.actor == github.repository_owner && github.event.comment.body == '/honor-approve'
+    if: github.event.issue.pull_request == null && github.actor == github.repository_owner && ((github.event_name == 'issues' && contains(github.event.issue.body || '', '### Approval command') && contains(github.event.issue.body || '', '/honor-approve')) || (github.event_name == 'issue_comment' && github.event.comment.body == '/honor-approve'))
     runs-on: ubuntu-latest
     steps:
       - name: Checkout public website branch
