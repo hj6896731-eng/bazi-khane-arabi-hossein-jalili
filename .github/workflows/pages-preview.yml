@@ -1,4 +1,5 @@
 name: Deploy preview to GitHub Pages
+# This workflow also deploys the current static output after branch updates.
 
 on:
   push:
