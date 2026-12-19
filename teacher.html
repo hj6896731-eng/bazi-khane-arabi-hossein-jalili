@@ -73,18 +73,6 @@ textarea{width:100%;min-height:90px;border:1px solid #69739e;border-radius:11px;
 .honor-selected-game{padding:12px 14px;border:1px solid #6ce8bd88;border-radius:12px;background:#123d3b;color:#c7ffeb;font-size:12px;line-height:1.9}
 .honor-empty{grid-column:1/-1;padding:20px;text-align:center;border:1px dashed #69739e;border-radius:12px;color:#c3c9e2;font-size:13px}
 @media(max-width:600px){.honor-game-results{grid-template-columns:1fr}.command-copy-row{align-items:flex-start}}
-
-/* Admin game inventory */
-.games-list-toolbar{display:grid;grid-template-columns:minmax(0,2fr) minmax(150px,1fr);gap:10px;margin:18px 0}
-.games-list-toolbar input,.games-list-toolbar select{width:100%;min-height:46px;border:1px solid #69739e;border-radius:11px;padding:9px 12px;background:#0d1532;color:#fff;font:500 14px Vazirmatn,Tahoma,sans-serif}
-.games-list-summary{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:8px 0 12px;color:#c5cce4;font-size:13px}
-.games-list-table{display:grid;gap:8px}
-.games-list-row{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(100px,.8fr) minmax(90px,.6fr) auto;align-items:center;gap:12px;padding:12px 14px;border:1px solid #596b99;border-radius:12px;background:linear-gradient(145deg,#131e40,#182e45)}
-.games-list-name{font-weight:800;color:#f1f5ff;line-height:1.8;overflow-wrap:anywhere}
-.games-list-meta{color:#c1cbe2;font-size:12px;line-height:1.8;overflow-wrap:anywhere}
-.games-list-open{display:inline-flex;justify-content:center;align-items:center;padding:7px 12px;border-radius:9px;background:linear-gradient(100deg,#32d6a0,#9af3d5);color:#071b25;text-decoration:none;font-size:12px;font-weight:800;white-space:nowrap}
-.games-list-empty{padding:22px;border:1px dashed #69739e;border-radius:12px;color:#c3c9e2;text-align:center}
-@media(max-width:650px){.games-list-toolbar{grid-template-columns:1fr}.games-list-row{grid-template-columns:1fr auto;gap:5px 10px}.games-list-row .games-list-meta{grid-column:1}.games-list-open{grid-column:2;grid-row:1/3}}
 </style>
 </head>
 <body>
@@ -108,11 +96,6 @@ textarea{width:100%;min-height:90px;border:1px solid #69739e;border-radius:11px;
     <strong>۴. نشان بازی‌ها و اولویت مدارس</strong>
     <span>بازی را انتخاب کن، نشان آن را تعیین کن و دلیل‌های دریافت نشان را فقط با تیک‌زدن مشخص کن.</span>
     <em>مدیریت نشان بازی‌ها ←</em>
-  </a>
-  <a class="management-card" href="#gamesList" id="openGamesList">
-    <strong>۵. فهرست بازی‌ها</strong>
-    <span>همه بازی‌های ثبت‌شده را به‌صورت لیست ببین، جست‌وجو کن و بر اساس پایه مرتب‌سازی کن.</span>
-    <em>مشاهده فهرست بازی‌ها ←</em>
   </a>
   <a class="management-card" href="#gameForm">
     <strong>۳. ثبت بازی جدید</strong>
@@ -200,19 +183,6 @@ textarea{width:100%;min-height:90px;border:1px solid #69739e;border-radius:11px;
 </form>
 <div class="note">نکته مهم: پس از زدن دکمه ارسال، صفحه ساخت درخواست گیت‌هاب باز می‌شود. در متن درخواست، بخش «Approval command» و فرمان زیر از قبل قرار دارد؛ فقط اطلاعات را بررسی کن و «Submit new issue» را بزن. با ساخت درخواست، تأیید نشان به‌صورت خودکار انجام می‌شود و دیگر نیازی به رفتن به بخش دیدگاه‌ها و نوشتن فرمان جداگانه نیست.
  <div class="command-copy-row"><code dir="ltr">/honor-approve</code><button type="button" class="copy-command" data-copy-command="/honor-approve">کپی فرمان تأیید نشان</button><span class="copy-feedback" aria-live="polite"></span></div></div>
-</section>
-<section id="gamesListView" hidden>
-<button class="form-back" id="backFromGamesList" type="button">← بازگشت به پنل مدیریت</button>
-<h2 style="margin:0 0 8px;color:#a8f4dc">فهرست بازی‌های بازی‌خانه</h2>
-<p class="intro" style="margin:0 0 12px">بازی‌های ثبت‌شده در فایل اصلی بازی‌خانه در این قسمت نمایش داده می‌شوند.</p>
-<div class="games-list-toolbar">
- <input id="gamesListSearch" type="search" placeholder="جست‌وجوی نام بازی، سازنده یا موضوع…" aria-label="جست‌وجوی بازی‌ها">
- <select id="gamesListGrade" aria-label="فیلتر پایه">
-  <option value="">همه پایه‌ها</option><option value="7">پایه هفتم</option><option value="8">پایه هشتم</option><option value="9">پایه نهم</option><option value="عمومی">عمومی</option>
- </select>
-</div>
-<div class="games-list-summary"><strong id="gamesListCount">در حال بارگذاری…</strong><span>فهرست بر اساس اطلاعات games.json</span></div>
-<div id="gamesListRows" class="games-list-table" aria-live="polite"></div>
 </section>
 <div class="links">
   <a href="https://eitaa.com/JaliliTakalifarabi" target="_blank" rel="noopener noreferrer">ارتباط در ایتا</a>
@@ -428,50 +398,6 @@ document.querySelectorAll('.copy-command').forEach(button=>button.addEventListen
  }catch(error){feedback.textContent='کپی خودکار ممکن نشد؛ فرمان را انتخاب و کپی کن.';}
 }));
 
-
-const gamesListView=document.getElementById('gamesListView');
-const gamesListRows=document.getElementById('gamesListRows');
-const gamesListCount=document.getElementById('gamesListCount');
-const gamesListSearch=document.getElementById('gamesListSearch');
-const gamesListGrade=document.getElementById('gamesListGrade');
-let gamesListData=[];
-function normalizeGamesList(value){
- return String(value||'').toLocaleLowerCase('fa').replace(/[يى]/g,'ی').replace(/ك/g,'ک').replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[\u064B-\u065F\u0670]/g,'').replace(/\s+/g,' ').trim();
-}
-function renderGamesList(){
- const q=normalizeGamesList(gamesListSearch.value),grade=gamesListGrade.value;
- const filtered=gamesListData.filter(g=>(!grade||String(g.grade||'')===grade)&&(!q||normalizeGamesList([g.name,g.creator,g.topic,g.grade,g.school,g.class].join(' ')).includes(q)));
- gamesListCount.textContent='نمایش '+filtered.length+' بازی از '+gamesListData.length+' بازی';
- gamesListRows.replaceChildren();
- if(!filtered.length){const empty=document.createElement('div');empty.className='games-list-empty';empty.textContent='بازی‌ای با این جست‌وجو یا فیلتر پیدا نشد.';gamesListRows.append(empty);return;}
- filtered.forEach((g,i)=>{
-  const row=document.createElement('article');row.className='games-list-row';
-  const name=document.createElement('div');name.className='games-list-name';name.textContent=(i+1)+'. '+(g.name||'بازی بدون نام');
-  const creator=document.createElement('div');creator.className='games-list-meta';creator.textContent='سازنده: '+(g.creator||'نامشخص')+(g.author_type==='colleague'?' · همکار':g.author_type==='teacher'?' · دبیر':'');
-  const details=document.createElement('div');details.className='games-list-meta';details.textContent='پایه: '+(g.grade==='7'?'هفتم':g.grade==='8'?'هشتم':g.grade==='9'?'نهم':g.grade||'نامشخص')+(g.topic?' · موضوع: '+g.topic:'');
-  row.append(name,creator,details);
-  if(g.url){const a=document.createElement('a');a.className='games-list-open';a.href=g.url;a.target='_blank';a.rel='noopener noreferrer';a.textContent='باز کردن بازی';row.append(a);}
-  gamesListRows.append(row);
- });
-}
-async function loadGamesList(){
- gamesListCount.textContent='در حال بارگذاری بازی‌ها…';
- try{
-  const response=await fetch('./games.json?management-list='+Date.now(),{cache:'no-store'});
-  if(!response.ok)throw new Error('games list unavailable');
-  const data=await response.json();
-  gamesListData=(Array.isArray(data.games)?data.games:(Array.isArray(data)?data:[])).filter(g=>g&&g.url);
-  renderGamesList();
- }catch(error){gamesListCount.textContent='بارگذاری فهرست ناموفق بود؛ اتصال را بررسی و دوباره صفحه را باز کن.';gamesListRows.replaceChildren();}
-}
-document.getElementById('openGamesList').addEventListener('click',async event=>{
- event.preventDefault();dashboardView.hidden=true;gameFormView.hidden=true;honorView.hidden=true;gamesListView.hidden=false;window.scrollTo({top:0,behavior:'smooth'});await loadGamesList();
-});
-document.getElementById('backFromGamesList').addEventListener('click',()=>{
- gamesListView.hidden=true;dashboardView.hidden=false;window.scrollTo({top:0,behavior:'smooth'});
-});
-gamesListSearch.addEventListener('input',renderGamesList);
-gamesListGrade.addEventListener('change',renderGamesList);
 loadSchools();
 </script>
 </body>
