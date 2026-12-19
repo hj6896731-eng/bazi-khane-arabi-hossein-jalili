@@ -73,6 +73,18 @@ textarea{width:100%;min-height:90px;border:1px solid #69739e;border-radius:11px;
 .honor-selected-game{padding:12px 14px;border:1px solid #6ce8bd88;border-radius:12px;background:#123d3b;color:#c7ffeb;font-size:12px;line-height:1.9}
 .honor-empty{grid-column:1/-1;padding:20px;text-align:center;border:1px dashed #69739e;border-radius:12px;color:#c3c9e2;font-size:13px}
 @media(max-width:600px){.honor-game-results{grid-template-columns:1fr}.command-copy-row{align-items:flex-start}}
+
+/* فهرست بازی‌های ثبت‌شده در پنل مدیریت */
+#gamesListView[hidden]{display:none}
+.games-list-toolbar{display:grid;grid-template-columns:minmax(0,1fr) 180px;gap:10px;margin:18px 0}
+.games-list-meta{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:#b9c8e5;font-size:12px;margin:8px 0 12px}
+.games-list{display:grid;gap:9px;max-height:65vh;overflow:auto;padding:2px}
+.game-list-item{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;padding:13px;border:1px solid #596b99;border-radius:12px;background:linear-gradient(145deg,#131e40,#182e45)}
+.game-list-item strong{display:block;color:#a8f4dc;font-size:14px;line-height:1.8}
+.game-list-item small{display:block;color:#c5cce4;font-size:11px;line-height:2;margin-top:3px}
+.game-list-item a{display:inline-block;color:#9af3d5;text-decoration:none;font-size:12px;font-weight:800;white-space:nowrap}
+.games-list-empty{padding:22px;text-align:center;border:1px dashed #69739e;border-radius:12px;color:#c3c9e2;font-size:13px}
+@media(max-width:600px){.games-list-toolbar{grid-template-columns:1fr}.game-list-item{grid-template-columns:1fr}.game-list-item a{justify-self:start}}
 </style>
 </head>
 <body>
@@ -96,6 +108,12 @@ textarea{width:100%;min-height:90px;border:1px solid #69739e;border-radius:11px;
     <strong>۴. نشان بازی‌ها و اولویت مدارس</strong>
     <span>بازی را انتخاب کن، نشان آن را تعیین کن و دلیل‌های دریافت نشان را فقط با تیک‌زدن مشخص کن.</span>
     <em>مدیریت نشان بازی‌ها ←</em>
+  </a>
+
+  <a class="management-card" href="#gamesList" id="openGamesList">
+    <strong>۵. فهرست بازی‌های ثبت‌شده</strong>
+    <span>همه بازی‌های موجود در فهرست بازی‌خانه را ببین، جست‌وجو کن و بر اساس پایه مرتب کن.</span>
+    <em>مشاهده فهرست بازی‌ها ←</em>
   </a>
   <a class="management-card" href="#gameForm">
     <strong>۳. ثبت بازی جدید</strong>
@@ -183,6 +201,20 @@ textarea{width:100%;min-height:90px;border:1px solid #69739e;border-radius:11px;
 </form>
 <div class="note">نکته مهم: پس از زدن دکمه ارسال، صفحه ساخت درخواست گیت‌هاب باز می‌شود. در متن درخواست، بخش «Approval command» و فرمان زیر از قبل قرار دارد؛ فقط اطلاعات را بررسی کن و «Submit new issue» را بزن. با ساخت درخواست، تأیید نشان به‌صورت خودکار انجام می‌شود و دیگر نیازی به رفتن به بخش دیدگاه‌ها و نوشتن فرمان جداگانه نیست.
  <div class="command-copy-row"><code dir="ltr">/honor-approve</code><button type="button" class="copy-command" data-copy-command="/honor-approve">کپی فرمان تأیید نشان</button><span class="copy-feedback" aria-live="polite"></span></div></div>
+</section>
+
+<section id="gamesListView" hidden>
+<button class="form-back" id="backFromGamesList" type="button">← بازگشت به پنل مدیریت</button>
+<h2 style="margin:0 0 8px;color:#a8f4dc">فهرست بازی‌های ثبت‌شده</h2>
+<p class="intro" style="margin:0 0 14px">این فهرست از اطلاعات فعلی بازی‌خانه بارگذاری می‌شود؛ جست‌وجو در نام بازی، سازنده، موضوع و مدرسه انجام می‌شود.</p>
+<div class="games-list-toolbar">
+<input id="gamesListSearch" type="search" placeholder="جست‌وجوی نام بازی، سازنده، موضوع یا مدرسه…">
+<select id="gamesListGrade" aria-label="فیلتر پایه">
+<option value="">همه پایه‌ها</option><option value="7">پایه هفتم</option><option value="8">پایه هشتم</option><option value="9">پایه نهم</option><option value="other">سایر / عمومی</option>
+</select>
+</div>
+<div class="games-list-meta"><span id="gamesListCount">در حال بارگذاری…</span><span>فهرست بازی‌های موجود در games.json</span></div>
+<div id="gamesListItems" class="games-list" aria-live="polite"></div>
 </section>
 <div class="links">
   <a href="https://eitaa.com/JaliliTakalifarabi" target="_blank" rel="noopener noreferrer">ارتباط در ایتا</a>
@@ -397,6 +429,61 @@ document.querySelectorAll('.copy-command').forEach(button=>button.addEventListen
   feedback.textContent='کپی شد ✓';button.textContent='کپی شد ✓';
  }catch(error){feedback.textContent='کپی خودکار ممکن نشد؛ فرمان را انتخاب و کپی کن.';}
 }));
+
+
+/* نمایش فهرست بازی‌های ثبت‌شده در همین پنل مدیریت */
+const gamesListView=document.getElementById('gamesListView');
+const gamesListItems=document.getElementById('gamesListItems');
+const gamesListSearch=document.getElementById('gamesListSearch');
+const gamesListGrade=document.getElementById('gamesListGrade');
+const gamesListCount=document.getElementById('gamesListCount');
+let registeredGames=[];
+function renderRegisteredGames(){
+ const q=normalizeHonorSearch(gamesListSearch.value);
+ const grade=gamesListGrade.value;
+ const filtered=registeredGames.filter(g=>{
+  const gGrade=String(g.grade||'');
+  const gradeOk=!grade||(grade==='other'?!['7','8','9'].includes(gGrade):gGrade===grade);
+  const textOk=!q||normalizeHonorSearch([g.name,g.creator,g.topic,g.school,g.class,g.grade].join(' ')).includes(q);
+  return gradeOk&&textOk;
+ });
+ gamesListCount.textContent='نمایش '+filtered.length+' بازی از '+registeredGames.length+' بازی';
+ gamesListItems.replaceChildren();
+ if(!filtered.length){const empty=document.createElement('div');empty.className='games-list-empty';empty.textContent='بازی‌ای با این جست‌وجو یا فیلتر پیدا نشد.';gamesListItems.append(empty);return;}
+ filtered.forEach(g=>{
+  const item=document.createElement('article');item.className='game-list-item';
+  const info=document.createElement('div');
+  const title=document.createElement('strong');title.textContent=g.name||'بازی بدون نام';
+  const meta=document.createElement('small');
+  const gradeLabel=({'7':'هفتم','8':'هشتم','9':'نهم'})[String(g.grade||'')]||'عمومی / ثبت‌نشده';
+  meta.textContent='پایه '+gradeLabel+' · سازنده: '+(g.creator||'نامشخص')+' · موضوع: '+(g.topic||'ثبت‌نشده')+(g.school&&g.school!=='.'?' · مدرسه: '+g.school:'');
+  info.append(title,meta);
+  const link=document.createElement('a');link.href=g.url;link.target='_blank';link.rel='noopener noreferrer';link.textContent='باز کردن بازی ↗';
+  item.append(info,link);gamesListItems.append(item);
+ });
+}
+async function loadRegisteredGames(){
+ gamesListCount.textContent='در حال دریافت فهرست بازی‌ها…';
+ gamesListItems.replaceChildren();
+ try{
+  const response=await fetch('./games.json?management-list='+Date.now(),{cache:'no-store'});
+  if(!response.ok)throw new Error('HTTP '+response.status);
+  const data=await response.json();
+  registeredGames=Array.isArray(data.games)?data.games:(Array.isArray(data)?data:[]);
+  renderRegisteredGames();
+ }catch(error){
+  gamesListCount.textContent='بارگذاری فهرست بازی‌ها ناموفق بود.';
+  const empty=document.createElement('div');empty.className='games-list-empty';empty.textContent='ارتباط با فایل فهرست بازی‌ها برقرار نشد. صفحه را دوباره باز کن.';gamesListItems.append(empty);
+ }
+}
+gamesListSearch.addEventListener('input',renderRegisteredGames);
+gamesListGrade.addEventListener('change',renderRegisteredGames);
+document.getElementById('openGamesList').addEventListener('click',async event=>{
+ event.preventDefault();dashboardView.hidden=true;gameFormView.hidden=true;honorView.hidden=true;gamesListView.hidden=false;window.scrollTo({top:0,behavior:'smooth'});await loadRegisteredGames();
+});
+document.getElementById('backFromGamesList').addEventListener('click',()=>{
+ gamesListView.hidden=true;dashboardView.hidden=false;window.scrollTo({top:0,behavior:'smooth'});
+});
 
 loadSchools();
 </script>
