@@ -1,0 +1,41 @@
+name: Deploy Pages after approved game
+
+on:
+  workflow_run:
+    workflows: [Publish approved game]
+    types: [completed]
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages-preview
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout published site branch
+        uses: actions/checkout@v4
+        with:
+          ref: feature/game-search-topic-filters
+      - name: Prepare static website
+        run: |
+          mkdir -p _site
+          cp index.html teacher.html games.json settings.json game-honors.json _site/
+          cp -R games _site/games
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+        with:
+          enablement: true
+      - name: Upload website artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - name: Publish website
+        id: deployment
+        uses: actions/deploy-pages@v5
