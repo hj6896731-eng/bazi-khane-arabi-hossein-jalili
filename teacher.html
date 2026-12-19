@@ -165,7 +165,7 @@ textarea{width:100%;min-height:90px;border:1px solid #69739e;border-radius:11px;
 <section id="honorFormView" hidden>
 <button class="form-back" id="backFromHonor" type="button">← بازگشت به پنل مدیریت</button>
 <h2 style="margin:0 0 8px;color:#a8f4dc">مدیریت نشان و دلیل بازی</h2>
-<p class="intro" style="margin:0 0 20px">بازی را انتخاب کن و دلیل‌های مناسب را تیک بزن. درخواست پس از ارسال، برای تأیید نهایی خودت آماده می‌شود.</p>
+<p class="intro" style="margin:0 0 20px">بازی را انتخاب کن و دلیل‌های مناسب را تیک بزن. درخواست پس از ارسال، فرمان تأیید را نیز در متن اولیه دارد و با ساخت درخواست اجرا می‌شود.</p>
 <form id="honorForm" class="honor-form" novalidate>
  <div class="field full honor-picker-field">
   <label for="honorGameSearch">جست‌وجو و انتخاب بازی</label>
@@ -181,7 +181,7 @@ textarea{width:100%;min-height:90px;border:1px solid #69739e;border-radius:11px;
  <p class="error" id="honorError" hidden></p>
  <div class="field full"><button class="primary" type="submit">ارسال درخواست تأیید نشان ←</button></div>
 </form>
-<div class="note">نکته مهم: با زدن دکمه ارسال، ابتدا صفحه ساخت درخواست گیت‌هاب باز می‌شود؛ در آن صفحه باید دکمه «Submit new issue» را بزنی تا درخواست ساخته شود. سپس وارد صفحه همان درخواست می‌شوی. پایین صفحه، در بخش «Add a comment»، فرمان زیر را بنویس و ارسال کن. فرمان را در کادر توضیحات اولیه ننویس؛ تا وقتی درخواست ساخته نشده، کادر دیدگاه وجود ندارد. بدون ثبت این دیدگاه، نشان سایت تغییر نمی‌کند.
+<div class="note">نکته مهم: پس از زدن دکمه ارسال، صفحه ساخت درخواست گیت‌هاب باز می‌شود. در متن درخواست، بخش «Approval command» و فرمان زیر از قبل قرار دارد؛ فقط اطلاعات را بررسی کن و «Submit new issue» را بزن. با ساخت درخواست، تأیید نشان به‌صورت خودکار انجام می‌شود و دیگر نیازی به رفتن به بخش دیدگاه‌ها و نوشتن فرمان جداگانه نیست.
  <div class="command-copy-row"><code dir="ltr">/honor-approve</code><button type="button" class="copy-command" data-copy-command="/honor-approve">کپی فرمان تأیید نشان</button><span class="copy-feedback" aria-live="polite"></span></div></div>
 </section>
 <div class="links">
@@ -383,7 +383,7 @@ document.getElementById('honorForm').addEventListener('submit',event=>{
  if(!gameUrl){error.textContent='ابتدا یک بازی را انتخاب کن.';error.hidden=false;return;}
  if(level!=='remove'&&!selected.length){error.textContent='برای ثبت نشان، دست‌کم یک دلیل را تیک بزن.';error.hidden=false;return;}
  const gameName=honorGameSelect.selectedOptions[0]?.textContent||'بازی';
- const body=['### Game URL',gameUrl,'','### Honor level',level,'','### Selected reasons',...(selected.length?selected.map(x=>'- [x] '+x):['بدون نشان']),'','### Teacher note',note||'ثبت نشده','','درخواست از پنل مدیریت دبیر بازی‌خانه عربی ارسال شده است.'].join('\n');
+ const body=['### Game URL',gameUrl,'','### Honor level',level,'','### Selected reasons',...(selected.length?selected.map(x=>'- [x] '+x):['بدون نشان']),'','### Teacher note',note||'ثبت نشده','','### Approval command','/honor-approve','','درخواست از پنل مدیریت دبیر بازی‌خانه عربی ارسال شده است.'].join('\n');
  const params=new URLSearchParams({title:'[نشان بازی] '+gameName,body});
  window.location.href=REPO+'/issues/new?'+params.toString();
 });
