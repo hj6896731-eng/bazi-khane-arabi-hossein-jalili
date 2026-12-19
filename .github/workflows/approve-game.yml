@@ -56,7 +56,17 @@ jobs:
             const file = 'games.json';
             const data = JSON.parse(fs.readFileSync(file, 'utf8'));
             data.games = Array.isArray(data.games) ? data.games : [];
-            if (data.games.some(game => Number(game.source_issue) === issue.number || game.url === safeUrl)) {
+            const normalizeGameUrl = value => {
+              try {
+                const parsed = new URL(String(value || '').trim());
+                parsed.hash = '';
+                parsed.pathname = parsed.pathname.replace(/\\/+$/, '') || '/';
+                return parsed.toString().replace(/\\/$/, '');
+              } catch {
+                return String(value || '').trim();
+              }
+            };
+            if (data.games.some(game => normalizeGameUrl(game.url) === normalizeGameUrl(safeUrl))) {
               await github.rest.issues.createComment({ ...context.repo, issue_number: issue.number, body: 'این بازی قبلاً در فهرست ثبت شده است؛ از ثبت تکراری جلوگیری شد.' });
               return;
             }
