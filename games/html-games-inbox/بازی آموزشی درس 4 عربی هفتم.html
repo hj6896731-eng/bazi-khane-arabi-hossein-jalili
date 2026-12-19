@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مسابقهٔ قیمةُ العلم – عربی هفتم، درس ۴</title>
+<style>
+:root{--bg:#121735;--card:#1d2552;--line:#36427f;--ink:#f3f0ff;--mut:#aab2e0;--sun:#ffc233;--moon:#8fd3ff;--ok:#43d9a0;--bad:#ff6b7d}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:var(--ink);font-family:Vazirmatn,Tahoma,"Segoe UI",sans-serif;line-height:1.8;
+background:radial-gradient(circle at 12% 8%,#ffc23322 0 2px,transparent 3px),radial-gradient(circle at 80% 18%,#8fd3ff33 0 2px,transparent 3px),radial-gradient(ellipse at 20% 0,#27317c,#121735 62%) fixed}
+.ar{font-family:Amiri,"Traditional Arabic","Noto Naskh Arabic","Scheherazade New",serif;direction:rtl;font-size:1.25em;line-height:1.7}
+.wrap{max-width:820px;margin:0 auto;padding:16px 14px 70px}
+.scr[hidden]{display:none}
+h1{font-size:1.7rem;margin:.2em 0}h2{margin:.3em 0;font-size:1.3rem}
+.panel{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:18px}
+.b{font:inherit;font-weight:700;background:var(--sun);color:#2a2100;border:0;border-radius:12px;padding:10px 22px;cursor:pointer;margin:4px}
+.b.g{background:transparent;color:var(--ink);border:2px solid var(--line)}
+.b:disabled{opacity:.4;cursor:not-allowed}
+.b:focus-visible,.card:focus-visible,input:focus-visible{outline:3px solid var(--moon);outline-offset:2px}
+input{font:inherit;width:100%;padding:11px 14px;margin:6px 0;border-radius:12px;border:2px solid var(--line);background:#121735;color:var(--ink)}
+.hero{text-align:center;padding:10px 0 4px}
+.hero .ar{font-size:2.6rem;color:var(--sun)}
+.credit{text-align:center;color:var(--mut);font-size:.85rem;margin-top:22px}
+.err{color:var(--bad);min-height:1.6em}
+.prog{display:flex;gap:6px;margin:10px 0}.prog i{flex:1;height:8px;border-radius:5px;background:var(--line)}.prog i.on{background:var(--sun)}
+.line{padding:8px 12px;border-radius:12px;background:#151b42;margin:7px 0;cursor:pointer}
+.line small{display:none;color:var(--moon)}.line.on small{display:block}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:#151b42;border:1px solid var(--line);border-radius:12px;padding:4px 12px;text-align:center;min-width:110px}
+.chip span{display:block;color:var(--mut);font-size:.85rem}
+.sun{color:var(--sun)}.moon{color:var(--moon)}
+table{width:100%;border-collapse:collapse;text-align:center}td,th{border:1px solid var(--line);padding:6px}
+.map{display:grid;gap:12px}
+.gc{display:flex;align-items:center;gap:14px;background:var(--card);border:2px solid var(--line);border-radius:18px;padding:14px}
+.gc .ic{font-size:2.2rem}.gc.lock{opacity:.55}.gc .st{margin-inline-start:auto;text-align:center}
+.hud{display:flex;justify-content:space-between;gap:8px;font-weight:700;flex-wrap:wrap}
+.bar{height:12px;border-radius:8px;background:var(--line);overflow:hidden;margin:6px 0}.bar b{display:block;height:100%;width:100%;background:var(--ok)}
+.qbox{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:12px 16px;margin:8px 0;font-weight:700}
+#ar{position:relative;height:380px;border-radius:18px;border:2px solid var(--line);overflow:hidden;background:#0d1230;touch-action:none;user-select:none}
+.card{position:absolute;background:#2b3680;border:2px solid var(--moon);border-radius:12px;padding:4px 8px;text-align:center;font-size:.95rem;cursor:pointer;display:flex;align-items:center;justify-content:center;line-height:1.4}
+.bk{position:absolute;bottom:4px;height:44px;border-radius:0 0 22px 22px;background:var(--sun);color:#2a2100;text-align:center;font-size:1.6rem;line-height:44px;font-weight:700}
+.gap{display:inline-block;min-width:96px;border:3px dashed var(--sun);border-radius:12px;text-align:center;color:var(--sun)}
+.tray{position:absolute;bottom:10px;left:0;right:0;display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.tray .card{position:relative;touch-action:none;cursor:grab;min-width:92px;padding:8px 12px}
+.sent{position:absolute;top:50px;left:0;right:0;text-align:center;font-size:1.3rem;padding:0 8px}
+#ov{position:fixed;inset:0;background:#080b20cc;display:flex;align-items:center;justify-content:center;padding:14px;z-index:9}
+#ov[hidden]{display:none}#ov .panel{max-width:520px;width:100%;max-height:92vh;overflow:auto}
+.ok{color:var(--ok)}.bad{color:var(--bad)}
+.pts{font-size:1.5rem;font-weight:800}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<!-- ورود -->
+<section class="scr" id="s-login">
+ <div class="hero"><div class="ar">قِيمَةُ الْعِلْمِ</div><h1>ماجرای ماه و خورشید دانش</h1><p>مسابقهٔ آموزشی درس چهارم عربی هفتم</p></div>
+ <div class="panel">
+  <label>نام</label><input id="fn" autocomplete="off" placeholder="مثلاً: زهرا">
+  <label>نام خانوادگی</label><input id="ln" autocomplete="off" placeholder="مثلاً: احمدی">
+  <div class="err" id="lerr"></div>
+  <button class="b" onclick="login()">ورود و شروع آموزش</button>
+ </div>
+ <p class="credit">طراح: کاظم مجدیان‌خو – منطقهٔ شبانکاره – استان بوشهر</p>
+</section>
+
+<!-- آموزش -->
+<section class="scr" id="s-learn" hidden>
+ <div class="prog" id="lp"></div>
+ <div class="panel" id="lc"></div>
+ <div style="text-align:center;margin-top:10px">
+  <button class="b g" id="lprev" onclick="lgo(-1)">قبلی</button>
+  <button class="b" id="lnext" onclick="lgo(1)">بعدی</button>
+ </div>
+</section>
+
+<!-- نقشه -->
+<section class="scr" id="s-map" hidden>
+ <h2 id="mh"></h2>
+ <p>هر بازی را با <b>حداقل ۳ پاسخ درست از ۵</b> پشت سر بگذار تا قفل بازی بعدی باز شود.</p>
+ <div class="map" id="mp"></div>
+ <div style="text-align:center;margin-top:12px"><button class="b g" onclick="learn(0)">مرور آموزش</button></div>
+</section>
+
+<!-- بازی -->
+<section class="scr" id="s-game" hidden>
+ <div class="hud"><span id="gt"></span><span id="gq"></span><span id="gs"></span></div>
+ <div class="bar"><b id="tb"></b></div>
+ <div class="hud"><span id="tt"></span><span id="gk"></span></div>
+ <div class="qbox" id="qb"></div>
+ <div id="ar"></div>
+</section>
+
+<!-- پایان -->
+<section class="scr" id="s-end" hidden></section>
+</div>
+<div id="ov" hidden><div class="panel" id="ovc"></div></div>
+
+<script>
+const $=s=>document.querySelector(s);
+const S={n:'',res:[null,null,null]};
+const rnd=(a,b)=>a+Math.random()*(b-a);
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const fa=n=>String(n).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
+function show(id){document.querySelectorAll('.scr').forEach(e=>e.hidden=e.id!==id);scrollTo(0,0)}
+function ov(h){$('#ovc').innerHTML=h;$('#ov').hidden=false}
+function ovx(){$('#ov').hidden=true}
+
+/* ---------- ورود ---------- */
+function login(){
+ const f=$('#fn').value.trim(),l=$('#ln').value.trim();
+ if(!f||!l){$('#lerr').textContent='لطفاً هم نام و هم نام خانوادگی را بنویس.';return}
+ S.n=f;S.full=f+' '+l;learn(0);
+}
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&!$('#s-login').hidden)login()});
+
+/* ---------- آموزش ---------- */
+const V=[['أَيْنَ','کجا؟'],['ذَهَبْتَ','رفتی'],['ذَهَبْتُ','رفتم'],['إِلىٰ','به سوی، تا'],['أَحْسَنْتَ','آفرین بر تو'],['إِنَّكَ','همانا تو'],['تُحِبُّ','دوست داری'],['يُحِبُّ','دوست دارد'],['أَيْضاً','همچنین'],['شُكْراً لَكَ','از تو سپاسگزارم'],['ضَيْف','میهمان'],['فَريضَة','واجب دینی'],['عَلىٰ','بر، روی'],['لَوْحَة','تابلو'],['ناجِح','موفق'],['كُلُّ شَيْءٍ','هر چیزی'],['هُوَ / هِيَ','او (مذکر) / او (مؤنث)'],['قَمَر','ماه']];
+const SUN='ش ن ل ز ر د س ت ط ث ص ذ ض ظ'.split(' '),MOON='خ و ف ح ق ك ج ي ب أ غ ع م ه'.split(' ');
+const LS=[
+()=>`<h2>سلام ${S.n} عزیز! 👋</h2><p>اول با هم درس را یاد می‌گیریم و بعد وارد مسابقه می‌شویم. چهار گام پیش رو داری: گفت‌وگوی درس، واژه‌ها، مذکر و مؤنث با اسم اشاره، و حروف شمسی و قمری.</p><p>برای دیدن ترجمهٔ هر جمله روی آن بزن.</p>`,
+()=>`<h2>گفت‌وگوی درس: قِيمَةُ الْعِلْمِ</h2>
+<div class="line" onclick="this.classList.toggle('on')"><div class="ar"><b class="sun">الْأَبُ:</b> أَيْنَ ذَهَبْتَ؟</div><small>پدر: کجا رفتی؟</small></div>
+<div class="line" onclick="this.classList.toggle('on')"><div class="ar"><b class="moon">الاِبْنُ:</b> ذَهَبْتُ إِلَى الْمَكْتَبَةِ.</div><small>پسر: به کتابخانه رفتم.</small></div>
+<div class="line" onclick="this.classList.toggle('on')"><div class="ar"><b class="sun">الْأَبُ:</b> أَحْسَنْتَ يا عَزيزي. الْحَمْدُلِلّٰهِ، إِنَّكَ تُحِبُّ الْكِتابَ وَ الْمَكْتَبَةَ.</div><small>پدر: آفرین ای عزیزم. خدا را شکر، همانا تو کتاب و کتابخانه را دوست داری.</small></div>
+<div class="line" onclick="this.classList.toggle('on')"><div class="ar">إِنَّ اللهَ يُحِبُّ طالِبَ الْعِلْمِ كَثيراً.</div><small>همانا خداوند دانش‌جو را بسیار دوست دارد.</small></div>
+<div class="line" onclick="this.classList.toggle('on')"><div class="ar">قالَ النَّبِيُّ ﷺ: «طَلَبُ الْعِلْمِ فَريضَةٌ عَلىٰ كُلِّ مُسْلِمٍ».</div><small>پیامبر فرمود: طلب علم بر هر مسلمانی واجب است.</small></div>
+<p class="ok">نکته: «ذَهَبْتَ» = رفتی، «ذَهَبْتُ» = رفتم؛ فقط حرکت «ت» فرق می‌کند!</p>`,
+()=>`<h2>واژه‌های مهم درس</h2><div class="chips">${V.map(v=>`<div class="chip"><div class="ar">${v[0]}</div><span>${v[1]}</span></div>`).join('')}</div>`,
+()=>`<h2>مذکر، مؤنث و اسم اشاره</h2>
+<p>هر اسم عربی یا مذکر است یا مؤنث. نشانهٔ اصلی مؤنث «ـة / ة» است؛ مذکر نشانه ندارد و از معنا شناخته می‌شود.</p>
+<table><tr><th></th><th>مذکر</th><th>مؤنث</th></tr><tr><td>نزدیک (این)</td><td class="ar sun">هٰذا</td><td class="ar sun">هٰذِهِ</td></tr><tr><td>دور (آن)</td><td class="ar moon">ذٰلِكَ</td><td class="ar moon">تِلْكَ</td></tr></table>
+<p class="ar">هٰذا الطَّبيبُ ناجِحٌ. &nbsp; هٰذِهِ الطَّبيبَةُ ناجِحَةٌ.<br>ذٰلِكَ الْجَبَلُ مُرْتَفِعٌ. &nbsp; تِلْكَ اللَّوْحَةُ جَميلَةٌ.</p>
+<p class="bad">دقت کن! «جَبَل» و «صَفّ» مذکرند؛ «جَزيرَة» و «لَوْحَة» چون «ة» دارند مؤنث‌اند.</p>`,
+()=>`<h2>حروف شمسی و قمری</h2><p>وقتی بعد از «ال» یکی از <b class="sun">حروف شمسی</b> بیاید، لام خوانده نمی‌شود و حرف بعد مشدد می‌شود: الشَّمْس ← «اَشّمس». با <b class="moon">حروف قمری</b> لام خوانده می‌شود: اَلْقَمَر.</p>
+<p><b class="sun">شمسی:</b></p><div class="chips">${SUN.map(c=>`<div class="chip ar sun" style="min-width:48px">${c}</div>`).join('')}</div>
+<p><b class="moon">قمری:</b></p><div class="chips">${MOON.map(c=>`<div class="chip ar moon" style="min-width:48px">${c}</div>`).join('')}</div>
+<p class="ar">اَلنّاجِح، اَلرَّجُل، اَلصَّفّ، اللَّوْحَة، اَلدَّرْس ← شمسی<br>اَلْوَلَد، اَلْعِلْم، اَلْمَدْرَسَة، اَلْجَميل، اَلْفَريضَة ← قمری</p>`,
+()=>`<h2>آماده‌ای، ${S.n}؟ 🚀</h2><p>سه بازی پر از حرکت در انتظار توست: <b>سبد دانش</b> (بگیر!)، <b>حباب‌های دانش</b> (نشانه بگیر!) و <b>کشیدن و رها کردن</b>. هر سؤال فقط ۲۰ ثانیه فرصت دارد و سؤال‌ها چالشی‌اند. اگر هنوز مطمئن نیستی، می‌توانی صفحه‌های قبلی را دوباره مرور کنی.</p><div style="text-align:center"><button class="b" onclick="toMap()">آمادهٔ مسابقه‌ام!</button></div>`];
+let L=0;
+function learn(i){L=i;show('s-learn');$('#lp').innerHTML=LS.map((_,k)=>`<i class="${k<=L?'on':''}"></i>`).join('');$('#lc').innerHTML=LS[L]();$('#lprev').style.visibility=L?'visible':'hidden';$('#lnext').style.visibility=L<LS.length-1?'visible':'hidden'}
+function lgo(d){learn(Math.max(0,Math.min(LS.length-1,L+d)))}
+
+/* ---------- نقشه و قفل‌ها ---------- */
+const G=[
+{ic:'🧺',t:'سبد دانش',ty:'catch',how:'گزینه‌ها از بالا می‌افتند. سبد را با موس، انگشت یا کلیدهای ← → حرکت بده و <b>فقط پاسخ درست</b> را بگیر.',qs:[
+{q:'پدر می‌پرسد: «أَيْنَ ذَهَبْتَ؟» معنای این جمله چیست؟',o:['کجا رفتی؟','کجا رفتم؟','به کتابخانه رفتی','چه کسی رفت؟'],a:0,w:'«أين» = کجا و «ذَهَبْتَ» (با فتحهٔ ت) = رفتی. «ذَهَبْتُ» (با ضمه) یعنی رفتم.'},
+{q:'ترجمهٔ درست «إِنَّكَ تُحِبُّ الْكِتابَ وَ الْمَكْتَبَةَ» کدام است؟',o:['همانا تو کتاب و کتابخانه را دوست داری','همانا او کتاب و کتابخانه را دوست دارد','من کتاب و کتابخانه را دوست دارم','تو به کتابخانه رفتی و کتاب خواندی'],a:0,w:'«إنَّكَ» = همانا تو و «تُحِبُّ» برای «تو» است؛ برای «او» می‌گوییم «يُحِبُّ».'},
+{q:'حدیث «طَلَبُ الْعِلْمِ فَريضَةٌ عَلىٰ كُلِّ مُسْلِمٍ» یعنی چه؟',o:['طلب علم بر هر مسلمانی واجب است','علم‌آموزی فقط بر دانش‌آموزان واجب است','هر مسلمانی علم را دوست دارد','دانش، زینت هر مسلمان است'],a:0,w:'«فَريضَة» = واجب دینی، «عَلىٰ» = بر و «كُلّ» = هر.'},
+{q:'کدام واژه جای خالی را پر می‌کند؟ «هِيَ طالِبَةٌ ناجِحَةٌ ......» (او همچنین دانش‌آموزی موفق است)',ar:1,o:['أَيْضاً','كَثيراً','شُكْراً','أَيْنَ'],a:0,w:'«أيضاً» = همچنین؛ «كثيراً» = بسیار، «شكراً» = سپاس، «أين» = کجا.'},
+{q:'«أَحْسَنْتَ يا عَزيزي» یعنی چه؟',o:['آفرین بر تو ای عزیزم','خوش آمدی ای عزیزم','سپاسگزارم ای عزیزم','رفتی ای عزیزم'],a:0,w:'«أَحْسَنْتَ» = آفرین بر تو، «يا» = ای و «عَزيزي» = عزیزم.'}]},
+{ic:'🎯',t:'حباب‌های دانش',ty:'pop',how:'حباب‌ها در صفحه می‌چرخند. با موس یا انگشت <b>روی پاسخ درست بزن</b> پیش از آنکه وقت تمام شود.',qs:[
+{q:'کدام اسم «مؤنث» است؟ نشانهٔ مؤنث را پیدا کن.',ar:1,o:['جَبَل','صَفّ','لَوْحَة','وَلَد'],a:2,w:'نشانهٔ اصلی مؤنث «ـة» است: لَوْحَة. جبل، صف و ولد مذکرند.'},
+{q:'«ال» در کدام کلمه خوانده می‌شود؟ (حرف قمری)',ar:1,o:['الشَّمْس','الرَّجُل','الصَّفّ','الْفَريضَة'],a:3,w:'«ف» قمری است و لام خوانده می‌شود: اَلْفَريضَة. ش، ر و ص شمسی‌اند.'},
+{q:'«ال» در کدام کلمه ناخوانا است؟ (حرف شمسی)',ar:1,o:['الْجَميل','الْكَبير','اللَّوْحَة','الْمَدْرَسَة'],a:2,w:'«ل» شمسی است: اَللَّوْحَة. ج، ك و م قمری‌اند.'},
+{q:'کدام جمله از نظر اسم اشاره درست است؟',ar:1,o:['هٰذا الطالِبَةُ ناجِحَةٌ','هٰذِهِ الطالِبَةُ ناجِحَةٌ','ذٰلِكَ الْمَرْأَةُ جَميلَةٌ','تِلْكَ الْجَبَلُ كَبيرٌ'],a:1,w:'برای مؤنث «هذه / تلك» و برای مذکر «هذا / ذلك» می‌آید؛ «الطالبة» مؤنث است.'},
+{q:'کدام حرف جزو حروف شمسی «نیست»؟',ar:1,o:['ش','ن','ظ','ق'],a:3,w:'«ق» قمری است (اَلْقَمَر)؛ ش، ن و ظ شمسی‌اند.'}]},
+{ic:'🧲',t:'کشیدن و رها کردن',ty:'drag',how:'کارت درست را بگیر، <b>بکش</b> و در جای خالی جمله رها کن. اگر اشتباه رها کنی، کارت برمی‌گردد و زمان همچنان می‌گذرد!',qs:[
+{s:'___ الْجَبَلُ مُرْتَفِعٌ.',q:'(آن کوه بلند است)',o:['هٰذا','هٰذِهِ','ذٰلِكَ','تِلْكَ'],a:2,w:'«جَبَل» مذکر و دور است ← «ذٰلِكَ».'},
+{s:'___ الْمَرْأَةُ شاعِرَةٌ.',q:'(آن زن شاعر است)',o:['هٰذا','هٰذِهِ','ذٰلِكَ','تِلْكَ'],a:3,w:'«الْمَرْأَة» مؤنث و دور است ← «تِلْكَ».'},
+{s:'هٰذِهِ ___ ناجِحَةٌ.',q:'(این دانش‌آموز دختر موفق است)',o:['طالِبٌ','طالِبَةٌ','جَبَلٌ','صَفٌّ'],a:1,w:'بعد از «هٰذِهِ» اسم مؤنث می‌آید و «طالِبَة» نشانهٔ «ة» دارد.'},
+{s:'هٰذا ___ كَبيرٌ.',q:'(این کلاس بزرگ است)',o:['الصَّفُّ','الشَّجَرَةُ','اللَّوْحَةُ','الْجَزيرَةُ'],a:0,w:'«هٰذا» مذکر است و «صَفّ» مذکر؛ بقیه «ة» دارند و مؤنث‌اند.'},
+{s:'إِنَّ اللهَ ___ طالِبَ الْعِلْمِ كَثيراً.',q:'(همانا خداوند دانش‌جو را بسیار دوست دارد)',o:['يُحِبُّ','تُحِبُّ','ذَهَبْتُ','أَيْضاً'],a:0,w:'فاعل «الله» غایب است؛ «يُحِبُّ» = دوست دارد. «تُحِبُّ» برای «تو» است.'}]}];
+const total=()=>S.res.reduce((s,r)=>s+(r?r.score:0),0);
+const unlocked=i=>i===0||(S.res[i-1]&&S.res[i-1].correct>=3);
+function toMap(){
+ show('s-map');$('#mh').textContent=`${S.n} عزیز، نقشهٔ ماجراجویی تو – امتیاز کل: ${fa(total())}`;
+ $('#mp').innerHTML=G.map((g,i)=>{const u=unlocked(i),r=S.res[i];
+  return `<div class="gc ${u?'':'lock'}"><div class="ic">${u?g.ic:'🔒'}</div><div><b>${g.t}</b><br><small>${u?(r?`بهترین نتیجه: ${fa(r.correct)} از ۵ – امتیاز ${fa(r.score)}`:'آمادهٔ بازی'):'قفل است؛ بازی قبلی را با ۳ پاسخ درست پشت سر بگذار'}</small></div>
+  <div class="st">${r?'⭐'.repeat(r.stars)||'—':''}<br><button class="b" ${u?'':'disabled'} onclick="startGame(${i})">${r?'بازی دوباره':'شروع'}</button></div></div>`}).join('')
+ +(S.res.every(r=>r&&r.correct>=3)?`<div style="text-align:center"><button class="b" onclick="finish()">🏆 دیدن گواهی پایان</button></div>`:'');
+}
+
+/* ---------- موتور بازی ---------- */
+let gi,qi,cor,gs,streak,tl,tmr,raf,locked,cur,cleanup;
+const TIME=20;
+function startGame(i){gi=i;qi=0;cor=0;gs=0;streak=0;show('s-game');
+ ov(`<h2>${G[i].ic} ${G[i].t}</h2><p>${G[i].how}</p><p>هر سؤال <b>۲۰ ثانیه</b> زمان دارد. پاسخ سریع‌تر، امتیاز بیشتر و پاسخ‌های درست پشت‌سرهم، امتیاز ویژه دارند.</p><button class="b" onclick="ovx();nextQ()">شروع</button> <button class="b g" onclick="ovx();toMap()">بازگشت</button>`)}
+function nextQ(){
+ if(qi>=5)return endGame();
+ const g=G[gi],q=g.qs[qi];locked=false;
+ cur=shuf(q.o.map((t,k)=>({t,ok:k===q.a})));
+ $('#gt').textContent=g.t;$('#gq').textContent=`سؤال ${fa(qi+1)} از ۵`;updHud();
+ $('#qb').innerHTML=g.ty==='drag'?`جملهٔ زیر را کامل کن: <span style="color:var(--moon)">${q.q}</span>`:q.q;
+ const ar=$('#ar');ar.innerHTML='';
+ ({catch:mCatch,pop:mPop,drag:mDrag})[g.ty](ar,q);
+ tl=TIME;tick();clearInterval(tmr);
+ tmr=setInterval(()=>{tl-=.1;tick();if(tl<=0)answer(-1)},100);
+}
+function updHud(){$('#gs').textContent=`امتیاز: ${fa(gs)}`;$('#gk').textContent=streak>1?`🔥 ${fa(streak)} پاسخ درست پشت‌سرهم`:''}
+function tick(){const t=Math.max(0,tl);$('#tb').style.width=(t/TIME*100)+'%';$('#tb').style.background=t<6?'var(--bad)':t<12?'var(--sun)':'var(--ok)';$('#tt').textContent=`⏱ ${fa(Math.ceil(t))} ثانیه`}
+function stopAll(){clearInterval(tmr);cancelAnimationFrame(raf);if(cleanup){cleanup();cleanup=null}}
+function answer(k){
+ if(locked)return;locked=true;stopAll();
+ const q=G[gi].qs[qi],ok=k>=0&&cur[k].ok;let pts=0,msg;
+ if(ok){pts=100+Math.ceil(tl)*5+Math.min(streak,5)*10;gs+=pts;cor++;streak++;
+  msg=pick([`آفرین ${S.n}! دقیق و سریع بود.`,`عالی بود ${S.n}! ذهنت خوب کار می‌کند.`,`${S.n}، درست زدی! ادامه بده.`,`احسنت ${S.n}! 👏`]);if(streak>=3)msg+=` ${fa(streak)} پاسخ درست پشت‌سرهم!`}
+ else{streak=0;msg=k<0?pick([`${S.n}، وقت تمام شد! سریع‌تر فکر کن.`,`زمان تمام شد ${S.n}؛ دفعهٔ بعد زودتر تصمیم بگیر.`]):pick([`اشکال ندارد ${S.n}، از اشتباه یاد می‌گیریم.`,`نزدیک بود ${S.n}! نکته را بخوان.`,`${S.n}، نگران نباش؛ با این نکته بار بعد درست می‌زنی.`])}
+ updHud();
+ const right=q.o[q.a];
+ ov(`<h2 class="${ok?'ok':'bad'}">${ok?'✔ درست!':k<0?'⏰ زمان تمام شد':'✘ نادرست'}</h2><p>${msg}</p>${ok?`<p class="pts ok">+${fa(pts)} امتیاز</p>`:`<p>پاسخ درست: <b class="ar">${right}</b></p>`}<p>💡 ${q.w}</p><button class="b" onclick="ovx();qi++;nextQ()">${qi<4?'سؤال بعدی':'دیدن نتیجه'}</button>`);
+}
+function endGame(){
+ const pass=cor>=3,stars=cor>=5?3:cor>=4?2:cor>=3?1:0,old=S.res[gi];
+ if(!old||gs>old.score)S.res[gi]={score:gs,correct:Math.max(cor,old?old.correct:0),stars:Math.max(stars,old?old.stars:0)};
+ else S.res[gi].correct=Math.max(cor,old.correct),S.res[gi].stars=Math.max(stars,old.stars);
+ const last=gi===2;
+ const m=pass?(cor===5?`بی‌نقص بود ${S.n}! 🌟`:`خیلی خوب بود ${S.n}، قفل بعدی باز شد!`):`${S.n}، این بار به ۳ پاسخ درست نرسیدی؛ دوباره مرور کن و دوباره امتحان کن. تو می‌توانی!`;
+ ov(`<h2>${pass?'🎉 مرحله را گذراندی':'🔒 هنوز قفل بسته است'}</h2><p>${m}</p><p class="pts">${fa(cor)} از ۵ درست – ${'⭐'.repeat(stars)||'بدون ستاره'}</p><p>امتیاز این بازی: <b>${fa(gs)}</b></p>
+ ${pass&&!last?`<button class="b" onclick="ovx();startGame(${gi+1})">بازی بعدی ◀</button>`:''}${pass&&last?`<button class="b" onclick="ovx();finish()">🏆 دیدن گواهی</button>`:''}
+ <button class="b g" onclick="ovx();startGame(${gi})">تلاش دوباره</button><button class="b g" onclick="ovx();toMap()">نقشه</button>`);
+}
+function finish(){
+ const t=total(),lv=t>=2200?'استاد ماه و خورشید 🌕':t>=1600?'ستارهٔ درخشان ✨':t>=1000?'دانش‌جوی کوشا 📘':'مسافر تازه‌کار 🌱';
+ show('s-end');$('#s-end').innerHTML=`<div class="hero"><div class="ar">أَحْسَنْتَ</div><h1>آفرین، ${S.full}!</h1></div>
+ <div class="panel" style="text-align:center"><p>درس چهارم عربی هفتم را با موفقیت پشت سر گذاشتی.</p><p class="pts sun">امتیاز کل: ${fa(t)}</p><p>لقب تو: <b>${lv}</b></p><p>${S.res.map((r,i)=>`${G[i].t}: ${'⭐'.repeat(r.stars)}`).join('<br>')}</p>
+ <p>«طَلَبُ الْعِلْمِ فَريضَةٌ عَلىٰ كُلِّ مُسْلِمٍ» – ${S.n}، همین‌طور ادامه بده!</p>
+ <button class="b" onclick="toMap()">بازگشت به نقشه</button></div>
+ <p class="credit">طراح: کاظم مجدیان‌خو – منطقهٔ شبانکاره – استان بوشهر</p>`}
+
+/* ---------- بازی ۱: سبد ---------- */
+function mCatch(ar,q){
+ const W=ar.clientWidth,H=ar.clientHeight,lw=W/4,bw=Math.min(120,W*.3);let bx=W/2,last=performance.now();
+ const bk=document.createElement('div');bk.className='bk';bk.textContent='🧺';bk.style.width=bw+'px';ar.appendChild(bk);
+ const cs=cur.map((c,i)=>{const e=document.createElement('div');e.className='card'+(q.ar?' ar':'');e.textContent=c.t;e.style.width=(lw-8)+'px';e.style.height='64px';e.style.left=(i*lw+4)+'px';ar.appendChild(e);return{e,y:-70-i*H*.28,sp:H/rnd(4,5.6),i}});
+ const mv=ev=>{bx=ev.clientX-ar.getBoundingClientRect().left},kd=ev=>{if(ev.key==='ArrowLeft')bx-=34;if(ev.key==='ArrowRight')bx+=34};
+ ar.addEventListener('pointermove',mv);ar.addEventListener('pointerdown',mv);document.addEventListener('keydown',kd);
+ cleanup=()=>{ar.removeEventListener('pointermove',mv);ar.removeEventListener('pointerdown',mv);document.removeEventListener('keydown',kd)};
+ const loop=n=>{const dt=Math.min(.05,(n-last)/1000);last=n;bx=Math.max(bw/2,Math.min(W-bw/2,bx));bk.style.left=(bx-bw/2)+'px';
+  for(const c of cs){c.y+=c.sp*dt;c.e.style.top=c.y+'px';const cx=c.i*lw+lw/2;
+   if(c.y+64>=H-48&&c.y<H-10&&Math.abs(cx-bx)<bw/2+lw/4){return answer(c.i)}
+   if(c.y>H)c.y=-70-rnd(0,90)}
+  raf=requestAnimationFrame(loop)};
+ raf=requestAnimationFrame(loop);
+}
+/* ---------- بازی ۲: حباب ---------- */
+function mPop(ar,q){
+ const W=ar.clientWidth,H=ar.clientHeight;let last=performance.now();
+ const bs=cur.map((c,i)=>{const e=document.createElement('div');e.className='card'+(q.ar?' ar':'');e.textContent=c.t;e.style.width='130px';e.style.height='62px';e.style.borderRadius='31px';e.tabIndex=0;
+  e.addEventListener('pointerdown',ev=>{ev.preventDefault();answer(i)});e.addEventListener('keydown',ev=>{if(ev.key==='Enter')answer(i)});ar.appendChild(e);
+  const a=rnd(0,6.28),s=rnd(90,150);return{e,x:rnd(0,W-130),y:rnd(0,H-62),vx:Math.cos(a)*s,vy:Math.sin(a)*s}});
+ const loop=n=>{const dt=Math.min(.05,(n-last)/1000);last=n;
+  for(const b of bs){b.x+=b.vx*dt;b.y+=b.vy*dt;if(b.x<0||b.x>W-130)b.vx*=-1,b.x=Math.max(0,Math.min(W-130,b.x));if(b.y<0||b.y>H-62)b.vy*=-1,b.y=Math.max(0,Math.min(H-62,b.y));b.e.style.left=b.x+'px';b.e.style.top=b.y+'px'}
+  raf=requestAnimationFrame(loop)};
+ raf=requestAnimationFrame(loop);
+}
+/* ---------- بازی ۳: کشیدن و رها کردن ---------- */
+function mDrag(ar,q){
+ const s=document.createElement('div');s.className='sent ar';s.innerHTML=q.s.replace('___','<span class="gap" id="gap">؟</span>');ar.appendChild(s);
+ const tr=document.createElement('div');tr.className='tray';ar.appendChild(tr);
+ cur.forEach((c,i)=>{const e=document.createElement('div');e.className='card ar';e.textContent=c.t;tr.appendChild(e);
+  let sx,sy,on=false;
+  e.addEventListener('pointerdown',ev=>{on=true;sx=ev.clientX;sy=ev.clientY;e.setPointerCapture(ev.pointerId);e.style.zIndex=5;e.style.cursor='grabbing'});
+  e.addEventListener('pointermove',ev=>{if(on)e.style.transform=`translate(${ev.clientX-sx}px,${ev.clientY-sy}px)`});
+  e.addEventListener('pointerup',ev=>{if(!on)return;on=false;e.style.zIndex=1;e.style.cursor='grab';
+   const g=$('#gap').getBoundingClientRect(),r=e.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;
+   if(cx>g.left-20&&cx<g.right+20&&cy>g.top-20&&cy<g.bottom+20)answer(i);else e.style.transform=''});
+ });
+}
+</script>
+</body>
+</html>

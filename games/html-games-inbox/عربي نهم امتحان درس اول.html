@@ -1,0 +1,1936 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>پرسش‌های سه گزینه‌ای درس اول عربی نهم - عادل اشکبوس</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        user-select: none;
+        -webkit-tap-highlight-color: transparent;
+    }
+    html, body {
+        height: 100%;
+    }
+    body {
+        font-family: 'Vazirmatn', 'Segoe UI', Tahoma, sans-serif;
+        min-height: 100vh;
+        min-height: 100dvh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: #0a0a1a;
+        overflow: hidden;
+        padding: 8px;
+        position: relative;
+    }
+    .bg-3d {
+        position: fixed;
+        inset: 0;
+        z-index: 0;
+        background: linear-gradient(145deg, #1a2a4a, #2a4a6a, #1a5a4a, #0a3a5a, #1a2a4a);
+        background-size: 400% 400%;
+        animation: bgShift 18s ease-in-out infinite;
+        overflow: hidden;
+    }
+    @keyframes bgShift {
+        0% { background-position: 0% 50%; }
+        25% { background-position: 100% 0%; }
+        50% { background-position: 100% 100%; }
+        75% { background-position: 0% 100%; }
+        100% { background-position: 0% 50%; }
+    }
+    .game-container {
+        position: relative;
+        z-index: 1;
+        width: 100%;
+        max-width: 620px;
+        margin: 0 auto;
+        height: 100vh;
+        height: 100dvh;
+        max-height: 880px;
+        display: flex;
+        align-items: center;
+        padding: 6px;
+    }
+    .game-box {
+        background: rgba(255, 255, 255, 0.92);
+        backdrop-filter: blur(18px);
+        border-radius: 48px 48px 32px 32px;
+        padding: 18px 16px 14px;
+        box-shadow: 0 40px 80px rgba(0, 0, 0, 0.5), 0 0 0 4px rgba(255, 215, 0, 0.25), 0 0 80px rgba(255, 200, 50, 0.08);
+        width: 100%;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        border: 3px solid rgba(255, 215, 0, 0.2);
+        position: relative;
+        overflow: hidden;
+    }
+    .game-box::before {
+        content: '';
+        position: absolute;
+        inset: -50%;
+        width: 200%;
+        height: 200%;
+        background: conic-gradient(from 0deg, transparent, rgba(255, 215, 0, 0.05), transparent, rgba(100, 200, 255, 0.05), transparent, rgba(255, 100, 200, 0.05), transparent);
+        animation: rotateBg 30s linear infinite;
+        pointer-events: none;
+        z-index: 0;
+    }
+    @keyframes rotateBg { 100% { transform: rotate(360deg); } }
+    .game-box > * { position: relative; z-index: 1; }
+
+    /* ---------------- هدر ---------------- */
+    .header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 6px;
+        flex-shrink: 0;
+        gap: 4px;
+        flex-wrap: wrap;
+    }
+    .player-name {
+        font-size: 13px;
+        font-weight: 700;
+        color: #fff;
+        background: linear-gradient(135deg, #2d6a8a, #1a4a6a);
+        padding: 4px 14px;
+        border-radius: 60px;
+        border: 2px solid #ffd700;
+        box-shadow: 0 4px 0 #0a2a4a, 0 4px 16px rgba(26, 74, 106, 0.4);
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        text-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
+    }
+    .header-btns { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .score-box {
+        background: linear-gradient(135deg, #f9ca24, #f0932b);
+        color: #fff;
+        padding: 4px 14px;
+        border-radius: 60px;
+        font-weight: 700;
+        font-size: 15px;
+        box-shadow: 0 4px 0 #d68910, 0 4px 20px rgba(240, 147, 43, 0.4);
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        border: 2px solid #ffd700;
+    }
+    .percent-chip {
+        background: rgba(0, 0, 0, 0.62);
+        border: 2px solid #00ffcc;
+        border-radius: 20px;
+        padding: 4px 12px;
+        color: #00ffcc;
+        font-size: 0.8rem;
+        font-weight: 900;
+        text-shadow: 0 0 12px rgba(0, 255, 204, 0.7);
+        box-shadow: 0 0 20px rgba(0, 255, 204, 0.15);
+    }
+
+    /* ---------------- شمارندهٔ درست/غلط بالای صفحه ---------------- */
+    .live-stats {
+        display: none;
+        justify-content: center;
+        align-items: center;
+        gap: 8px;
+        margin-bottom: 8px;
+        flex-shrink: 0;
+        animation: fadeInUp 0.3s ease;
+    }
+    .live-stats.visible { display: flex; }
+    .live-stat {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        font-size: 0.78rem;
+        font-weight: 900;
+        padding: 4px 14px;
+        border-radius: 30px;
+        border: 2px solid;
+        box-shadow: 0 3px 0 rgba(0, 0, 0, 0.12);
+        transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .live-stat.pop { animation: statPop 0.35s cubic-bezier(0.34, 1.56, 0.64, 1); }
+    .live-stat.ok {
+        background: rgba(46, 204, 113, 0.18);
+        color: #1e8449;
+        border-color: rgba(46, 204, 113, 0.65);
+    }
+    .live-stat.bad {
+        background: rgba(255, 107, 107, 0.16);
+        color: #c0392b;
+        border-color: rgba(255, 107, 107, 0.65);
+    }
+    .live-stat .num {
+        font-size: 0.92rem;
+        font-weight: 900;
+    }
+    @keyframes statPop {
+        0% { transform: scale(1); }
+        50% { transform: scale(1.22); }
+        100% { transform: scale(1); }
+    }
+
+    .progress-wrap {
+        width: 100%;
+        height: 10px;
+        background: rgba(255, 255, 255, 0.2);
+        border-radius: 60px;
+        margin-bottom: 6px;
+        overflow: hidden;
+        flex-shrink: 0;
+        border: 2px solid #ffd700;
+        box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.08);
+    }
+    .progress-bar {
+        height: 100%;
+        width: 0%;
+        background: linear-gradient(90deg, #f9ca24, #f0932b, #ff6b6b, #8e44ad, #3498db, #2ecc71);
+        background-size: 300% 100%;
+        animation: progressGlow 2s linear infinite;
+        border-radius: 60px;
+        transition: width 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    @keyframes progressGlow { 100% { background-position: 300% 0; } }
+
+    /* ---------------- نوار ناوبری بالا (سؤال قبلی / بعدی) ---------------- */
+    .q-nav {
+        display: none;
+        align-items: center;
+        justify-content: space-between;
+        gap: 6px;
+        margin-bottom: 8px;
+        flex-shrink: 0;
+        animation: fadeInUp 0.3s ease;
+    }
+    .q-nav.visible { display: flex; }
+    .nav-btn {
+        flex: 1 1 0;
+        font-family: 'Vazirmatn', sans-serif;
+        font-size: 0.78rem;
+        font-weight: 700;
+        color: #fff;
+        background: linear-gradient(135deg, #2d6a8a, #1a4a6a);
+        border: 2px solid rgba(255, 215, 0, 0.85);
+        border-radius: 60px;
+        padding: 7px 8px;
+        cursor: pointer;
+        transition: transform 0.12s, box-shadow 0.12s, opacity 0.12s;
+        box-shadow: 0 3px 0 #0a2a4a;
+        white-space: nowrap;
+        line-height: 1.5;
+        text-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+    }
+    .nav-btn:active:not(:disabled) {
+        transform: translateY(2px);
+        box-shadow: 0 1px 0 #0a2a4a;
+    }
+    .nav-btn:disabled {
+        opacity: 0.35;
+        cursor: not-allowed;
+    }
+    .nav-btn.next-nav {
+        background: linear-gradient(135deg, #f9ca24, #f0932b);
+        color: #4a2a00;
+        border-color: #ffd700;
+        box-shadow: 0 3px 0 #d68910;
+        text-shadow: none;
+    }
+    .nav-btn.next-nav:active:not(:disabled) { box-shadow: 0 1px 0 #d68910; }
+    .nav-counter {
+        font-size: 0.72rem;
+        font-weight: 900;
+        color: #1a4a6a;
+        background: rgba(255, 255, 255, 0.78);
+        border: 2px solid rgba(255, 215, 0, 0.55);
+        padding: 4px 10px;
+        border-radius: 30px;
+        white-space: nowrap;
+        flex-shrink: 0;
+    }
+
+    .content {
+        flex: 1;
+        overflow-y: auto;
+        padding: 4px 2px 16px;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        min-height: 0;
+        -webkit-overflow-scrolling: touch;
+        overscroll-behavior: contain;
+    }
+    .content::-webkit-scrollbar { width: 6px; }
+    .content::-webkit-scrollbar-thumb { background: rgba(26, 74, 106, 0.3); border-radius: 10px; }
+
+    /* ---------------- دکمه‌ها ---------------- */
+    .btn-3d {
+        border: none;
+        padding: 13px 18px;
+        border-radius: 60px;
+        color: #fff;
+        font-size: 16px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: all 0.12s cubic-bezier(0.34, 1.56, 0.64, 1);
+        font-family: 'Vazirmatn', sans-serif;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        justify-content: center;
+        width: 100%;
+        text-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
+        box-shadow: 0 6px 0 rgba(0, 0, 0, 0.2), 0 8px 24px rgba(0, 0, 0, 0.08);
+        position: relative;
+        border: 2px solid rgba(255, 255, 255, 0.15);
+    }
+    .btn-3d::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        border-radius: 60px;
+        background: linear-gradient(180deg, rgba(255, 255, 255, 0.2) 0%, transparent 60%);
+        pointer-events: none;
+    }
+    .btn-3d:active {
+        transform: scale(0.96) translateY(4px);
+        box-shadow: 0 3px 0 rgba(0, 0, 0, 0.2);
+    }
+    .btn-primary {
+        background: linear-gradient(135deg, #f9ca24, #f0932b);
+        box-shadow: 0 6px 0 #d68910, 0 8px 32px rgba(240, 147, 43, 0.4);
+        border-color: #ffd700;
+    }
+    .btn-secondary {
+        background: linear-gradient(135deg, #6c5ce7, #a29bfe);
+        box-shadow: 0 6px 0 #4834d4, 0 8px 32px rgba(108, 92, 231, 0.4);
+        border-color: #a29bfe;
+    }
+    .btn-danger {
+        background: linear-gradient(135deg, #ff6b6b, #ee5a24);
+        box-shadow: 0 6px 0 #c0392b, 0 8px 32px rgba(238, 90, 36, 0.4);
+        border-color: #ff6b6b;
+    }
+    .btn-success {
+        background: linear-gradient(135deg, #2ecc71, #27ae60);
+        box-shadow: 0 6px 0 #1e8449, 0 8px 32px rgba(46, 204, 113, 0.4);
+        border-color: #2ecc71;
+    }
+
+    /* ناحیهٔ اکشن داخل محتوا (اسکرول‌شونده) - جایگزین نوار پایین صفحه */
+    .inline-action {
+        margin-top: 12px;
+        animation: fadeInUp 0.35s ease;
+    }
+
+    /* ---------------- سوال ---------------- */
+    .question-area {
+        text-align: center;
+        background: rgba(255, 255, 255, 0.55);
+        backdrop-filter: blur(8px);
+        border-radius: 26px;
+        padding: 14px 12px;
+        border: 2px solid rgba(255, 215, 0, 0.28);
+        flex-shrink: 0;
+        animation: fadeInUp 0.35s ease;
+    }
+    .q-badge {
+        display: inline-block;
+        font-size: 0.72rem;
+        font-weight: 700;
+        color: #fff;
+        background: linear-gradient(135deg, #6c5ce7, #a29bfe);
+        padding: 3px 16px;
+        border-radius: 30px;
+        margin-bottom: 8px;
+        box-shadow: 0 3px 0 #4834d4;
+    }
+    .question-text {
+        font-size: 1.05rem;
+        font-weight: 900;
+        color: #1a2a3a;
+        line-height: 1.9;
+        text-shadow: 0 2px 4px rgba(255, 255, 255, 0.3);
+    }
+
+    .options-list {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+    }
+    .option-row {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        width: 100%;
+        background: rgba(255, 255, 255, 0.72);
+        backdrop-filter: blur(4px);
+        border: 3px solid rgba(255, 215, 0, 0.32);
+        border-radius: 22px;
+        padding: 12px 14px;
+        cursor: pointer;
+        transition: transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.16s, border-color 0.16s, background 0.16s;
+        box-shadow: 0 4px 0 rgba(0, 0, 0, 0.07), 0 6px 18px rgba(0, 0, 0, 0.04);
+        font-family: 'Vazirmatn', sans-serif;
+        text-align: right;
+        animation: fadeInUp 0.35s ease;
+    }
+    .option-row:active:not(.locked) {
+        transform: scale(0.97) translateY(3px);
+        box-shadow: 0 2px 0 rgba(0, 0, 0, 0.07);
+    }
+    .option-row .opt-num {
+        width: 30px;
+        height: 30px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, #2d6a8a, #1a4a6a);
+        color: #fff;
+        font-size: 0.85rem;
+        font-weight: 900;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        box-shadow: 0 3px 0 #0a2a4a;
+    }
+    .option-row .opt-text {
+        flex: 1;
+        font-size: 0.98rem;
+        font-weight: 700;
+        color: #1a2a3a;
+        line-height: 1.7;
+    }
+    .option-row.locked { cursor: default; pointer-events: none; }
+    .option-row.correct {
+        border-color: #2ecc71;
+        background: rgba(46, 204, 113, 0.2);
+        box-shadow: 0 0 22px rgba(46, 204, 113, 0.3);
+        transform: scale(1.015);
+    }
+    .option-row.correct .opt-num { background: linear-gradient(135deg, #2ecc71, #27ae60); box-shadow: 0 3px 0 #1e8449; }
+    .option-row.wrong {
+        border-color: #ff6b6b;
+        background: rgba(255, 107, 107, 0.18);
+        animation: shake 0.4s ease;
+    }
+    .option-row.wrong .opt-num { background: linear-gradient(135deg, #ff6b6b, #ee5a24); box-shadow: 0 3px 0 #c0392b; }
+    @keyframes shake {
+        0%, 100% { transform: translateX(0); }
+        25% { transform: translateX(-8px) rotate(-1deg); }
+        75% { transform: translateX(8px) rotate(1deg); }
+    }
+
+    /* ---------------- سؤال چندپاسخی (شبکهٔ حروف) ---------------- */
+    .multi-hint {
+        font-size: 0.8rem;
+        font-weight: 700;
+        color: #8a5a00;
+        background: linear-gradient(135deg, rgba(249, 202, 36, 0.22), rgba(240, 147, 43, 0.16));
+        border: 2px dashed rgba(240, 147, 43, 0.7);
+        border-radius: 16px;
+        padding: 8px 12px;
+        margin-bottom: 10px;
+        text-align: center;
+        line-height: 1.9;
+        animation: fadeInUp 0.35s ease;
+    }
+    .multi-hint strong { font-weight: 900; color: #b35400; }
+    .letters-grid {
+        display: grid;
+        grid-template-columns: repeat(7, 1fr);
+        gap: 6px;
+        margin-bottom: 6px;
+        animation: fadeInUp 0.35s ease;
+    }
+    .letter-btn {
+        aspect-ratio: 1 / 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: 'Vazirmatn', sans-serif;
+        font-size: 1.05rem;
+        font-weight: 900;
+        color: #1a2a3a;
+        background: rgba(255, 255, 255, 0.78);
+        border: 2px solid rgba(255, 215, 0, 0.45);
+        border-radius: 14px;
+        cursor: pointer;
+        transition: transform 0.13s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.13s, border-color 0.13s, box-shadow 0.13s;
+        box-shadow: 0 3px 0 rgba(0, 0, 0, 0.08);
+        padding: 0;
+        line-height: 1;
+    }
+    .letter-btn:active:not(.locked) {
+        transform: scale(0.92) translateY(2px);
+        box-shadow: 0 1px 0 rgba(0, 0, 0, 0.08);
+    }
+    .letter-btn.selected {
+        background: linear-gradient(135deg, #3498db, #2980b9);
+        color: #fff;
+        border-color: #1c6ea4;
+        box-shadow: 0 3px 0 #1c6ea4, 0 0 14px rgba(52, 152, 219, 0.5);
+        transform: scale(1.04);
+    }
+    .letter-btn.correct-pick {
+        background: linear-gradient(135deg, #2ecc71, #27ae60);
+        color: #fff;
+        border-color: #1e8449;
+        box-shadow: 0 3px 0 #1e8449, 0 0 16px rgba(46, 204, 113, 0.55);
+        transform: scale(1.04);
+    }
+    .letter-btn.missed {
+        background: rgba(46, 204, 113, 0.15);
+        border: 2px dashed #2ecc71;
+        color: #1e8449;
+        animation: missedPulse 1s ease infinite;
+    }
+    .letter-btn.wrong-pick {
+        background: rgba(255, 107, 107, 0.2);
+        color: #c0392b;
+        border-color: #ff6b6b;
+        box-shadow: 0 3px 0 #c0392b;
+    }
+    .letter-btn.locked { cursor: default; pointer-events: none; }
+    @keyframes missedPulse {
+        0%, 100% { box-shadow: 0 0 0 rgba(46, 204, 113, 0); }
+        50% { box-shadow: 0 0 14px rgba(46, 204, 113, 0.6); }
+    }
+    .multi-progress {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        font-size: 0.8rem;
+        font-weight: 900;
+        color: #1a4a6a;
+        background: rgba(255, 255, 255, 0.7);
+        border: 2px solid rgba(255, 215, 0, 0.5);
+        border-radius: 30px;
+        padding: 5px 14px;
+        margin-top: 8px;
+        flex-wrap: wrap;
+    }
+    .multi-progress .cnt {
+        color: #b35400;
+        font-size: 0.92rem;
+    }
+    .multi-progress .picked-list {
+        font-size: 0.8rem;
+        color: #2a3a4a;
+        font-weight: 700;
+    }
+
+    /* ---------------- دکمهٔ ثبت پاسخ داخل سؤال چندپاسخی ---------------- */
+    .multi-submit-wrap {
+        margin-top: 10px;
+        animation: fadeInUp 0.35s ease;
+    }
+    .multi-submit-btn {
+        border: none;
+        padding: 12px 18px;
+        border-radius: 60px;
+        color: #fff;
+        font-size: 15px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: all 0.12s cubic-bezier(0.34, 1.56, 0.64, 1);
+        font-family: 'Vazirmatn', sans-serif;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        justify-content: center;
+        width: 100%;
+        text-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
+        background: linear-gradient(135deg, #6c5ce7, #a29bfe);
+        box-shadow: 0 6px 0 #4834d4, 0 8px 32px rgba(108, 92, 231, 0.4);
+        position: relative;
+        border: 2px solid #a29bfe;
+    }
+    .multi-submit-btn::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        border-radius: 60px;
+        background: linear-gradient(180deg, rgba(255, 255, 255, 0.2) 0%, transparent 60%);
+        pointer-events: none;
+    }
+    .multi-submit-btn:active {
+        transform: scale(0.96) translateY(4px);
+        box-shadow: 0 3px 0 #4834d4;
+    }
+
+    /* ---------------- باکس آموزشی ---------------- */
+    .edu-box {
+        margin-top: 12px;
+        background: linear-gradient(135deg, rgba(46, 204, 113, 0.14), rgba(52, 152, 219, 0.1));
+        border: 2px solid rgba(46, 204, 113, 0.55);
+        border-radius: 20px;
+        padding: 12px 14px;
+        font-size: 0.88rem;
+        line-height: 2;
+        color: #1a2a3a;
+        animation: fadeInUp 0.4s ease;
+    }
+    .edu-box.wrong-box {
+        border-color: rgba(255, 107, 107, 0.6);
+        background: linear-gradient(135deg, rgba(255, 107, 107, 0.14), rgba(249, 202, 36, 0.1));
+    }
+    .edu-box .edu-title {
+        font-weight: 900;
+        font-size: 0.95rem;
+        margin-bottom: 6px;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+    }
+    .edu-box .edu-answer {
+        font-weight: 900;
+        background: rgba(255, 255, 255, 0.55);
+        border-radius: 12px;
+        padding: 4px 10px;
+        display: inline-block;
+        margin-bottom: 6px;
+    }
+    .edu-box .edu-text { color: #2a3a4a; }
+
+    /* ---------------- پاپ‌آپ ---------------- */
+    .feedback-popup {
+        position: fixed;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%) scale(0);
+        background: rgba(0, 0, 0, 0.85);
+        backdrop-filter: blur(16px);
+        padding: 18px 28px;
+        border-radius: 40px;
+        color: #fff;
+        font-size: 1.4rem;
+        font-weight: 900;
+        text-align: center;
+        z-index: 50;
+        border: 3px solid #ffd700;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+        transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+        pointer-events: none;
+        min-width: 180px;
+        max-width: 90%;
+    }
+    .feedback-popup.show { transform: translate(-50%, -50%) scale(1); }
+    .feedback-popup .sub {
+        font-size: 0.85rem;
+        font-weight: 400;
+        color: #ffd700;
+        margin-top: 4px;
+    }
+    .feedback-popup .emoji-big { font-size: 2.4rem; display: block; margin-bottom: 2px; }
+
+    /* ---------------- نتیجه ---------------- */
+    .result-screen {
+        text-align: center;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+        animation: fadeInUp 0.6s ease;
+        padding: 10px 0;
+    }
+    .result-screen .big-icon { font-size: 68px; animation: floatIcon 2s ease-in-out infinite; }
+    .result-screen .result-score {
+        font-size: 38px;
+        font-weight: 900;
+        background: linear-gradient(135deg, #f9ca24, #ee5a24, #6c5ce7, #2ecc71);
+        -webkit-background-clip: text;
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+    .result-screen .stars { font-size: 34px; letter-spacing: 6px; animation: floatIcon 1.8s ease-in-out infinite; }
+    .result-detail {
+        font-size: 15px;
+        color: #1a2a3a;
+        background: rgba(255, 255, 255, 0.45);
+        padding: 5px 18px;
+        border-radius: 60px;
+        backdrop-filter: blur(4px);
+        font-weight: 700;
+    }
+    .result-stats {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+        justify-content: center;
+        margin-top: 2px;
+    }
+    .stat-pill {
+        font-size: 0.8rem;
+        font-weight: 700;
+        padding: 4px 14px;
+        border-radius: 30px;
+        background: rgba(255, 255, 255, 0.55);
+        color: #1a2a3a;
+        border: 2px solid rgba(0, 0, 0, 0.06);
+    }
+    .stat-pill.ok { background: rgba(46, 204, 113, 0.18); color: #1e8449; border-color: rgba(46, 204, 113, 0.4); }
+    .stat-pill.bad { background: rgba(255, 107, 107, 0.18); color: #c0392b; border-color: rgba(255, 107, 107, 0.4); }
+    @keyframes floatIcon {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-12px); }
+    }
+    @keyframes fadeInUp {
+        from { opacity: 0; transform: translateY(22px) scale(0.96); }
+        to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* ---------------- مرور ---------------- */
+    .review-card {
+        background: rgba(255, 255, 255, 0.62);
+        backdrop-filter: blur(6px);
+        border-radius: 24px;
+        border: 3px solid rgba(255, 215, 0, 0.28);
+        padding: 12px 12px 6px;
+        margin-bottom: 12px;
+        animation: fadeInUp 0.35s ease;
+    }
+    .review-card.is-ok { border-color: rgba(46, 204, 113, 0.55); }
+    .review-card.is-bad { border-color: rgba(255, 107, 107, 0.55); }
+    .review-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 6px;
+        margin-bottom: 8px;
+        flex-wrap: wrap;
+    }
+    .review-num {
+        font-size: 0.75rem;
+        font-weight: 900;
+        color: #fff;
+        background: linear-gradient(135deg, #2d6a8a, #1a4a6a);
+        padding: 3px 14px;
+        border-radius: 30px;
+        box-shadow: 0 3px 0 #0a2a4a;
+    }
+    .review-status {
+        font-size: 0.75rem;
+        font-weight: 900;
+        padding: 3px 14px;
+        border-radius: 30px;
+    }
+    .review-status.ok { background: rgba(46, 204, 113, 0.22); color: #1e8449; border: 2px solid rgba(46, 204, 113, 0.5); }
+    .review-status.bad { background: rgba(255, 107, 107, 0.22); color: #c0392b; border: 2px solid rgba(255, 107, 107, 0.5); }
+    .review-q {
+        font-size: 0.95rem;
+        font-weight: 900;
+        color: #1a2a3a;
+        line-height: 1.9;
+        margin-bottom: 8px;
+    }
+    .review-opt {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        background: rgba(255, 255, 255, 0.6);
+        border: 2px solid rgba(0, 0, 0, 0.07);
+        border-radius: 16px;
+        padding: 8px 10px;
+        margin-bottom: 6px;
+        font-size: 0.86rem;
+        font-weight: 700;
+        color: #1a2a3a;
+        line-height: 1.7;
+    }
+    .review-opt .opt-num {
+        width: 24px;
+        height: 24px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, #2d6a8a, #1a4a6a);
+        color: #fff;
+        font-size: 0.72rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+    }
+    .review-opt .opt-text { flex: 1; }
+    .review-opt.correct {
+        background: rgba(46, 204, 113, 0.18);
+        border-color: rgba(46, 204, 113, 0.6);
+    }
+    .review-opt.correct .opt-num { background: linear-gradient(135deg, #2ecc71, #27ae60); }
+    .review-opt.wrong {
+        background: rgba(255, 107, 107, 0.16);
+        border-color: rgba(255, 107, 107, 0.6);
+    }
+    .review-opt.wrong .opt-num { background: linear-gradient(135deg, #ff6b6b, #ee5a24); }
+    .tag {
+        font-size: 0.66rem;
+        font-weight: 900;
+        padding: 2px 9px;
+        border-radius: 20px;
+        white-space: nowrap;
+    }
+    .tag.ok { background: #2ecc71; color: #fff; }
+    .tag.bad { background: #ff6b6b; color: #fff; }
+
+    /* ---------------- صفحه شروع ---------------- */
+    .start-screen {
+        text-align: center;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 12px;
+        padding: 16px 0;
+        animation: fadeInUp 0.6s ease;
+        justify-content: center;
+        height: 100%;
+    }
+    .start-screen .icon-top { font-size: 66px; animation: floatIcon 2.2s ease-in-out infinite; }
+    .start-screen h1 { font-size: 1.5rem; color: #1a2a3a; line-height: 1.7; }
+    .start-screen .subtitle { font-size: 0.9rem; color: #4a5a6a; line-height: 1.9; }
+    .start-info {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+        justify-content: center;
+        margin: 4px 0;
+    }
+    .start-info span {
+        font-size: 0.78rem;
+        font-weight: 700;
+        padding: 4px 14px;
+        border-radius: 30px;
+        background: rgba(255, 255, 255, 0.6);
+        color: #1a4a6a;
+        border: 2px solid rgba(255, 215, 0, 0.4);
+    }
+
+    /* ---------------- کانفتی ---------------- */
+    .confetti-container {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+        z-index: 1000;
+        overflow: hidden;
+    }
+    .confetti-piece {
+        position: absolute;
+        width: 8px;
+        height: 8px;
+        border-radius: 2px;
+        animation: confettiFall 1.8s ease-in forwards;
+    }
+    @keyframes confettiFall {
+        0% { transform: translateY(0) rotate(0deg) scale(1); opacity: 1; }
+        100% { transform: translateY(110vh) rotate(720deg) scale(0.2); opacity: 0; }
+    }
+
+    @media (max-width: 480px) {
+        .game-box { padding: 12px 10px 10px; border-radius: 32px; }
+        .question-text { font-size: 0.95rem; }
+        .option-row { padding: 10px 10px; gap: 8px; border-radius: 18px; }
+        .option-row .opt-text { font-size: 0.86rem; }
+        .option-row .opt-num { width: 26px; height: 26px; font-size: 0.75rem; }
+        .edu-box { font-size: 0.8rem; line-height: 1.9; }
+        .header .player-name { font-size: 11px; padding: 3px 10px; }
+        .header .score-box { font-size: 13px; padding: 3px 10px; }
+        .percent-chip { font-size: 0.7rem; padding: 3px 8px; }
+        .btn-3d { padding: 11px 14px; font-size: 14px; }
+        .start-screen h1 { font-size: 1.2rem; }
+        .result-screen .result-score { font-size: 32px; }
+        .review-opt { font-size: 0.8rem; }
+        .nav-btn { font-size: 0.68rem; padding: 6px 5px; }
+        .nav-counter { font-size: 0.65rem; padding: 3px 7px; }
+        .live-stat { font-size: 0.7rem; padding: 3px 10px; }
+        .live-stat .num { font-size: 0.82rem; }
+        .letters-grid { grid-template-columns: repeat(7, 1fr); gap: 4px; }
+        .letter-btn { font-size: 0.92rem; border-radius: 11px; }
+        .multi-hint { font-size: 0.72rem; padding: 6px 9px; }
+        .multi-progress { font-size: 0.72rem; padding: 4px 10px; }
+        .multi-progress .cnt { font-size: 0.82rem; }
+        .multi-submit-btn { font-size: 13px; padding: 10px 14px; }
+        .content { padding-bottom: 24px; }
+    }
+</style>
+</head>
+<body>
+<div class="bg-3d" id="bg3d"></div>
+
+<div class="game-container">
+    <div class="game-box">
+        <div class="header">
+            <div class="player-name">📚 <span id="nameLabel">عربی نهم</span></div>
+            <div class="header-btns">
+                <div class="score-box">⭐ <span id="scoreDisplay">۰</span></div>
+                <div class="percent-chip" id="percentChip">۰٪</div>
+            </div>
+        </div>
+
+        <!-- شمارندهٔ زندهٔ درست/غلط بالای صفحه -->
+        <div class="live-stats" id="liveStats">
+            <span class="live-stat ok" id="liveOkStat">✅ درست: <span class="num" id="liveOkNum">۰</span></span>
+            <span class="live-stat bad" id="liveBadStat">❌ اشتباه: <span class="num" id="liveBadNum">۰</span></span>
+        </div>
+
+        <div class="progress-wrap"><div class="progress-bar" id="progressBar"></div></div>
+
+        <!-- نوار ناوبری بالا: سؤال قبلی / بعدی -->
+        <div class="q-nav" id="topNav">
+            <button class="nav-btn" id="prevNavBtn" type="button">➡ سؤال قبلی</button>
+            <span class="nav-counter" id="navCounter">۱ / ۲۰</span>
+            <button class="nav-btn next-nav" id="nextNavBtn" type="button">سؤال بعدی ⬅</button>
+        </div>
+
+        <div class="content" id="contentArea"></div>
+    </div>
+</div>
+
+<div class="feedback-popup" id="feedbackPopup">
+    <span class="emoji-big" id="popupEmoji">🎉</span>
+    <div id="popupText">آفرین!</div>
+    <div class="sub" id="popupSub"></div>
+</div>
+
+<div class="confetti-container" id="confettiContainer"></div>
+
+<script>
+/* ================================================================
+   داده‌های آزمون
+   ================================================================ */
+
+const QUESTIONS = [
+    {
+        type: 'single',
+        q: 'يَبتَدِئُ الْعامُ الدِّراسيُّ الْجَديدُ.',
+        opts: [
+            'سال تحصيلی نو شروع شد.',
+            'سال تحصيلی نو آغاز می‌شود.',
+            'سال درسی جديد شروع می‌شود.'
+        ],
+        correct: 1,
+        exp: 'گزينهٔ دوم درست است. «يَبتَدِئُ» يعنی «آغاز می‌شود» (فعل مضارع) و «الْعامُ الدِّراسيُّ» يعنی «سال تحصيلی». پس ترجمهٔ صحيح «سال تحصيلی نو آغاز می‌شود» است. گزينهٔ اول زمان گذشته (شروع شد) را می‌رساند که با فعل مضارع سازگار نيست؛ گزينهٔ سوم نيز «درسی» را به‌جای «تحصيلی» آورده است.'
+    },
+    {
+        type: 'single',
+        q: 'الطُّلّابُ وَ الطّالِباتُ يَأخُذونَ حَقائِبَهُم وَ يَمْشونَ عَلَی الرَّصيفِ.',
+        opts: [
+            'پسران و دختران دانش‌آموز کيف‌هايشان را بر می‌دارند و در پياده‌رو راه می‌روند.',
+            'دانش‌آموزان پسر و دختر کيف‌هايشان را گرفتند و در پياده‌رو راه رفتند.',
+            'پسران و دختران دانش‌آموز کيف‌هايشان را بر می‌دارند و در کوچه قدم می‌زنند.'
+        ],
+        correct: 0,
+        exp: 'گزينهٔ اول درست است. «يَأخُذونَ» يعنی «بر می‌دارند / می‌گيرند» و «يَمْشونَ» يعنی «راه می‌روند»؛ اين دو فعل مضارع‌اند و زمان حال را می‌رسانند. «رَصيف» يعنی «پياده‌رو». گزينهٔ دوم فعل را گذشته ترجمه کرده و گزينهٔ سوم «رَصيف» را «کوچه» معنا کرده که نادرست است (کوچه در عربی «زُقاق» است).'
+    },
+    {
+        type: 'single',
+        q: 'اَلشَّوارِعُ مَمْلوءَةٌ بِالْبَنينَ وَ الْبَناتِ.',
+        opts: [
+            'خيابان پُر از پسر و دختر است.',
+            'خيابان مملو از مردم و بچّه‌هاست.',
+            'خيابان‌ها پُر از پسران و دختران است.'
+        ],
+        correct: 2,
+        exp: 'گزينهٔ سوم درست است. «شَوارِع» جمعِ «شارِع» (خيابان‌ها) است و «مَمْلوءَةٌ» يعنی «پُر است». «بَنين» و «بَنات» به‌ترتيب «پسران» و «دختران» هستند. پس ترجمهٔ درست «خيابان‌ها پُر از پسران و دختران است» می‌باشد. گزينهٔ اول جمع را مفرد ترجمه کرده و گزينهٔ دوم «بَنين و بَنات» را به «مردم و بچّه‌ها» تغيير داده است.'
+    },
+    {
+        type: 'single',
+        q: 'أَذْکُرُ رَبّي عِنْدَ قِيامي.',
+        opts: [
+            'خدايم را نزد برخيزندگان ياد می‌کنم.',
+            'پروردگارم را هنگام انقلاب ياد کردم.',
+            'پروردگارم را هنگام برخاستنم ياد می‌کنم.'
+        ],
+        correct: 2,
+        exp: 'گزينهٔ سوم درست است. «أَذْکُرُ» يعنی «ياد می‌کنم» (مضارع) و «قِيامي» يعنی «برخاستنم». «عِنْدَ» يعنی «هنگام / نزد». بنابراين «پروردگارم را هنگام برخاستنم ياد می‌کنم» ترجمهٔ صحيح است. گزينهٔ اول «قيام» را «برخيزندگان» معنا کرده و گزينهٔ دوم هم زمان را گذشته آورده و «قيام» را «انقلاب» ترجمه کرده که نادرست است.'
+    },
+    {
+        type: 'single',
+        q: 'أَسْأَلُ رَبّي حَلَّ صِعابي.',
+        opts: [
+            'از پروردگارم، حلّ سختی‌هايم را درخواست می‌کنم.',
+            'از پروردگارم، دربارۀ حلّ مشکلات می‌پرسم.',
+            'از پروردگارم، حلّ دشواری‌ها را درخواست کردم.'
+        ],
+        correct: 0,
+        exp: 'گزينهٔ اول درست است. «أَسْأَلُ» هم «می‌پرسم» و هم «درخواست می‌کنم» معنا می‌دهد؛ در اين جمله «درخواست می‌کنم» مناسب است. «صِعاب» جمعِ «صَعْب» به معنی «سختی‌ها» است و «ي» در «صِعابي» ضمير متکلّم (مالِ من) است. گزينهٔ دوم معنای «پرسيدن» را آورده و گزينهٔ سوم فعل را گذشته ترجمه کرده است.'
+    },
+    {
+        type: 'single',
+        q: 'يَتَخَرَّجُ مِنْهُ الْعُلَماءُ وَ يُدَرِّسُ فيهِ الْحُکَماءُ.',
+        opts: [
+            'عالمان از آن دانش‌آموخته می‌شوند و اندیشمندان در آن درس می‌خوانند.',
+            'علما از آن فارغ‌التحصيل می‌شوند و حکيمان در آن درس می‌خوانند.',
+            'دانشمندان از آن دانش‌آموخته می‌شوند و حکيمان در آن درس می‌دهند.'
+        ],
+        correct: 2,
+        exp: 'گزينهٔ سوم درست است. «يَتَخَرَّجُ» يعنی «دانش‌آموخته می‌شود / فارغ‌التحصيل می‌شود» و «يُدَرِّسُ» يعنی «درس می‌دهد» (نه درس می‌خواند). «عُلَماء» يعنی «دانشمندان» و «حُکَماء» يعنی «حکيمان / انديشمندان». گزينهٔ اول «يُدَرِّسُ» را «درس می‌خوانند» و گزينهٔ دوم نيز همين اشتباه را دارد.'
+    },
+    {
+        type: 'single',
+        q: 'أَبْدَأُ بِاسْمِ اللّٰهِ أُموري فَاسْمُ إِلٰهي، زادَ سُروري.',
+        opts: [
+            'با نام خدا فرمان‌هايم را آغاز می‌کنم — با نامِ خدايم، خوشحالی‌ام افزون شد.',
+            'با نام خدا کارهايم را آغاز می‌کنم — نامِ خدايم، شادی‌ام را افزون ساخت.',
+            'با نام خدا کارهايم را شروع می‌کنم — نامِ خدايم، شادی‌ام را زيبا کرد.'
+        ],
+        correct: 1,
+        exp: 'گزينهٔ دوم درست است. «أُمور» جمعِ «أَمْر» يعنی «کارها»؛ «أَبْدَأُ» يعنی «آغاز می‌کنم». «زادَ» دو معنا دارد: «زياد شد» و «زياد کرد»؛ در اينجا «زياد کرد (افزون ساخت)» درست است. گزينهٔ اول «أُمور» را «فرمان‌ها» و «زادَ» را «افزون شد» ترجمه کرده و گزينهٔ سوم «زادَ» را «زيبا کرد» معنا کرده که نادرست است.'
+    },
+    {
+        type: 'single',
+        q: 'أَينَ مُستَشفیٰ بَغداد؟',
+        opts: [
+            'في شارعِ نِضال.',
+            'نَعَم؛ في ذٰلِكَ الشّارِع.',
+            'أَينَ في شارِع نِضال.'
+        ],
+        correct: 0,
+        exp: 'گزينهٔ اول درست است. سؤال يعنی «بيمارستان بغداد کجاست؟» و پاسخ مناسب «في شارعِ نِضال» يعنی «در خيابانِ نِضال». گزينهٔ دوم با «نَعَم» شروع شده که برای پاسخ به سؤال‌های بله/خير است و اينجا بی‌معناست. گزينهٔ سوم هم تکرار «أَينَ» در پاسخ نادرست است.'
+    },
+    {
+        type: 'single',
+        q: 'لِمَنْ هٰذَا الْکِتابُ؟',
+        opts: [
+            'لا',
+            'لي',
+            'لِماذا'
+        ],
+        correct: 1,
+        exp: 'گزينهٔ دوم درست است. سؤال يعنی «اين کتاب مالِ کيست؟» و پاسخ «لي» يعنی «مالِ من». «لا» يعنی «نه» و «لِماذا» يعنی «برای چه» که هيچ‌کدام پاسخ مناسب اين سؤال نيستند.'
+    },
+    {
+        type: 'single',
+        q: 'کَمْ حافِلَةً في الْمَوقِفِ؟',
+        opts: [
+            'أربَعُ حافِلات.',
+            'اَلْحافِلَةُ هُناكَ.',
+            'اَلْحافِلَةِ عِندَ بابِ الْمَوقِف.'
+        ],
+        correct: 0,
+        exp: 'گزينهٔ اول درست است. سؤال يعنی «چند اتوبوس در ايستگاه هست؟» و پاسخ «أربَعُ حافِلات» يعنی «چهار اتوبوس» که با «کَمْ» (چه تعداد) سازگار است. دو گزينهٔ ديگر دربارهٔ مکان اتوبوس هستند و به سؤال تعداد پاسخ نمی‌دهند.'
+    },
+    {
+        type: 'single',
+        q: 'مَتیٰ تَلْعَبْنَ کُرَةَ الْمِنضَدَةِ؟',
+        opts: [
+            'بِسُرعَة.',
+            'في السّاعَةِ الثّامِنَةِ.',
+            'مَعَ أَصدِقائِنا.'
+        ],
+        correct: 1,
+        exp: 'گزينهٔ دوم درست است. «مَتیٰ» يعنی «کِی / چه زمانی» و پاسخ مناسب «في السّاعَةِ الثّامِنَةِ» يعنی «در ساعتِ هشت» است. «بِسُرعَة» (با سرعت) و «مَعَ أَصدِقائِنا» (با دوستانمان) به زمان اشاره‌ای ندارند.'
+    },
+    {
+        type: 'single',
+        q: 'يا تِلميذاتُ، کَيفَ حالُکُنَّ؟',
+        opts: [
+            'نَحنُ جالِساتٌ.',
+            'نَحنُ بِخيرٍ.',
+            'هُنَّ بِخَير.'
+        ],
+        correct: 1,
+        exp: 'گزينهٔ دوم درست است. سؤال يعنی «ای دخترانِ دانش‌آموز، حالتان چطور است؟» و پاسخ «نَحنُ بِخيرٍ» يعنی «ما خوبيم» که پاسخ طبيعی اين سؤال است. گزينهٔ اول «ما نشسته‌ايم» است و گزينهٔ سوم با ضمير «هُنَّ» (آن‌ها) برای مخاطبان حاضر مناسب نيست.'
+    },
+    {
+        type: 'single',
+        q: 'بِمَ يُسافِرُ الْحُجّاجُ إلَی مَکَّةَ الْمُکَرَّمَةِ؟',
+        opts: [
+            'لِزيارَةِ بَيتِ الله.',
+            'مَعَ الْأُسرَة.',
+            'بِالطّائِرَةِ.'
+        ],
+        correct: 2,
+        exp: 'گزينهٔ سوم درست است. سؤال با «بِمَ» (با چه چيزی) شروع شده و يعنی «حاجی‌ها با چه چيزی به مکّه سفر می‌کنند؟»؛ پاسخ «بِالطّائِرَةِ» يعنی «با هواپيما». گزينهٔ اول هدف سفر (زيارت خانهٔ خدا) را بيان می‌کند و گزينهٔ دوم همراهی (با خانواده) را، که به «بِمَ» پاسخ نمی‌دهند.'
+    },
+    {
+        type: 'single',
+        q: 'به ترتيب از يک تا شش: واحِد / اِثْنانِ / ثَلاثَة / أَربَعَة / خَمسَة ---',
+        opts: [
+            'سَبعَة',
+            'تِسعَة',
+            'سِتَّة'
+        ],
+        correct: 2,
+        exp: 'گزينهٔ سوم درست است. عدد ششم در عربی «سِتَّة» (شش) است. «سَبعَة» يعنی هفت و «تِسعَة» يعنی نُه که هر دو بعد از شش قرار می‌گيرند.'
+    },
+    {
+        type: 'single',
+        q: 'الْفَطور فِي الصَّباحِ / --- فِي الظُّهْرِ / اَلْعَشاء فِي اللَّيْلِ',
+        opts: [
+            'اَلْغَداء',
+            'اَلشِّتاء',
+            'اَلْماء'
+        ],
+        correct: 0,
+        exp: 'گزينهٔ اول درست است. «الفَطور» يعنی صبحانه، «الْغَداء» يعنی ناهار و «الْعَشاء» يعنی شام. بنابراين در جای خالی بايد «الْغَداء» قرار گيرد تا جمله «الْغَداء فِي الظُّهْرِ» (ناهار در ظهر) کامل شود. «الشِّتاء» (زمستان) و «الْماء» (آب) در اين ساختار نادرست‌اند.'
+    },
+    {
+        type: 'single',
+        q: 'مِهنَةٌ في الْإدارَة:',
+        opts: [
+            'عامِل',
+            'مُمَرِّض',
+            'مُوَظَّف'
+        ],
+        correct: 2,
+        exp: 'گزينهٔ سوم درست است. «مُوَظَّف» يعنی «کارمند» که شغلی در اداره (الْإدارَة) است. «عامِل» يعنی «کارگر» و «مُمَرِّض» يعنی «پرستار» که با اداره ارتباطی ندارند.'
+    },
+    {
+        type: 'single',
+        q: 'رِياضَةٌ يَلْعَبُ فيها أَحَدَعَشَرَ شَخصاً.',
+        opts: [
+            'مَلعَب',
+            'کُرَةُ الْقَدَم',
+            'لاعِب'
+        ],
+        correct: 1,
+        exp: 'گزينهٔ دوم درست است. «کُرَةُ الْقَدَم» يعنی «فوتبال»، ورزشی که يازده نفر در آن بازی می‌کنند. «مَلعَب» يعنی «زمين بازی» و «لاعِب» يعنی «بازيکن» که تعريف ارائه‌شده را کامل نمی‌کنند.'
+    },
+    {
+        type: 'single',
+        q: 'طائِرٌ أَسوَدُ اللَّونِ:',
+        opts: [
+            'اَلْغُراب',
+            'اَلْحَمامَة',
+            'اَلْهُدهُد'
+        ],
+        correct: 0,
+        exp: 'گزينهٔ اول درست است. «اَلْغُراب» يعنی «کلاغ» که پرنده‌ای سياه‌رنگ است. «اَلْحَمامَة» يعنی «کبوتر» و «اَلْهُدهُد» يعنی «هُدهُد» که سياه‌رنگ نيستند.'
+    },
+    {
+        type: 'single',
+        q: 'اين حديث يادآور کدام شعر است؟ الدَّهرُ يَومانِ؛ يَومٌ لَکَ وَ يَومٌ عَلَيکَ.',
+        opts: [
+            'چنين است رسم سرای درشت / گهی پشت بر زين گهی زين به پشت',
+            'دوستیِ هرکه تو را روشن است / چون دلت انکار کند دشمن است',
+            'دوست آن باشد که گيرد دستِ دوست / در پريشان‌حالی و درماندگی'
+        ],
+        correct: 0,
+        exp: 'گزينهٔ اول درست است. ترجمهٔ حديث چنين است: «روزگار دو روز است: روزی به سودِ تو و روزی به زيانِ تو». بيت «چنين است رسم سرای درشت / گهی پشت بر زين گهی زين به پشت» نيز به همين ناپايداری روزگار و تغيير حال اشاره دارد. دو بيت ديگر دربارهٔ دوستی و دشمنی هستند.'
+    },
+    {
+        type: 'single',
+        q: 'متضادّ «بارِد»:',
+        opts: [
+            'رَخيص',
+            'قَبيح',
+            'حارّ'
+        ],
+        correct: 2,
+        exp: 'گزينهٔ سوم درست است. «بارِد» يعنی «سرد» و متضادّ آن «حارّ» يعنی «گرم» است. «رَخيص» يعنی «ارزان» و «قَبيح» يعنی «زشت» که متضادّ «بارِد» نيستند.'
+    }
+];
+
+/* ================================================================
+   وضعیت بازی
+   ================================================================ */
+let currentIndex = 0;
+let answers = [];
+let multiSubmitted = [];
+let score = 0;
+let isAnswered = false;
+
+/* ================================================================
+   ابزارها
+   ================================================================ */
+function toPersian(input) {
+    if (input === undefined || input === null) input = '';
+    return String(input).replace(/\d/g, d => '۰۱۲۳۴۵۶۷۸۹'[parseInt(d)]);
+}
+function faNum(x) {
+    return toPersian(String(x).replace('.', '٫'));
+}
+
+/* ---------------- صدا ---------------- */
+const AudioCtx = window.AudioContext || window.webkitAudioContext;
+let audioCtx = null;
+function initAudio() {
+    try {
+        if (!audioCtx) audioCtx = new AudioCtx();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+    } catch (e) {}
+}
+function playTone(freq, dur, type = 'sine', vol = 0.2) {
+    try {
+        initAudio();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = type;
+        osc.frequency.value = freq;
+        gain.gain.value = vol;
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + dur);
+    } catch (e) {}
+}
+function playDing() {
+    playTone(880, 0.1, 'sine', 0.22);
+    setTimeout(() => playTone(1180, 0.12, 'sine', 0.18), 95);
+}
+function playFail() {
+    playTone(300, 0.2, 'sawtooth', 0.11);
+    setTimeout(() => playTone(220, 0.24, 'sawtooth', 0.09), 130);
+}
+function playPop() {
+    playTone(660, 0.06, 'sine', 0.15);
+}
+
+/* ---------------- کانفتی ---------------- */
+function showConfetti(count = 50) {
+    const container = document.getElementById('confettiContainer');
+    const colors = ['#ffd700', '#ff6b6b', '#2ecc71', '#3498db', '#9b59b6', '#f39c12', '#1abc9c', '#e74c3c', '#f1c40f', '#54a0ff', '#5f27cd', '#ff6348'];
+    for (let i = 0; i < count; i++) {
+        const el = document.createElement('div');
+        el.className = 'confetti-piece';
+        const size = 6 + Math.random() * 12;
+        el.style.width = size + 'px';
+        el.style.height = size + 'px';
+        el.style.left = (Math.random() * 100) + '%';
+        el.style.top = '-10px';
+        el.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+        el.style.borderRadius = Math.random() > 0.5 ? '50%' : '2px';
+        el.style.animationDuration = (1.2 + Math.random() * 1.3) + 's';
+        el.style.animationDelay = (Math.random() * 0.4) + 's';
+        container.appendChild(el);
+        setTimeout(() => el.remove(), 3200);
+    }
+}
+
+/* ---------------- پاپ‌آپ ---------------- */
+let popupTimeout = null;
+function showPopup(emoji, text, sub) {
+    const popup = document.getElementById('feedbackPopup');
+    document.getElementById('popupEmoji').textContent = emoji;
+    document.getElementById('popupText').textContent = text;
+    document.getElementById('popupSub').textContent = sub || '';
+    popup.classList.add('show');
+    if (popupTimeout) clearTimeout(popupTimeout);
+    popupTimeout = setTimeout(() => { popup.classList.remove('show'); popupTimeout = null; }, 1100);
+}
+
+/* ---------------- پیشرفت ---------------- */
+function isQuestionAnswered(qi) {
+    const q = QUESTIONS[qi];
+    if (q.type === 'multi') return multiSubmitted[qi] === true;
+    return answers[qi] !== null && answers[qi] !== undefined;
+}
+
+function updateProgress() {
+    let answeredCount = 0;
+    QUESTIONS.forEach((q, i) => { if (isQuestionAnswered(i)) answeredCount++; });
+    const pct = (answeredCount / QUESTIONS.length) * 100;
+    document.getElementById('progressBar').style.width = pct + '%';
+    document.getElementById('percentChip').textContent = toPersian(Math.round(pct)) + '٪';
+}
+function setProgress(pct) {
+    const p = Math.max(0, Math.min(100, pct));
+    document.getElementById('progressBar').style.width = p + '%';
+    document.getElementById('percentChip').textContent = toPersian(Math.round(p)) + '٪';
+}
+
+/* ---------------- شمارندهٔ زندهٔ درست/غلط ---------------- */
+let lastOkCount = 0;
+let lastBadCount = 0;
+
+function getLiveCounts() {
+    let ok = 0;
+    let bad = 0;
+    QUESTIONS.forEach((q, i) => {
+        if (!isQuestionAnswered(i)) return;
+        if (q.type === 'multi') {
+            const picked = answers[i] || [];
+            const correctPicks = picked.filter(L => q.specials.includes(L)).length;
+            const wrongPicks = picked.filter(L => !q.specials.includes(L)).length;
+            if (correctPicks > 0) ok++;
+            if (wrongPicks > 0) bad++;
+        } else {
+            if (answers[i] === q.correct) ok++;
+            else bad++;
+        }
+    });
+    return { ok, bad };
+}
+
+function updateLiveStats(animate) {
+    const { ok, bad } = getLiveCounts();
+    document.getElementById('liveOkNum').textContent = toPersian(ok);
+    document.getElementById('liveBadNum').textContent = toPersian(bad);
+
+    if (animate) {
+        if (ok !== lastOkCount) {
+            const el = document.getElementById('liveOkStat');
+            el.classList.remove('pop');
+            void el.offsetWidth;
+            el.classList.add('pop');
+        }
+        if (bad !== lastBadCount) {
+            const el = document.getElementById('liveBadStat');
+            el.classList.remove('pop');
+            void el.offsetWidth;
+            el.classList.add('pop');
+        }
+    }
+    lastOkCount = ok;
+    lastBadCount = bad;
+}
+
+function showLiveStats(show) {
+    const el = document.getElementById('liveStats');
+    if (show) el.classList.add('visible');
+    else el.classList.remove('visible');
+}
+
+/* ================================================================
+   نوار ناوبری بالا
+   ================================================================ */
+function updateTopNav(show) {
+    const nav = document.getElementById('topNav');
+    if (show === false) {
+        nav.classList.remove('visible');
+        return;
+    }
+    nav.classList.add('visible');
+    document.getElementById('navCounter').textContent =
+        toPersian(currentIndex + 1) + ' / ' + toPersian(QUESTIONS.length);
+    document.getElementById('prevNavBtn').disabled = (currentIndex === 0);
+    document.getElementById('nextNavBtn').disabled = (currentIndex === QUESTIONS.length - 1);
+}
+
+function goToPrevQuestion() {
+    if (currentIndex > 0) {
+        currentIndex--;
+        renderQuestion();
+    }
+}
+
+function goToNextQuestion() {
+    if (currentIndex >= QUESTIONS.length - 1) return;
+
+    const q = QUESTIONS[currentIndex];
+
+    if (q.type === 'multi' && !multiSubmitted[currentIndex]) {
+        const picked = Array.isArray(answers[currentIndex]) ? answers[currentIndex] : [];
+        if (picked.length > 0) {
+            submitMulti(true);
+            return;
+        } else {
+            showPopup('⚠️', 'لطفا ابتدا پاسخ این سوال رو مشخص کنید', '');
+            return;
+        }
+    }
+
+    if (!isQuestionAnswered(currentIndex)) {
+        showPopup('⚠️', 'لطفا ابتدا پاسخ این سوال رو مشخص کنید', '');
+        return;
+    }
+    currentIndex++;
+    renderQuestion();
+}
+
+/* ================================================================
+   صفحهٔ شروع
+   ================================================================ */
+function showStart() {
+    currentIndex = 0;
+    answers = [];
+    multiSubmitted = [];
+    score = 0;
+    isAnswered = false;
+    lastOkCount = 0;
+    lastBadCount = 0;
+    document.getElementById('scoreDisplay').textContent = '۰';
+    document.getElementById('nameLabel').textContent = 'عربی نهم';
+    setProgress(0);
+    updateTopNav(false);
+    showLiveStats(false);
+    updateLiveStats(false);
+
+    const totalPoints = QUESTIONS.reduce((s, q) => s + (q.type === 'multi' ? q.specials.length * q.pointsPerCorrect : 1), 0);
+
+    document.getElementById('contentArea').innerHTML = `
+        <div class="start-screen">
+            <div class="icon-top">📚</div>
+            <h1>پرسش‌های سه گزینه‌ای<br>درس اول عربی نهم</h1>
+            <div class="subtitle">عادل اشکبوس</div>
+            <div class="start-info">
+                <span>📝 ${toPersian(QUESTIONS.length)} سؤال</span>
+                <span>⭐ ${toPersian(totalPoints)} امتیاز</span>
+                <span>💡 با پاسخ تشریحی</span>
+            </div>
+            <button class="btn-3d btn-primary" id="startBtn" style="max-width:300px;">🚀 شروع آزمون</button>
+        </div>
+    `;
+    document.getElementById('contentArea').scrollTop = 0;
+    document.getElementById('startBtn').addEventListener('click', startQuiz);
+}
+
+/* ================================================================
+   شروع آزمون
+   ================================================================ */
+function startQuiz() {
+    initAudio();
+    currentIndex = 0;
+    answers = new Array(QUESTIONS.length).fill(null);
+    multiSubmitted = new Array(QUESTIONS.length).fill(false);
+    score = 0;
+    isAnswered = false;
+    lastOkCount = 0;
+    lastBadCount = 0;
+    document.getElementById('scoreDisplay').textContent = '۰';
+    document.getElementById('nameLabel').textContent = 'آزمون';
+    setProgress(0);
+    updateLiveStats(false);
+    showLiveStats(true);
+    renderQuestion();
+}
+
+/* ================================================================
+   نمایش سؤال
+   ================================================================ */
+function renderQuestion() {
+    const q = QUESTIONS[currentIndex];
+    isAnswered = isQuestionAnswered(currentIndex);
+
+    const area = document.getElementById('contentArea');
+
+    if (q.type === 'multi') {
+        renderMultiQuestion(q, area);
+    } else {
+        renderSingleQuestion(q, area);
+    }
+
+    renderFinishInline();
+
+    updateProgress();
+    updateTopNav(true);
+    updateLiveStats(false);
+    area.scrollTop = 0;
+}
+
+/* ---------------- دکمهٔ «دیدن نتیجه» داخل محتوا ---------------- */
+function renderFinishInline() {
+    const old = document.getElementById('finishInline');
+    if (old) old.remove();
+
+    const answeredAll = QUESTIONS.every((_, i) => isQuestionAnswered(i));
+    if (!answeredAll) return;
+
+    const wrap = document.createElement('div');
+    wrap.className = 'inline-action';
+    wrap.id = 'finishInline';
+    wrap.innerHTML = `<button class="btn-3d btn-success" id="finishInlineBtn">🏁 دیدن نتیجه</button>`;
+
+    const content = document.getElementById('contentArea');
+    content.appendChild(wrap);
+
+    const btn = document.getElementById('finishInlineBtn');
+    if (btn) btn.addEventListener('click', showResult);
+}
+
+/* ---------------- سؤال تک‌پاسخی ---------------- */
+function renderSingleQuestion(q, area) {
+    const prevAns = answers[currentIndex];
+    const wasAnswered = (prevAns !== null && prevAns !== undefined);
+
+    area.innerHTML = `
+        <div class="question-area">
+            <div class="q-badge">سؤال ${toPersian(currentIndex + 1)} از ${toPersian(QUESTIONS.length)}</div>
+            <div class="question-text">${q.q}</div>
+        </div>
+        <div class="options-list" id="optionsList">
+            ${q.opts.map((opt, i) => {
+                let cls = 'option-row';
+                if (wasAnswered) {
+                    cls += ' locked';
+                    if (i === q.correct) cls += ' correct';
+                    else if (i === prevAns) cls += ' wrong';
+                }
+                return `
+                    <button class="${cls}" data-i="${i}">
+                        <span class="opt-num">${toPersian(i + 1)}</span>
+                        <span class="opt-text">${opt}</span>
+                    </button>
+                `;
+            }).join('')}
+        </div>
+        <div id="eduSlot"></div>
+    `;
+
+    if (!wasAnswered) {
+        area.querySelectorAll('.option-row').forEach(btn => {
+            btn.addEventListener('click', function () {
+                selectSingleOption(parseInt(this.dataset.i, 10));
+            });
+        });
+    }
+
+    renderEduBoxSingle();
+}
+
+/* ---------------- سؤال چندپاسخی (شبکهٔ حروف) ---------------- */
+function renderMultiQuestion(q, area) {
+    const submitted = multiSubmitted[currentIndex] === true;
+    const picked = Array.isArray(answers[currentIndex]) ? answers[currentIndex] : [];
+
+    const letterHTML = q.letters.map(L => {
+        const isSpecial = q.specials.includes(L);
+        const isPicked = picked.includes(L);
+
+        let cls = 'letter-btn';
+        if (!submitted) {
+            if (isPicked) cls += ' selected';
+        } else {
+            cls += ' locked';
+            if (isPicked && isSpecial) cls += ' correct-pick';
+            else if (isPicked && !isSpecial) cls += ' wrong-pick';
+            else if (!isPicked && isSpecial) cls += ' missed';
+        }
+        return `<button class="${cls}" data-letter="${L}" type="button">${L}</button>`;
+    }).join('');
+
+    const submitHTML = !submitted
+        ? `<div class="multi-submit-wrap">
+               <button class="multi-submit-btn" id="submitMultiBtn" type="button">📌 ثبت پاسخ این سؤال</button>
+           </div>`
+        : '';
+
+    area.innerHTML = `
+        <div class="question-area">
+            <div class="q-badge">سؤال ${toPersian(currentIndex + 1)} از ${toPersian(QUESTIONS.length)}</div>
+            <div class="question-text">${q.q}</div>
+        </div>
+        <div class="multi-hint">${q.hint}</div>
+        <div class="letters-grid" id="lettersGrid">${letterHTML}</div>
+        <div class="multi-progress" id="multiProgress">
+            <span>انتخاب‌شده: <span class="cnt" id="multiCount">${toPersian(picked.length)}</span> از ${toPersian(q.specials.length)}</span>
+            <span class="picked-list" id="pickedList">${picked.length ? '— ' + picked.join('، ') : ''}</span>
+        </div>
+        ${submitHTML}
+        <div id="eduSlot"></div>
+    `;
+
+    if (!submitted) {
+        area.querySelectorAll('.letter-btn').forEach(btn => {
+            btn.addEventListener('click', function () {
+                toggleLetter(this.dataset.letter);
+            });
+        });
+        const sb = document.getElementById('submitMultiBtn');
+        if (sb) sb.addEventListener('click', function () { submitMulti(false); });
+    }
+
+    renderEduBoxMulti();
+}
+
+/* ---------------- انتخاب/لغو انتخاب حرف ---------------- */
+function toggleLetter(letter) {
+    if (multiSubmitted[currentIndex]) return;
+
+    const q = QUESTIONS[currentIndex];
+    let picked = Array.isArray(answers[currentIndex]) ? answers[currentIndex].slice() : [];
+
+    const idx = picked.indexOf(letter);
+    if (idx >= 0) {
+        picked.splice(idx, 1);
+    } else {
+        if (picked.length >= q.specials.length) {
+            showPopup('⚠️', 'حداکثر می‌توانید ' + toPersian(q.specials.length) + ' حرف انتخاب کنید', '');
+            return;
+        }
+        picked.push(letter);
+        playPop();
+    }
+
+    answers[currentIndex] = picked;
+    isAnswered = false;
+
+    const grid = document.getElementById('lettersGrid');
+    if (grid) {
+        grid.querySelectorAll('.letter-btn').forEach(btn => {
+            btn.classList.toggle('selected', picked.includes(btn.dataset.letter));
+        });
+    }
+    const cnt = document.getElementById('multiCount');
+    if (cnt) cnt.textContent = toPersian(picked.length);
+    const pl = document.getElementById('pickedList');
+    if (pl) pl.textContent = picked.length ? '— ' + picked.join('، ') : '';
+}
+
+/* ---------------- ثبت نهایی سؤال چندپاسخی ---------------- */
+function submitMulti(silent) {
+    if (multiSubmitted[currentIndex]) return;
+
+    const q = QUESTIONS[currentIndex];
+    let picked = Array.isArray(answers[currentIndex]) ? answers[currentIndex] : [];
+
+    if (picked.length === 0) {
+        showPopup('⚠️', 'لطفا حداقل یک حرف انتخاب کنید', '');
+        return;
+    }
+
+    multiSubmitted[currentIndex] = true;
+    isAnswered = true;
+
+    const correctPicks = picked.filter(L => q.specials.includes(L)).length;
+    const wrongPicks = picked.filter(L => !q.specials.includes(L)).length;
+    const missed = q.specials.length - correctPicks;
+
+    const gained = (correctPicks * q.pointsPerCorrect) - (wrongPicks * q.pointsPerCorrect);
+
+    score += gained;
+    if (score < 0) score = 0;
+    document.getElementById('scoreDisplay').textContent = toPersian(score);
+
+    if (correctPicks === q.specials.length && wrongPicks === 0) {
+        playDing();
+        showConfetti(80);
+        showPopup('🏆', 'عالی! همهٔ ' + toPersian(q.specials.length) + ' حرف را درست انتخاب کردی!', '+' + toPersian(gained) + ' امتیاز');
+    } else if (correctPicks > 0) {
+        playDing();
+        showConfetti(30);
+        let subMsg = 'درست: ' + toPersian(correctPicks) + ' — غلط: ' + toPersian(wrongPicks);
+        if (missed > 0) subMsg += ' — جا افتاده: ' + toPersian(missed);
+        showPopup('🎯', 'امتیاز این سؤال: ' + toPersian(gained), subMsg);
+    } else {
+        playFail();
+        showPopup('❌', 'هیچ حرف درستی انتخاب نکردی!', 'امتیاز: ' + toPersian(gained));
+    }
+
+    const grid = document.getElementById('lettersGrid');
+    if (grid) {
+        grid.querySelectorAll('.letter-btn').forEach(btn => {
+            const L = btn.dataset.letter;
+            const isSpecial = q.specials.includes(L);
+            const isPicked = picked.includes(L);
+            btn.classList.remove('selected');
+            btn.classList.add('locked');
+            if (isPicked && isSpecial) btn.classList.add('correct-pick');
+            else if (isPicked && !isSpecial) btn.classList.add('wrong-pick');
+            else if (!isPicked && isSpecial) btn.classList.add('missed');
+        });
+    }
+
+    const w = document.querySelector('.multi-submit-wrap');
+    if (w) w.remove();
+
+    renderEduBoxMulti();
+    updateProgress();
+    updateLiveStats(true);
+
+    renderFinishInline();
+}
+
+/* ---------------- باکس آموزشی تک‌پاسخی ---------------- */
+function renderEduBoxSingle() {
+    const slot = document.getElementById('eduSlot');
+    if (!slot) return;
+
+    const q = QUESTIONS[currentIndex];
+    const ans = answers[currentIndex];
+
+    if (ans === null || ans === undefined) {
+        slot.innerHTML = '';
+        return;
+    }
+
+    const isCorrect = (ans === q.correct);
+    slot.innerHTML = `
+        <div class="edu-box ${isCorrect ? '' : 'wrong-box'}">
+            <div class="edu-title">${isCorrect ? '✅ پاسخ تو درست بود!' : '❌ پاسخ تو نادرست بود'}</div>
+            <div class="edu-answer">پاسخ صحیح: گزینهٔ ${toPersian(q.correct + 1)} — ${q.opts[q.correct]}</div>
+            <div class="edu-text">${q.exp}</div>
+        </div>
+    `;
+}
+
+/* ---------------- باکس آموزشی چندپاسخی ---------------- */
+function renderEduBoxMulti() {
+    const slot = document.getElementById('eduSlot');
+    if (!slot) return;
+
+    const q = QUESTIONS[currentIndex];
+    if (!multiSubmitted[currentIndex]) { slot.innerHTML = ''; return; }
+
+    const picked = answers[currentIndex] || [];
+    const correctPicks = picked.filter(L => q.specials.includes(L));
+    const wrongPicks = picked.filter(L => !q.specials.includes(L));
+    const missed = q.specials.filter(L => !picked.includes(L));
+
+    const allCorrect = (correctPicks.length === q.specials.length && wrongPicks.length === 0);
+
+    let summary = '';
+    summary += `<div style="margin-bottom:4px;">✅ انتخاب‌های درست: <strong>${toPersian(correctPicks.length)}</strong> از ${toPersian(q.specials.length)}${correctPicks.length ? ' — ' + correctPicks.join('، ') : ''}</div>`;
+    if (wrongPicks.length) summary += `<div style="margin-bottom:4px; color:#c0392b;">❌ انتخاب‌های نادرست: <strong>${toPersian(wrongPicks.length)}</strong> — ${wrongPicks.join('، ')}</div>`;
+    if (missed.length) summary += `<div style="margin-bottom:4px; color:#8a5a00;">⚠️ حروف جا افتاده: <strong>${toPersian(missed.length)}</strong> — ${missed.join('، ')}</div>`;
+
+    slot.innerHTML = `
+        <div class="edu-box ${allCorrect ? '' : 'wrong-box'}">
+            <div class="edu-title">${allCorrect ? '🏆 همهٔ حروف را درست انتخاب کردی!' : '📊 نتیجهٔ این سؤال'}</div>
+            ${summary}
+            <div class="edu-answer">پاسخ صحیح: ${q.specials.join('، ')}</div>
+            <div class="edu-text">${q.exp}</div>
+        </div>
+    `;
+}
+
+/* ================================================================
+   انتخاب گزینه در سؤال تک‌پاسخی
+   ================================================================ */
+function selectSingleOption(idx) {
+    if (isAnswered) return;
+    isAnswered = true;
+
+    const q = QUESTIONS[currentIndex];
+    answers[currentIndex] = idx;
+    const isCorrect = (idx === q.correct);
+
+    const rows = document.querySelectorAll('.option-row');
+    rows.forEach((row, i) => {
+        row.classList.add('locked');
+        if (i === q.correct) row.classList.add('correct');
+        if (i === idx && !isCorrect) row.classList.add('wrong');
+    });
+
+    if (isCorrect) {
+        score++;
+        playDing();
+        showConfetti(45);
+        showPopup('🎉', '✅ آفرین!', 'پاسخ درست');
+    } else {
+        playFail();
+        showPopup('❌', 'پاسخ نادرست!', 'توضیح زیر را بخوان');
+    }
+    document.getElementById('scoreDisplay').textContent = toPersian(score);
+
+    renderEduBoxSingle();
+    updateProgress();
+    updateLiveStats(true);
+
+    renderFinishInline();
+}
+
+/* ================================================================
+   صفحهٔ نتیجه
+   ================================================================ */
+function showResult() {
+    updateTopNav(false);
+    showLiveStats(false);
+
+    let totalPoints = 0;
+    let earnedPoints = 0;
+
+    QUESTIONS.forEach((q, i) => {
+        if (q.type === 'multi') {
+            totalPoints += q.specials.length * q.pointsPerCorrect;
+            const picked = answers[i] || [];
+            const correctPicks = picked.filter(L => q.specials.includes(L)).length;
+            const wrongPicks = picked.filter(L => !q.specials.includes(L)).length;
+            earnedPoints += Math.max(0, (correctPicks - wrongPicks) * q.pointsPerCorrect);
+        } else {
+            totalPoints += 1;
+            if (answers[i] === q.correct) earnedPoints++;
+        }
+    });
+
+    const percent = totalPoints > 0 ? Math.round((earnedPoints / totalPoints) * 100) : 0;
+    const raw20 = totalPoints > 0 ? (earnedPoints / totalPoints) * 20 : 0;
+    const score20 = Number.isInteger(raw20) ? raw20 : Math.round(raw20 * 10) / 10;
+
+    let stars = '🌟';
+    if (percent === 100) stars = '🌟🌟🌟';
+    else if (percent >= 70) stars = '🌟🌟';
+
+    let bigIcon = '🏆';
+    if (percent < 50) bigIcon = '📖';
+    else if (percent < 70) bigIcon = '👏';
+
+    document.getElementById('nameLabel').textContent = 'نتیجه';
+    document.getElementById('scoreDisplay').textContent = toPersian(earnedPoints);
+    setProgress(100);
+
+    if (percent >= 70) showConfetti(90);
+
+    document.getElementById('contentArea').innerHTML = `
+        <div class="result-screen">
+            <div class="big-icon">${bigIcon}</div>
+            <div class="result-score">${toPersian(percent)}٪</div>
+            <div class="stars">${stars}</div>
+            <div class="result-detail">نمره: ${faNum(score20)} از ${toPersian(20)}</div>
+            <div class="result-stats">
+                <span class="stat-pill ok">⭐ ${toPersian(earnedPoints)} امتیاز</span>
+                <span class="stat-pill">🎯 ${toPersian(totalPoints)} امتیاز کل</span>
+                <span class="stat-pill">📝 ${toPersian(QUESTIONS.length)} سؤال</span>
+            </div>
+            <button class="btn-3d btn-secondary" id="reviewBtn" style="max-width:300px; margin-top:8px;">🔍 مرور سؤالات و پاسخ‌ها</button>
+            <button class="btn-3d btn-primary" id="againBtn" style="max-width:300px;">🔄 آزمون مجدد</button>
+        </div>
+    `;
+    document.getElementById('contentArea').scrollTop = 0;
+
+    document.getElementById('reviewBtn').addEventListener('click', showReview);
+    document.getElementById('againBtn').addEventListener('click', showStart);
+}
+
+/* ================================================================
+   مرور سؤالات
+   ================================================================ */
+function showReview() {
+    updateTopNav(false);
+    showLiveStats(false);
+
+    let totalPoints = 0;
+    let earnedPoints = 0;
+
+    QUESTIONS.forEach((q, i) => {
+        if (q.type === 'multi') {
+            totalPoints += q.specials.length * q.pointsPerCorrect;
+            const picked = answers[i] || [];
+            const correctPicks = picked.filter(L => q.specials.includes(L)).length;
+            const wrongPicks = picked.filter(L => !q.specials.includes(L)).length;
+            earnedPoints += Math.max(0, (correctPicks - wrongPicks) * q.pointsPerCorrect);
+        } else {
+            totalPoints += 1;
+            if (answers[i] === q.correct) earnedPoints++;
+        }
+    });
+
+    const percent = totalPoints > 0 ? Math.round((earnedPoints / totalPoints) * 100) : 0;
+
+    document.getElementById('nameLabel').textContent = 'مرور';
+
+    let html = `
+        <div style="text-align:center; margin-bottom:10px;">
+            <div style="font-size:1.05rem; font-weight:900; color:#1a2a3a;">🔍 مرور سؤالات</div>
+            <div style="font-size:0.82rem; color:#4a5a6a; margin-top:4px;">
+                ⭐ ${toPersian(earnedPoints)} امتیاز از ${toPersian(totalPoints)} — ${toPersian(percent)}٪
+            </div>
+        </div>
+    `;
+
+    QUESTIONS.forEach((q, i) => {
+        if (q.type === 'multi') {
+            const picked = answers[i] || [];
+            const correctPicks = picked.filter(L => q.specials.includes(L));
+            const wrongPicks = picked.filter(L => !q.specials.includes(L));
+            const missed = q.specials.filter(L => !picked.includes(L));
+            const allCorrect = (correctPicks.length === q.specials.length && wrongPicks.length === 0);
+            const gained = Math.max(0, (correctPicks.length - wrongPicks.length) * q.pointsPerCorrect);
+            const statusClass = allCorrect ? 'ok' : 'bad';
+            const statusText = allCorrect ? '✅ کامل درست' : '⚠️ ناقص';
+
+            html += `
+                <div class="review-card ${allCorrect ? 'is-ok' : 'is-bad'}">
+                    <div class="review-head">
+                        <span class="review-num">سؤال ${toPersian(i + 1)}</span>
+                        <span class="review-status ${statusClass}">${statusText}</span>
+                    </div>
+                    <div class="review-q">${q.q}</div>
+                    <div class="multi-progress" style="margin:6px 0;">
+                        <span>امتیاز: <span class="cnt">${toPersian(gained)}</span> از ${toPersian(q.specials.length)}</span>
+                        <span>درست: ${toPersian(correctPicks.length)}</span>
+                        <span>غلط: ${toPersian(wrongPicks.length)}</span>
+                        ${missed.length ? `<span>جاافتاده: ${toPersian(missed.length)}</span>` : ''}
+                    </div>
+                    <div class="letters-grid" style="margin-bottom:8px;">
+                        ${q.letters.map(L => {
+                            const isSpecial = q.specials.includes(L);
+                            const isPicked = picked.includes(L);
+                            let cls = 'letter-btn locked';
+                            if (isPicked && isSpecial) cls += ' correct-pick';
+                            else if (isPicked && !isSpecial) cls += ' wrong-pick';
+                            else if (!isPicked && isSpecial) cls += ' missed';
+                            return `<div class="${cls}">${L}</div>`;
+                        }).join('')}
+                    </div>
+                    <div class="edu-box ${allCorrect ? '' : 'wrong-box'}" style="margin-bottom:8px;">
+                        <div class="edu-title">${allCorrect ? '✅ چرا این پاسخ درست است؟' : '💡 بررسی پاسخ'}</div>
+                        <div class="edu-answer">پاسخ صحیح: ${q.specials.join('، ')}</div>
+                        <div class="edu-text">${q.exp}</div>
+                    </div>
+                </div>
+            `;
+            return;
+        }
+
+        const userAns = answers[i];
+        const isCorrect = (userAns === q.correct);
+        const statusClass = isCorrect ? 'ok' : 'bad';
+        const statusText = isCorrect ? '✅ درست' : '❌ نادرست';
+
+        html += `
+            <div class="review-card ${isCorrect ? 'is-ok' : 'is-bad'}">
+                <div class="review-head">
+                    <span class="review-num">سؤال ${toPersian(i + 1)}</span>
+                    <span class="review-status ${statusClass}">${statusText}</span>
+                </div>
+                <div class="review-q">${q.q}</div>
+                ${q.opts.map((opt, j) => {
+                    let cls = '';
+                    let tag = '';
+                    if (j === q.correct) {
+                        cls = 'correct';
+                        tag = (j === userAns) ? '<span class="tag ok">پاسخ تو ✓</span>' : '<span class="tag ok">پاسخ صحیح</span>';
+                    } else if (j === userAns) {
+                        cls = 'wrong';
+                        tag = '<span class="tag bad">پاسخ تو ✗</span>';
+                    }
+                    return `
+                        <div class="review-opt ${cls}">
+                            <span class="opt-num">${toPersian(j + 1)}</span>
+                            <span class="opt-text">${opt}</span>
+                            ${tag}
+                        </div>
+                    `;
+                }).join('')}
+                <div class="edu-box ${isCorrect ? '' : 'wrong-box'}" style="margin-bottom:8px;">
+                    <div class="edu-title">${isCorrect ? '✅ چرا این پاسخ درست است؟' : '💡 چرا پاسخ تو غلط بود؟'}</div>
+                    <div class="edu-answer">پاسخ صحیح: گزینهٔ ${toPersian(q.correct + 1)} — ${q.opts[q.correct]}</div>
+                    <div class="edu-text">${q.exp}</div>
+                </div>
+            </div>
+        `;
+    });
+
+    document.getElementById('contentArea').innerHTML = html;
+    document.getElementById('contentArea').scrollTop = 0;
+
+    const actions = document.createElement('div');
+    actions.className = 'inline-action';
+    actions.innerHTML = `
+        <button class="btn-3d btn-secondary" id="backResultBtn" style="margin-bottom:6px;">🔙 بازگشت به نتیجه</button>
+        <button class="btn-3d btn-primary" id="againBtn2">🔄 آزمون مجدد</button>
+    `;
+    document.getElementById('contentArea').appendChild(actions);
+
+    document.getElementById('backResultBtn').addEventListener('click', showResult);
+    document.getElementById('againBtn2').addEventListener('click', showStart);
+
+    setProgress(100);
+}
+
+/* ================================================================
+   راه‌اندازی
+   ================================================================ */
+document.addEventListener('click', initAudio, { once: true });
+document.addEventListener('contextmenu', e => e.preventDefault());
+
+document.getElementById('prevNavBtn').addEventListener('click', goToPrevQuestion);
+document.getElementById('nextNavBtn').addEventListener('click', goToNextQuestion);
+
+showStart();
+</script>
+</body>
+</html>
