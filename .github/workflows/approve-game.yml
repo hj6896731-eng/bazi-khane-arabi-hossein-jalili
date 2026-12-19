@@ -60,8 +60,66 @@ jobs:
               try {
                 const parsed = new URL(String(value || '').trim());
                 parsed.hash = '';
-                parsed.pathname = parsed.pathname.replace(/\\/+$/, '') || '/';
-                return parsed.toString().replace(/\\/$/, '');
+                parsed.pathname = parsed.pathname.replace(new RegExp('/+
+              } catch {
+                return String(value || '').trim();
+              }
+            };
+            if (data.games.some(game => normalizeGameUrl(game.url) === normalizeGameUrl(safeUrl))) {
+              await github.rest.issues.createComment({ ...context.repo, issue_number: issue.number, body: 'این بازی قبلاً در فهرست ثبت شده است؛ از ثبت تکراری جلوگیری شد.' });
+              return;
+            }
+            data.games.push({
+              name,
+              creator,
+              author_type: authorType,
+              grade,
+              class: className,
+              school,
+              topic,
+              url: safeUrl,
+              source_issue: issue.number
+            });
+            fs.writeFileSync(file, JSON.stringify(data, null, 2) + '\n');
+            const { execFileSync } = require('child_process');
+            execFileSync('git', ['config', 'user.name', 'github-actions[bot]']);
+            execFileSync('git', ['config', 'user.email', '41898282+github-actions[bot]@users.noreply.github.com']);
+            execFileSync('git', ['add', file]);
+            execFileSync('git', ['commit', '-m', 'Publish approved game from issue #' + issue.number]);
+            execFileSync('git', ['push', 'origin', 'HEAD:feature/game-search-topic-filters']);
+            await github.rest.issues.createComment({ ...context.repo, issue_number: issue.number, body: 'بازی با موفقیت در بازی‌خانه ثبت شد. پس از انتشار خودکار، با برچسب نوع سازنده در پایه مربوط نمایش داده می‌شود. 🏆' });
+            await github.rest.issues.update({ ...context.repo, issue_number: issue.number, state: 'closed', state_reason: 'completed' });
+), '') || '/';
+                return parsed.toString().replace(new RegExp('/
+              } catch {
+                return String(value || '').trim();
+              }
+            };
+            if (data.games.some(game => normalizeGameUrl(game.url) === normalizeGameUrl(safeUrl))) {
+              await github.rest.issues.createComment({ ...context.repo, issue_number: issue.number, body: 'این بازی قبلاً در فهرست ثبت شده است؛ از ثبت تکراری جلوگیری شد.' });
+              return;
+            }
+            data.games.push({
+              name,
+              creator,
+              author_type: authorType,
+              grade,
+              class: className,
+              school,
+              topic,
+              url: safeUrl,
+              source_issue: issue.number
+            });
+            fs.writeFileSync(file, JSON.stringify(data, null, 2) + '\n');
+            const { execFileSync } = require('child_process');
+            execFileSync('git', ['config', 'user.name', 'github-actions[bot]']);
+            execFileSync('git', ['config', 'user.email', '41898282+github-actions[bot]@users.noreply.github.com']);
+            execFileSync('git', ['add', file]);
+            execFileSync('git', ['commit', '-m', 'Publish approved game from issue #' + issue.number]);
+            execFileSync('git', ['push', 'origin', 'HEAD:feature/game-search-topic-filters']);
+            await github.rest.issues.createComment({ ...context.repo, issue_number: issue.number, body: 'بازی با موفقیت در بازی‌خانه ثبت شد. پس از انتشار خودکار، با برچسب نوع سازنده در پایه مربوط نمایش داده می‌شود. 🏆' });
+            await github.rest.issues.update({ ...context.repo, issue_number: issue.number, state: 'closed', state_reason: 'completed' });
+), '');
               } catch {
                 return String(value || '').trim();
               }
