@@ -174,7 +174,7 @@ function isColleagueGame(game){
  const creator=normalizeSearch(game.creator||'');
  return !hasClass&&!hasSchool&&creator!=='حسین جلیلی';
 }
-function getIntroGames(){return approvedGames.filter(game=>!isColleagueGame(game))}
+function getIntroGames(){return approvedGames}
 function normalizeSchoolKey(value){return normalizeSearch(value).replace(/[\u200c\sـ]/g,'').replace(/[أإآ]/g,'ا').replace(/ۀ/g,'ه')}
 function getSchoolPriority(game){
  const school=normalizeSchoolKey(game.school||'');
