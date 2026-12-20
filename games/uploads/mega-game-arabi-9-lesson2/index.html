@@ -574,7 +574,7 @@
             const btns = document.querySelectorAll('#gateQuizContent .option-btn'); btns.forEach(b => b.disabled = true);
             if(idx === q.correct) {
                 playSound('correct'); btns[idx].classList.add('correct'); gateScore += 50; totalScore += 50;
-                document.getElementById('gateScoreDisplay').innerText = `امتیاز: ${gateScoreEarned}`;
+                document.getElementById('gateScoreDisplay').innerText = `امتیاز: ${gateScore}`;
                 fb.style.display='block'; fb.style.background='#d1fae5'; fb.style.color='#065f46'; fb.innerText='عالی! پاسخ کاملاً درست است.';
                 setTimeout(() => {
                     currentGate++;
