@@ -1,0 +1,1969 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>بازی آموزشی جامع | عربی هشتم - درس ۲</title>
+    <!-- بارگذاری فونت‌های استاندارد -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Vazirmatn:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #4f46e5;
+            --primary-hover: #4338ca;
+            --secondary: #06b6d4;
+            --accent: #f59e0b;
+            --success: #10b981;
+            --danger: #ef4444;
+            --frog-green: #22c55e;
+            --maze-brown: #854d0e;
+            --ink: #06344d;
+            --gold: #ffc83d;
+            --bg-gradient: linear-gradient(135deg, #1e3a8a 0%, #4c1d95 100%);
+            --card-bg: rgba(255, 255, 255, 0.96);
+            --text-dark: #1f2937;
+            --radius: 18px;
+            --gw: 110px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Vazirmatn', sans-serif;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background: var(--bg-gradient);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            color: var(--text-dark);
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        .ambient-shape {
+            position: fixed;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.08);
+            filter: blur(40px);
+            z-index: 0;
+            pointer-events: none;
+            animation: float 14s infinite alternate ease-in-out;
+        }
+        .shape-1 { width: 320px; height: 320px; top: -50px; right: -50px; }
+        .shape-2 { width: 450px; height: 450px; bottom: -80px; left: -80px; animation-duration: 20s; }
+
+        @keyframes float {
+            0% { transform: translateY(0px) rotate(0deg); }
+            100% { transform: translateY(45px) rotate(20deg); }
+        }
+
+        .wrapper {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 15px;
+            z-index: 1;
+        }
+
+        .screen {
+            display: none;
+            width: 100%;
+            max-width: 900px;
+            background: var(--card-bg);
+            backdrop-filter: blur(12px);
+            border-radius: var(--radius);
+            padding: 26px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+            animation: popIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+        }
+
+        .screen.active {
+            display: block;
+        }
+
+        @keyframes popIn {
+            from { opacity: 0; transform: scale(0.95) translateY(15px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+
+        .btn {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            border: none;
+            padding: 11px 22px;
+            font-size: 1.05rem;
+            font-weight: 700;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            box-shadow: 0 4px 15px rgba(79, 70, 229, 0.3);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(79, 70, 229, 0.45);
+        }
+
+        .btn:active {
+            transform: translateY(1px);
+        }
+
+        .btn-warning { background: linear-gradient(135deg, var(--accent), #ea580c); }
+        .btn-success { background: linear-gradient(135deg, var(--success), #059669); }
+        .btn-frog { background: linear-gradient(135deg, #10b981, #047857); }
+        .btn-swimmer { background: linear-gradient(135deg, #0284c7, #0369a1); }
+        .btn-maze { background: linear-gradient(135deg, #eab308, #ca8a04); color: #422006; font-weight: 900; }
+
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none !important;
+        }
+
+        .top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 12px;
+            border-bottom: 2px dashed #e5e7eb;
+        }
+
+        .user-tag, .score-tag, .timer-tag {
+            font-size: 1.05rem;
+            font-weight: 700;
+            padding: 7px 14px;
+            border-radius: 10px;
+            background: #f3f4f6;
+        }
+
+        .score-tag { background: #fef3c7; color: #d97706; }
+        .timer-tag { background: #fee2e2; color: #dc2626; }
+
+        .login-box {
+            text-align: center;
+            padding: 20px;
+        }
+        .login-box h1 {
+            font-size: 2.2rem;
+            color: var(--primary);
+            margin-bottom: 10px;
+            font-weight: 900;
+        }
+        .login-box .hadith {
+            background: #eff6ff;
+            color: #1e40af;
+            border-right: 4px solid var(--primary);
+            padding: 12px;
+            border-radius: 8px;
+            margin: 20px 0;
+            font-weight: 600;
+            font-size: 1.05rem;
+        }
+        .input-group {
+            margin: 25px auto;
+            max-width: 380px;
+        }
+        .input-group input {
+            width: 100%;
+            padding: 14px;
+            border: 2px solid #cbd5e1;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            outline: none;
+            text-align: center;
+            transition: border-color 0.2s;
+        }
+        .input-group input:focus { border-color: var(--primary); }
+
+        .learn-container {
+            max-height: 65vh;
+            overflow-y: auto;
+            padding-right: 8px;
+        }
+        .learn-card {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 14px;
+            padding: 18px;
+            margin-bottom: 15px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+        }
+        .learn-card h3 {
+            color: var(--primary);
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .rule-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 10px;
+        }
+        .tag {
+            background: #e0e7ff;
+            color: var(--primary);
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.95rem;
+            font-weight: 600;
+        }
+
+        .quiz-question {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            line-height: 1.8;
+            color: #111827;
+        }
+        .options-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 14px;
+            margin-bottom: 20px;
+        }
+        .option-btn {
+            background: #f9fafb;
+            border: 2px solid #e5e7eb;
+            border-radius: 12px;
+            padding: 14px 18px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            text-align: center;
+            font-weight: 600;
+            transition: all 0.2s ease;
+        }
+        .option-btn:hover {
+            border-color: var(--primary);
+            background: #eef2ff;
+        }
+        .option-btn.correct {
+            background: #d1fae5 !important;
+            border-color: var(--success) !important;
+            color: #065f46;
+        }
+        .option-btn.wrong {
+            background: #fee2e2 !important;
+            border-color: var(--danger) !important;
+            color: #991b1b;
+        }
+
+        /* هاب بازی‌ها با ۶ مرحله */
+        .hub-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 14px;
+            margin-top: 22px;
+        }
+        .game-card {
+            background: #fff;
+            border: 2px solid #e2e8f0;
+            border-radius: 16px;
+            padding: 14px 10px;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        .game-card.unlocked {
+            border-color: var(--primary);
+        }
+        .game-card.unlocked:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 22px rgba(79, 70, 229, 0.15);
+        }
+        .game-card.locked {
+            opacity: 0.55;
+            background: #f3f4f6;
+            cursor: not-allowed;
+        }
+        .game-badge {
+            font-size: 2.1rem;
+            margin-bottom: 6px;
+        }
+
+        /* بازی ۱ */
+        .memory-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+            margin-top: 20px;
+        }
+        .mem-card {
+            aspect-ratio: 1;
+            perspective: 1000px;
+            cursor: pointer;
+        }
+        .mem-inner {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            transform-style: preserve-3d;
+            transition: transform 0.4s ease;
+            border-radius: 12px;
+        }
+        .mem-card.flipped .mem-inner { transform: rotateY(180deg); }
+        .mem-front, .mem-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.15rem;
+            font-weight: 700;
+            border-radius: 12px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.08);
+            padding: 8px;
+            text-align: center;
+        }
+        .mem-front {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            font-size: 1.8rem;
+        }
+        .mem-back {
+            background: #ffffff;
+            color: #1f2937;
+            border: 2px solid var(--primary);
+            transform: rotateY(180deg);
+        }
+        .mem-card.matched {
+            pointer-events: none;
+            opacity: 0.4;
+            transform: scale(0.95);
+        }
+
+        /* بازی ۳: دسته‌بندی هوشمند */
+        .sort-zones {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 14px;
+            margin-top: 15px;
+        }
+        .drop-zone {
+            background: #f8fafc;
+            border: 2px dashed #94a3b8;
+            border-radius: 14px;
+            padding: 14px;
+            min-height: 120px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            transition: all 0.2s;
+            cursor: pointer;
+        }
+        .drop-zone:hover {
+            border-color: var(--primary);
+            background: #f1f5f9;
+        }
+        .drop-zone h4 {
+            font-size: 1.05rem;
+            text-align: center;
+            color: #334155;
+            margin-bottom: 4px;
+            font-weight: 800;
+        }
+        .items-pool {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 20px 0;
+            justify-content: center;
+            min-height: 50px;
+        }
+        .draggable-item {
+            background: #ffffff;
+            border: 2px solid var(--secondary);
+            color: #0f172a;
+            padding: 8px 16px;
+            border-radius: 10px;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 3px 6px rgba(0,0,0,0.05);
+            transition: all 0.2s ease;
+        }
+        .draggable-item.selected {
+            background: var(--accent);
+            color: white;
+            border-color: #d97706;
+            transform: scale(1.08);
+        }
+
+        /* بازی ۴: پرش قورباغه */
+        .pond-stage {
+            background: linear-gradient(180deg, #bbf7d0 0%, #38bdf8 65%, #0284c7 100%);
+            border-radius: 20px;
+            height: 380px;
+            position: relative;
+            overflow: hidden;
+            border: 4px solid #16a34a;
+            box-shadow: inset 0 10px 20px rgba(0,0,0,0.1);
+            margin-top: 15px;
+        }
+
+        .lilypad-row {
+            display: flex;
+            justify-content: space-around;
+            position: absolute;
+            width: 100%;
+            top: 55px;
+            padding: 0 30px;
+            z-index: 2;
+        }
+
+        .lilypad-btn {
+            background: radial-gradient(circle, #4ade80 30%, #15803d 90%);
+            color: #ffffff;
+            border: 3px solid #166534;
+            border-radius: 50% 50% 45% 45%;
+            padding: 16px 24px;
+            min-width: 160px;
+            cursor: pointer;
+            font-size: 1.15rem;
+            font-weight: 900;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.4);
+            box-shadow: 0 10px 15px rgba(0,0,0,0.25);
+            transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            text-align: center;
+        }
+
+        .lilypad-btn:hover {
+            transform: scale(1.06);
+            background: radial-gradient(circle, #86efac 30%, #16a34a 90%);
+        }
+
+        .lilypad-btn::after {
+            content: "🌿";
+            position: absolute;
+            top: -12px;
+            right: -6px;
+            font-size: 1.2rem;
+        }
+
+        .frog-base {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 130px;
+            height: 40px;
+            background: radial-gradient(ellipse, #22c55e 20%, #15803d 90%);
+            border-radius: 50%;
+            border: 3px solid #14532d;
+            box-shadow: 0 6px 12px rgba(0,0,0,0.3);
+            z-index: 1;
+        }
+
+        #gameFrog {
+            position: absolute;
+            bottom: 45px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 3.4rem;
+            z-index: 5;
+            transition: transform 0.55s cubic-bezier(0.25, 1, 0.5, 1), opacity 0.4s ease;
+            filter: drop-shadow(0 6px 8px rgba(0,0,0,0.3));
+            pointer-events: none;
+        }
+
+        .water-waves {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 35px;
+            background: rgba(255, 255, 255, 0.2);
+            border-top: 2px dashed rgba(255, 255, 255, 0.5);
+        }
+
+        .pond-question-banner {
+            background: #ffffff;
+            border: 2px solid #22c55e;
+            border-radius: 14px;
+            padding: 12px 20px;
+            text-align: center;
+            font-size: 1.3rem;
+            font-weight: 800;
+            color: #065f46;
+            margin-bottom: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+        }
+
+        /* بازی ۵: شناگر واژه‌ها */
+        #swimContainer {
+            position: relative;
+            height: 460px;
+            width: 100%;
+            background: #052c42;
+            border-radius: 18px;
+            overflow: hidden;
+            touch-action: none;
+            cursor: ns-resize;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+            margin-top: 10px;
+        }
+
+        #cv, #cv2 {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+        #cv2 { z-index: 4; }
+
+        .swim-hud {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            padding: 10px 14px;
+            display: flex;
+            gap: 8px;
+            align-items: center;
+            z-index: 6;
+        }
+
+        .swim-pill {
+            background: rgba(255,255,255,.94);
+            border-radius: 999px;
+            padding: 5px 12px;
+            font-weight: 900;
+            color: var(--ink);
+            box-shadow: 0 3px 0 rgba(0,40,70,.25);
+            font-size: 14px;
+            white-space: nowrap;
+        }
+
+        .swim-bar0 {
+            flex: 1;
+            height: 12px;
+            background: rgba(255,255,255,.4);
+            border-radius: 9px;
+            overflow: hidden;
+            box-shadow: inset 0 2px 3px rgba(0,40,70,.3);
+        }
+
+        .swim-bar0 i {
+            display: block;
+            height: 100%;
+            width: 0;
+            background: linear-gradient(90deg,#ffd84d,#ff8a3d);
+            border-radius: 9px;
+            transition: width .4s;
+        }
+
+        #gates {
+            position: absolute;
+            inset: 0;
+            z-index: 3;
+            pointer-events: none;
+        }
+
+        .gate {
+            position: absolute;
+            left: 0;
+            top: 0;
+            height: 100%;
+            width: var(--gw);
+            will-change: transform;
+            background: linear-gradient(90deg,rgba(6,95,160,.55),rgba(10,135,200,.68) 50%,rgba(6,95,160,.55));
+            border-left: 3px solid rgba(255,255,255,.45);
+            border-right: 3px solid rgba(255,255,255,.45);
+            box-shadow: 0 0 34px rgba(0,60,110,.4);
+        }
+
+        .zs {
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .z {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .ans {
+            width: calc(var(--gw) - 16px);
+            min-height: 52px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #fff;
+            border-radius: 14px;
+            padding: 6px 4px;
+            text-align: center;
+            color: var(--ink);
+            box-shadow: 0 5px 0 rgba(0,50,90,.3),0 9px 14px rgba(0,30,60,.3);
+            transition: transform .15s,background .15s,box-shadow .15s;
+        }
+
+        .ans b { font-size: 13px; line-height: 1.35; font-weight: 900; }
+        .ans.ar b { font-family: Amiri, serif; font-size: 20px; line-height: 1.25; }
+        .ans.sel { transform: scale(1.08); background: #fff8d6; box-shadow: 0 0 0 4px var(--gold),0 0 22px 8px rgba(255,220,90,.85); }
+        .ans.ok { background: #c9f7d8; transform: scale(1.12); box-shadow: 0 0 0 4px var(--success),0 0 26px 10px rgba(34,197,94,.75); }
+        .ans.bad { background: #ffd9d9; box-shadow: 0 0 0 4px var(--danger),0 0 20px 6px rgba(239,68,68,.6); }
+
+        .swim-bar {
+            position: absolute;
+            left: -8px;
+            right: -8px;
+            height: 11px;
+            border-radius: 7px;
+            background: linear-gradient(#1b1b1b 0 28%,#ffc83d 28% 72%,#1b1b1b 72%);
+            box-shadow: 0 4px 8px rgba(0,0,0,.35);
+        }
+
+        #qc {
+            position: absolute;
+            left: 10px;
+            top: 0;
+            z-index: 2;
+            max-width: 48%;
+            pointer-events: none;
+            will-change: transform;
+            opacity: 0;
+            transition: opacity .2s;
+        }
+
+        .qin {
+            background: #fff;
+            border-radius: 16px;
+            padding: 8px 12px 10px;
+            text-align: center;
+            box-shadow: 0 5px 0 rgba(0,40,70,.28),0 12px 20px rgba(0,30,60,.3);
+            border-bottom: 4px solid var(--gold);
+            animation: qpop .4s;
+        }
+
+        .qin small { display: block; color: #5f7686; font-size: 11px; font-weight: 700; }
+        .qin b { display: block; color: var(--ink); font-size: 21px; line-height: 1.4; font-weight: 900; }
+        .qin b.ar { font-family: Amiri, serif; font-size: 29px; line-height: 1.25; }
+
+        @keyframes qpop { 0% { transform: scale(.6); opacity: 0; } 60% { transform: scale(1.1); } 100% { transform: scale(1); opacity: 1; } }
+
+        #flash {
+            position: absolute;
+            inset: 0;
+            z-index: 7;
+            pointer-events: none;
+            opacity: 0;
+        }
+        #flash.ok { animation: fl .6s; background: radial-gradient(circle,transparent 45%,rgba(34,197,94,.5)); }
+        #flash.bad { animation: fl .7s; background: radial-gradient(circle,transparent 45%,rgba(239,68,68,.5)); }
+        @keyframes fl { 0% { opacity: 1; } 100% { opacity: 0; } }
+
+        .swim-pop {
+            position: absolute;
+            z-index: 8;
+            font-weight: 900;
+            font-size: 34px;
+            pointer-events: none;
+            direction: ltr;
+            transform: translateX(-50%);
+            color: var(--success);
+            -webkit-text-stroke: 2px #fff;
+            paint-order: stroke fill;
+            text-shadow: 0 4px 8px rgba(0,0,0,.3);
+            animation: pop 1.1s ease-out forwards;
+        }
+        .swim-pop.bad { color: var(--danger); }
+
+        #swimMsg {
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 12px;
+            z-index: 6;
+            display: flex;
+            gap: 8px;
+            justify-content: center;
+            pointer-events: none;
+        }
+        #swimMsg span {
+            background: rgba(5,44,66,.78);
+            color: #fff;
+            border-radius: 999px;
+            padding: 5px 14px;
+            font-weight: 700;
+            font-size: 12px;
+            transition: opacity .4s;
+        }
+
+        /* بازی ۶: ماجراجویی در هزارتوی دانایی (Maze Game) */
+        .maze-board-container {
+            position: relative;
+            width: 100%;
+            max-width: 520px;
+            margin: 0 auto;
+            background: #60a5fa; 
+            border-radius: 16px;
+            padding: 10px;
+            border: 4px solid #166534;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+            background-image: radial-gradient(#93c5fd 15%, transparent 16%);
+            background-size: 20px 20px;
+        }
+
+        .maze-grid {
+            display: grid;
+            grid-template-columns: repeat(9, 1fr);
+            grid-template-rows: repeat(11, 1fr);
+            gap: 2px;
+            aspect-ratio: 9 / 11;
+            background: #3b82f6;
+            border-radius: 10px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .maze-cell {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4rem;
+        }
+
+        .cell-water { background: #38bdf8; box-shadow: inset 0 0 4px #0284c7; }
+        .cell-grass { background: #22c55e; border: 1px solid #16a34a; box-shadow: inset 0 2px 4px #4ade80; }
+        .cell-stone { background: #94a3b8; border: 1px solid #64748b; box-shadow: inset 0 2px 3px #cbd5e1; }
+        .cell-path { background: #d97706; border: 1px solid #b45309; box-shadow: inset 0 1px 3px #92400e; }
+
+        .slime-hero {
+            position: absolute;
+            font-size: 1.9rem;
+            z-index: 10;
+            transition: all 0.15s ease-out;
+            filter: drop-shadow(0 3px 5px rgba(0,0,0,0.3));
+        }
+
+        .d-pad-controls {
+            display: grid;
+            grid-template-columns: repeat(3, 60px);
+            grid-template-rows: repeat(2, 50px);
+            gap: 6px;
+            justify-content: center;
+            margin-top: 14px;
+        }
+        .d-btn {
+            background: #f1f5f9;
+            border: 2px solid #cbd5e1;
+            border-radius: 12px;
+            font-size: 1.4rem;
+            font-weight: 900;
+            color: #1e293b;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 3px 6px rgba(0,0,0,0.1);
+            transition: all 0.1s;
+        }
+        .d-btn:active { background: #e2e8f0; transform: scale(0.92); }
+
+        .maze-modal {
+            position: absolute;
+            inset: 12px;
+            background: rgba(255, 255, 255, 0.98);
+            border-radius: 16px;
+            padding: 20px;
+            z-index: 25;
+            display: none;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            border: 3px solid var(--accent);
+            animation: popIn 0.3s;
+        }
+
+        .feedback-banner {
+            padding: 12px;
+            border-radius: 10px;
+            font-weight: 700;
+            text-align: center;
+            margin-top: 15px;
+            display: none;
+            animation: fadeIn 0.3s;
+        }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+        footer {
+            background: rgba(0, 0, 0, 0.5);
+            color: #f8fafc;
+            text-align: center;
+            padding: 14px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            letter-spacing: 0.3px;
+            z-index: 2;
+        }
+
+        @media (max-width: 600px) {
+            .memory-grid { grid-template-columns: repeat(3, 1fr); }
+            .sort-zones { grid-template-columns: 1fr; }
+            .lilypad-row { padding: 0 10px; }
+            .lilypad-btn { min-width: 120px; font-size: 0.95rem; padding: 12px 14px; }
+            .screen { padding: 16px 10px; }
+            #swimContainer { height: 400px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="ambient-shape shape-1"></div>
+    <div class="ambient-shape shape-2"></div>
+
+    <div class="wrapper">
+        <!-- ۱. صفحه ورود -->
+        <div id="screen-login" class="screen active">
+            <div class="login-box">
+                <span style="font-size: 3.5rem;">🏫📚</span>
+                <h1>ماجراجویی أَهَمِّيَّةُ اللُّغَةِ الْعَرَبِيَّةِ</h1>
+                <p style="color: #64748b;">آموزش تعاملی درس ۲ عربی پایه هشتم</p>
+                <div class="hadith">
+                    «الْعِلْمُ فِي الصَّغَرِ كَالنَّقشِ فِي الْحَجَرِ»<br>
+                    <small style="font-weight: 400; color: #475569;">دانش در کودکی مانند نقش در سنگ است.</small>
+                </div>
+                <div class="input-group">
+                    <input type="text" id="studentNameInput" placeholder="نام و نام خانوادگی خود را وارد کنید..." autocomplete="off">
+                </div>
+                <button class="btn" onclick="handleLogin()">شروع آموزش و مسابقات 🚀</button>
+            </div>
+        </div>
+
+        <!-- ۲. بخش آموزش -->
+        <div id="screen-learn" class="screen">
+            <div class="top-bar">
+                <div class="user-tag" id="learnUserTag">👤 دانش‌آموز</div>
+                <h2 style="color: var(--primary); font-size: 1.3rem;">کلاس درس و یادگیری</h2>
+            </div>
+            <div class="learn-container">
+                <div class="learn-card">
+                    <h3>💡 فعل مضارع (۱)</h3>
+                    <p>در زبان عربی فعل مضارع نشانگر زمان حال و آینده است:</p>
+                    <p><b>أَنَا أَفْعَلُ:</b> من انجام می‌دهم. (مانند: أَنَا أَكْتُبُ = من می‌نویسم)</p>
+                    <p><b>أَنتَ تَفْعَلُ:</b> تو انجام می‌دهی. (مذکر) (مانند: أَنتَ تَكْتُبُ)</p>
+                    <p><b>أَنتِ تَفْعَلِينَ:</b> تو انجام می‌دهی. (مؤنث) (مانند: أَنتِ تَكْتُبِينَ)</p>
+                </div>
+                <div class="learn-card">
+                    <h3>💼 آشنایی با شغل‌ها (الْمِهَن)</h3>
+                    <div class="rule-tags">
+                        <span class="tag">حَدّاد: آهنگر</span>
+                        <span class="tag">خَبّاز: نانوا</span>
+                        <span class="tag">شُرْطِيّ: پلیس</span>
+                        <span class="tag">طَبّاخ: آشپز</span>
+                        <span class="tag">فَلّاح: کشاورز</span>
+                        <span class="tag">طَبيب: پزشک</span>
+                        <span class="tag">مُمَرِّضَة: پرستار</span>
+                    </div>
+                </div>
+            </div>
+            <div style="text-align: center; margin-top: 20px;">
+                <button class="btn btn-warning" onclick="startGatekeeper()">من آماده‌ام، ورود به آزمون ورودی! 🎯</button>
+            </div>
+        </div>
+
+        <!-- ۳. آزمون دروازه‌بان (سوالات رندوم) -->
+        <div id="screen-gate" class="screen">
+            <div class="top-bar">
+                <div class="user-tag">آزمون ورودی هاب</div>
+                <div class="score-tag" id="gateScoreDisplay">امتیاز: ۰</div>
+            </div>
+            <div id="gateQuizContent"></div>
+            <div id="gateFeedback" class="feedback-banner"></div>
+        </div>
+
+        <!-- ۴. هاب بازی‌ها (۶ بازی) -->
+        <div id="screen-hub" class="screen">
+            <div class="top-bar">
+                <div class="user-tag" id="hubUserTag">👤 دانش‌آموز</div>
+                <div class="score-tag" id="hubScoreDisplay">مجموع امتیاز: ۰</div>
+            </div>
+            <div style="text-align: center; margin-bottom: 18px;">
+                <h2>میدان مسابقات درس ۲ (هشتم)</h2>
+                <p style="color: #64748b;">مراحل را به ترتیب کامل کن تا مدال طلایی را دریافت کنی!</p>
+            </div>
+            <div class="hub-grid">
+                <div class="game-card unlocked" id="cardGame1">
+                    <div>
+                        <div class="game-badge">🧠</div>
+                        <h3>بازی ۱: جفت‌یابی</h3>
+                        <p style="font-size: 0.8rem; color: #64748b; margin-top: 4px;">کلمات جدید درس ۲ در ۶۰ ثانیه.</p>
+                    </div>
+                    <button class="btn" style="margin-top: 10px; font-size: 0.9rem; padding: 8px;" onclick="startMemoryGame()">شروع ۱</button>
+                </div>
+                <div class="game-card locked" id="cardGame2">
+                    <div>
+                        <div class="game-badge">⚡</div>
+                        <h3>بازی ۲: تندخوانی</h3>
+                        <p style="font-size: 0.8rem; color: #64748b; margin-top: 4px;">۱۰ سوال رندوم در ۲۰ ثانیه.</p>
+                    </div>
+                    <button class="btn" id="btnGame2" style="margin-top: 10px; font-size: 0.9rem; padding: 8px;" disabled onclick="startSpeedGame()">قفل است 🔒</button>
+                </div>
+                <div class="game-card locked" id="cardGame3">
+                    <div>
+                        <div class="game-badge">🎯</div>
+                        <h3>بازی ۳: دسته‌بندی</h3>
+                        <p style="font-size: 0.8rem; color: #64748b; margin-top: 4px;">تفکیک ضمایر مضارع و شغل‌ها.</p>
+                    </div>
+                    <button class="btn" id="btnGame3" style="margin-top: 10px; font-size: 0.9rem; padding: 8px;" disabled onclick="startSortingGame()">قفل است 🔒</button>
+                </div>
+                <div class="game-card locked" id="cardGame4">
+                    <div>
+                        <div class="game-badge">🐸</div>
+                        <h3>بازی ۴: قورباغه</h3>
+                        <p style="font-size: 0.8rem; color: #64748b; margin-top: 4px;">پرش هوشمند روی نیلوفرها.</p>
+                    </div>
+                    <button class="btn btn-frog" id="btnGame4" style="margin-top: 10px; font-size: 0.9rem; padding: 8px;" disabled onclick="startFrogGame()">قفل است 🔒</button>
+                </div>
+                <div class="game-card locked" id="cardGame5">
+                    <div>
+                        <div class="game-badge">🏊</div>
+                        <h3>بازی ۵: شناگر</h3>
+                        <p style="font-size: 0.8rem; color: #64748b; margin-top: 4px;">شنای پرسرعت و عبور از گیت!</p>
+                    </div>
+                    <button class="btn btn-swimmer" id="btnGame5" style="margin-top: 10px; font-size: 0.9rem; padding: 8px;" disabled onclick="startSwimmerGame()">قفل است 🔒</button>
+                </div>
+                <div class="game-card locked" id="cardGame6">
+                    <div>
+                        <div class="game-badge">💎</div>
+                        <h3>بازی ۶: هزارتو</h3>
+                        <p style="font-size: 0.8rem; color: #64748b; margin-top: 4px;">جمع‌آوری الماس‌ها در ماز دانش!</p>
+                    </div>
+                    <button class="btn btn-maze" id="btnGame6" style="margin-top: 10px; font-size: 0.9rem; padding: 8px;" disabled onclick="startMazeGame()">قفل است 🔒</button>
+                </div>
+            </div>
+            <div style="text-align: center; margin-top: 25px;">
+                <button class="btn btn-success" id="btnFinalResult" style="display:none;" onclick="showFinalResult()">مشاهده کارنامه نهایی 📜</button>
+            </div>
+        </div>
+
+        <!-- بازی ۱: جفت‌یابی حافظه -->
+        <div id="screen-game1" class="screen">
+            <div class="top-bar">
+                <div class="timer-tag" id="memTimer">زمان باقی‌مانده: ۶۰</div>
+                <div class="score-tag" id="memScore">امتیاز مرحله: ۰</div>
+            </div>
+            <h3 style="text-align: center; margin-bottom: 10px;">کارت‌های معادل را دو به دو پیدا کن:</h3>
+            <div class="memory-grid" id="memoryBoard"></div>
+        </div>
+
+        <!-- بازی ۲: تندخوانی چالشی -->
+        <div id="screen-game2" class="screen">
+            <div class="top-bar">
+                <div class="timer-tag" id="speedTimer">زمان: ۲۰</div>
+                <div class="score-tag" id="speedScore">درست: ۰ از ۱۰</div>
+            </div>
+            <div id="speedQuizContainer"></div>
+            <div id="speedFeedback" class="feedback-banner"></div>
+        </div>
+
+        <!-- بازی ۳: دسته‌بندی هوشمند -->
+        <div id="screen-game3" class="screen">
+            <div class="top-bar">
+                <div class="user-tag">تفکیک قواعد</div>
+                <div class="score-tag" id="sortScore">امتیاز مرحله: ۰ / ۸۰۰</div>
+            </div>
+            <p style="text-align: center; font-size: 0.95rem; color: #475569;">ابتدا روی یک کلمه کلیک کن و سپس دسته متناسب آن را انتخاب نما:</p>
+            <div class="items-pool" id="sortItemsPool"></div>
+            <div class="sort-zones">
+                <div class="drop-zone" onclick="assignItemToCategory('zone-ana')">
+                    <h4>🙋 فعل مضارع (أَنَا)</h4>
+                    <div id="zone-ana" class="zone-content"></div>
+                </div>
+                <div class="drop-zone" onclick="assignItemToCategory('zone-anta')">
+                    <h4>👨 فعل مضارع (أَنتَ)</h4>
+                    <div id="zone-anta" class="zone-content"></div>
+                </div>
+                <div class="drop-zone" onclick="assignItemToCategory('zone-anti')">
+                    <h4>👩 فعل مضارع (أَنتِ)</h4>
+                    <div id="zone-anti" class="zone-content"></div>
+                </div>
+                <div class="drop-zone" onclick="assignItemToCategory('zone-jobs')">
+                    <h4>💼 شغل‌ها (الْمِهَن)</h4>
+                    <div id="zone-jobs" class="zone-content"></div>
+                </div>
+            </div>
+            <div id="sortFeedback" class="feedback-banner"></div>
+        </div>
+
+        <!-- بازی ۴: پرش قورباغه -->
+        <div id="screen-game4" class="screen">
+            <div class="top-bar">
+                <div class="user-tag" id="frogLevelTag">پرش: ۱ از ۶ 🐸</div>
+                <div class="score-tag" id="frogScoreTag">امتیاز مرحله: ۰</div>
+            </div>
+            <div class="pond-question-banner" id="frogQuestionBanner">سوال قورباغه...</div>
+            <div class="pond-stage" id="pondStage">
+                <div class="lilypad-row">
+                    <button class="lilypad-btn" id="lilypadLeft" onclick="frogJumpAttempt(0, this)">گزینه ۱</button>
+                    <button class="lilypad-btn" id="lilypadRight" onclick="frogJumpAttempt(1, this)">گزینه ۲</button>
+                </div>
+                <div id="gameFrog">🐸</div>
+                <div class="frog-base" id="frogBase"></div>
+                <div class="water-waves"></div>
+            </div>
+            <div id="frogFeedback" class="feedback-banner"></div>
+        </div>
+
+        <!-- بازی ۵: شناگر واژه‌ها -->
+        <div id="screen-game5" class="screen">
+            <div class="top-bar">
+                <div class="user-tag">شناگر واژه‌ها 🏊</div>
+                <div class="score-tag" id="swimScoreHUD">امتیاز مرحله: ۰</div>
+            </div>
+            <div id="swimContainer">
+                <canvas id="cv"></canvas>
+                <div id="qc"><div class="qin"><small id="ql"></small><b id="qt"></b></div></div>
+                <div id="gates"></div>
+                <canvas id="cv2"></canvas>
+                <div class="swim-hud">
+                    <div class="swim-pill" id="swimHUDScore">امتیاز: ۰</div>
+                    <div class="swim-bar0"><i id="swimProg"></i></div>
+                    <div class="swim-pill" id="swimHUDCnt">۱/۱۰</div>
+                </div>
+                <div id="flash"></div>
+                <div id="swimMsg"><span id="swimHint">👆 انگشتت یا موس را بالا و پایین ببر</span><span id="swimSpd"></span></div>
+            </div>
+        </div>
+
+        <!-- بازی ۶: ماجراجویی در هزارتوی دانایی (Maze Game) -->
+        <div id="screen-game6" class="screen">
+            <div class="top-bar">
+                <div class="user-tag" id="mazeGemsTag">الماس‌های جمع‌شده: ۰ / ۳ 💎</div>
+                <div class="score-tag" id="mazeScoreTag">امتیاز مرحله: ۰</div>
+            </div>
+            <p style="text-align: center; font-size: 0.95rem; color: #475569; margin-bottom: 8px;">
+                با کلیدهای جهت‌نما یا دکمه‌های زیر، کاراکتر زرد را در مسیر خاکی حرکت بده، سوالات الماس‌ها را پاسخ بده و به درگاه خروج 🌀 برس!
+            </p>
+            <div class="maze-board-container">
+                <div class="maze-grid" id="mazeGrid"></div>
+                <div class="maze-modal" id="mazeModal">
+                    <h3 style="color: var(--primary); margin-bottom: 12px;" id="mazeModalTitle">چالش الماس دانش 💎</h3>
+                    <div class="quiz-question" id="mazeModalQuestion" style="font-size: 1.15rem; margin-bottom: 16px;">سوال؟</div>
+                    <div class="options-grid" id="mazeModalOptions" style="width: 100%;"></div>
+                </div>
+            </div>
+            <div class="d-pad-controls">
+                <div></div>
+                <button class="d-btn" onclick="moveMazeSlime(0, -1)">⬆️</button>
+                <div></div>
+                <button class="d-btn" onclick="moveMazeSlime(-1, 0)">⬅️</button>
+                <button class="d-btn" onclick="moveMazeSlime(0, 1)">⬇️</button>
+                <button class="d-btn" onclick="moveMazeSlime(1, 0)">➡️</button>
+            </div>
+            <div id="mazeFeedback" class="feedback-banner"></div>
+        </div>
+
+        <!-- صفحه نتیجه نهایی -->
+        <div id="screen-result" class="screen">
+            <div style="text-align: center; padding: 20px;">
+                <span id="resultMedal" style="font-size: 4.5rem;">🏆</span>
+                <h1 style="color: var(--primary); margin: 15px 0;">کارنامه درخشان علمی</h1>
+                <p style="font-size: 1.25rem; font-weight: 700;" id="resultName">دانش‌آموز ممتاز</p>
+                <div style="margin: 25px 0; background: #f8fafc; border-radius: 14px; padding: 20px; display: inline-block; min-width: 280px; border: 1px solid #e2e8f0;">
+                    <div style="font-size: 1.1rem; color: #64748b; margin-bottom: 8px;">مجموع امتیازات کسب‌شده:</div>
+                    <div style="font-size: 2.5rem; font-weight: 900; color: #10b981;" id="finalScoreVal">۰</div>
+                    <div style="margin-top: 10px; font-weight: 700; color: var(--primary);" id="resultTitle">رتبه: نابغه عربی</div>
+                </div>
+                <div>
+                    <button class="btn btn-warning" onclick="resetGameToStart()">شروع مجدد آموزش و مسابقات 🔄</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- فوتر شناسنامه اثر -->
+    <footer>
+        طراح بازی: کاظم مجدیان خو - منطقه شبانکاره - استان بوشهر
+    </footer>
+
+    <script>
+        /* ========================================================
+           توابع کمکی
+           ======================================================== */
+        function shuffleArray(array) {
+            const arr = [...array];
+            for (let i = arr.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [arr[i], arr[j]] = [arr[j], arr[i]];
+            }
+            return arr;
+        }
+
+        function getRandomSubarray(arr, size) {
+            return shuffleArray(arr).slice(0, size);
+        }
+
+        function randomizeQuestionOptions(q) {
+            const paired = q.opts.map((opt, idx) => ({ opt, isCorrect: idx === q.correct }));
+            const shuffledPaired = shuffleArray(paired);
+            return {
+                q: q.q,
+                opts: shuffledPaired.map(p => p.opt),
+                correct: shuffledPaired.findIndex(p => p.isCorrect)
+            };
+        }
+
+        const fa = n => String(n).replace(/\d/g, d => '۰۱۲۳۴۵۶۷۸۹'[d]);
+        const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+
+        /* ========================================================
+           سیستم صوت
+           ======================================================== */
+        let audioCtx;
+        function getAudioContext() {
+            if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            if (audioCtx.state === 'suspended') audioCtx.resume();
+            return audioCtx;
+        }
+
+        function playSound(type) {
+            const a = getAudioContext();
+            if (!a) return;
+            const now = a.currentTime;
+            const osc = a.createOscillator();
+            const gain = a.createGain();
+            osc.connect(gain);
+            gain.connect(a.destination);
+
+            if (type === 'correct') {
+                osc.type = 'triangle';
+                osc.frequency.setValueAtTime(523.25, now);
+                osc.frequency.setValueAtTime(659.25, now + 0.1);
+                osc.frequency.setValueAtTime(783.99, now + 0.2);
+                gain.gain.setValueAtTime(0.3, now);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + 0.45);
+                osc.start(now); osc.stop(now + 0.45);
+            } else if (type === 'wrong') {
+                osc.type = 'sawtooth';
+                osc.frequency.setValueAtTime(220, now);
+                osc.frequency.setValueAtTime(164.81, now + 0.15);
+                gain.gain.setValueAtTime(0.3, now);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + 0.35);
+                osc.start(now); osc.stop(now + 0.35);
+            } else if (type === 'jump' || type === 'step') {
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(280, now);
+                osc.frequency.exponentialRampToValueAtTime(540, now + 0.15);
+                gain.gain.setValueAtTime(0.2, now);
+                gain.gain.exponentialRampToValueAtTime(0.01, now + 0.18);
+                osc.start(now); osc.stop(now + 0.18);
+            } else if (type === 'gem') {
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(659.25, now);
+                osc.frequency.setValueAtTime(987.77, now + 0.08);
+                gain.gain.setValueAtTime(0.25, now);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + 0.3);
+                osc.start(now); osc.stop(now + 0.3);
+            } else if (type === 'splash') {
+                const len = a.sampleRate * 0.35;
+                const b = a.createBuffer(1, len, a.sampleRate);
+                const d = b.getChannelData(0);
+                for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 2.5);
+                const s = a.createBufferSource();
+                const f = a.createBiquadFilter();
+                const g = a.createGain();
+                f.type = 'lowpass'; f.frequency.value = 1800; g.gain.value = 0.25;
+                s.buffer = b; s.connect(f).connect(g).connect(a.destination); s.start();
+            } else if (type === 'click') {
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(440, now);
+                gain.gain.setValueAtTime(0.1, now);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + 0.08);
+                osc.start(now); osc.stop(now + 0.08);
+            } else if (type === 'win') {
+                osc.type = 'square';
+                [523.25, 659.25, 783.99, 1046.50].forEach((freq, idx) => {
+                    const noteOsc = a.createOscillator(); const noteGain = a.createGain();
+                    noteOsc.connect(noteGain); noteGain.connect(a.destination);
+                    noteOsc.frequency.setValueAtTime(freq, now + idx * 0.12);
+                    noteGain.gain.setValueAtTime(0.2, now + idx * 0.12);
+                    noteGain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.12 + 0.25);
+                    noteOsc.start(now + idx * 0.12); noteOsc.stop(now + idx * 0.12 + 0.25);
+                });
+            }
+        }
+
+        /* ========================================================
+           مدیریت وضعیت کلی بازی
+           ======================================================== */
+        let studentName = ""; let totalScore = 0;
+        let game1Cleared = false, game2Cleared = false, game3Cleared = false;
+        let game4Cleared = false, game5Cleared = false, game6Cleared = false;
+
+        function showScreen(screenId) {
+            document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+            document.getElementById(screenId).classList.add('active');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function updateHubUI() {
+            document.getElementById('hubScoreDisplay').innerText = `مجموع امتیاز: ${totalScore}`;
+            if (game1Cleared) {
+                const c2 = document.getElementById('cardGame2'); c2.classList.remove('locked'); c2.classList.add('unlocked');
+                const b2 = document.getElementById('btnGame2'); b2.disabled = false; b2.innerText = "شروع ۲ ⚡";
+            }
+            if (game2Cleared) {
+                const c3 = document.getElementById('cardGame3'); c3.classList.remove('locked'); c3.classList.add('unlocked');
+                const b3 = document.getElementById('btnGame3'); b3.disabled = false; b3.innerText = "شروع ۳ 🎯";
+            }
+            if (game3Cleared) {
+                const c4 = document.getElementById('cardGame4'); c4.classList.remove('locked'); c4.classList.add('unlocked');
+                const b4 = document.getElementById('btnGame4'); b4.disabled = false; b4.innerText = "شروع ۴ 🐸";
+            }
+            if (game4Cleared) {
+                const c5 = document.getElementById('cardGame5'); c5.classList.remove('locked'); c5.classList.add('unlocked');
+                const b5 = document.getElementById('btnGame5'); b5.disabled = false; b5.innerText = "شروع ۵ 🏊";
+            }
+            if (game5Cleared) {
+                const c6 = document.getElementById('cardGame6'); c6.classList.remove('locked'); c6.classList.add('unlocked');
+                const b6 = document.getElementById('btnGame6'); b6.disabled = false; b6.innerText = "شروع ۶ 💎";
+            }
+            if (game1Cleared && game2Cleared && game3Cleared && game4Cleared && game5Cleared && game6Cleared) {
+                document.getElementById('btnFinalResult').style.display = 'inline-flex';
+            }
+        }
+
+        function handleLogin() {
+            const input = document.getElementById('studentNameInput');
+            if (!input.value.trim()) { alert('لطفاً نام خود را بنویسید.'); return; }
+            playSound('click');
+            studentName = input.value.trim();
+            document.getElementById('learnUserTag').innerText = `👤 ${studentName}`;
+            document.getElementById('hubUserTag').innerText = `👤 ${studentName}`;
+            showScreen('screen-learn');
+        }
+
+        /* ========================================================
+           آزمون دروازه‌بان درس ۲ هشتم (بدون مستقبل و کلمات یکسان)
+           ======================================================== */
+        const gatePool = [
+            { q: "فعل مضارع برای ضمیر «أَنتِ» (تو - مؤنث) کدام است؟", opts: ["تَفْعَلِينَ", "تَفْعَلُ", "أَفْعَلُ", "يَفْعَلُ"], correct: 0 },
+            { q: "معنی فعل «يَفْحَصُ» چیست؟", opts: ["معاینه می‌کند", "پنهان می‌کند", "می‌سازد", "می‌داند"], correct: 0 },
+            { q: "معنای کلمه «حَدّاد» چیست؟", opts: ["آهنگر", "نانوا", "پزشک", "کشاورز"], correct: 0 },
+            { q: "در عبارت «أَنَا أَعْرِفُ»، فعل «أَعْرِفُ» چه صیغه‌ای است؟", opts: ["متکلم وحده (من)", "مخاطب (تو)", "غایب (او)", "جمع (ما)"], correct: 0 },
+            { q: "«سازمان ملل متحد» به عربی چه می‌شود؟", opts: ["مُنَظَّمَةُ الْأُمَمِ الْمُتَّحِدَةِ", "الْعالَمِ الْإِسْلامِيّ", "اللُّغَاتِ الْعَالَمِيَّةِ", "قَوَاعِدِ اللُّغَةِ"], correct: 0 },
+            { q: "مترادف کلمه «آسان» در عربی؟", opts: ["سَهْل", "صَعْب", "مُبين", "مَمزوج"], correct: 0 }
+        ];
+
+        let activeGateQuestions = [];
+        let currentGateIndex = 0; let gateScoreEarned = 0;
+
+        function startGatekeeper() {
+            playSound('click');
+            currentGateIndex = 0; gateScoreEarned = 0;
+            document.getElementById('gateScoreDisplay').innerText = `امتیاز: ۰`;
+            activeGateQuestions = getRandomSubarray(gatePool, 3).map(randomizeQuestionOptions);
+            renderGateQuestion();
+            showScreen('screen-gate');
+        }
+
+        function renderGateQuestion() {
+            const fb = document.getElementById('gateFeedback'); fb.style.display = 'none';
+            const q = activeGateQuestions[currentGateIndex];
+            const container = document.getElementById('gateQuizContent');
+            container.innerHTML = `
+                <div class="quiz-question">سوال ${currentGateIndex + 1} از ۳: ${q.q}</div>
+                <div class="options-grid">
+                    ${q.opts.map((opt, idx) => `<button class="option-btn" onclick="checkGateAnswer(${idx})">${opt}</button>`).join('')}
+                </div>`;
+        }
+
+        function checkGateAnswer(selected) {
+            const q = activeGateQuestions[currentGateIndex];
+            const fb = document.getElementById('gateFeedback');
+            const buttons = document.querySelectorAll('#gateQuizContent .option-btn');
+            buttons.forEach(btn => btn.disabled = true);
+
+            if (selected === q.correct) {
+                playSound('correct'); buttons[selected].classList.add('correct');
+                gateScoreEarned += 50; totalScore += 50;
+                document.getElementById('gateScoreDisplay').innerText = `امتیاز: ${gateScoreEarned}`;
+                fb.style.display = 'block'; fb.style.background = '#d1fae5'; fb.style.color = '#065f46';
+                fb.innerText = 'آفرین! پاسخ درست است ✨';
+                setTimeout(() => {
+                    currentGateIndex++;
+                    if (currentGateIndex < activeGateQuestions.length) renderGateQuestion();
+                    else { playSound('win'); alert('ورود موفقیت‌آمیز به هاب بازی‌ها!'); updateHubUI(); showScreen('screen-hub'); }
+                }, 1200);
+            } else {
+                playSound('wrong'); buttons[selected].classList.add('wrong'); buttons[q.correct].classList.add('correct');
+                fb.style.display = 'block'; fb.style.background = '#fee2e2'; fb.style.color = '#991b1b';
+                fb.innerText = 'دقت کن! در تلاش دوباره سوالات جدیدی خواهی داشت.';
+                setTimeout(() => { startGatekeeper(); }, 1800);
+            }
+        }
+
+        /* ========================================================
+           بازی ۱: جفت‌یابی حافظه (درس ۲ هشتم - بدون کلمات یکسان با فارسی)
+           ======================================================== */
+        const fullMemoryVocab = [
+            { ar: "أحمر", fa: "سرخ" }, { ar: "أسود", fa: "سیاه" },
+            { ar: "حَدّاد", fa: "آهنگر" }, { ar: "خَبّاز", fa: "نانوا" },
+            { ar: "مَمزوج", fa: "آمیخته" }, { ar: "سَهْل", fa: "آسان" },
+            { ar: "طَعام", fa: "غذا" }, { ar: "تَعَلُّم", fa: "یاد گرفتن" },
+            { ar: "مُبين", fa: "آشکار" }, { ar: "طَبّاخ", fa: "آشپز" },
+            { ar: "شُرْطِيّ", fa: "پلیس" }, { ar: "فَلّاحَة", fa: "کشاورز (زن)" }
+        ];
+
+        let flippedCards = []; let matchedPairsCount = 0; let memoryTimer = null; let memoryTimeLeft = 60; let memoryScoreEarned = 0;
+
+        function startMemoryGame() {
+            playSound('click');
+            matchedPairsCount = 0; memoryScoreEarned = 0; memoryTimeLeft = 60; flippedCards = [];
+            document.getElementById('memScore').innerText = `امتیاز مرحله: ۰`;
+            document.getElementById('memTimer').innerText = `زمان: ۶۰`;
+            const board = document.getElementById('memoryBoard'); board.innerHTML = '';
+            
+            const chosenVocab = getRandomSubarray(fullMemoryVocab, 6);
+            let deck = [];
+            chosenVocab.forEach((item, idx) => {
+                deck.push({ id: `ar_${idx}`, matchId: idx, val: item.ar });
+                deck.push({ id: `fa_${idx}`, matchId: idx, val: item.fa });
+            });
+            const shuffledDeck = shuffleArray(deck);
+
+            shuffledDeck.forEach((item, index) => {
+                const card = document.createElement('div');
+                card.className = 'mem-card'; card.dataset.matchId = item.matchId; card.dataset.index = index;
+                card.innerHTML = `<div class="mem-inner"><div class="mem-front">؟</div><div class="mem-back">${item.val}</div></div>`;
+                card.onclick = () => flipCard(card);
+                board.appendChild(card);
+            });
+
+            clearInterval(memoryTimer);
+            memoryTimer = setInterval(() => {
+                memoryTimeLeft--; document.getElementById('memTimer').innerText = `زمان: ${memoryTimeLeft}`;
+                if (memoryTimeLeft <= 0) { clearInterval(memoryTimer); playSound('wrong'); alert('زمان تمام شد! دوباره تلاش کن.'); showScreen('screen-hub'); }
+            }, 1000);
+            showScreen('screen-game1');
+        }
+
+        function flipCard(card) {
+            if (flippedCards.length >= 2 || card.classList.contains('flipped') || card.classList.contains('matched')) return;
+            playSound('click'); card.classList.add('flipped'); flippedCards.push(card);
+
+            if (flippedCards.length === 2) {
+                const [c1, c2] = flippedCards;
+                if (c1.dataset.matchId === c2.dataset.matchId) {
+                    playSound('correct'); c1.classList.add('matched'); c2.classList.add('matched');
+                    flippedCards = []; matchedPairsCount++; memoryScoreEarned += 100; totalScore += 100;
+                    document.getElementById('memScore').innerText = `امتیاز مرحله: ${memoryScoreEarned}`;
+                    if (matchedPairsCount === 6) {
+                        clearInterval(memoryTimer); playSound('win'); game1Cleared = true;
+                        setTimeout(() => { alert('عالی بود! بازی دوم باز شد.'); updateHubUI(); showScreen('screen-hub'); }, 600);
+                    }
+                } else {
+                    playSound('wrong');
+                    setTimeout(() => { c1.classList.remove('flipped'); c2.classList.remove('flipped'); flippedCards = []; }, 800);
+                }
+            }
+        }
+
+        /* ========================================================
+           بازی ۲: تندخوانی (درس ۲ هشتم - بدون مستقبل و کلمات یکسان)
+           ======================================================== */
+        const speedMasterPool = [
+            { q: "معنی «أسود» چیست؟", opts: ["سیاه", "سرخ", "سفید", "آبی"], correct: 0 },
+            { q: "معنی کلمه «حَياة» چیست؟", opts: ["زندگی", "مرگ", "خواب", "بیداری"], correct: 0 },
+            { q: "کدام کلمه به معنی «آهنگر» است؟", opts: ["حَدّاد", "خَبّاز", "نَجّار", "طَبّاخ"], correct: 0 },
+            { q: "معنی «أَنتِ تَحْفَظِينَ»:", opts: ["تو حفظ می‌کنی (مؤنث)", "تو حفظ می‌کنی (مذکر)", "من حفظ می‌کنم", "او حفظ می‌کند"], correct: 0 },
+            { q: "معنی «مُنَظَّمَةُ الْأُمَمِ الْمُتَّحِدَةِ»:", opts: ["سازمان ملل متحد", "جهان اسلام", "کشورهای عربی", "زبان بین‌المللی"], correct: 0 },
+            { q: "«طَعام» یعنی چه؟", opts: ["غذا", "آب", "نان", "میوه"], correct: 0 },
+            { q: "«كَأَنَّ» به چه معناست؟", opts: ["گویا، انگار", "همیشه", "هرگز", "برای اینکه"], correct: 0 },
+            { q: "کدام فعل مضارع برای «أَنتَ» (مذکر) مناسب است؟", opts: ["تَفْعَلُ", "تَفْعَلِينَ", "أَفْعَلُ", "يَفْعَلُ"], correct: 0 },
+            { q: "فعل مضارع برای «من می‌دانم» کدام است؟", opts: ["أَعْرِفُ", "نَعْرِفُ", "يَعْرِفُ", "تَعْرِفِينَ"], correct: 0 },
+            { q: "«الخامِس» یعنی:", opts: ["پنجم", "چهارم", "ششم", "هفتم"], correct: 0 },
+            { q: "«تَعَلُّم» به چه معناست؟", opts: ["یاد گرفتن", "یاد دادن", "نوشتن", "خواندن"], correct: 0 },
+            { q: "معنی «مُبين» چیست؟", opts: ["آشکار", "پنهان", "سخت", "آسان"], correct: 0 },
+            { q: "مترادف کلمه «مَمزوج» چیست؟", opts: ["آمیخته", "جدا", "دور", "نزدیک"], correct: 0 },
+            { q: "فعل مضارع متکلم وحده (من) با کدام حرف شروع می‌شود؟", opts: ["أ", "تـ", "يـ", "نـ"], correct: 0 },
+            { q: "«خَبّاز» به چه معناست؟", opts: ["نانوا", "کشاورز", "آشپز", "پلیس"], correct: 0 },
+            { q: "«مُمَرِّضَة» به چه معناست؟", opts: ["پرستار", "پزشک", "معلم", "دانش‌آموز"], correct: 0 },
+            { q: "«فَلّاحَة» به چه معناست؟", opts: ["کشاورز زن", "کشاورز مرد", "دانش‌آموز", "پزشک"], correct: 0 },
+            { q: "«شُرْطِيّ» به چه معناست؟", opts: ["پلیس", "سرباز", "مهندس", "راننده"], correct: 0 },
+            { q: "معنی فعل «جَعَلَ» چیست؟", opts: ["قرار داد", "پنهان کرد", "آفرید", "رفت"], correct: 0 },
+            { q: "معنی فعل «كَتَمَ» چیست؟", opts: ["پنهان کرد", "آشکار کرد", "ساخت", "توانست"], correct: 0 }
+        ];
+
+        let activeSpeedQuestions = []; let currentSpeedIndex = 0; let speedCorrectCount = 0; let speedTimer = null; let speedTimeLeft = 20;
+
+        function startSpeedGame() {
+            playSound('click'); currentSpeedIndex = 0; speedCorrectCount = 0; speedTimeLeft = 20;
+            document.getElementById('speedTimer').innerText = `زمان: ۲۰`; document.getElementById('speedScore').innerText = `درست: ۰ از ۱۰`;
+            activeSpeedQuestions = getRandomSubarray(speedMasterPool, 10).map(randomizeQuestionOptions);
+            renderSpeedQuestion();
+            clearInterval(speedTimer);
+            speedTimer = setInterval(() => {
+                speedTimeLeft--; document.getElementById('speedTimer').innerText = `زمان: ${speedTimeLeft}`;
+                if (speedTimeLeft <= 0) { clearInterval(speedTimer); finishSpeedGame(); }
+            }, 1000);
+            showScreen('screen-game2');
+        }
+
+        function renderSpeedQuestion() {
+            const q = activeSpeedQuestions[currentSpeedIndex];
+            const container = document.getElementById('speedQuizContainer');
+            const fb = document.getElementById('speedFeedback'); fb.style.display = 'none';
+            container.innerHTML = `<div class="quiz-question">${currentSpeedIndex + 1}. ${q.q}</div><div class="options-grid">
+                    ${q.opts.map((opt, i) => `<button class="option-btn" onclick="checkSpeedAnswer(${i})">${opt}</button>`).join('')}
+                </div>`;
+        }
+
+        function checkSpeedAnswer(selected) {
+            const q = activeSpeedQuestions[currentSpeedIndex]; const fb = document.getElementById('speedFeedback');
+            const btns = document.querySelectorAll('#speedQuizContainer .option-btn'); btns.forEach(b => b.disabled = true);
+            if (selected === q.correct) {
+                playSound('correct'); btns[selected].classList.add('correct');
+                speedCorrectCount++; totalScore += 100; document.getElementById('speedScore').innerText = `درست: ${speedCorrectCount} از ۱۰`;
+            } else {
+                playSound('wrong'); btns[selected].classList.add('wrong'); btns[q.correct].classList.add('correct');
+                fb.style.display = 'block'; fb.style.background = '#fee2e2'; fb.style.color = '#991b1b'; fb.innerText = `پاسخ صحیح: ${q.opts[q.correct]}`;
+            }
+            setTimeout(() => {
+                currentSpeedIndex++;
+                if (currentSpeedIndex < activeSpeedQuestions.length && speedTimeLeft > 0) renderSpeedQuestion();
+                else { clearInterval(speedTimer); finishSpeedGame(); }
+            }, 550);
+        }
+
+        function finishSpeedGame() {
+            if (speedCorrectCount >= 6) { playSound('win'); game2Cleared = true; alert(`آفرین! بازی سوم باز شد.`); } 
+            else { playSound('wrong'); alert(`شما به ${speedCorrectCount} سوال پاسخ درست دادید. حداقل ۶ درست نیاز است.`); }
+            updateHubUI(); showScreen('screen-hub');
+        }
+
+        /* ========================================================
+           بازی ۳: دسته‌بندی هوشمند (بدون کلمات یکسان مثل نجار)
+           ======================================================== */
+        const sortMasterPool = {
+            "zone-ana": [
+                { word: "أَفْعَلُ", cat: "zone-ana", note: "فعل مضارع متکلم وحده." },
+                { word: "أَعْمَلُ", cat: "zone-ana", note: "فعل مضارع متکلم وحده." },
+                { word: "أَصْنَعُ", cat: "zone-ana", note: "فعل مضارع متکلم وحده." },
+                { word: "أَكْتُبُ", cat: "zone-ana", note: "فعل مضارع متکلم وحده." }
+            ],
+            "zone-anta": [
+                { word: "تَفْعَلُ", cat: "zone-anta", note: "فعل مضارع مفرد مذکر مخاطب." },
+                { word: "تَعْمَلُ", cat: "zone-anta", note: "فعل مضارع مفرد مذکر مخاطب." },
+                { word: "تَصْنَعُ", cat: "zone-anta", note: "فعل مضارع مفرد مذکر مخاطب." },
+                { word: "تَكْتُبُ", cat: "zone-anta", note: "فعل مضارع مفرد مذکر مخاطب." }
+            ],
+            "zone-anti": [
+                { word: "تَفْعَلِينَ", cat: "zone-anti", note: "فعل مضارع مفرد مؤنث مخاطب." },
+                { word: "تَعْمَلِينَ", cat: "zone-anti", note: "فعل مضارع مفرد مؤنث مخاطب." },
+                { word: "تَصْنَعِينَ", cat: "zone-anti", note: "فعل مضارع مفرد مؤنث مخاطب." },
+                { word: "تَكْتُبِينَ", cat: "zone-anti", note: "فعل مضارع مفرد مؤنث مخاطب." }
+            ],
+            "zone-jobs": [
+                { word: "حَدّاد", cat: "zone-jobs", note: "به معنی آهنگر." },
+                { word: "خَبّاز", cat: "zone-jobs", note: "به معنی نانوا." },
+                { word: "طَبيب", cat: "zone-jobs", note: "به معنی پزشک." },
+                { word: "طَبّاخ", cat: "zone-jobs", note: "به معنی آشپز." },
+                { word: "شُرْطِيّ", cat: "zone-jobs", note: "به معنی پلیس." },
+                { word: "فَلّاحَة", cat: "zone-jobs", note: "به معنی کشاورز." }
+            ]
+        };
+
+        let selectedItem = null; let remainingItems = []; let sortScoreEarned = 0;
+
+        function startSortingGame() {
+            playSound('click'); selectedItem = null; sortScoreEarned = 0;
+            document.getElementById('sortScore').innerText = `امتیاز مرحله: ۰ / ۸۰۰`;
+            const chosen = [
+                ...getRandomSubarray(sortMasterPool["zone-ana"], 2),
+                ...getRandomSubarray(sortMasterPool["zone-anta"], 2),
+                ...getRandomSubarray(sortMasterPool["zone-anti"], 2),
+                ...getRandomSubarray(sortMasterPool["zone-jobs"], 2)
+            ];
+            remainingItems = shuffleArray(chosen);
+
+            ['zone-ana', 'zone-anta', 'zone-anti', 'zone-jobs'].forEach(c => { document.getElementById(c).innerHTML = ''; });
+            document.getElementById('sortFeedback').style.display = 'none';
+            renderSortPool(); showScreen('screen-game3');
+        }
+
+        function renderSortPool() {
+            const pool = document.getElementById('sortItemsPool'); pool.innerHTML = '';
+            remainingItems.forEach((item) => {
+                const el = document.createElement('div'); el.className = 'draggable-item';
+                if (selectedItem && selectedItem.word === item.word) el.classList.add('selected');
+                el.innerText = item.word; el.onclick = () => selectSortItem(item); pool.appendChild(el);
+            });
+        }
+
+        function selectSortItem(item) { playSound('click'); selectedItem = item; renderSortPool(); }
+
+        function assignItemToCategory(categoryZoneId) {
+            if (!selectedItem) { alert('ابتدا روی یکی از کلمات بالا کلیک کن.'); return; }
+            const fb = document.getElementById('sortFeedback'); fb.style.display = 'block';
+
+            if (selectedItem.cat === categoryZoneId) {
+                playSound('correct'); fb.style.background = '#d1fae5'; fb.style.color = '#065f46'; fb.innerText = `درست است! 👏 ${selectedItem.note}`;
+                const zone = document.getElementById(categoryZoneId);
+                const tag = document.createElement('span'); tag.className = 'tag'; tag.style.margin = '4px'; tag.innerText = selectedItem.word;
+                zone.appendChild(tag);
+                sortScoreEarned += 100; totalScore += 100; document.getElementById('sortScore').innerText = `امتیاز مرحله: ${sortScoreEarned} / ۸۰۰`;
+                remainingItems = remainingItems.filter(i => i.word !== selectedItem.word); selectedItem = null; renderSortPool();
+                if (remainingItems.length === 0) {
+                    playSound('win'); game3Cleared = true;
+                    setTimeout(() => { alert('عالی! بازی ۴ باز شد! 🐸'); updateHubUI(); showScreen('screen-hub'); }, 1000);
+                }
+            } else {
+                playSound('wrong'); fb.style.background = '#fee2e2'; fb.style.color = '#991b1b'; fb.innerText = `اشتباه بود! دقت کن.`;
+            }
+        }
+
+        /* ========================================================
+           بازی ۴: پرش قورباغه
+           ======================================================== */
+        const frogMasterPool = [
+            { q: "کلمه «أحمر» چه رنگی است؟", correctText: "سرخ", wrongText: "سیاه" },
+            { q: "فعل «تَفْعَلِينَ» برای کدام ضمیر است؟", correctText: "أَنتِ", wrongText: "أَنتَ" },
+            { q: "ترجمه «أَعْمَلُ»:", correctText: "کار می‌کنم", wrongText: "کار می‌کنی" },
+            { q: "«نانوا» به عربی:", correctText: "خَبّاز", wrongText: "حَدّاد" },
+            { q: "فعل مضارع «أَنَا» با چه حرفی شروع می‌شود؟", correctText: "أ", wrongText: "تـ" },
+            { q: "«مَمزوج» یعنی:", correctText: "آمیخته", wrongText: "آشکار" },
+            { q: "«طَعام» یعنی:", correctText: "غذا", wrongText: "نان" },
+            { q: "«پلیس» به عربی:", correctText: "شُرْطِيّ", wrongText: "جُنْدِيّ" },
+            { q: "معنی «تَصْنَعُ»:", correctText: "می‌سازی (مذکر)", wrongText: "می‌سازم" },
+            { q: "کدام کلمه یعنی «آسان»؟", correctText: "سَهْل", wrongText: "صَعْب" }
+        ];
+
+        let activeFrogRounds = []; let currentFrogIndex = 0; let frogScore = 0; let isFrogJumping = false;
+
+        function startFrogGame() {
+            playSound('click'); currentFrogIndex = 0; frogScore = 0; isFrogJumping = false;
+            document.getElementById('frogScoreTag').innerText = `امتیاز مرحله: ۰`;
+            const chosen = getRandomSubarray(frogMasterPool, 6);
+            activeFrogRounds = chosen.map(item => {
+                const isLeftCorrect = Math.random() < 0.5;
+                return { q: item.q, leftOpt: isLeftCorrect ? item.correctText : item.wrongText, rightOpt: isLeftCorrect ? item.wrongText : item.correctText, correctIndex: isLeftCorrect ? 0 : 1 };
+            });
+            renderFrogRound(); showScreen('screen-game4');
+        }
+
+        function resetFrogPosition() {
+            const frog = document.getElementById('gameFrog');
+            frog.style.transition = 'none'; frog.style.transform = 'translateX(-50%)'; frog.style.opacity = '1';
+            setTimeout(() => { frog.style.transition = 'transform 0.55s cubic-bezier(0.25, 1, 0.5, 1), opacity 0.4s ease'; }, 30);
+        }
+
+        function renderFrogRound() {
+            resetFrogPosition(); isFrogJumping = false;
+            const fb = document.getElementById('frogFeedback'); fb.style.display = 'none';
+            const round = activeFrogRounds[currentFrogIndex];
+            document.getElementById('frogLevelTag').innerText = `پرش: ${currentFrogIndex + 1} از ${activeFrogRounds.length} 🐸`;
+            document.getElementById('frogQuestionBanner').innerText = round.q;
+            const btnLeft = document.getElementById('lilypadLeft'); const btnRight = document.getElementById('lilypadRight');
+            btnLeft.innerText = round.leftOpt; btnRight.innerText = round.rightOpt;
+            btnLeft.disabled = false; btnRight.disabled = false;
+        }
+
+        function frogJumpAttempt(choiceIndex, btnElement) {
+            if (isFrogJumping) return; isFrogJumping = true;
+            const round = activeFrogRounds[currentFrogIndex];
+            const frog = document.getElementById('gameFrog'); const fb = document.getElementById('frogFeedback');
+            const btnLeft = document.getElementById('lilypadLeft'); const btnRight = document.getElementById('lilypadRight');
+            btnLeft.disabled = true; btnRight.disabled = true;
+
+            const frogRect = frog.getBoundingClientRect(); const targetRect = btnElement.getBoundingClientRect();
+            const deltaX = (targetRect.left + targetRect.width / 2) - (frogRect.left + frogRect.width / 2);
+            const deltaY = (targetRect.top + targetRect.height / 2) - (frogRect.top + frogRect.height / 2);
+            const rotation = deltaX < 0 ? -15 : 15;
+
+            playSound('jump');
+            frog.style.transform = `translate(calc(-50% + ${deltaX}px), ${deltaY}px) rotate(${rotation}deg) scale(1.15)`;
+
+            setTimeout(() => {
+                if (choiceIndex === round.correctIndex) {
+                    playSound('correct'); frogScore += 150; totalScore += 150; document.getElementById('frogScoreTag').innerText = `امتیاز مرحله: ${frogScore}`;
+                    fb.style.display = 'block'; fb.style.background = '#d1fae5'; fb.style.color = '#065f46'; fb.innerText = 'پرش عالی! 🌸';
+                    setTimeout(() => {
+                        currentFrogIndex++;
+                        if (currentFrogIndex < activeFrogRounds.length) renderFrogRound();
+                        else { playSound('win'); game4Cleared = true; alert('عالی بود! بازی ۵ باز شد! 🏊'); updateHubUI(); showScreen('screen-hub'); }
+                    }, 1200);
+                } else {
+                    playSound('splash'); frog.style.transform = `translate(calc(-50% + ${deltaX}px), ${deltaY + 70}px) scale(0.6)`; frog.style.opacity = '0.2';
+                    fb.style.display = 'block'; fb.style.background = '#fee2e2'; fb.style.color = '#991b1b'; fb.innerText = 'افتادی تو آب! دوباره سعی کن 💦';
+                    setTimeout(() => { renderFrogRound(); }, 1500);
+                }
+            }, 550);
+        }
+
+        /* ========================================================
+           بازی ۵: شناگر واژه‌ها
+           ======================================================== */
+        const swimVocabPool = [
+            ["أحمر", "سرخ"], ["تَعَلُّم", "یاد گرفتن"],
+            ["أَكْتُبُ", "می‌نویسم"], ["خَبّاز", "نانوا"],
+            ["مُبين", "آشکار"], ["تَجْلِسِينَ", "تو می‌نشینی (مؤنث)"],
+            ["سَهْل", "آسان"], ["عالمية", "جهانی"],
+            ["تَصْنَعُ", "تو می‌سازی (مذکر)"], ["أسود", "سیاه"],
+            ["طَعام", "غذا"], ["حَدّاد", "آهنگر"]
+        ];
+
+        const SWIM_N = 10, SWIM_OK = 50, SWIM_BAD = 20, SWIM_V0 = 95, SWIM_CAP = 180, SWIM_ACC = 2.2;
+        const swimGame = document.getElementById('swimContainer');
+        const cv = document.getElementById('cv'), c1 = cv.getContext('2d');
+        const cv2 = document.getElementById('cv2'), c2 = cv2.getContext('2d');
+        const swimGates = document.getElementById('gates');
+
+        let sw_w = 0, sw_h = 0, sw_dpr = 1, sw_pfTop = 70, sw_gw = 110, swimX = 80, sw_spacing = 380;
+        const SS = { state: 'idle', score: 0, judged: 0, ok: 0, bad: 0, Q: [], gates: [], spawned: 0, speed: 60, sy: 0, ty: 0, vy: 0, tilt: 0, t: 0, off: 0, parts: [], wake: 0, end: 0, qy: 0 };
+
+        function resizeSwimmer() {
+            if (!swimGame) return;
+            const r = swimGame.getBoundingClientRect(); sw_w = r.width; sw_h = r.height; sw_dpr = Math.min(window.devicePixelRatio || 1, 2);
+            for (const c of [cv, cv2]) { c.width = sw_w * sw_dpr; c.height = sw_h * sw_dpr; }
+            c1.setTransform(sw_dpr, 0, 0, sw_dpr, 0, 0); c2.setTransform(sw_dpr, 0, 0, sw_dpr, 0, 0);
+            sw_pfTop = 60; sw_gw = clamp(sw_w * 0.28, 98, 130); swimX = clamp(sw_w * 0.2, 60, 110); sw_spacing = clamp(sw_w * 1.1, 380, 500);
+            swimGame.style.setProperty('--gw', sw_gw + 'px'); if (!SS.sy) { SS.sy = SS.ty = (sw_pfTop + sw_h) / 2; }
+        }
+        window.addEventListener('resize', resizeSwimmer);
+
+        function setSwimmerY(e) {
+            const r = swimGame.getBoundingClientRect(); SS.ty = clamp(e.clientY - r.top, sw_pfTop + 24, sw_h - 28);
+            const hint = document.getElementById('swimHint'); if (hint) hint.style.opacity = 0;
+        }
+        swimGame.addEventListener('pointerdown', setSwimmerY); swimGame.addEventListener('pointermove', setSwimmerY);
+
+        window.addEventListener('keydown', e => {
+            if (SS.state === 'play') {
+                if (e.key === 'ArrowUp') SS.ty = clamp(SS.ty - sw_h * 0.16, sw_pfTop + 24, sw_h - 28);
+                if (e.key === 'ArrowDown') SS.ty = clamp(SS.ty + sw_h * 0.16, sw_pfTop + 24, sw_h - 28);
+            }
+        });
+
+        function buildSwimmerQuestions() {
+            return shuffleArray([...swimVocabPool.keys()]).slice(0, SWIM_N).map(wi => {
+                const type = Math.random() < 0.5 ? 0 : 1;
+                const others = shuffleArray([...swimVocabPool.keys()].filter(i => i !== wi)).slice(0, 2);
+                const opts = shuffleArray([wi, ...others]).map(i => ({ i, t: swimVocabPool[i][type ? 0 : 1] }));
+                return { wi, type, opts, ci: opts.findIndex(o => o.i === wi) };
+            });
+        }
+
+        function startSwimmerGame() {
+            playSound('click'); showScreen('screen-game5'); resizeSwimmer(); swimGates.innerHTML = '';
+            Object.assign(SS, { state: 'play', score: 0, judged: 0, ok: 0, bad: 0, Q: buildSwimmerQuestions(), gates: [], spawned: 0, speed: SWIM_V0, parts: [], end: 0 });
+            document.getElementById('swimScoreHUD').innerText = `امتیاز مرحله: ۰`; document.getElementById('swimHint').style.opacity = 1;
+            mkSwimmerGate(SS.spawned++, sw_w * 1.5); setSwimmerQuestion(0); updateSwimmerHUD();
+        }
+
+        function updateSwimmerHUD() {
+            document.getElementById('swimHUDScore').textContent = 'امتیاز: ' + fa(SS.score);
+            document.getElementById('swimHUDCnt').textContent = fa(Math.min(SS.judged + 1, SWIM_N)) + '/' + fa(SWIM_N);
+            document.getElementById('swimProg').style.width = (SS.judged / SWIM_N * 100) + '%';
+            document.getElementById('swimScoreHUD').innerText = `امتیاز مرحله: ${SS.score}`;
+        }
+
+        function setSwimmerQuestion(i) {
+            const qc = document.getElementById('qc'); if (i >= SWIM_N) { qc.style.opacity = 0; return; }
+            const q = SS.Q[i]; const [ar, fp] = swimVocabPool[q.wi]; const txt = q.type ? fp : ar;
+            const node = qc.firstElementChild; const n2 = node.cloneNode(true); node.replaceWith(n2);
+            n2.querySelector('small').textContent = q.type ? 'واژهٔ عربی کدام است؟' : 'معنی این واژه؟';
+            const b = n2.querySelector('b'); b.textContent = txt; b.className = (q.type ? '' : 'ar') + (txt.length > 13 ? ' sm' : ''); qc.style.opacity = 1;
+        }
+
+        function mkSwimmerGate(i, x) {
+            const q = SS.Q[i]; const el = document.createElement('div'); const zh = (sw_h - sw_pfTop) / 3; el.className = 'gate';
+            el.innerHTML = `<div class="zs" style="top:${sw_pfTop}px">${q.opts.map(o => `<div class="z"><div class="ans${q.type ? ' ar' : ''}${o.t.length > 13 ? ' sm' : ''}"><b>${o.t}</b></div></div>`).join('')}</div>
+                <i class="swim-bar" style="top:${sw_pfTop + zh - 6}px"></i><i class="swim-bar" style="top:${sw_pfTop + 2 * zh - 6}px"></i>`;
+            el.style.transform = `translateX(${x}px)`; swimGates.appendChild(el);
+            SS.gates.push({ i, x, el, done: false, sel: -1, ans: [...el.querySelectorAll('.ans')] });
+        }
+
+        const swimmerZoneOf = () => clamp(Math.floor((SS.sy - sw_pfTop) / (sw_h - sw_pfTop) * 3), 0, 2);
+
+        function judgeSwimmerGate(g) {
+            g.done = true; const z = swimmerZoneOf(); const q = SS.Q[g.i]; const good = z === q.ci;
+            g.ans.forEach(a => a.classList.remove('sel')); g.ans[q.ci].classList.add('ok');
+            if (good) {
+                SS.score += SWIM_OK; totalScore += SWIM_OK; SS.ok++; playSound('correct');
+                burstSwimmerParticles(swimX, SS.sy, 26, '#fff'); popSwimmerText('+' + fa(SWIM_OK), false); flashSwimmer('ok');
+            } else {
+                SS.score = Math.max(0, SS.score - SWIM_BAD); SS.bad++; g.ans[z].classList.add('bad'); playSound('wrong');
+                burstSwimmerParticles(swimX, SS.sy, 16, '#ffd0d0'); popSwimmerText('−' + fa(SWIM_BAD), true); flashSwimmer('bad');
+            }
+            SS.judged++; updateSwimmerHUD(); setSwimmerQuestion(g.i + 1);
+            if (SS.judged === SWIM_N) { SS.state = 'ending'; SS.end = 1.4; }
+        }
+
+        function popSwimmerText(t, bad) {
+            const d = document.createElement('div'); d.className = 'swim-pop' + (bad ? ' bad' : ''); d.textContent = t;
+            d.style.left = swimX + 'px'; d.style.top = (SS.sy - 60) + 'px'; swimGame.appendChild(d); setTimeout(() => d.remove(), 1100);
+        }
+
+        function flashSwimmer(c) { const f = document.getElementById('flash'); f.className = ''; void f.offsetWidth; f.className = c; }
+
+        function finishSwimmerGame() {
+            SS.state = 'end'; document.getElementById('qc').style.opacity = 0; playSound('win'); game5Cleared = true;
+            alert(`آفرین! شناگر تموم شد! قفل بازی نهایی (ماز دانایی 💎) باز شد!`); updateHubUI(); showScreen('screen-hub');
+        }
+
+        function burstSwimmerParticles(x, y, n, c) {
+            for (let i = 0; i < n; i++) {
+                const a = Math.random() * 6.28, s = 60 + Math.random() * 180;
+                SS.parts.push({ k: 'd', x, y, vx: Math.cos(a) * s, vy: Math.sin(a) * s - 50, l: 1, r: 2 + Math.random() * 3, c });
+            }
+            SS.parts.push({ k: 'r', x, y, r: 10, l: 1, c: '#fff' });
+        }
+
+        function updateSwimmer(dt) {
+            if (SS.state !== 'play' && SS.state !== 'ending') return;
+            SS.t += dt; const oy = SS.sy; SS.sy += (SS.ty - SS.sy) * Math.min(1, dt * 12); SS.vy = (SS.sy - oy) / dt;
+            SS.tilt += (clamp(SS.vy / 650, -0.5, 0.5) - SS.tilt) * Math.min(1, dt * 10);
+            SS.speed = Math.min(SWIM_CAP, SS.speed + SWIM_ACC * dt); SS.off += SS.speed * dt;
+            for (const g of SS.gates) { g.x -= SS.speed * dt; g.el.style.transform = `translateX(${g.x}px)`; }
+            if (SS.state === 'play') {
+                const last = SS.gates[SS.gates.length - 1];
+                if (SS.spawned < SWIM_N && last && last.x + sw_spacing < sw_w + sw_gw + 30) mkSwimmerGate(SS.spawned++, last.x + sw_spacing);
+                const g = SS.gates.find(g => !g.done);
+                if (g) {
+                    if (g.x + sw_gw / 2 <= swimX) judgeSwimmerGate(g);
+                    else { const z = g.x - swimX < 320 ? swimmerZoneOf() : -1; if (z !== g.sel) { g.sel = z; g.ans.forEach((a, k) => a.classList.toggle('sel', k === z)); } }
+                }
+            }
+            if (SS.state === 'ending') { SS.end -= dt; if (SS.end <= 0) finishSwimmerGame(); }
+            while (SS.gates.length && SS.gates[0].x < -sw_gw - 30) { SS.gates[0].el.remove(); SS.gates.shift(); }
+
+            const qc = document.getElementById('qc'); const ch = qc.offsetHeight || 65;
+            let ty = SS.sy - 48 - ch; if (ty < sw_pfTop + 4) ty = SS.sy + 48; ty = Math.min(ty, sw_h - ch - 8);
+            SS.qy += (ty - SS.qy) * Math.min(1, dt * 9); qc.style.transform = `translateY(${SS.qy}px) rotate(-4deg)`;
+
+            SS.wake -= dt; if (SS.wake <= 0) { SS.wake = 0.2; SS.parts.push({ k: 'r', x: swimX - 30, y: SS.sy, r: 6, l: 0.9, c: '#fff', s: 1 }); }
+            if (Math.random() < dt * 16) { SS.parts.push({ k: 'd', x: swimX - 32, y: SS.sy + (Math.random() - 0.5) * 24, vx: -30 - Math.random() * 35, vy: (Math.random() - 0.5) * 35, l: 0.7, r: 1.5 + Math.random() * 2, c: '#fff' }); }
+            for (const p of SS.parts) {
+                p.l -= dt;
+                if (p.k === 'r') { p.r += (p.s ? 30 : 110) * dt; p.x -= SS.speed * dt * 0.85; }
+                else { p.x += p.vx * dt - SS.speed * dt * 0.8; p.y += p.vy * dt; p.vy += 280 * dt; p.vx *= 0.99; }
+            }
+            SS.parts = SS.parts.filter(p => p.l > 0);
+            document.getElementById('swimSpd').textContent = '🚀 سرعت ×' + fa((SS.speed / SWIM_V0).toFixed(1)).replace('.', '٫');
+        }
+
+        function drawSwimmerCharacter(c, x, y) {
+            const t = SS.t, sc = Math.min(1.1, sw_w / 380);
+            c.save(); c.translate(x + 5, y + 8); c.fillStyle = 'rgba(0,45,80,.22)'; c.beginPath(); c.ellipse(0, 0, 38 * sc, 16 * sc, 0, 0, 6.3); c.fill(); c.restore();
+            c.save(); c.translate(x, y); c.rotate(Math.PI / 2 + SS.tilt); c.scale(sc, sc);
+            const skin = '#f1b98a';
+            const L = (x1, y1, x2, y2, wd, col) => { c.strokeStyle = col; c.lineWidth = wd; c.lineCap = 'round'; c.beginPath(); c.moveTo(x1, y1); c.lineTo(x2, y2); c.stroke(); };
+            for (const s of [-1, 1]) {
+                const a = Math.sin(t * 16 + (s > 0 ? 0 : Math.PI)) * 0.28; const ex = s * 5 + Math.sin(a) * s * 10 + a * 14, ey = 44;
+                L(s * 5, 20, ex, ey, 7, skin); c.fillStyle = '#ff5a5f'; c.beginPath(); c.ellipse(ex, ey + 6, 6, 9, a, 0, 6.3); c.fill();
+            }
+            c.fillStyle = '#2d6cdf'; c.beginPath(); c.ellipse(0, 4, 15, 24, 0, 0, 6.3); c.fill();
+            c.fillStyle = '#fff'; c.fillRect(-15, -2, 30, 5);
+            for (const s of [-1, 1]) {
+                const ph = Math.sin(t * 6.5 + (s > 0 ? 0 : Math.PI)); const th = 0.12 + (0.5 + 0.5 * ph) * 2.0;
+                const sx = s * 14, sy = -12, len = 34; const ex = sx + Math.sin(th) * s * len, ey = sy - Math.cos(th) * len;
+                L(sx, sy, ex, ey, 7, skin); c.fillStyle = skin; c.beginPath(); c.arc(ex, ey, 5, 0, 6.3); c.fill();
+            }
+            c.fillStyle = '#ffd23f'; c.beginPath(); c.arc(0, -26, 12, 0, 6.3); c.fill();
+            c.fillStyle = 'rgba(255,255,255,.45)'; c.beginPath(); c.ellipse(-4, -30, 4, 6, 0.4, 0, 6.3); c.fill();
+            c.fillStyle = '#143a5a'; c.beginPath(); c.ellipse(-5, -35, 3.5, 2.4, 0, 0, 6.3); c.ellipse(5, -35, 3.5, 2.4, 0, 0, 6.3); c.fill();
+            c.restore();
+        }
+
+        function drawSwimmerBG() {
+            if (!c1 || sw_w === 0) return;
+            const t = SS.t, off = SS.off, c = c1;
+            const g = c.createLinearGradient(0, 0, 0, sw_h); g.addColorStop(0, '#58dbe6'); g.addColorStop(0.5, '#25b6dc'); g.addColorStop(1, '#0e82c0');
+            c.fillStyle = g; c.fillRect(0, 0, sw_w, sw_h);
+            c.strokeStyle = 'rgba(255,255,255,.16)'; c.lineWidth = 1.5; const T = 46;
+            for (let x = -(off % T); x < sw_w; x += T) { c.beginPath(); c.moveTo(x, 0); c.lineTo(x, sw_h); c.stroke(); }
+            for (let y = 0; y < sw_h; y += T) { c.beginPath(); c.moveTo(0, y + Math.sin(t * 1.3 + y) * 2); c.lineTo(sw_w, y + Math.sin(t * 1.3 + y + 2) * 2); c.stroke(); }
+            for (const y of [sw_pfTop - 4, sw_h - 6]) {
+                c.strokeStyle = 'rgba(255,255,255,.55)'; c.lineWidth = 2; c.beginPath(); c.moveTo(0, y); c.lineTo(sw_w, y); c.stroke();
+                const o = off % 40, b = Math.floor(off / 40);
+                for (let k = -1; k * 20 - o < sw_w; k++) {
+                    const x = k * 20 - o, odd = (((k + b * 2) % 2) + 2) % 2;
+                    c.fillStyle = odd ? '#fff' : '#ff4d5a'; c.beginPath(); c.ellipse(x, y, 8, 5, 0, 0, 6.3); c.fill();
+                }
+            }
+        }
+
+        function drawSwimmerFG() {
+            if (!c2 || sw_w === 0) return;
+            const c = c2; c.clearRect(0, 0, sw_w, sw_h);
+            for (const p of SS.parts) { if (p.k === 'r') { c.globalAlpha = clamp(p.l, 0, 1) * 0.6; c.strokeStyle = p.c; c.lineWidth = 2.5; c.beginPath(); c.arc(p.x, p.y, p.r, 0, 6.3); c.stroke(); } }
+            c.globalAlpha = 1; drawSwimmerCharacter(c, swimX, SS.sy);
+            for (const p of SS.parts) { if (p.k === 'd') { c.globalAlpha = clamp(p.l * 1.4, 0, 1); c.fillStyle = p.c; c.beginPath(); c.arc(p.x, p.y, p.r, 0, 6.3); c.fill(); } }
+            c.globalAlpha = 1;
+        }
+
+        let lastSwimmerTs = performance.now();
+        function swimmerLoop(ts) {
+            const dt = Math.min(0.05, (ts - lastSwimmerTs) / 1000) || 0.016; lastSwimmerTs = ts;
+            if (SS.state === 'play' || SS.state === 'ending') { updateSwimmer(dt); drawSwimmerBG(); drawSwimmerFG(); }
+            requestAnimationFrame(swimmerLoop);
+        }
+        requestAnimationFrame(swimmerLoop);
+
+        /* ========================================================
+           بازی ۶: ماجراجویی در هزارتوی دانایی (بدون مستقبل)
+           ======================================================== */
+        const mazeMapTemplate = [
+            [2, 2, 2, 2, 2, 2, 2, 2, 3],
+            [2, 1, 1, 1, 2, 0, 0, 2, 1],
+            [2, 1, 2, 1, 2, 0, 0, 2, 1],
+            [2, 1, 2, 1, 1, 1, 1, 1, 1],
+            [2, 1, 2, 2, 2, 2, 2, 2, 2],
+            [2, 1, 1, 1, 1, 1, 1, 1, 2],
+            [2, 2, 2, 1, 0, 0, 2, 1, 2],
+            [2, 1, 1, 1, 0, 0, 2, 1, 2],
+            [2, 1, 2, 2, 2, 2, 2, 1, 2],
+            [2, 1, 1, 1, 1, 1, 1, 1, 2],
+            [2, 2, 2, 2, 2, 2, 2, 2, 2]
+        ];
+
+        const mazeQuizPool = [
+            { q: "ضمیر مناسب برای فعل مضارع «أَكْتُبُ» چیست؟", opts: ["أَنَا", "هُوَ", "أَنتَ", "هِيَ"], correct: 0 },
+            { q: "کدام فعل برای ضمیر «أَنتِ» (مؤنث) است؟", opts: ["تَعْمَلِينَ", "تَعْمَلُ", "أَعْمَلُ", "يَعْمَلُ"], correct: 0 },
+            { q: "شغل «آهنگر» به عربی:", opts: ["حَدّاد", "خَبّاز", "شُرْطِيّ", "طَبّاخ"], correct: 0 },
+            { q: "«أَنَا» با کدام فعل مضارع می‌آید؟", opts: ["أَفْعَلُ", "تَفْعَلُ", "تَفْعَلِينَ", "يَفْعَلُ"], correct: 0 },
+            { q: "معنی «كَأَنَّ» چیست؟", opts: ["گویا، انگار", "همیشه", "پنهان کرد", "آشکار"], correct: 0 },
+            { q: "«الخامِس» یعنی:", opts: ["پنجم", "ششم", "چهارم", "هفتم"], correct: 0 }
+        ];
+
+        let slimePos = { x: 1, y: 1 }; let mazeGems = []; let collectedGemsCount = 0; let mazeScore = 0; let isMazeModalOpen = false; let activeMazeGemIndex = -1;
+
+        function startMazeGame() {
+            playSound('click'); slimePos = { x: 1, y: 1 }; collectedGemsCount = 0; mazeScore = 0; isMazeModalOpen = false;
+            document.getElementById('mazeScoreTag').innerText = `امتیاز مرحله: ۰`; document.getElementById('mazeGemsTag').innerText = `الماس‌های جمع‌شده: ۰ / ۳ 💎`;
+            document.getElementById('mazeFeedback').style.display = 'none';
+
+            const availableSpots = [{ x: 3, y: 3 }, { x: 7, y: 3 }, { x: 3, y: 5 }, { x: 7, y: 7 }, { x: 1, y: 7 }, { x: 5, y: 9 }];
+            const chosenSpots = getRandomSubarray(availableSpots, 3);
+            const chosenQuizzes = getRandomSubarray(mazeQuizPool, 3).map(randomizeQuestionOptions);
+            mazeGems = chosenSpots.map((spot, idx) => ({ x: spot.x, y: spot.y, quiz: chosenQuizzes[idx], collected: false }));
+
+            renderMazeBoard(); showScreen('screen-game6');
+        }
+
+        function renderMazeBoard() {
+            const grid = document.getElementById('mazeGrid'); grid.innerHTML = '';
+            for (let y = 0; y < 11; y++) {
+                for (let x = 0; x < 9; x++) {
+                    const cell = document.createElement('div'); cell.className = 'maze-cell'; const type = mazeMapTemplate[y][x];
+                    if (type === 0) cell.classList.add('cell-water'); else if (type === 2) cell.classList.add('cell-grass'); else cell.classList.add('cell-path');
+                    if (type === 3) { cell.innerHTML = '🌀'; cell.title = 'درگاه پایان هزارتو'; }
+                    const gemIndex = mazeGems.findIndex(g => g.x === x && g.y === y && !g.collected);
+                    if (gemIndex !== -1) cell.innerHTML = '<span style="animation: pulse 1s infinite alternate;">💎</span>';
+                    if (slimePos.x === x && slimePos.y === y) {
+                        const slime = document.createElement('div'); slime.className = 'slime-hero'; slime.innerText = '🟡'; cell.appendChild(slime);
+                    }
+                    grid.appendChild(cell);
+                }
+            }
+        }
+
+        function moveMazeSlime(dx, dy) {
+            if (isMazeModalOpen) return;
+            const newX = slimePos.x + dx; const newY = slimePos.y + dy;
+            if (newY >= 0 && newY < 11 && newX >= 0 && newX < 9) {
+                const targetType = mazeMapTemplate[newY][newX];
+                if (targetType === 1 || targetType === 3) {
+                    slimePos.x = newX; slimePos.y = newY; playSound('step'); renderMazeBoard(); checkMazeCollisions();
+                } else { playSound('wrong'); }
+            }
+        }
+
+        window.addEventListener('keydown', e => {
+            const screen = document.getElementById('screen-game6');
+            if (screen.classList.contains('active')) {
+                if (e.key === 'ArrowUp') moveMazeSlime(0, -1); else if (e.key === 'ArrowDown') moveMazeSlime(0, 1);
+                else if (e.key === 'ArrowLeft') moveMazeSlime(-1, 0); else if (e.key === 'ArrowRight') moveMazeSlime(1, 0);
+            }
+        });
+
+        function checkMazeCollisions() {
+            const gemIndex = mazeGems.findIndex(g => g.x === slimePos.x && g.y === slimePos.y && !g.collected);
+            if (gemIndex !== -1) { activeMazeGemIndex = gemIndex; openMazeQuiz(mazeGems[gemIndex].quiz); return; }
+            if (mazeMapTemplate[slimePos.y][slimePos.x] === 3) {
+                if (collectedGemsCount >= 3) {
+                    playSound('win'); game6Cleared = true; alert('شاهکار کردی! کاراکتر قهرمان با تمام الماس‌ها خارج شد! 🌟🏆'); updateHubUI(); showScreen('screen-hub');
+                } else { alert(`درگاه بسته است! هنوز به ${3 - collectedGemsCount} الماس نیاز داری. 💎`); }
+            }
+        }
+
+        function openMazeQuiz(quiz) {
+            isMazeModalOpen = true; playSound('gem');
+            const modal = document.getElementById('mazeModal'); const qEl = document.getElementById('mazeModalQuestion'); const optEl = document.getElementById('mazeModalOptions');
+            qEl.innerText = quiz.q;
+            optEl.innerHTML = quiz.opts.map((opt, idx) => `<button class="option-btn" onclick="checkMazeQuizAnswer(${idx})">${opt}</button>`).join('');
+            modal.style.display = 'flex';
+        }
+
+        function checkMazeQuizAnswer(selectedIdx) {
+            const gem = mazeGems[activeMazeGemIndex]; const modal = document.getElementById('mazeModal');
+            const btns = modal.querySelectorAll('.option-btn'); btns.forEach(b => b.disabled = true);
+            if (selectedIdx === gem.quiz.correct) {
+                playSound('correct'); btns[selectedIdx].classList.add('correct');
+                gem.collected = true; collectedGemsCount++; mazeScore += 150; totalScore += 150;
+                document.getElementById('mazeScoreTag').innerText = `امتیاز مرحله: ${mazeScore}`; document.getElementById('mazeGemsTag').innerText = `الماس‌های جمع‌شده: ${collectedGemsCount} / ۳ 💎`;
+                setTimeout(() => { modal.style.display = 'none'; isMazeModalOpen = false; renderMazeBoard();
+                    if (collectedGemsCount === 3) alert('آفرین! هر ۳ الماس را جمع کردی! حالا به سمت درگاه خروج 🌀 حرکت کن.');
+                }, 1000);
+            } else {
+                playSound('wrong'); btns[selectedIdx].classList.add('wrong'); btns[gem.quiz.correct].classList.add('correct');
+                setTimeout(() => { modal.style.display = 'none'; isMazeModalOpen = false; alert('پاسخ اشتباه بود! دوباره تلاش کن.'); }, 1200);
+            }
+        }
+
+        /* ========================================================
+           کارنامه نهایی
+           ======================================================== */
+        function showFinalResult() {
+            playSound('win');
+            document.getElementById('resultName').innerText = studentName;
+            document.getElementById('finalScoreVal').innerText = totalScore;
+            const titleEl = document.getElementById('resultTitle'); const medalEl = document.getElementById('resultMedal');
+            if (totalScore >= 3400) { titleEl.innerText = "رتبه: قهرمان دانایی و زبان عربی (استاد بزرگ) 🌟"; medalEl.innerText = "🥇"; } 
+            else if (totalScore >= 2400) { titleEl.innerText = "رتبه: پژوهشگر کوشا و ممتاز 🎖️"; medalEl.innerText = "🥈"; } 
+            else { titleEl.innerText = "رتبه: تلاشگر شایسته بوستان علم 👏"; medalEl.innerText = "🥉"; }
+            showScreen('screen-result');
+        }
+
+        function resetGameToStart() {
+            playSound('click'); totalScore = 0; game1Cleared = false; game2Cleared = false; game3Cleared = false; game4Cleared = false; game5Cleared = false; game6Cleared = false;
+            document.getElementById('btnFinalResult').style.display = 'none';
+            for (let i = 2; i <= 6; i++) {
+                const c = document.getElementById(`cardGame${i}`); c.classList.remove('unlocked'); c.classList.add('locked');
+                const b = document.getElementById(`btnGame${i}`); b.disabled = true; b.innerText = 'قفل است 🔒';
+            }
+            document.getElementById('studentNameInput').value = ''; showScreen('screen-login');
+        }
+    </script>
+</body>
+</html>
