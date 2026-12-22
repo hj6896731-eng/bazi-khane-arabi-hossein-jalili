@@ -1,0 +1,167 @@
+name: Manage games with preview and confirmation
+
+on:
+  issues:
+    types: [opened]
+  issue_comment:
+    types: [created]
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  manage:
+    if: >-
+      github.event.issue.pull_request == null &&
+      github.actor == github.repository_owner &&
+      ((github.event_name == 'issues' && github.event.action == 'opened' && startsWith(github.event.issue.title, '[مدیریت بازی]')) ||
+       (github.event_name == 'issue_comment' && (github.event.comment.body == '/game-apply' || startsWith(github.event.comment.body, '/game-restore '))))
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout canonical game list
+        uses: actions/checkout@v4
+        with:
+          ref: feature/game-search-topic-filters
+          persist-credentials: true
+      - name: Preview, apply, or restore
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            const { execFileSync } = require('child_process');
+            const issue = context.payload.issue;
+            const body = issue.body || '';
+            const field = (heading) => {
+              const marker = '### ' + heading;
+              const start = body.indexOf(marker);
+              if (start < 0) return '';
+              const rest = body.slice(start + marker.length).trimStart();
+              const end = rest.indexOf('\\n### ');
+              const value = (end < 0 ? rest : rest.slice(0, end)).trim();
+              return ['', 'none', '_no response_'].includes(value.toLowerCase()) ? '' : value;
+            };
+            const normalizeUrl = (value) => {
+              try {
+                const u = new URL(String(value || '').trim());
+                if (!['http:', 'https:'].includes(u.protocol)) return '';
+                u.hash = '';
+                while (u.pathname.length > 1 && u.pathname.endsWith('/')) u.pathname = u.pathname.slice(0, -1);
+                return u.href.replace(/\\/$/, '');
+              } catch { return ''; }
+            };
+            const comment = context.payload.comment?.body || '';
+            const file = 'games.json';
+            const backupDir = 'backups/games-json';
+            fs.mkdirSync(backupDir, { recursive: true });
+            const saveCommit = (message, paths) => {
+              execFileSync('git', ['config', 'user.name', 'github-actions[bot]']);
+              execFileSync('git', ['config', 'user.email', '41898282+github-actions[bot]@users.noreply.github.com']);
+              execFileSync('git', ['add', ...paths]);
+              execFileSync('git', ['commit', '-m', message]);
+              execFileSync('git', ['push', 'origin', 'HEAD:feature/game-search-topic-filters']);
+            };
+            const backupCurrent = () => {
+              const path = backupDir + '/backup-issue-' + issue.number + '-' + Date.now() + '.json';
+              fs.copyFileSync(file, path);
+              return path;
+            };
+
+            if (context.eventName === 'issues') {
+              const operation = field('عملیات');
+              const oldUrl = normalizeUrl(field('لینک فعلی بازی'));
+              const gamesData = JSON.parse(fs.readFileSync(file, 'utf8'));
+              const games = Array.isArray(gamesData.games) ? gamesData.games : [];
+              const found = games.find(g => normalizeUrl(g.url) === oldUrl);
+              if (!['ویرایش', 'حذف'].includes(operation) || !oldUrl || !found) {
+                await github.rest.issues.createComment({ ...context.repo, issue_number: issue.number, body: 'پیش‌نمایش ساخته نشد؛ عملیات یا لینک بازی معتبر نیست. لینک باید دقیقاً در فهرست فعلی وجود داشته باشد.' });
+                return;
+              }
+              const summary = [
+                '### پیش‌نمایش درخواست مدیریت بازی',
+                '',
+                'عملیات: ' + operation,
+                'بازی فعلی: ' + (found.name || 'بدون نام'),
+                'سازنده: ' + (found.creator || 'نامشخص'),
+                'لینک فعلی: ' + found.url
+              ];
+              if (operation === 'ویرایش') {
+                summary.push('', 'اطلاعات پیشنهادی:',
+                  '- نام: ' + field('نام بازی جدید'),
+                  '- سازنده: ' + field('نام سازنده جدید'),
+                  '- نوع سازنده: ' + field('نوع سازنده'),
+                  '- پایه: ' + field('پایه تحصیلی'),
+                  '- کلاس: ' + field('کلاس'),
+                  '- مدرسه: ' + field('نام مدرسه'),
+                  '- موضوع: ' + field('موضوع'),
+                  '- لینک جدید: ' + field('لینک جدید بازی'));
+              }
+              summary.push('', 'هیچ تغییری هنوز در فهرست اصلی اعمال نشده است.',
+                'اگر پیش‌نمایش را تأیید می‌کنی، فقط با حساب مالک مخزن در دیدگاه همین درخواست بنویس: /game-apply',
+                'برای لغو، درخواست را ببند و فرمان تأیید را ارسال نکن.');
+              await github.rest.issues.createComment({ ...context.repo, issue_number: issue.number, body: summary.join('\\n') });
+              return;
+            }
+
+            if (comment.startsWith('/game-restore ')) {
+              const backupPath = comment.slice('/game-restore '.length).trim();
+              const validPath = backupPath.startsWith('backups/games-json/backup-issue-') &&
+                backupPath.endsWith('.json') && backupPath.split('/').length === 3 && !backupPath.includes('..');
+              if (!validPath || !fs.existsSync(backupPath)) {
+                await github.rest.issues.createComment({ ...context.repo, issue_number: issue.number, body: 'مسیر نسخه پشتیبان معتبر نیست یا فایل آن وجود ندارد.' });
+                return;
+              }
+              const restored = JSON.parse(fs.readFileSync(backupPath, 'utf8'));
+              if (!restored || !Array.isArray(restored.games)) throw new Error('Backup format is invalid');
+              const safetyBackup = backupCurrent();
+              fs.writeFileSync(file, JSON.stringify(restored, null, 2) + '\\n');
+              saveCommit('Restore games.json from backup for issue #' + issue.number, [file, safetyBackup]);
+              await github.rest.issues.createComment({ ...context.repo, issue_number: issue.number, body: 'نسخه پشتیبان بازگردانی شد. نسخه پیش از بازگردانی نیز ذخیره شد: ' + safetyBackup });
+              return;
+            }
+
+            const operation = field('عملیات');
+            const oldUrl = normalizeUrl(field('لینک فعلی بازی'));
+            const data = JSON.parse(fs.readFileSync(file, 'utf8'));
+            data.games = Array.isArray(data.games) ? data.games : [];
+            const index = data.games.findIndex(g => normalizeUrl(g.url) === oldUrl);
+            if (!oldUrl || index < 0 || !['ویرایش', 'حذف'].includes(operation)) {
+              await github.rest.issues.createComment({ ...context.repo, issue_number: issue.number, body: 'اعمال تغییر انجام نشد؛ بازی موردنظر دیگر در فهرست وجود ندارد یا عملیات معتبر نیست.' });
+              return;
+            }
+            const backupPath = backupCurrent();
+            if (operation === 'حذف') {
+              const removed = data.games.splice(index, 1)[0];
+              fs.writeFileSync(file, JSON.stringify(data, null, 2) + '\\n');
+              saveCommit('Delete game approved in issue #' + issue.number, [file, backupPath]);
+              await github.rest.issues.createComment({ ...context.repo, issue_number: issue.number, body: 'بازی ' + (removed.name || 'بدون نام') + ' حذف شد. نسخه پشتیبان کامل: ' + backupPath + '. برای بازگردانی، این فرمان را ثبت کن: /game-restore ' + backupPath });
+              return;
+            }
+
+            const authorLabel = field('نوع سازنده');
+            const authorType = authorLabel === 'دبیر' ? 'teacher' : authorLabel === 'دانش‌آموز' ? 'student' : '';
+            const gradeMap = { 'هفتم': '7', 'هشتم': '8', 'نهم': '9', '7': '7', '8': '8', '9': '9' };
+            const updated = {
+              name: field('نام بازی جدید'),
+              creator: field('نام سازنده جدید'),
+              author_type: authorType,
+              grade: gradeMap[field('پایه تحصیلی')] || '',
+              class: field('کلاس'),
+              school: field('نام مدرسه'),
+              topic: field('موضوع'),
+              url: normalizeUrl(field('لینک جدید بازی'))
+            };
+            if (!updated.name || !updated.creator || !updated.author_type || !updated.grade || !updated.topic || !updated.url ||
+                (authorType === 'student' && (!updated.class || !updated.school))) {
+              await github.rest.issues.createComment({ ...context.repo, issue_number: issue.number, body: 'ویرایش انجام نشد؛ همه اطلاعات الزامی باید کامل باشد. برای بازی دانش‌آموز، کلاس و مدرسه هم الزامی است.' });
+              return;
+            }
+            const duplicate = data.games.some((g, i) => i !== index && normalizeUrl(g.url) === updated.url);
+            if (duplicate) {
+              await github.rest.issues.createComment({ ...context.repo, issue_number: issue.number, body: 'ویرایش انجام نشد؛ لینک جدید متعلق به بازی دیگری در فهرست است.' });
+              return;
+            }
+            data.games[index] = { ...data.games[index], ...updated };
+            fs.writeFileSync(file, JSON.stringify(data, null, 2) + '\\n');
+            saveCommit('Edit game approved in issue #' + issue.number, [file, backupPath]);
+            await github.rest.issues.createComment({ ...context.repo, issue_number: issue.number, body: 'اطلاعات بازی ویرایش شد. نسخه پشتیبان کامل: ' + backupPath + '. برای بازگردانی، این فرمان را ثبت کن: /game-restore ' + backupPath });
