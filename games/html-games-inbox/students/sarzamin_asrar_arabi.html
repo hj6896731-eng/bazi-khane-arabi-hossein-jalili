@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>سرزمین اسرار عربی | سید رضا رضایی</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101b35;color:#f8fafc;font-family:Tahoma,Arial,sans-serif;min-height:100vh;padding:14px}
+main{max-width:760px;margin:12px auto}.top{display:flex;justify-content:space-between;align-items:center;gap:8px}.logo{font-size:13px;color:#b9c9e6}
+h1{font-size:25px;margin:18px 0 5px}.sub{color:#bdc9df;font-size:13px;line-height:1.9}
+.panel{background:#1b2a4a;border:1px solid #33476c;border-radius:20px;padding:18px;margin-top:16px}
+.tiles{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:16px}
+.tile{background:#263b61;border:1px solid #49638c;border-radius:16px;padding:16px;color:#fff;text-align:right;min-height:100px}
+.tile b{display:block;font-size:17px;margin:7px 0}.tile small{color:#c6d3e8}
+button{font:inherit;border:0;border-radius:12px;padding:12px 15px;background:#e8b44e;color:#17233d;font-weight:bold;cursor:pointer}
+button:disabled{opacity:.5}.wide{width:100%;margin-top:14px}.ghost{background:#344a70;color:white}
+.tag{display:inline-block;background:#31496e;padding:6px 10px;border-radius:30px;font-size:12px;color:#dce7f8}
+.ar{font-size:29px;font-weight:bold;color:#f3c76e;text-align:center;margin:20px 0;line-height:1.8}
+.prompt{text-align:center;font-size:19px;line-height:1.9}.opts{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:18px}
+.opt{background:#e8edf5;color:#1b2a4a;text-align:center;min-height:54px}.opt.good{background:#a7e6bd}.opt.bad{background:#ffc0bd}
+.note{min-height:55px;line-height:1.8;margin-top:12px;color:#d9e4f6;font-size:14px}
+.bar{height:8px;background:#34496b;border-radius:20px;overflow:hidden;margin-top:12px}.bar span{display:block;height:100%;background:#e8b44e;width:0}
+.center{text-align:center}.big{font-size:32px;color:#f3c76e;font-weight:bold}.hide{display:none}
+footer{text-align:center;color:#aab8d0;font-size:12px;margin:20px 0}
+@media(max-width:480px){.tiles{grid-template-columns:1fr 1fr}.opts{grid-template-columns:1fr}h1{font-size:22px}}
+</style></head>
+<body><main>
+<div class="top"><div class="logo">✦ سرزمین اسرار عربی ✦</div><span class="tag">هفتم • هشتم • نهم</span></div>
+<h1>دروازه‌های زبان عربی</h1><div class="sub">از هر دروازه عبور کن، ستاره بگیر و مهارتت را در واژگان و قواعد عربی بیشتر کن.</div>
+<section id="home" class="panel">
+  <div class="tag">انتخاب مسیر یادگیری</div>
+  <div class="tiles">
+    <button class="tile" onclick="begin('words')">📚<b>دروازه واژگان</b><small>معنی کلمات مهم</small></button>
+    <button class="tile" onclick="begin('pronouns')">👤<b>قصر ضمایر</b><small>من، تو، او، ما و...</small></button>
+    <button class="tile" onclick="begin('verbs')">⏳<b>زمان فعل‌ها</b><small>ماضی، مضارع و امر</small></button>
+    <button class="tile" onclick="begin('rules')">🧩<b>راز قواعد</b><small>اشاره، پرسشی، جمع و جر</small></button>
+    <button class="tile" onclick="begin('translate')">🌍<b>پل ترجمه</b><small>ترجمه عبارت و جمله</small></button>
+    <button class="tile" onclick="begin('mix')">🏆<b>چالش نهایی</b><small>ترکیبی از همه درس‌ها</small></button>
+  </div>
+  <p class="sub">هر مسیر ۸ مرحله دارد. پاسخ درست یک ستاره می‌دهد و برای هر سؤال توضیح کوتاه می‌بینی.</p>
+  <div class="tag">سازنده: سید رضا رضایی</div>
+</section>
+<section id="play" class="panel hide">
+ <div class="top"><span id="mode" class="tag"></span><span id="count" class="tag"></span></div>
+ <div class="bar"><span id="progress"></span></div>
+ <div class="ar" id="arabic"></div><div class="prompt" id="prompt"></div>
+ <div class="opts" id="opts"></div><div class="note" id="note"></div>
+ <button class="wide" id="next" disabled onclick="advance()">مرحله بعد</button>
+ <button class="wide ghost" onclick="home()">بازگشت به مسیرها</button>
+</section>
+<section id="finish" class="panel hide center">
+ <div class="big">✦ پایان مسیر ✦</div><h2 id="finishTitle">آفرین!</h2><div class="big" id="stars"></div>
+ <p class="sub" id="finishText"></p><button onclick="home()">انتخاب مسیر دیگر</button>
+</section>
+<footer>نسخه آموزشی تمرینی • سازنده: سید رضا رضایی</footer>
+</main>
+<script>
+const data={
+words:[
+["مَدْرَسَة","معنی این واژه چیست؟",["مدرسه","بیمارستان","کتابخانه","بازار"],0,"مدرسة یعنی مدرسه."],
+["مُسْتَشْفى","معنی این واژه چیست؟",["مسجد","بیمارستان","خانه","دانشگاه"],1,"مستشفى یعنی بیمارستان."],
+["قَریب","معنی این واژه چیست؟",["دور","نزدیک","سخت","آسان"],1,"قریب یعنی نزدیک."],
+["جَمیل","معنی این واژه چیست؟",["زیبا","بلند","کوچک","سریع"],0,"جمیل یعنی زیبا."],
+["ماء","معنی این واژه چیست؟",["آب","آتش","خاک","هوا"],0,"ماء یعنی آب."],
+["مُعَلِّم","معنی این واژه چیست؟",["دانش‌آموز","معلم","پزشک","کشاورز"],1,"معلّم یعنی آموزگار."],
+["کُتُب","مفرد این واژه چیست؟",["کاتب","کتاب","مکتب","مکتوب"],1,"کُتُب جمع مکسر کتاب است."],
+["طَریق","معنی این واژه چیست؟",["راه","پنجره","دوست","درخت"],0,"طریق یعنی راه."]
+],
+pronouns:[
+["أَنا","این ضمیر به چه معناست؟",["من","تو","او","ما"],0,"أنا یعنی من."],
+["نَحْنُ","این ضمیر به چه معناست؟",["آن‌ها","ما","شما","تو"],1,"نحن یعنی ما."],
+["أَنْتَ","این ضمیر برای چه کسی است؟",["تو (مذکر)","تو (مؤنث)","من","او"],0,"أنتَ یعنی تو برای مخاطب مذکر."],
+["أَنْتِ","این ضمیر برای چه کسی است؟",["تو (مؤنث)","تو (مذکر)","آن دو","ما"],0,"أنتِ یعنی تو برای مخاطب مؤنث."],
+["هُوَ","این ضمیر به چه معناست؟",["او (مذکر)","او (مؤنث)","آن‌ها","شما"],0,"هو یعنی او برای مذکر."],
+["هِيَ","این ضمیر به چه معناست؟",["او (مؤنث)","او (مذکر)","ما","من"],0,"هي یعنی او برای مؤنث."],
+["هُما","این ضمیر به چه معناست؟",["آن دو","ما","شما","آن‌ها"],0,"هما برای دو نفر غایب است."],
+["هُمْ","این ضمیر به چه معناست؟",["آن‌ها (مذکر)","آن دو","تو","من"],0,"هم یعنی آن‌ها برای جمع مذکر."]
+],
+verbs:[
+["کَتَبَ","نوع و معنی فعل چیست؟",["ماضی؛ نوشت","مضارع؛ می‌نویسد","امر؛ بنویس","ماضی؛ رفت"],0,"کَتَبَ فعل ماضی است: نوشت."],
+["یَکْتُبُ","نوع و معنی فعل چیست؟",["ماضی؛ نوشت","مضارع؛ می‌نویسد","امر؛ بنویس","مصدر"],1,"یکتب فعل مضارع است: می‌نویسد."],
+["اُکْتُبْ","نوع فعل چیست؟",["ماضی","مضارع","امر","اسم"],2,"اکتب فعل امر است: بنویس."],
+["ذَهَبَ","معنی فعل چیست؟",["رفت","می‌رود","برو","آمد"],0,"ذهب یعنی رفت؛ فعل ماضی."],
+["یَذْهَبُ","معنی فعل چیست؟",["رفت","می‌رود","برو","رفته بود"],1,"یذهب یعنی می‌رود؛ فعل مضارع."],
+["ذَهَبْتُ","معنی فعل چیست؟",["رفتم","رفتند","می‌روم","برو"],0,"تُ در این فعل نشان‌دهنده اول‌شخص مفرد است."],
+["یَکْتُبُونَ","معنی فعل چیست؟",["می‌نویسند","نوشتند","می‌نویسیم","بنویس"],0,"واو جماعت در پایان فعل به جمع مذکر اشاره دارد."],
+["حروف مضارعه","کدام مجموعه درست است؟",["أ، ن، ی، ت","ب، ج، د، ر","ف، ق، ک، ل","س، ش، ص، ض"],0,"حروف مضارعه: أ، ن، ی، ت."]
+],
+rules:[
+["هذا","برای چه اسمی به کار می‌رود؟",["مذکر مفرد نزدیک","مؤنث مفرد نزدیک","جمع مؤنث","مثنی"],0,"هذا اسم اشاره مذکر مفرد نزدیک است."],
+["هذه","برای چه اسمی به کار می‌رود؟",["مذکر مفرد","مؤنث مفرد","مثنی مذکر","جمع مذکر"],1,"هذه اسم اشاره مؤنث مفرد نزدیک است."],
+["مَنْ","برای پرسیدن درباره چیست؟",["شخص","مکان","زمان","علت"],0,"من یعنی چه کسی؟"],
+["أَیْنَ","معنی این کلمه چیست؟",["کجا","چرا","چه کسی","چه وقت"],0,"أین برای پرسش از مکان است."],
+["فی","معنی این حرف جر چیست؟",["در","از","به سوی","روی"],0,"فی یعنی در."],
+["إلى","معنی این حرف جر چیست؟",["از","به سوی","با","در"],1,"إلى یعنی به سوی یا به."],
+["طالِبات","این کلمه چه نوع جمعی است؟",["جمع مؤنث سالم","جمع مذکر سالم","مثنی","جمع مکسر"],0,"طالبات جمع مؤنث سالم است."],
+["کُتُب","این کلمه چه نوع جمعی است؟",["جمع مکسر","جمع مؤنث سالم","مثنی","مفرد"],0,"کُتُب جمع مکسر کتاب است."]
+],
+translate:[
+["هٰذا طالِبٌ","ترجمه درست کدام است؟",["این دانش‌آموزی است","آن معلم است","این مدرسه است","او پزشک است"],0,"هذا: اینِ مذکر؛ طالب: دانش‌آموز."],
+["هِيَ ذَهَبَتْ","ترجمه درست کدام است؟",["او (دختر) رفت","او (پسر) رفت","من رفتم","آن‌ها رفتند"],0,"هي مؤنث است و ذهبت یعنی رفت."],
+["نَحْنُ نَقْرَأُ الدَّرْسَ","ترجمه درست کدام است؟",["ما درس را می‌خوانیم","آن‌ها درس را نوشتند","تو بازی می‌کنی","ما به خانه رفتیم"],0,"نحن: ما؛ نقرأ: می‌خوانیم؛ الدرس: درس."],
+["هُمْ یَلْعَبُونَ","ترجمه درست کدام است؟",["آن‌ها بازی می‌کنند","ما بازی کردیم","او بازی می‌کند","شما بازی کنید"],0,"هم یعنی آن‌ها و یلعبون یعنی بازی می‌کنند."],
+["أَیْنَ الْمَدْرَسَةُ؟","ترجمه درست کدام است؟",["مدرسه کجاست؟","مدرسه چیست؟","چه کسی در مدرسه است؟","مدرسه زیباست"],0,"أین یعنی کجا."],
+["أَنا أُحِبُّ الْعِلْمَ","ترجمه درست کدام است؟",["من دانش را دوست دارم","او کتاب می‌خواند","ما به مدرسه می‌رویم","تو دانش‌آموزی"],0,"أنا: من؛ أحب: دوست دارم؛ العلم: دانش."],
+["اِجْلِسْ هُنا","ترجمه درست کدام است؟",["اینجا بنشین","اینجا بنویس","به آنجا برو","اینجا نرو"],0,"اجلس فعل امر و یعنی بنشین؛ هنا یعنی اینجا."],
+["الْکِتابُ عَلَى الْمَکْتَبِ","ترجمه درست کدام است؟",["کتاب روی میز است","کتاب در کیف است","میز کنار کتاب است","کتاب مال من است"],0,"على یعنی روی و المکتب یعنی میز/میز تحریر."]
+]};
+let list=[],i=0,score=0,answered=false,kind='';
+const titles={words:'دروازه واژگان',pronouns:'قصر ضمایر',verbs:'زمان فعل‌ها',rules:'راز قواعد',translate:'پل ترجمه',mix:'چالش نهایی'};
+function begin(k){kind=k;list=(k==='mix'?Object.values(data).flat():data[k]).slice().sort(()=>Math.random()-.5);i=0;score=0;document.getElementById('home').classList.add('hide');document.getElementById('finish').classList.add('hide');document.getElementById('play').classList.remove('hide');show()}
+function show(){answered=false;let q=list[i];document.getElementById('mode').textContent=titles[kind];document.getElementById('count').textContent=`مرحله ${i+1} از ${list.length}`;document.getElementById('progress').style.width=(i/list.length*100)+'%';document.getElementById('arabic').textContent=q[0];document.getElementById('prompt').textContent=q[1];document.getElementById('note').textContent='';document.getElementById('next').disabled=true;document.getElementById('next').textContent=i===list.length-1?'پایان مسیر':'مرحله بعد';let el=document.getElementById('opts');el.innerHTML='';q[2].forEach((a,j)=>{let b=document.createElement('button');b.className='opt';b.textContent=a;b.onclick=()=>choose(j,b);el.appendChild(b)})}
+function choose(j,b){if(answered)return;answered=true;let q=list[i];document.querySelectorAll('.opt').forEach((x,n)=>{x.disabled=true;if(n===q[3])x.classList.add('good')});if(j===q[3]){score++;document.getElementById('note').textContent='⭐ درست گفتی! '+q[4]}else{b.classList.add('bad');document.getElementById('note').textContent='پاسخ درست: '+q[2][q[3]]+' — '+q[4]}document.getElementById('next').disabled=false}
+function advance(){if(i<list.length-1){i++;show()}else{document.getElementById('play').classList.add('hide');document.getElementById('finish').classList.remove('hide');document.getElementById('stars').textContent='⭐ '.repeat(score)+' '+score+' از '+list.length;document.getElementById('finishText').textContent=score>=6?'عالی پیش رفتی! مسیر را با موفقیت گذراندی.':'تمرین بیشتر باعث پیشرفتت می‌شود؛ مسیر را دوباره امتحان کن.'}}
+function home(){document.getElementById('play').classList.add('hide');document.getElementById('finish').classList.add('hide');document.getElementById('home').classList.remove('hide')}
+</script></body></html>
