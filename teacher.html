@@ -318,9 +318,35 @@ async function loadSchools(){
   if(document.activeElement===schoolInput)showSuggestions();
  }catch(e){schoolItems=[];}
 }
-form.addEventListener('submit',event=>{
+function normalizeDuplicateText(value){
+ return String(value||'').toLocaleLowerCase('fa')
+  .replace(/[يى]/g,'ی').replace(/ك/g,'ک')
+  .replace(/[\u064B-\u065F\u0670]/g,'')
+  .replace(/[\u200c\sـ]+/g,' ').trim();
+}
+function canonicalGameUrl(value){
+ try{const u=new URL(String(value||'').trim());if(!['http:','https:'].includes(u.protocol))return '';u.hash='';return u.href.replace(/\/$/,'');}catch(e){return '';}
+}
+async function checkExistingGames(values){
+ const response=await fetch('./games.json?duplicate-check='+Date.now(),{cache:'no-store'});
+ if(!response.ok)throw new Error('فهرست بازی‌ها در دسترس نیست.');
+ const data=await response.json();
+ const games=Array.isArray(data.games)?data.games:(Array.isArray(data)?data:[]);
+ const targetUrl=canonicalGameUrl(values.game_url);
+ const exact=games.find(game=>canonicalGameUrl(game.url)===targetUrl);
+ if(exact)return {exact};
+ const targetName=normalizeDuplicateText(values.game_name);
+ const targetCreator=normalizeDuplicateText(values.creator_name);
+ const similar=games.filter(game=>
+  normalizeDuplicateText(game.name)===targetName &&
+  normalizeDuplicateText(game.creator)===targetCreator
+ );
+ return {similar};
+}
+form.addEventListener('submit',async event=>{
  event.preventDefault();
  errorBox.hidden=true;
+ const submitButton=form.querySelector('button[type="submit"]');
  const student=authorType.value==='دانش‌آموز';
  const values={
   author_type:authorType.value,
@@ -337,6 +363,41 @@ form.addEventListener('submit',event=>{
  if(!values.creator_name||!values.grade||!values.game_name||!values.topic||!validUrl||(student&&(!values.class_name||!values.school))){
   errorBox.textContent='لطفاً همه اطلاعات الزامی را کامل کن و لینک بازی را با http:// یا https:// وارد کن.';
   errorBox.hidden=false;return;
+ }
+ if(submitButton)submitButton.disabled=true;
+ let duplicateResult=null;
+ try{
+  duplicateResult=await checkExistingGames(values);
+ }catch(e){
+  errorBox.textContent='نتوانستم فهرست فعلی بازی‌ها را برای بررسی تکراری‌بودن دریافت کنم. اگر ادامه بدهی، بررسی تکراری انجام نشده است.';
+  errorBox.hidden=false;
+  if(!window.confirm('فهرست بازی‌ها در دسترس نیست. آیا با آگاهی از انجام‌نشدن بررسی تکراری، می‌خواهی فقط پیش‌نمایش را ببینی و ادامه بدهی؟')){
+   if(submitButton)submitButton.disabled=false;return;
+  }
+ }
+ if(duplicateResult?.exact){
+  errorBox.textContent='این لینک با یک بازی ثبت‌شده یکسان است: «'+(duplicateResult.exact.name||'بدون نام')+'». از ثبت دوبارهٔ همین لینک جلوگیری شد.';
+  errorBox.hidden=false;
+  if(submitButton)submitButton.disabled=false;return;
+ }
+ const preview=[
+  'پیش‌نمایش ثبت بازی؛ لطفاً اطلاعات را بررسی کن:',
+  '',
+  'نوع سازنده: '+values.author_type,
+  'نام سازنده: '+values.creator_name,
+  'پایه: '+values.grade,
+  'کلاس: '+(values.class_name||'ثبت نشده'),
+  'مدرسه: '+(values.school||'ثبت نشده'),
+  'نام بازی: '+values.game_name,
+  'موضوع: '+values.topic,
+  'لینک: '+values.game_url
+ ];
+ if(duplicateResult?.similar?.length){
+  preview.push('','هشدار: بازی‌ای با همین نام و سازنده در فهرست وجود دارد؛ لینک آن متفاوت است.');
+ }
+ preview.push('','با تأیید تو، فقط درخواست GitHub ساخته می‌شود؛ بازی تا بررسی و اجرای فرمان /approve منتشر نخواهد شد.');
+ if(!window.confirm(preview.join('\n'))){
+  if(submitButton)submitButton.disabled=false;return;
  }
  const params=new URLSearchParams({template:'game-submission.yml',title:'[ثبت بازی] '+values.game_name,...values});
  window.location.href=REPO+'/issues/new?'+params.toString();
