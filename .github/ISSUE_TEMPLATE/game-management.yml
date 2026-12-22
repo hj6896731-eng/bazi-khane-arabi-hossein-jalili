@@ -1,0 +1,78 @@
+name: مدیریت بازی
+description: درخواست ویرایش یا حذف یک بازی ثبت‌شده با پیش‌نمایش و تأیید نهایی
+title: "[مدیریت بازی] "
+labels: ["game-management"]
+body:
+  - type: dropdown
+    id: operation
+    attributes:
+      label: عملیات
+      options:
+        - ویرایش
+        - حذف
+    validations:
+      required: true
+  - type: input
+    id: old_url
+    attributes:
+      label: لینک فعلی بازی
+      description: لینک دقیق بازی که اکنون در بازی‌خانه ثبت شده است.
+      placeholder: https://...
+    validations:
+      required: true
+  - type: input
+    id: new_name
+    attributes:
+      label: نام بازی جدید
+    validations:
+      required: false
+  - type: input
+    id: new_creator
+    attributes:
+      label: نام سازنده جدید
+    validations:
+      required: false
+  - type: dropdown
+    id: author_type
+    attributes:
+      label: نوع سازنده
+      options:
+        - دانش‌آموز
+        - دبیر
+    validations:
+      required: false
+  - type: dropdown
+    id: grade
+    attributes:
+      label: پایه تحصیلی
+      options:
+        - هفتم
+        - هشتم
+        - نهم
+    validations:
+      required: false
+  - type: input
+    id: class_name
+    attributes:
+      label: کلاس
+    validations:
+      required: false
+  - type: input
+    id: school
+    attributes:
+      label: نام مدرسه
+    validations:
+      required: false
+  - type: input
+    id: topic
+    attributes:
+      label: موضوع
+    validations:
+      required: false
+  - type: input
+    id: new_url
+    attributes:
+      label: لینک جدید بازی
+      placeholder: https://...
+    validations:
+      required: false
