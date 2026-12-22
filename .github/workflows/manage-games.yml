@@ -29,6 +29,7 @@ jobs:
         with:
           script: |
             const fs = require('fs');
+            const crypto = require('crypto');
             const { execFileSync } = require('child_process');
             const issue = context.payload.issue;
             const body = issue.body || '';
@@ -86,6 +87,7 @@ jobs:
               }
               const summary = [
                 '### پیش‌نمایش درخواست مدیریت بازی',
+                'شناسه محتوای درخواست (SHA-256): ' + crypto.createHash('sha256').update(body).digest('hex'),
                 '',
                 'عملیات: ' + operation,
                 'بازی فعلی: ' + (found.name || 'بدون نام'),
@@ -130,9 +132,12 @@ jobs:
             }
 
             const comments = await github.paginate(github.rest.issues.listComments, { ...context.repo, issue_number: issue.number, per_page: 100 });
-            const hasOwnerPreview = comments.some(c => c.user?.type === 'Bot' && (c.body || '').includes('### پیش‌نمایش درخواست مدیریت بازی'));
-            if (!hasOwnerPreview) {
-              await github.rest.issues.createComment({ ...context.repo, issue_number: issue.number, body: 'برای اعمال تغییر، ابتدا باید پیش‌نمایش درخواست توسط گردش‌کار ساخته شده باشد. درخواست را با فرم مدیریت بازی ثبت کن و پس از مشاهده پیش‌نمایش دوباره تأیید کن.' });
+            const bodyHash = crypto.createHash('sha256').update(body).digest('hex');
+            const hasMatchingOwnerPreview = comments.some(c => c.user?.type === 'Bot' &&
+              (c.body || '').includes('### پیش‌نمایش درخواست مدیریت بازی') &&
+              (c.body || '').includes('شناسه محتوای درخواست (SHA-256): ' + bodyHash));
+            if (!hasMatchingOwnerPreview) {
+              await github.rest.issues.createComment({ ...context.repo, issue_number: issue.number, body: 'برای اعمال تغییر، پیش‌نمایش باید دقیقاً مربوط به همین متن درخواست باشد. اگر پس از پیش‌نمایش متن را تغییر داده‌ای، درخواست تازه‌ای ثبت کن تا پیش‌نمایش جدید ساخته شود.' });
               return;
             }
             const operation = field('عملیات');
