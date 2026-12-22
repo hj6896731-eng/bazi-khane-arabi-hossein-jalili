@@ -1,7 +1,6 @@
 name: مدیریت بازی
 description: درخواست ویرایش یا حذف یک بازی ثبت‌شده با پیش‌نمایش و تأیید نهایی
 title: "[مدیریت بازی] "
-labels: ["game-management"]
 body:
   - type: dropdown
     id: operation
