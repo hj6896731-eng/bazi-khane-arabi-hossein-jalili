@@ -62,6 +62,10 @@ jobs:
               execFileSync('git', ['commit', '-m', message]);
               execFileSync('git', ['push', 'origin', 'HEAD:feature/game-search-topic-filters']);
             };
+            const requestPublish = async () => {
+              await github.rest.repos.createDispatchEvent({ ...context.repo, event_type: 'publish-approved-content', client_payload: { issue: issue.number } });
+            };
+
             const backupCurrent = () => {
               const path = backupDir + '/backup-issue-' + issue.number + '-' + Date.now() + '.json';
               const gamesData = JSON.parse(fs.readFileSync(file, 'utf8'));
@@ -120,6 +124,7 @@ jobs:
               fs.writeFileSync(file, JSON.stringify(restored.gamesData, null, 2) + '\n');
               fs.writeFileSync(honorsFile, JSON.stringify(restored.honorsData, null, 2) + '\n');
               saveCommit('Restore games and honors from backup for issue #' + issue.number, [file, honorsFile, safetyBackup]);
+            await requestPublish();
               await github.rest.issues.createComment({ ...context.repo, issue_number: issue.number, body: 'فهرست بازی‌ها و نشان‌ها بازگردانی شد. نسخه پیش از بازگردانی نیز ذخیره شد: ' + safetyBackup });
               return;
             }
@@ -148,6 +153,7 @@ jobs:
               fs.writeFileSync(file, JSON.stringify(data, null, 2) + '\n');
               fs.writeFileSync(honorsFile, JSON.stringify(honors, null, 2) + '\n');
               saveCommit('Delete game approved in issue #' + issue.number, [file, honorsFile, backupPath]);
+            await requestPublish();
               await github.rest.issues.createComment({ ...context.repo, issue_number: issue.number, body: 'بازی ' + (removed.name || 'بدون نام') + ' و نشان وابسته به آن حذف شد. نسخه پشتیبان کامل بازی‌ها و نشان‌ها: ' + backupPath + '. برای بازگردانی، این فرمان را ثبت کن: /game-restore ' + backupPath });
               return;
             }
@@ -183,4 +189,5 @@ jobs:
             fs.writeFileSync(file, JSON.stringify(data, null, 2) + '\n');
             fs.writeFileSync(honorsFile, JSON.stringify(honors, null, 2) + '\n');
             saveCommit('Edit game approved in issue #' + issue.number, [file, honorsFile, backupPath]);
+            await requestPublish();
             await github.rest.issues.createComment({ ...context.repo, issue_number: issue.number, body: 'اطلاعات بازی و نشان وابسته به آن ویرایش شد. نسخه پشتیبان کامل بازی‌ها و نشان‌ها: ' + backupPath + '. برای بازگردانی، این فرمان را ثبت کن: /game-restore ' + backupPath });
