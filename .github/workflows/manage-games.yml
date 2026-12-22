@@ -52,6 +52,7 @@ jobs:
             };
             const comment = context.payload.comment?.body || '';
             const file = 'games.json';
+            const honorsFile = 'game-honors.json';
             const backupDir = 'backups/games-json';
             fs.mkdirSync(backupDir, { recursive: true });
             const saveCommit = (message, paths) => {
@@ -63,7 +64,9 @@ jobs:
             };
             const backupCurrent = () => {
               const path = backupDir + '/backup-issue-' + issue.number + '-' + Date.now() + '.json';
-              fs.copyFileSync(file, path);
+              const gamesData = JSON.parse(fs.readFileSync(file, 'utf8'));
+              const honorsData = JSON.parse(fs.readFileSync(honorsFile, 'utf8'));
+              fs.writeFileSync(path, JSON.stringify({ gamesData, honorsData }, null, 2) + '\n');
               return path;
             };
 
@@ -105,25 +108,34 @@ jobs:
 
             if (comment.startsWith('/game-restore ')) {
               const backupPath = comment.slice('/game-restore '.length).trim();
-              const validPath = backupPath.startsWith('backups/games-json/backup-issue-') &&
+              const validPath = backupPath.startsWith('backups/games-json/backup-issue-' + issue.number + '-') &&
                 backupPath.endsWith('.json') && backupPath.split('/').length === 3 && !backupPath.includes('..');
               if (!validPath || !fs.existsSync(backupPath)) {
-                await github.rest.issues.createComment({ ...context.repo, issue_number: issue.number, body: 'مسیر نسخه پشتیبان معتبر نیست یا فایل آن وجود ندارد.' });
+                await github.rest.issues.createComment({ ...context.repo, issue_number: issue.number, body: 'مسیر نسخه پشتیبان معتبر نیست یا متعلق به همین درخواست نیست.' });
                 return;
               }
               const restored = JSON.parse(fs.readFileSync(backupPath, 'utf8'));
-              if (!restored || !Array.isArray(restored.games)) throw new Error('Backup format is invalid');
+              if (!restored?.gamesData || !Array.isArray(restored.gamesData.games) || !restored?.honorsData) throw new Error('Backup format is invalid');
               const safetyBackup = backupCurrent();
-              fs.writeFileSync(file, JSON.stringify(restored, null, 2) + '\n');
-              saveCommit('Restore games.json from backup for issue #' + issue.number, [file, safetyBackup]);
-              await github.rest.issues.createComment({ ...context.repo, issue_number: issue.number, body: 'نسخه پشتیبان بازگردانی شد. نسخه پیش از بازگردانی نیز ذخیره شد: ' + safetyBackup });
+              fs.writeFileSync(file, JSON.stringify(restored.gamesData, null, 2) + '\n');
+              fs.writeFileSync(honorsFile, JSON.stringify(restored.honorsData, null, 2) + '\n');
+              saveCommit('Restore games and honors from backup for issue #' + issue.number, [file, honorsFile, safetyBackup]);
+              await github.rest.issues.createComment({ ...context.repo, issue_number: issue.number, body: 'فهرست بازی‌ها و نشان‌ها بازگردانی شد. نسخه پیش از بازگردانی نیز ذخیره شد: ' + safetyBackup });
               return;
             }
 
+            const comments = await github.paginate(github.rest.issues.listComments, { ...context.repo, issue_number: issue.number, per_page: 100 });
+            const hasOwnerPreview = comments.some(c => c.user?.type === 'Bot' && (c.body || '').includes('### پیش‌نمایش درخواست مدیریت بازی'));
+            if (!hasOwnerPreview) {
+              await github.rest.issues.createComment({ ...context.repo, issue_number: issue.number, body: 'برای اعمال تغییر، ابتدا باید پیش‌نمایش درخواست توسط گردش‌کار ساخته شده باشد. درخواست را با فرم مدیریت بازی ثبت کن و پس از مشاهده پیش‌نمایش دوباره تأیید کن.' });
+              return;
+            }
             const operation = field('عملیات');
             const oldUrl = normalizeUrl(field('لینک فعلی بازی'));
             const data = JSON.parse(fs.readFileSync(file, 'utf8'));
             data.games = Array.isArray(data.games) ? data.games : [];
+            const honors = JSON.parse(fs.readFileSync(honorsFile, 'utf8'));
+            honors.games = honors.games || {};
             const index = data.games.findIndex(g => normalizeUrl(g.url) === oldUrl);
             if (!oldUrl || index < 0 || !['ویرایش', 'حذف'].includes(operation)) {
               await github.rest.issues.createComment({ ...context.repo, issue_number: issue.number, body: 'اعمال تغییر انجام نشد؛ بازی موردنظر دیگر در فهرست وجود ندارد یا عملیات معتبر نیست.' });
@@ -132,9 +144,11 @@ jobs:
             const backupPath = backupCurrent();
             if (operation === 'حذف') {
               const removed = data.games.splice(index, 1)[0];
+              delete honors.games[oldUrl];
               fs.writeFileSync(file, JSON.stringify(data, null, 2) + '\n');
-              saveCommit('Delete game approved in issue #' + issue.number, [file, backupPath]);
-              await github.rest.issues.createComment({ ...context.repo, issue_number: issue.number, body: 'بازی ' + (removed.name || 'بدون نام') + ' حذف شد. نسخه پشتیبان کامل: ' + backupPath + '. برای بازگردانی، این فرمان را ثبت کن: /game-restore ' + backupPath });
+              fs.writeFileSync(honorsFile, JSON.stringify(honors, null, 2) + '\n');
+              saveCommit('Delete game approved in issue #' + issue.number, [file, honorsFile, backupPath]);
+              await github.rest.issues.createComment({ ...context.repo, issue_number: issue.number, body: 'بازی ' + (removed.name || 'بدون نام') + ' و نشان وابسته به آن حذف شد. نسخه پشتیبان کامل بازی‌ها و نشان‌ها: ' + backupPath + '. برای بازگردانی، این فرمان را ثبت کن: /game-restore ' + backupPath });
               return;
             }
 
@@ -162,6 +176,11 @@ jobs:
               return;
             }
             data.games[index] = { ...data.games[index], ...updated };
+            if (oldUrl !== updated.url && Object.prototype.hasOwnProperty.call(honors.games, oldUrl)) {
+              honors.games[updated.url] = honors.games[oldUrl];
+              delete honors.games[oldUrl];
+            }
             fs.writeFileSync(file, JSON.stringify(data, null, 2) + '\n');
-            saveCommit('Edit game approved in issue #' + issue.number, [file, backupPath]);
-            await github.rest.issues.createComment({ ...context.repo, issue_number: issue.number, body: 'اطلاعات بازی ویرایش شد. نسخه پشتیبان کامل: ' + backupPath + '. برای بازگردانی، این فرمان را ثبت کن: /game-restore ' + backupPath });
+            fs.writeFileSync(honorsFile, JSON.stringify(honors, null, 2) + '\n');
+            saveCommit('Edit game approved in issue #' + issue.number, [file, honorsFile, backupPath]);
+            await github.rest.issues.createComment({ ...context.repo, issue_number: issue.number, body: 'اطلاعات بازی و نشان وابسته به آن ویرایش شد. نسخه پشتیبان کامل بازی‌ها و نشان‌ها: ' + backupPath + '. برای بازگردانی، این فرمان را ثبت کن: /game-restore ' + backupPath });
