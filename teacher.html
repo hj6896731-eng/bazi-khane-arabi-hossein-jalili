@@ -110,6 +110,11 @@ textarea{width:100%;min-height:90px;border:1px solid #69739e;border-radius:11px;
     <em>مدیریت نشان بازی‌ها ←</em>
   </a>
 
+  <a class="management-card" href="https://github.com/hj6896731-eng/bazi-khane-arabi-hossein-jalili/issues/new?template=game-management.yml" target="_blank" rel="noopener noreferrer">
+    <strong>۶. ویرایش یا حذف بازی ثبت‌شده</strong>
+    <span>بازی را با لینک فعلی مشخص کن؛ ابتدا پیش‌نمایش تغییرات ساخته می‌شود و فقط پس از تأیید مالک مخزن، ویرایش یا حذف انجام خواهد شد. نسخه پشتیبان نیز نگهداری می‌شود.</span>
+    <em>باز کردن فرم مدیریت بازی ←</em>
+  </a>
   <a class="management-card" href="#gamesList" id="openGamesList">
     <strong>۵. فهرست بازی‌های ثبت‌شده</strong>
     <span>همه بازی‌های موجود در فهرست بازی‌خانه را ببین، جست‌وجو کن و بر اساس پایه مرتب کن.</span>
@@ -121,7 +126,7 @@ textarea{width:100%;min-height:90px;border:1px solid #69739e;border-radius:11px;
     <em>رفتن به فرم ثبت بازی ←</em>
   </a>
 </nav>
-<div class="note management-note">پس از ارسال فرم تغییر مقصد، در صفحه درخواست با حساب مالک مخزن عبارت <bdi dir="ltr">/set-destination</bdi> را ثبت کن. برای انتشار بازی تأییدشده نیز از دستور <bdi dir="ltr">/approve</bdi> استفاده کن.</div>
+<div class="note management-note">پس از ارسال فرم تغییر مقصد، در صفحه درخواست با حساب مالک مخزن عبارت <bdi dir="ltr">/set-destination</bdi> را ثبت کن. برای انتشار بازی تأییدشده از <bdi dir="ltr">/approve</bdi> استفاده کن. برای ویرایش یا حذف بازی، ابتدا پیش‌نمایش را در درخواست بررسی کن و فقط در صورت تأیید، فرمان <bdi dir="ltr">/game-apply</bdi> را در دیدگاه همان درخواست بنویس. نسخه پشتیبان هر تغییر برای بازگردانی نگهداری می‌شود.</div>
 </div>
 <section id="gameFormView" hidden>
 <button class="form-back" id="backToDashboard" type="button">← بازگشت به پنل مدیریت</button>
