@@ -37,7 +37,7 @@ jobs:
               const start = body.indexOf(marker);
               if (start < 0) return '';
               const rest = body.slice(start + marker.length).trimStart();
-              const end = rest.indexOf('\\n### ');
+              const end = rest.indexOf('\n### ');
               const value = (end < 0 ? rest : rest.slice(0, end)).trim();
               return ['', 'none', '_no response_'].includes(value.toLowerCase()) ? '' : value;
             };
@@ -47,7 +47,7 @@ jobs:
                 if (!['http:', 'https:'].includes(u.protocol)) return '';
                 u.hash = '';
                 while (u.pathname.length > 1 && u.pathname.endsWith('/')) u.pathname = u.pathname.slice(0, -1);
-                return u.href.replace(/\\/$/, '');
+                return u.href.replace(/\/$/, '');
               } catch { return ''; }
             };
             const comment = context.payload.comment?.body || '';
@@ -99,7 +99,7 @@ jobs:
               summary.push('', 'هیچ تغییری هنوز در فهرست اصلی اعمال نشده است.',
                 'اگر پیش‌نمایش را تأیید می‌کنی، فقط با حساب مالک مخزن در دیدگاه همین درخواست بنویس: /game-apply',
                 'برای لغو، درخواست را ببند و فرمان تأیید را ارسال نکن.');
-              await github.rest.issues.createComment({ ...context.repo, issue_number: issue.number, body: summary.join('\\n') });
+              await github.rest.issues.createComment({ ...context.repo, issue_number: issue.number, body: summary.join('\n') });
               return;
             }
 
@@ -114,7 +114,7 @@ jobs:
               const restored = JSON.parse(fs.readFileSync(backupPath, 'utf8'));
               if (!restored || !Array.isArray(restored.games)) throw new Error('Backup format is invalid');
               const safetyBackup = backupCurrent();
-              fs.writeFileSync(file, JSON.stringify(restored, null, 2) + '\\n');
+              fs.writeFileSync(file, JSON.stringify(restored, null, 2) + '\n');
               saveCommit('Restore games.json from backup for issue #' + issue.number, [file, safetyBackup]);
               await github.rest.issues.createComment({ ...context.repo, issue_number: issue.number, body: 'نسخه پشتیبان بازگردانی شد. نسخه پیش از بازگردانی نیز ذخیره شد: ' + safetyBackup });
               return;
@@ -132,7 +132,7 @@ jobs:
             const backupPath = backupCurrent();
             if (operation === 'حذف') {
               const removed = data.games.splice(index, 1)[0];
-              fs.writeFileSync(file, JSON.stringify(data, null, 2) + '\\n');
+              fs.writeFileSync(file, JSON.stringify(data, null, 2) + '\n');
               saveCommit('Delete game approved in issue #' + issue.number, [file, backupPath]);
               await github.rest.issues.createComment({ ...context.repo, issue_number: issue.number, body: 'بازی ' + (removed.name || 'بدون نام') + ' حذف شد. نسخه پشتیبان کامل: ' + backupPath + '. برای بازگردانی، این فرمان را ثبت کن: /game-restore ' + backupPath });
               return;
@@ -162,6 +162,6 @@ jobs:
               return;
             }
             data.games[index] = { ...data.games[index], ...updated };
-            fs.writeFileSync(file, JSON.stringify(data, null, 2) + '\\n');
+            fs.writeFileSync(file, JSON.stringify(data, null, 2) + '\n');
             saveCommit('Edit game approved in issue #' + issue.number, [file, backupPath]);
             await github.rest.issues.createComment({ ...context.repo, issue_number: issue.number, body: 'اطلاعات بازی ویرایش شد. نسخه پشتیبان کامل: ' + backupPath + '. برای بازگردانی، این فرمان را ثبت کن: /game-restore ' + backupPath });
