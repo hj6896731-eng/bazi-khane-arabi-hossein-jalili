@@ -78,7 +78,9 @@ jobs:
             if (context.eventName === 'issues' || comment.trim() === '/game-preview') {
               const operation = field('عملیات');
               const oldUrl = normalizeUrl(field('لینک فعلی بازی'));
-              const gamesData = JSON.parse(fs.readFileSync(file, 'utf8'));
+              const gamesRaw = fs.readFileSync(file, 'utf8');
+              const honorsRaw = fs.readFileSync(honorsFile, 'utf8');
+              const gamesData = JSON.parse(gamesRaw);
               const games = Array.isArray(gamesData.games) ? gamesData.games : [];
               const found = games.find(g => normalizeUrl(g.url) === oldUrl);
               if (!['ویرایش', 'حذف'].includes(operation) || !oldUrl || !found) {
@@ -88,6 +90,8 @@ jobs:
               const summary = [
                 '### پیش‌نمایش درخواست مدیریت بازی',
                 'شناسه محتوای درخواست (SHA-256): ' + crypto.createHash('sha256').update(body).digest('hex'),
+                'شناسه فهرست بازی‌ها (SHA-256): ' + crypto.createHash('sha256').update(gamesRaw).digest('hex'),
+                'شناسه نشان‌ها (SHA-256): ' + crypto.createHash('sha256').update(honorsRaw).digest('hex'),
                 '',
                 'عملیات: ' + operation,
                 'بازی فعلی: ' + (found.name || 'بدون نام'),
@@ -133,9 +137,19 @@ jobs:
 
             const comments = await github.paginate(github.rest.issues.listComments, { ...context.repo, issue_number: issue.number, per_page: 100 });
             const bodyHash = crypto.createHash('sha256').update(body).digest('hex');
+            const gamesHash = crypto.createHash('sha256').update(fs.readFileSync(file, 'utf8')).digest('hex');
+            const honorsHash = crypto.createHash('sha256').update(fs.readFileSync(honorsFile, 'utf8')).digest('hex');
+            const appliedMarker = 'شناسه اجرای مدیریت بازی: issue-' + issue.number;
+            const alreadyApplied = comments.some(c => c.user?.type === 'Bot' && (c.body || '').includes(appliedMarker));
+            if (alreadyApplied) {
+              await github.rest.issues.createComment({ ...context.repo, issue_number: issue.number, body: 'این درخواست قبلاً اعمال شده است؛ برای جلوگیری از اجرای تکراری، فرمان دوباره پذیرفته نشد.' });
+              return;
+            }
             const hasMatchingOwnerPreview = comments.some(c => c.user?.type === 'Bot' &&
               (c.body || '').includes('### پیش‌نمایش درخواست مدیریت بازی') &&
-              (c.body || '').includes('شناسه محتوای درخواست (SHA-256): ' + bodyHash));
+              (c.body || '').includes('شناسه محتوای درخواست (SHA-256): ' + bodyHash) &&
+              (c.body || '').includes('شناسه فهرست بازی‌ها (SHA-256): ' + gamesHash) &&
+              (c.body || '').includes('شناسه نشان‌ها (SHA-256): ' + honorsHash));
             if (!hasMatchingOwnerPreview) {
               await github.rest.issues.createComment({ ...context.repo, issue_number: issue.number, body: 'برای اعمال تغییر، پیش‌نمایش باید دقیقاً مربوط به همین متن درخواست باشد. اگر پس از پیش‌نمایش متن را تغییر داده‌ای، درخواست تازه‌ای ثبت کن تا پیش‌نمایش جدید ساخته شود.' });
               return;
@@ -159,7 +173,7 @@ jobs:
               fs.writeFileSync(honorsFile, JSON.stringify(honors, null, 2) + '\n');
               saveCommit('Delete game approved in issue #' + issue.number, [file, honorsFile, backupPath]);
             await requestPublish();
-              await github.rest.issues.createComment({ ...context.repo, issue_number: issue.number, body: 'بازی ' + (removed.name || 'بدون نام') + ' و نشان وابسته به آن حذف شد. نسخه پشتیبان کامل بازی‌ها و نشان‌ها: ' + backupPath + '. برای بازگردانی، این فرمان را ثبت کن: /game-restore ' + backupPath });
+              await github.rest.issues.createComment({ ...context.repo, issue_number: issue.number, body: 'بازی ' + (removed.name || 'بدون نام') + ' و نشان وابسته به آن حذف شد. نسخه پشتیبان کامل بازی‌ها و نشان‌ها: ' + backupPath + '. برای بازگردانی، این فرمان را ثبت کن: /game-restore ' + backupPath + '\n\nشناسه اجرای مدیریت بازی: issue-' + issue.number });
               return;
             }
 
@@ -195,4 +209,4 @@ jobs:
             fs.writeFileSync(honorsFile, JSON.stringify(honors, null, 2) + '\n');
             saveCommit('Edit game approved in issue #' + issue.number, [file, honorsFile, backupPath]);
             await requestPublish();
-            await github.rest.issues.createComment({ ...context.repo, issue_number: issue.number, body: 'اطلاعات بازی و نشان وابسته به آن ویرایش شد. نسخه پشتیبان کامل بازی‌ها و نشان‌ها: ' + backupPath + '. برای بازگردانی، این فرمان را ثبت کن: /game-restore ' + backupPath });
+            await github.rest.issues.createComment({ ...context.repo, issue_number: issue.number, body: 'اطلاعات بازی و نشان وابسته به آن ویرایش شد. نسخه پشتیبان کامل بازی‌ها و نشان‌ها: ' + backupPath + '. برای بازگردانی، این فرمان را ثبت کن: /game-restore ' + backupPath + '\n\nشناسه اجرای مدیریت بازی: issue-' + issue.number });
