@@ -1,0 +1,1248 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#070b14">
+<title>آموزش و بازی فعل‌های عربی</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  font-family:Tahoma,"Segoe UI","Vazirmatn","IRANSans",sans-serif;
+  background:#070b14;
+  background-image:
+    radial-gradient(circle at 12% -8%, rgba(30,58,138,.55), transparent 45%),
+    radial-gradient(circle at 92% 6%, rgba(124,58,237,.30), transparent 42%),
+    linear-gradient(180deg,#0a1020,#070b14 65%);
+  background-attachment:fixed;
+  color:#e8eeff;min-height:100vh;
+  display:flex;flex-direction:column;
+  font-size:15px;
+}
+.app{width:100%;max-width:880px;margin:0 auto;padding:0 12px;flex:1;display:flex;flex-direction:column}
+
+/* ---------- TOPBAR ---------- */
+.topbar{
+  position:sticky;top:0;z-index:60;
+  display:flex;align-items:center;gap:10px;
+  padding:10px 12px;margin:0 -12px 14px;
+  background:rgba(7,11,20,.86);
+  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+  border-bottom:1px solid rgba(255,255,255,.08);
+}
+.topbar-title{flex:1;text-align:center;font-weight:700;font-size:16px;color:#dbeafe}
+.icon-btn{
+  width:40px;height:40px;border-radius:12px;border:1px solid rgba(255,255,255,.12);
+  background:rgba(255,255,255,.06);color:#cfe0ff;font-size:18px;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;transition:.15s;
+}
+.icon-btn:active{transform:scale(.93);background:rgba(255,255,255,.14)}
+
+/* ---------- SCREENS ---------- */
+.screen{display:none}
+.screen.active{display:block;animation:fadeUp .28s ease}
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+/* ---------- HOME ---------- */
+.hero{
+  text-align:center;padding:22px 16px 18px;margin-top:6px;
+  background:linear-gradient(160deg,rgba(59,130,246,.16),rgba(168,85,247,.10));
+  border:1px solid rgba(255,255,255,.10);border-radius:22px;
+}
+.hero-emoji{font-size:46px;line-height:1;filter:drop-shadow(0 6px 14px rgba(56,189,248,.4))}
+.hero h2{margin:10px 0 6px;font-size:20px;color:#f1f5ff}
+.hero p{margin:0;color:#9fb0d0;font-size:13.5px;line-height:1.7}
+.hero-stats{display:flex;justify-content:center;gap:12px;margin-top:16px}
+.hero-stats div{
+  flex:1;max-width:110px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.09);
+  border-radius:14px;padding:9px 4px;display:flex;flex-direction:column;gap:2px;
+}
+.hero-stats b{font-size:19px;color:#67e8f9}
+.hero-stats span{font-size:11.5px;color:#9fb0d0}
+
+.home-btns{display:flex;flex-direction:column;gap:12px;margin:18px 0 8px}
+.big-btn{
+  border:none;border-radius:18px;padding:18px;font-size:17px;font-weight:700;
+  font-family:inherit;cursor:pointer;color:#fff;transition:.15s;
+  display:flex;align-items:center;justify-content:center;gap:10px;
+  box-shadow:0 8px 22px rgba(0,0,0,.35);
+}
+.big-btn:active{transform:scale(.975)}
+.big-btn.learn{background:linear-gradient(135deg,#0ea5e9,#2563eb)}
+.big-btn.play{background:linear-gradient(135deg,#22c55e,#0d9488)}
+
+/* ---------- SECTION TITLES ---------- */
+.sec-title{
+  display:flex;align-items:center;gap:8px;margin:14px 4px 12px;
+  font-size:15px;font-weight:700;color:#c7d6f5;
+}
+.sec-title::before{content:"";width:5px;height:20px;border-radius:4px;background:linear-gradient(180deg,#38bdf8,#a855f7)}
+
+/* =========================================================
+   WHITE-THEME SCREENS  (Learn + Group + Games + Play + Report)
+   ========================================================= */
+#screen-learn, #screen-group, #screen-games, #screen-play, #screen-report{
+  background:#ffffff;color:#0f172a;
+  border-radius:20px;padding:16px;
+  box-shadow:0 6px 28px rgba(0,0,0,.45);
+  margin-top:4px;
+}
+#screen-learn .sec-title,
+#screen-group .sec-title,
+#screen-games .sec-title,
+#screen-play .sec-title,
+#screen-report .sec-title{color:#334155}
+#screen-learn .sec-title::before,
+#screen-group .sec-title::before,
+#screen-games .sec-title::before,
+#screen-play .sec-title::before,
+#screen-report .sec-title::before{background:linear-gradient(180deg,#0ea5e9,#7c3aed)}
+
+/* ---------- LEARN : GROUP CARDS (white) ---------- */
+.group-grid{display:grid;grid-template-columns:1fr;gap:11px}
+@media(min-width:620px){.group-grid{grid-template-columns:1fr 1fr}}
+.group-card{
+  display:flex;align-items:center;gap:12px;padding:14px;
+  background:#f8fafc;border:1px solid #e2e8f0;
+  border-radius:16px;cursor:pointer;transition:.15s;
+}
+.group-card:active{transform:scale(.98);background:#eef2f7}
+.gc-num{
+  width:44px;height:44px;flex:0 0 44px;border-radius:13px;display:flex;align-items:center;justify-content:center;
+  font-weight:800;font-size:16px;color:#0b1220;
+  background:linear-gradient(135deg,#67e8f9,#38bdf8);
+}
+.gc-body{flex:1;min-width:0}
+.gc-body h4{margin:0 0 4px;font-size:14px;color:#0f172a}
+.gc-body span{font-size:12px;color:#64748b}
+.gc-arrow{color:#94a3b8;font-size:18px}
+
+/* ---------- GAMES LIST (white) ---------- */
+.game-card{
+  display:flex;align-items:center;gap:13px;padding:14px;margin-bottom:11px;
+  background:#f8fafc;border:1px solid #e2e8f0;
+  border-radius:16px;cursor:pointer;transition:.15s;
+}
+.game-card:active{transform:scale(.98);background:#eef2f7}
+.game-icon{
+  width:50px;height:50px;flex:0 0 50px;border-radius:15px;font-size:25px;
+  display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(135deg,rgba(56,189,248,.22),rgba(168,85,247,.22));
+  border:1px solid #e2e8f0;
+}
+.game-info{flex:1;min-width:0}
+.game-info h4{margin:0 0 4px;font-size:14.5px;color:#0f172a}
+.game-info span{font-size:12px;color:#64748b;line-height:1.6}
+
+/* ---------- PLAY ALL BUTTON (white) ---------- */
+.playall{
+  display:flex;align-items:center;justify-content:center;gap:8px;width:100%;
+  padding:13px;border-radius:14px;border:1px solid #93c5fd;
+  background:#eff6ff;color:#1e40af;font-family:inherit;font-size:14px;
+  font-weight:700;cursor:pointer;margin-bottom:14px;transition:.15s;
+}
+.playall:active{background:#dbeafe}
+
+/* ---------- VERB CARDS (single card, side-by-side, clickable) ---------- */
+.verb-card{
+  background:#f8fafc;border:1px solid #e2e8f0;
+  border-radius:16px;padding:12px 13px;margin-bottom:10px;
+  cursor:pointer;user-select:none;transition:.15s;
+  -webkit-user-select:none;
+}
+.verb-card:active{background:#eef2f7;transform:scale(.98)}
+.verb-card.playing{animation:cardPulse .7s ease-in-out infinite}
+@keyframes cardPulse{
+  0%,100%{box-shadow:0 0 0 0 rgba(14,165,233,.55)}
+  50%{box-shadow:0 0 0 10px rgba(14,165,233,0)}
+}
+.vc-top{display:flex;align-items:center;gap:8px}
+.vc-pair{
+  flex:1;display:grid;grid-template-columns:1fr auto 1fr;
+  align-items:center;gap:6px;text-align:center;
+}
+.vc-col{display:flex;flex-direction:column;gap:5px;min-width:0}
+.vc-col .tag{align-self:center}
+.ar{
+  font-size:19px;font-weight:700;color:#0f172a;letter-spacing:.3px;
+  font-family:"Traditional Arabic","Amiri","Segoe UI",Tahoma,sans-serif;
+  direction:rtl;white-space:nowrap;
+}
+.vc-sep{color:#94a3b8;font-size:19px;font-weight:700}
+.spk-both{
+  flex:0 0 42px;width:42px;height:42px;border-radius:13px;
+  border:1px solid #93c5fd;
+  background:#dbeafe;
+  color:#1e40af;font-size:19px;
+  display:flex;align-items:center;justify-content:center;
+  pointer-events:none;
+}
+.tag{
+  font-size:11px;padding:3px 9px;border-radius:9px;font-weight:700;white-space:nowrap;
+  background:#fef3c7;color:#92400e;border:1px solid #fbbf24;
+}
+.tag.present{background:#dcfce7;color:#166534;border-color:#22c55e}
+.vc-fa{
+  margin-top:9px;padding-top:8px;border-top:1px dashed #e2e8f0;
+  font-size:13.5px;color:#475569;text-align:center;
+}
+.vc-hint{
+  font-size:11.5px;color:#94a3b8;text-align:center;
+  margin-top:6px;font-weight:400;
+}
+
+/* =========================================================
+   PLAY / REPORT
+   ========================================================= */
+.play-head{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.pill{
+  font-size:12px;padding:6px 12px;border-radius:20px;
+  background:#f1f5f9;border:1px solid #cbd5e1;color:#334155;
+  font-weight:600;
+}
+.pill.score{background:#fef3c7;border-color:#fbbf24;color:#92400e;font-weight:800}
+.progress-bar{height:9px;border-radius:9px;background:#e2e8f0;overflow:hidden;margin-bottom:15px}
+.progress-bar > div{height:100%;width:0;border-radius:9px;background:linear-gradient(90deg,#0ea5e9,#a855f7);transition:width .35s ease}
+
+.q-card{background:#f8fafc;border:1px solid #e2e8f0;border-radius:20px;padding:15px}
+.q-head{display:flex;align-items:flex-start;gap:10px;margin-bottom:12px}
+.q-text{flex:1;font-size:16.5px;font-weight:700;line-height:1.9;color:#0f172a}
+.spk-inline{
+  flex:0 0 auto;width:40px;height:40px;border-radius:12px;font-size:17px;cursor:pointer;
+  border:1px solid #93c5fd;background:#dbeafe;color:#1e40af;
+  display:flex;align-items:center;justify-content:center;transition:.15s;
+}
+.spk-inline:active{transform:scale(.9)}
+
+.opts{display:grid;gap:10px;margin-top:12px}
+.opts-4{grid-template-columns:1fr 1fr}
+@media(max-width:380px){.opts-4{grid-template-columns:1fr}}
+
+.opt{
+  padding:13px 10px;border-radius:14px;font-family:inherit;font-size:14px;font-weight:600;
+  border:2px solid #cbd5e1;background:#ffffff;color:#0f172a;
+  cursor:pointer;transition:.15s;line-height:1.65;min-height:56px;
+  display:flex;align-items:center;justify-content:center;text-align:center;
+}
+.opt:active{transform:scale(.97);background:#f1f5f9}
+.opt.correct{background:#86efac !important;border-color:#16a34a !important;color:#052e16 !important;animation:pop .35s}
+.opt.wrong{background:#fda4af !important;border-color:#e11d48 !important;color:#4c0519 !important;animation:shake .35s}
+.opt.disabled{pointer-events:none}
+@keyframes pop{0%{transform:scale(1)}50%{transform:scale(1.07)}100%{transform:scale(1)}}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+
+.feedback{
+  margin-top:13px;padding:12px 14px;border-radius:14px;font-size:14px;font-weight:700;
+  text-align:center;opacity:0;transform:translateY(6px);transition:.25s;min-height:0;
+}
+.feedback.show{opacity:1;transform:none}
+.feedback.ok{background:#dcfce7;border:1px solid #22c55e;color:#14532d}
+.feedback.no{background:#fee2e2;border:1px solid #ef4444;color:#7f1d1d}
+
+/* =========================================================
+   SPORT SCENES
+   ========================================================= */
+.scene{
+  position:relative;margin:14px 0 16px;border-radius:16px;overflow:hidden;
+  box-shadow:inset 0 0 0 1px rgba(0,0,0,.05),0 4px 16px rgba(0,0,0,.12);
+}
+
+/* FOOTBALL */
+.scene-football{
+  height:150px;
+  background:repeating-linear-gradient(90deg,#22c55e 0 40px,#16a34a 40px 80px);
+  border:3px solid #ffffff;
+}
+.scene-football::before{
+  content:'';position:absolute;inset:10% 6%;
+  border:2px solid rgba(255,255,255,.5);border-radius:6px;pointer-events:none;
+}
+.scene-football::after{
+  content:'';position:absolute;left:50%;top:0;bottom:0;width:2px;
+  background:rgba(255,255,255,.5);transform:translateX(-50%);
+}
+.goal-frame{
+  position:absolute;right:8px;top:50%;transform:translateY(-50%);
+  width:52px;height:88px;
+  border:3px solid #ffffff;border-left:none;
+  border-radius:0 6px 6px 0;
+  background:
+    repeating-linear-gradient(0deg,rgba(255,255,255,.35) 0 1px,transparent 1px 8px),
+    repeating-linear-gradient(90deg,rgba(255,255,255,.35) 0 1px,transparent 1px 8px),
+    rgba(255,255,255,.15);
+  z-index:2;
+}
+.ball{
+  position:absolute;left:18px;top:calc(50% - 18px);
+  font-size:34px;line-height:1;z-index:3;
+  transition:transform 1s cubic-bezier(.34,1.2,.64,1);
+  filter:drop-shadow(0 3px 5px rgba(0,0,0,.35));
+}
+
+/* BASKETBALL */
+.scene-basketball{
+  height:170px;
+  background:
+    radial-gradient(circle at 30% 100%, rgba(255,255,255,.15), transparent 50%),
+    linear-gradient(180deg,#fcd34d 0%,#f59e0b 100%);
+  border:3px solid #ffffff;
+}
+.scene-basketball::before{
+  content:'';position:absolute;left:50%;bottom:0;top:0;width:3px;
+  background:rgba(255,255,255,.55);transform:translateX(-50%);
+}
+.scene-basketball::after{
+  content:'';position:absolute;left:0;right:0;bottom:40%;height:3px;
+  background:rgba(255,255,255,.55);
+}
+.backboard{
+  position:absolute;top:16px;right:16px;width:62px;height:42px;
+  background:#ffffff;border:3px solid #dc2626;border-radius:4px;
+  box-shadow:0 3px 8px rgba(0,0,0,.2);z-index:2;
+}
+.hoop{
+  position:absolute;bottom:-9px;left:50%;transform:translateX(-50%);
+  width:34px;height:8px;
+  background:#ea580c;border:2px solid #c2410c;
+  border-radius:0 0 50% 50%;
+  box-shadow:0 2px 4px rgba(0,0,0,.3);
+}
+.hoop::after{
+  content:'';position:absolute;top:100%;left:2px;right:2px;height:14px;
+  background:
+    repeating-linear-gradient(90deg,transparent 0 3px,rgba(255,255,255,.9) 3px 4px),
+    repeating-linear-gradient(0deg,transparent 0 3px,rgba(255,255,255,.9) 3px 4px);
+  opacity:.7;
+}
+.scene-basketball .ball{
+  position:absolute;left:24px;bottom:24px;top:auto;
+  font-size:34px;line-height:1;z-index:3;
+  transition:transform 1s cubic-bezier(.34,1.2,.64,1);
+  filter:drop-shadow(0 4px 6px rgba(0,0,0,.35));
+}
+
+/* SHOOTING */
+.scene-shooting{
+  height:140px;
+  background:linear-gradient(180deg,#1e3a8a 0%,#0f172a 100%);
+  border:3px solid #ffffff;
+  overflow:hidden;
+}
+.scene-shooting::before{
+  content:'';position:absolute;left:0;right:0;bottom:0;height:38px;
+  background:linear-gradient(180deg,#166534,#14532d);
+}
+.scene-shooting::after{
+  content:'';position:absolute;left:0;right:0;bottom:36px;height:2px;
+  background:rgba(255,255,255,.35);
+}
+.archer{
+  position:absolute;left:12px;bottom:42px;font-size:30px;z-index:2;
+  filter:drop-shadow(0 2px 4px rgba(0,0,0,.5));
+}
+.arrow{
+  position:absolute;left:48px;bottom:56px;
+  font-size:22px;color:#fbbf24;z-index:3;
+  transition:transform 0.85s cubic-bezier(.2,.8,.4,1);
+  filter:drop-shadow(0 2px 4px rgba(0,0,0,.5));
+}
+.target-zone{
+  position:absolute;right:16px;top:50%;transform:translateY(-50%);
+  width:70px;height:70px;border-radius:50%;
+  background:radial-gradient(circle,#dc2626 0 22%,#ffffff 22% 42%,#dc2626 42% 62%,#ffffff 62% 82%,#dc2626 82% 100%);
+  border:3px solid #ffffff;z-index:2;
+  box-shadow:0 4px 12px rgba(0,0,0,.4);
+}
+.target-zone .bullseye{
+  position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  font-size:22px;opacity:0;transition:opacity .2s;
+}
+.target-zone.hit .bullseye{opacity:1}
+.target-zone.hit{animation:pop .4s}
+
+/* HOCKEY */
+.scene-hockey{
+  height:150px;
+  background:
+    repeating-linear-gradient(45deg,rgba(255,255,255,.06) 0 12px,transparent 12px 24px),
+    linear-gradient(180deg,#e0f2fe,#bae6fd);
+  border:3px solid #ffffff;
+}
+.goal-net{
+  position:absolute;top:10px;left:50%;transform:translateX(-50%);
+  width:96px;height:42px;
+  border:3px solid #dc2626;border-radius:6px;
+  background:
+    repeating-linear-gradient(45deg,rgba(0,0,0,.15) 0 2px,transparent 2px 7px),
+    repeating-linear-gradient(-45deg,rgba(0,0,0,.15) 0 2px,transparent 2px 7px),
+    rgba(255,255,255,.55);
+  z-index:2;
+}
+.puck{
+  position:absolute;bottom:28px;left:50%;margin-left:-13px;
+  width:26px;height:13px;background:#0f172a;border-radius:50%;
+  box-shadow:0 2px 5px rgba(0,0,0,.5);z-index:3;
+  transition:transform 0.9s cubic-bezier(.34,1.2,.64,1);
+}
+.stick{
+  position:absolute;bottom:22px;left:calc(50% + 20px);
+  font-size:32px;z-index:3;
+  filter:drop-shadow(0 2px 4px rgba(0,0,0,.4));
+}
+
+/* HORSE */
+.scene-horse{
+  height:150px;
+  background:linear-gradient(180deg,#a7f3d0 0%,#4ade80 100%);
+  border:3px solid #ffffff;
+  overflow:hidden;
+}
+.scene-horse::before{
+  content:'';position:absolute;left:0;right:0;bottom:0;height:44%;
+  background:
+    repeating-linear-gradient(90deg,#a16207 0 30px,#854d0e 30px 34px);
+  border-top:3px dashed #ffffff;
+}
+.horse-sprite{
+  position:absolute;bottom:18px;left:16px;font-size:36px;
+  transition:left .8s cubic-bezier(.34,1.4,.64,1);
+  z-index:3;
+  filter:drop-shadow(0 3px 5px rgba(0,0,0,.35));
+}
+.finish-flag{
+  position:absolute;bottom:12px;right:14px;font-size:30px;z-index:2;
+  filter:drop-shadow(0 2px 4px rgba(0,0,0,.35));
+}
+
+/* ---------- REPORT ---------- */
+.report-card{
+  background:linear-gradient(160deg,#f0f9ff,#e0f2fe);
+  border:1px solid #bae6fd;border-radius:22px;padding:20px;text-align:center;
+}
+.rc-icon{font-size:46px;line-height:1}
+.report-card h3{margin:8px 0 4px;font-size:17px;color:#0f172a}
+.stars{font-size:23px;letter-spacing:4px;color:#f59e0b;margin:6px 0}
+.rc-score{font-size:29px;font-weight:800;color:#0284c7;margin-top:4px}
+.rc-bar{height:11px;border-radius:9px;background:#e2e8f0;overflow:hidden;margin:13px 0 6px}
+.rc-bar div{height:100%;border-radius:9px;background:linear-gradient(90deg,#22c55e,#0ea5e9);transition:width .8s ease}
+.rc-percent{font-size:13px;color:#475569}
+.rc-grid{display:flex;gap:10px;margin:16px 0 6px}
+.rc-grid > div{
+  flex:1;background:#ffffff;border:1px solid #e2e8f0;
+  border-radius:14px;padding:11px 4px;display:flex;flex-direction:column;gap:3px;
+}
+.rc-grid b{font-size:19px;color:#0f172a}
+.rc-grid b.g{color:#16a34a}
+.rc-grid b.r{color:#dc2626}
+.rc-grid span{font-size:11.5px;color:#64748b}
+.rc-msg{font-size:13.5px;color:#334155;line-height:1.8;margin:12px 0 0}
+
+.review{margin-top:16px}
+.review-item{
+  background:#f8fafc;border:1px solid #e2e8f0;
+  border-radius:13px;padding:11px 13px;margin-bottom:9px;font-size:13px;line-height:1.9;
+  color:#334155;
+}
+.review-item .rq{color:#0f172a;font-weight:700}
+.review-item .ra{color:#15803d;font-weight:700}
+.review-item .rw{color:#b91c1c;font-weight:700}
+
+.report-btns{display:flex;gap:10px;margin:16px 0 6px}
+.report-btns button{
+  flex:1;padding:15px;border-radius:15px;font-family:inherit;font-size:14.5px;font-weight:700;
+  cursor:pointer;border:none;color:#fff;transition:.15s;
+}
+.report-btns button:active{transform:scale(.97)}
+#reportAgain{background:linear-gradient(135deg,#22c55e,#0d9488)}
+#reportBack{background:linear-gradient(135deg,#6366f1,#a855f7)}
+
+/* ---------- FOOTER ---------- */
+.footer{
+  padding:18px 12px 24px;text-align:center;
+  background:rgba(7,11,20,.7);
+  border-top:1px solid rgba(255,255,255,.06);
+}
+.footer a{
+  display:inline-block;font-size:13px;color:#38bdf8;text-decoration:none;
+  border:1px dashed rgba(56,189,248,.45);border-radius:13px;padding:10px 16px;
+  background:rgba(56,189,248,.07);transition:.15s;line-height:1.7;
+}
+.footer a:active{background:rgba(56,189,248,.18)}
+.footer .fnote{display:block;font-size:11px;color:#5b6b8a;margin-top:10px}
+</style>
+</head>
+<body>
+
+<div class="app">
+  <header class="topbar">
+    <button class="icon-btn" id="backBtn" title="بازگشت">↩</button>
+    <div class="topbar-title" id="topTitle">فعل‌های عربی</div>
+    <button class="icon-btn" id="homeBtn" title="خانه">🏠</button>
+  </header>
+
+  <main>
+    <!-- HOME -->
+    <section class="screen active" id="screen-home">
+      <div class="hero">
+        <div class="hero-emoji">📚</div>
+        <h2>آموزش و بازی فعل‌های عربی</h2>
+        <p>ماضی و مضارع را کنار هم یاد بگیر، بعد با بازی تمرین کن!</p>
+        <div class="hero-stats">
+          <div><b id="statVerbs">0</b><span>فعل</span></div>
+          <div><b id="statGroups">0</b><span>دسته</span></div>
+          <div><b>5</b><span>بازی</span></div>
+        </div>
+      </div>
+      <div class="home-btns">
+        <button class="big-btn learn" id="goLearn">🎓 بخش آموزش</button>
+        <button class="big-btn play" id="goGames">🎮 بخش بازی</button>
+      </div>
+    </section>
+
+    <!-- LEARN LIST -->
+    <section class="screen" id="screen-learn">
+      <div class="sec-title">دسته‌های آموزشی</div>
+      <div class="group-grid" id="learnList"></div>
+    </section>
+
+    <!-- GROUP -->
+    <section class="screen" id="screen-group">
+      <div class="sec-title" id="groupTitle">دسته</div>
+      <button class="playall" id="playAll">🔊 پخش صوتی همهٔ فعل‌های این دسته</button>
+      <div id="groupList"></div>
+    </section>
+
+    <!-- GAMES LIST -->
+    <section class="screen" id="screen-games">
+      <div class="sec-title">بازی‌ها (هر بازی ۲۰ سؤال)</div>
+      <div id="gamesList"></div>
+    </section>
+
+    <!-- PLAY -->
+    <section class="screen" id="screen-play">
+      <div class="play-head">
+        <div class="pill" id="gameName">بازی</div>
+        <div class="pill" id="progressTxt">سؤال ۱ از ۲۰</div>
+        <div class="pill score" id="scoreTxt">امتیاز: ۰</div>
+      </div>
+      <div class="progress-bar"><div id="progressFill"></div></div>
+      <div id="gameStage"></div>
+      <div class="feedback" id="feedback"></div>
+    </section>
+
+    <!-- REPORT -->
+    <section class="screen" id="screen-report">
+      <div class="sec-title">کارنامهٔ بازی</div>
+      <div id="reportBox"></div>
+      <div class="report-btns">
+        <button id="reportAgain">🔁 بازی مجدد</button>
+        <button id="reportBack">🎮 بازی‌های دیگر</button>
+      </div>
+      <div class="review" id="reviewBox"></div>
+    </section>
+  </main>
+</div>
+
+<footer class="footer">
+  <a href="https://eitaa.com/arabi789_ansari" target="_blank" rel="noopener">
+    📣 کانال آموزش عربی در ایتا<br>https://eitaa.com/arabi789_ansari
+  </a>
+  <span class="fnote">برای نمایش بهتر، گوشی را عمودی نگه دارید</span>
+</footer>
+
+<script>
+/* =========================================================
+   1) داده‌ها
+   ========================================================= */
+const GROUPS = [
+  { title:'دستهٔ ۱ • خوردن، نوشیدن و پوشیدن', verbs:[
+    {p:'أَکَلَ',   m:'یَأکُلُ',   f:'خورد / می‌خورد'},
+    {p:'شَرِبَ',   m:'یَشرَبُ',   f:'نوشید / می‌نوشد'},
+    {p:'لَبِسَ',   m:'یَلبَسُ',   f:'پوشید / می‌پوشد'},
+    {p:'غَسَلَ',   m:'یَغسِلُ',   f:'شست / می‌شوید'},
+    {p:'طَبَخَ',   m:'یَطبُخُ',   f:'پُخت / می‌پزد'},
+    {p:'جَلَسَ',   m:'یَجلِسُ',   f:'نشست / می‌نشیند'},
+    {p:'نَظَرَ',   m:'یَنظُرُ',   f:'نگاه کرد / نگاه می‌کند'},
+    {p:'سَمِعَ',   m:'یَسمَعُ',   f:'شنید / می‌شنود'}
+  ]},
+  { title:'دستهٔ ۲ • رفت‌وآمد و حرکت', verbs:[
+    {p:'ذَهَبَ',   m:'یَذهَبُ',   f:'رفت / می‌رود'},
+    {p:'رَجَعَ',   m:'یَرجِعُ',   f:'برگشت / برمی‌گردد'},
+    {p:'خَرَجَ',   m:'یَخرُجُ',   f:'خارج شد / خارج می‌شود'},
+    {p:'دَخَلَ',   m:'یَدخُلُ',   f:'داخل شد / داخل می‌شود'},
+    {p:'صَعِدَ',   m:'یَصعَدُ',   f:'بالا رفت / بالا می‌رود'},
+    {p:'رَفَعَ',   m:'یَرفَعُ',   f:'بالا بُرد / بالا می‌بَرد'},
+    {p:'وَقَفَ',   m:'یَقِفُ',    f:'ایستاد / می‌ایستد'},
+    {p:'وَصَلَ',   m:'یَصِلُ',    f:'رسید / می‌رسد'},
+    {p:'مَشیٰ',    m:'یَمشي',     f:'پیاده رفت / پیاده می‌رود'},
+    {p:'جاءَ',     m:'یَأتي',     f:'آمد / می‌آید'},
+    {p:'سافَرَ',   m:'یُسافِرُ',  f:'سفر کرد / سفر می‌کند'},
+    {p:'عَبَرَ',   m:'یَعبُرُ',   f:'عبور کرد / عبور می‌کند'}
+  ]},
+  { title:'دستهٔ ۳ • مدرسه و یادگیری', verbs:[
+    {p:'قَرَأَ',   m:'یَقرَأُ',   f:'خواند / می‌خواند'},
+    {p:'کَتَبَ',   m:'یَکتُبُ',   f:'نوشت / می‌نویسد'},
+    {p:'فَهِمَ',   m:'یَفهَمُ',   f:'فهمید / می‌فهمد'},
+    {p:'عَلِمَ',   m:'یَعلَمُ',   f:'دانست / می‌داند'},
+    {p:'عَرَفَ',   m:'یَعرِفُ',   f:'شناخت / می‌شناسد'},
+    {p:'سَأَلَ',   m:'یَسأَلُ',   f:'پرسید / می‌پرسد'},
+    {p:'فَحَصَ',   m:'یَفحَصُ',   f:'معاینه کرد / معاینه می‌کند'},
+    {p:'بَدَأَ',   m:'یَبدَأُ',   f:'شروع کرد / شروع می‌کند'},
+    {p:'نَجَحَ',   m:'یَنجَحُ',   f:'موفق شد / موفق می‌شود'},
+    {p:'حَفِظَ',   m:'یَحفَظُ',   f:'حفظ کرد / حفظ می‌کند'},
+    {p:'شَرَحَ',   m:'یَشرَحُ',   f:'شرح داد / شرح می‌دهد'},
+    {p:'ذَکَرَ',   m:'یَذکُرُ',   f:'یاد کرد / یاد می‌کند'}
+  ]},
+  { title:'دستهٔ ۴ • کار و تلاش', verbs:[
+    {p:'عَمِلَ',   m:'یَعمَلُ',   f:'کار کرد / کار می‌کند'},
+    {p:'فَعَلَ',   m:'یَفعَلُ',   f:'انجام داد / انجام می‌دهد'},
+    {p:'صَنَعَ',   m:'یَصنَعُ',   f:'ساخت / می‌سازد'},
+    {p:'حَمَلَ',   m:'یَحمِلُ',   f:'حمل کرد / حمل می‌کند'},
+    {p:'جَمَعَ',   m:'یَجمَعُ',   f:'جمع کرد / جمع می‌کند'},
+    {p:'دَفَعَ',   m:'یَدفَعُ',   f:'پرداخت کرد / پرداخت می‌کند'},
+    {p:'أَخَذَ',   m:'یَأخُذُ',   f:'گرفت و برداشت / می‌گیرد و برمی‌دارد'},
+    {p:'قَذَفَ',   m:'یَقذِفُ',   f:'انداخت / می‌اندازد'},
+    {p:'قَطَعَ',   m:'یَقطَعُ',   f:'بُرید / می‌بُرد'},
+    {p:'زَرَعَ',   m:'یَزرَعُ',   f:'کاشت / می‌کارَد'},
+    {p:'حَصَدَ',   m:'یَحصُدُ',   f:'درو کرد / درو می‌کند'},
+    {p:'خَدَمَ',   m:'یَخدِمُ',   f:'خدمت کرد / خدمت می‌کند'}
+  ]},
+  { title:'دستهٔ ۵ • احساسات و اخلاق', verbs:[
+    {p:'فَرِحَ',   m:'یَفرَحُ',   f:'خوشحال شد / شاد می‌شود'},
+    {p:'حَزِنَ',   m:'یَحزَنُ',   f:'ناراحت شد / ناراحت می‌شود'},
+    {p:'ضَحِکَ',   m:'یَضحَکُ',   f:'خندید / می‌خندد'},
+    {p:'شَعَرَ',   m:'یَشعُرُ',   f:'احساس کرد / احساس می‌کند'},
+    {p:'أَحَبَّ',  m:'یُحِبُّ',    f:'دوست داشت / دوست دارد'},
+    {p:'خافَ',     m:'یَخافُ',    f:'ترسید / می‌ترسد'},
+    {p:'نَدِمَ',   m:'یَندَمُ',   f:'پشیمان شد / پشیمان می‌شود'},
+    {p:'یَئِسَ',   m:'یَیأَسُ',   f:'ناامید شد / ناامید می‌شود'},
+    {p:'شَکَرَ',   m:'یَشکُرُ',   f:'تشکّر کرد / تشکّر می‌کند'},
+    {p:'نَصَحَ',   m:'یَنصَحُ',   f:'نصیحت کرد / نصیحت می‌کند'},
+    {p:'ظَلَمَ',   m:'یَظلِمُ',   f:'ستم کرد / ستم می‌کند'},
+    {p:'غَفَرَ',   m:'یَغفِرُ',   f:'آمرزید / می‌آمرزد'},
+    {p:'رَحِمَ',   m:'یَرحَمُ',   f:'رحم کرد / رحم می‌کند'},
+    {p:'صَدَقَ',   m:'یَصدُقُ',   f:'راست گفت / راست می‌گوید'},
+    {p:'کَذَبَ',   m:'یَکذِبُ',   f:'دروغ گفت / دروغ می‌گوید'}
+  ]},
+  { title:'دستهٔ ۶ • طبیعت و زندگی', verbs:[
+    {p:'خَلَقَ',   m:'یَخلُقُ',   f:'آفرید / می‌آفریند'},
+    {p:'غَرِقَ',   m:'یَغرَقُ',   f:'غرق شد / غرق می‌شود'},
+    {p:'هَلَکَ',   m:'یَهلِکُ',   f:'هلاک شد / هلاک می‌شود'},
+    {p:'حَدَثَ',   m:'یَحدُثُ',   f:'اتفاق افتاد / اتفاق می‌افتد'},
+    {p:'صارَ',    m:'یَصیرُ',    f:'شد / می‌شود'},
+    {p:'عاشَ',     m:'یَعیشُ',    f:'زندگی کرد / زندگی می‌کند'},
+    {p:'سَلِمَ',   m:'یَسلَمُ',   f:'سالم ماند / سالم می‌ماند'},
+    {p:'نَفَعَ',   m:'یَنفَعُ',   f:'سود رساند / سود می‌رساند'},
+    {p:'وَجَدَ',   m:'یَجِدُ',    f:'پیدا کرد / پیدا می‌کند'},
+    {p:'وَقَعَ',   m:'یَقَعُ',    f:'افتاد / می‌افتد'},
+    {p:'حَضَرَ',   m:'یَحضُرُ',   f:'حاضر شد / حاضر می‌شود'},
+    {p:'نَصَرَ',   m:'یَنصُرُ',   f:'یاری کرد / یاری می‌کند'}
+  ]},
+  { title:'دستهٔ ۷ • گفتار و ارتباط', verbs:[
+    {p:'قالَ',     m:'یَقولُ',    f:'گفت / می‌گوید'},
+    {p:'کَتَمَ',   m:'یَکتُمُ',   f:'پنهان کرد / پنهان می‌کند'},
+    {p:'بَحَثَ',   m:'یَبحَثُ',   f:'دنبال گشت / دنبال می‌گردد'},
+    {p:'طَلَبَ',   m:'یَطلُبُ',   f:'خواست / می‌خواهد'},
+    {p:'أَمَرَ',   m:'یَأمُرُ',   f:'دستور داد / دستور می‌دهد'},
+    {p:'سَمَحَ',   m:'یَسمَحُ',   f:'اجازه داد / اجازه می‌دهد'},
+    {p:'جَعَلَ',   m:'یَجعَلُ',   f:'قرار داد / قرار می‌دهد'},
+    {p:'ضَرَبَ',   m:'یَضرِبُ',   f:'زد / می‌زند'},
+    {p:'طَرَقَ',   m:'یَطرُقُ',   f:'کوبید / می‌کوبد'},
+    {p:'هَجَمَ',   m:'یَهجُمُ',   f:'حمله کرد / حمله می‌کند'},
+    {p:'هَرَبَ',   m:'یَهرُبُ',   f:'فرار کرد / فرار می‌کند'},
+    {p:'جَلَبَ',   m:'یَجلِبُ',   f:'آورد / می‌آوَرَد'}
+  ]},
+  { title:'دستهٔ ۸ • بازی و کارهای دیگر', verbs:[
+    {p:'لَعِبَ',   m:'یَلعَبُ',   f:'بازی کرد / بازی می‌کند'},
+    {p:'فَتَحَ',   m:'یَفتَحُ',   f:'باز کرد / باز می‌کند'},
+    {p:'قَرُبَ',   m:'یَقرُبُ',   f:'نزدیک شد / نزدیک می‌شود'},
+    {p:'قَدَرَ',   m:'یَقدِرُ',   f:'توانست / می‌تواند'},
+    {p:'حَرَسَ',   m:'یَحرُسُ',   f:'نگهبانی داد / نگهبانی می‌دهد'},
+    {p:'نَسِیَ',   m:'یَنسیٰ',    f:'فراموش کرد / فراموش می‌کند'},
+    {p:'شاهَدَ',   m:'یُشاهِدُ',  f:'دید / می‌بیند'},
+    {p:'اِشتَریٰ', m:'یَشتَري',   f:'خرید / می‌خرد'},
+    {p:'سَجَدَ',   m:'یَسجُدُ',   f:'سجده کرد / سجده می‌کند'},
+    {p:'قَبِلَ',   m:'یَقبَلُ',   f:'قبول کرد / قبول می‌کند'}
+  ]}
+];
+
+const ALL = GROUPS.flatMap(g => g.verbs);
+
+/* جدا کردن ترجمهٔ ماضی و مضارع از فیلد f */
+function pastFa(v){ const parts = v.f.split(' / '); return parts[0]; }
+function presFa(v){ const parts = v.f.split(' / '); return parts[parts.length - 1]; }
+
+const GAMES = [
+  {id:'football',   icon:'⚽', name:'فوتبال',   desc:'ترجمهٔ فعل درست را انتخاب کن تا توپ وارد دروازه شود'},
+  {id:'basketball', icon:'🏀', name:'بسکتبال', desc:'ترجمهٔ فعل درست را انتخاب کن تا توپ در سبد بیفتد'},
+  {id:'shooting',   icon:'🎯', name:'تیراندازی', desc:'ترجمهٔ فعل درست را انتخاب کن تا تیر به هدف بخورد'},
+  {id:'hockey',     icon:'🏒', name:'هاکی',    desc:'ترجمهٔ فعل درست را انتخاب کن تا پاک گل شود'},
+  {id:'horse',      icon:'🐎', name:'اسب‌سواری', desc:'ترجمهٔ فعل درست را انتخاب کن تا اسب به پایان برسد'}
+];
+
+/* =========================================================
+   2) ابزارها
+   ========================================================= */
+const $ = id => document.getElementById(id);
+const rnd = n => Math.floor(Math.random()*n);
+const pick = a => a[rnd(a.length)];
+function shuffle(a){ const b=a.slice(); for(let i=b.length-1;i>0;i--){const j=rnd(i+1); [b[i],b[j]]=[b[j],b[i]];} return b; }
+
+/* صدا */
+let AC = null;
+function ac(){
+  if(!AC){ try{ AC = new (window.AudioContext||window.webkitAudioContext)(); }catch(e){ AC = null; } }
+  if(AC && AC.state === 'suspended') AC.resume();
+  return AC;
+}
+function tone(freq, dur, type, gain, delay){
+  const c = ac(); if(!c) return;
+  type = type || 'sine'; gain = gain || 0.08; delay = delay || 0;
+  const o = c.createOscillator(), g = c.createGain();
+  o.type = type; o.frequency.value = freq;
+  o.connect(g); g.connect(c.destination);
+  const t = c.currentTime + delay;
+  g.gain.setValueAtTime(0.0001, t);
+  g.gain.exponentialRampToValueAtTime(gain, t + 0.012);
+  g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+  o.start(t); o.stop(t + dur + 0.03);
+}
+const sfx = {
+  click(){ tone(620,.045,'triangle',.04,0); },
+  correct(){ tone(660,.12,'sine',.09,0); tone(880,.14,'sine',.09,.10); tone(1180,.20,'sine',.075,.21); },
+  wrong(){ tone(240,.16,'sawtooth',.06,0); tone(155,.28,'sawtooth',.055,.13); },
+  cheer(){ for(let i=0;i<7;i++) setTimeout(()=>tone(500+Math.random()*700,.18,'sine',.045,0), i*70);
+           [523,659,784,1046].forEach((f,i)=>tone(f,.18,'triangle',.06,i*.11)); },
+  swish(){ tone(1400,.08,'sine',.06,0); tone(1100,.1,'sine',.06,.08); tone(820,.12,'sine',.06,.18); tone(600,.15,'sine',.05,.3); },
+  thud(){ tone(110,.08,'square',.07,0); tone(70,.12,'square',.06,.05); setTimeout(()=>tone(650,.1,'sine',.045,0),95); },
+  horn(){ tone(330,.3,'sawtooth',.05,0); tone(440,.3,'sawtooth',.05,.05); tone(554,.32,'sawtooth',.045,.1); },
+  neigh(){ [420,520,460,560].forEach((f,i)=>tone(f,.13,'sawtooth',.04,i*.08)); },
+  jump(){ tone(420,.09,'sine',.06,0); tone(760,.12,'sine',.06,.07); },
+  win(){ [523,659,784,1046,1318].forEach((f,i)=>tone(f,.18,'sine',.08,i*.12)); },
+  lose(){ [392,330,262].forEach((f,i)=>tone(f,.22,'sine',.07,i*.15)); }
+};
+
+/* گفتار */
+let VOICES = [];
+function loadVoices(){ try{ VOICES = window.speechSynthesis.getVoices() || []; }catch(e){ VOICES = []; } }
+if('speechSynthesis' in window){
+  loadVoices();
+  window.speechSynthesis.onvoiceschanged = loadVoices;
+}
+function makeUtter(text){
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = 'ar-SA'; u.rate = 0.8; u.pitch = 1; u.volume = 1;
+  const ar = VOICES.find(v => v.lang && v.lang.toLowerCase().indexOf('ar') === 0);
+  if(ar) u.voice = ar;
+  return u;
+}
+function speak(text){
+  if(!('speechSynthesis' in window)) return;
+  try{ window.speechSynthesis.cancel(); window.speechSynthesis.speak(makeUtter(text)); }catch(e){}
+}
+function speakQueue(list){
+  if(!('speechSynthesis' in window)) return;
+  try{
+    window.speechSynthesis.cancel();
+    setTimeout(()=>{ list.forEach(t => window.speechSynthesis.speak(makeUtter(t))); }, 120);
+  }catch(e){}
+}
+/* اول ماضی، بعد مضارع */
+function speakPair(past, present){
+  if(!('speechSynthesis' in window)) return;
+  try{
+    window.speechSynthesis.cancel();
+    window.speechSynthesis.speak(makeUtter(past));
+    window.speechSynthesis.speak(makeUtter(present));
+  }catch(e){}
+}
+
+/* =========================================================
+   3) ناوبری
+   ========================================================= */
+const TITLES = {
+  home:'فعل‌های عربی', learn:'آموزش فعل‌ها', group:'فعل‌های دسته',
+  games:'بازی‌ها', play:'در حال بازی', report:'کارنامه'
+};
+let NAV = ['home'];
+
+function setScreen(name){
+  document.querySelectorAll('.screen').forEach(s => s.classList.toggle('active', s.id === 'screen-' + name));
+  $('topTitle').textContent = TITLES[name] || 'فعل‌های عربی';
+  try{ window.scrollTo({top:0, behavior:'smooth'}); }catch(e){ window.scrollTo(0,0); }
+}
+function go(name){ NAV.push(name); setScreen(name); }
+function back(){
+  if(NAV.length > 1){ NAV.pop(); setScreen(NAV[NAV.length-1]); }
+  else setScreen('home');
+}
+function goHome(){ NAV = ['home']; setScreen('home'); }
+
+/* =========================================================
+   4) آموزش
+   ========================================================= */
+function renderLearnList(){
+  $('learnList').innerHTML = GROUPS.map((g, i) => `
+    <div class="group-card" data-group="${i}">
+      <div class="gc-num">${i+1}</div>
+      <div class="gc-body">
+        <h4>${g.title}</h4>
+        <span>${g.verbs.length} فعل (ماضی و مضارع)</span>
+      </div>
+      <div class="gc-arrow">‹</div>
+    </div>
+  `).join('');
+}
+
+let currentGroup = 0;
+function openGroup(i){
+  currentGroup = i;
+  const g = GROUPS[i];
+  $('groupTitle').textContent = g.title;
+  $('groupList').innerHTML = g.verbs.map(v => `
+    <div class="verb-card" data-p="${v.p}" data-m="${v.m}">
+      <div class="vc-top">
+        <div class="vc-pair">
+          <div class="vc-col">
+            <span class="tag">ماضی</span>
+            <span class="ar">${v.p}</span>
+          </div>
+          <div class="vc-sep">⟷</div>
+          <div class="vc-col">
+            <span class="tag present">مضارع</span>
+            <span class="ar">${v.m}</span>
+          </div>
+        </div>
+        <div class="spk-both">🔊</div>
+      </div>
+      <div class="vc-fa">${v.f}</div>
+      <div class="vc-hint">👆 روی کارت بزنید تا تلفظ ماضی و بعد مضارع پخش شود</div>
+    </div>
+  `).join('');
+  go('group');
+}
+
+/* =========================================================
+   5) لیست بازی‌ها
+   ========================================================= */
+function renderGamesList(){
+  $('gamesList').innerHTML = GAMES.map(g => `
+    <div class="game-card" data-game="${g.id}">
+      <div class="game-icon">${g.icon}</div>
+      <div class="game-info">
+        <h4>${g.name}</h4>
+        <span>${g.desc}</span>
+      </div>
+      <div class="gc-arrow">‹</div>
+    </div>
+  `).join('');
+}
+
+/* =========================================================
+   6) سؤال‌ها : فقط ترجمه (گزینه‌ها هم‌زمان با فعل)
+   ========================================================= */
+const QUESTION_PHRASINGS = [
+  v => `معنیِ «${v}» چیست؟`,
+  v => `ترجمهٔ «${v}» کدام است؟`,
+  v => `«${v}» یعنی چه؟`
+];
+
+function makeTranslationQuestion(){
+  const v = pick(ALL);
+  const usePast = Math.random() < 0.5;
+  const verb = usePast ? v.p : v.m;
+  const kindLabel = usePast ? 'ماضی' : 'مضارع';
+
+  const text = pick(QUESTION_PHRASINGS)(verb) + ` (${kindLabel})`;
+  const correctText = usePast ? pastFa(v) : presFa(v);
+
+  // فقط ترجمه‌های همان زمان در گزینه‌ها
+  const pool = ALL.map(x => usePast ? pastFa(x) : presFa(x));
+  const uniquePool = [...new Set(pool)].filter(f => f !== correctText);
+  const distractors = shuffle(uniquePool).slice(0, 3);
+  const options = shuffle([correctText, ...distractors]);
+
+  return {
+    text,
+    options,
+    correct: options.indexOf(correctText),
+    speak: verb
+  };
+}
+
+function buildQuestions(){
+  const qs = [];
+  for(let i = 0; i < 20; i++) qs.push(makeTranslationQuestion());
+  return qs;
+}
+
+/* =========================================================
+   7) موتور بازی
+   ========================================================= */
+const state = {
+  game: null,
+  questions: [],
+  qIndex: 0,
+  correct: 0,
+  wrong: 0,
+  locked: false,
+  startTime: 0,
+  log: []
+};
+
+function startGame(id){
+  state.game = id;
+  state.questions = buildQuestions();
+  state.qIndex = 0;
+  state.correct = 0;
+  state.wrong = 0;
+  state.locked = false;
+  state.log = [];
+  state.startTime = Date.now();
+
+  const g = GAMES.find(x => x.id === id);
+  $('gameName').textContent = g.icon + ' ' + g.name;
+  TITLES.play = g.name;
+
+  if(NAV[NAV.length-1] !== 'play') go('play'); else setScreen('play');
+  showQuestion();
+}
+
+function updateHUD(){
+  const total = state.questions.length;
+  const n = Math.min(state.qIndex + 1, total);
+  $('progressTxt').textContent = `سؤال ${n} از ${total}`;
+  $('scoreTxt').textContent = `امتیاز: ${state.correct}`;
+  $('progressFill').style.width = (state.qIndex / total * 100) + '%';
+}
+
+/* ---------- صحنه‌ها ---------- */
+function sceneFootball(){
+  return `<div class="scene scene-football">
+    <div class="goal-frame"></div>
+    <div class="ball">⚽</div>
+  </div>`;
+}
+function sceneBasketball(){
+  return `<div class="scene scene-basketball">
+    <div class="backboard"><div class="hoop"></div></div>
+    <div class="ball">🏀</div>
+  </div>`;
+}
+function sceneShooting(){
+  return `<div class="scene scene-shooting">
+    <div class="archer">🏹</div>
+    <div class="arrow">➤</div>
+    <div class="target-zone"><div class="bullseye">💥</div></div>
+  </div>`;
+}
+function sceneHockey(){
+  return `<div class="scene scene-hockey">
+    <div class="goal-net"></div>
+    <div class="puck"></div>
+    <div class="stick">🏒</div>
+  </div>`;
+}
+function sceneHorse(){
+  return `<div class="scene scene-horse">
+    <div class="horse-sprite">🐎</div>
+    <div class="finish-flag">🏁</div>
+  </div>`;
+}
+function getSceneHTML(gameId){
+  if(gameId === 'football') return sceneFootball();
+  if(gameId === 'basketball') return sceneBasketball();
+  if(gameId === 'shooting') return sceneShooting();
+  if(gameId === 'hockey') return sceneHockey();
+  return sceneHorse();
+}
+
+function showQuestion(){
+  state.locked = false;
+  updateHUD();
+
+  const q = state.questions[state.qIndex];
+  const scene = getSceneHTML(state.game);
+
+  $('gameStage').innerHTML = `
+    <div class="q-card">
+      <div class="q-head">
+        <div class="q-text">${q.text}</div>
+        <button class="spk-inline" data-say="${q.speak}" title="شنیدن">🔊</button>
+      </div>
+      ${scene}
+      <div class="opts opts-4">
+        ${q.options.map((o,i)=>`<button class="opt" data-i="${i}">${o}</button>`).join('')}
+      </div>
+    </div>
+  `;
+
+  const fb = $('feedback');
+  fb.className = 'feedback';
+  fb.innerHTML = '';
+}
+
+function showFeedback(ok, msg){
+  const fb = $('feedback');
+  fb.className = 'feedback show ' + (ok ? 'ok' : 'no');
+  fb.innerHTML = msg;
+}
+
+/* ---------- انیمیشن درست ---------- */
+function animateCorrect(gameId){
+  const stage = $('gameStage');
+  if(!stage) return;
+
+  if(gameId === 'football'){
+    const ball = stage.querySelector('.scene-football .ball');
+    const goal = stage.querySelector('.goal-frame');
+    if(ball && goal){
+      const br = ball.getBoundingClientRect();
+      const gr = goal.getBoundingClientRect();
+      const dx = (gr.left + gr.width/2) - (br.left + br.width/2);
+      const dy = (gr.top + gr.height/2) - (br.top + br.height/2);
+      ball.style.transform = `translate(${dx}px, ${dy}px) scale(0.65) rotate(720deg)`;
+    }
+    setTimeout(sfx.cheer, 500);
+  }
+  else if(gameId === 'basketball'){
+    const ball = stage.querySelector('.scene-basketball .ball');
+    const hoop = stage.querySelector('.hoop');
+    if(ball && hoop){
+      const br = ball.getBoundingClientRect();
+      const hr = hoop.getBoundingClientRect();
+      const dx = (hr.left + hr.width/2) - (br.left + br.width/2);
+      const dy = (hr.top + hr.height/2) - (br.top + br.height/2);
+      ball.style.transform = `translate(${dx}px, ${dy}px) scale(0.55) rotate(720deg)`;
+    }
+    setTimeout(sfx.swish, 600);
+  }
+  else if(gameId === 'shooting'){
+    const arrow = stage.querySelector('.scene-shooting .arrow');
+    const target = stage.querySelector('.target-zone');
+    if(arrow && target){
+      const ar = arrow.getBoundingClientRect();
+      const tr = target.getBoundingClientRect();
+      const dx = (tr.left + tr.width/2) - (ar.left + ar.width/2);
+      const dy = (tr.top + tr.height/2) - (ar.top + ar.height/2);
+      arrow.style.transform = `translate(${dx}px, ${dy}px) rotate(20deg)`;
+      setTimeout(()=>{ target.classList.add('hit'); sfx.thud(); }, 700);
+    } else { setTimeout(sfx.thud, 700); }
+  }
+  else if(gameId === 'hockey'){
+    const puck = stage.querySelector('.scene-hockey .puck');
+    const goal = stage.querySelector('.goal-net');
+    if(puck && goal){
+      const pr = puck.getBoundingClientRect();
+      const gr = goal.getBoundingClientRect();
+      const dx = (gr.left + gr.width/2) - (pr.left + pr.width/2);
+      const dy = (gr.top + gr.height/2) - (pr.top + pr.height/2);
+      puck.style.transform = `translate(${dx}px, ${dy}px) scale(0.85)`;
+    }
+    setTimeout(sfx.horn, 600);
+  }
+  else if(gameId === 'horse'){
+    const horse = stage.querySelector('.horse-sprite');
+    const scene = stage.querySelector('.scene-horse');
+    if(horse && scene){
+      const w = scene.clientWidth;
+      const target = 16 + (state.correct / state.questions.length) * (w - 80);
+      horse.style.left = target + 'px';
+    }
+    setTimeout(sfx.jump, 250);
+    setTimeout(sfx.neigh, 550);
+  }
+}
+
+function animateWrong(gameId){
+  const stage = $('gameStage');
+  if(!stage) return;
+
+  if(gameId === 'football'){
+    const ball = stage.querySelector('.scene-football .ball');
+    if(ball) ball.style.transform = 'translate(-40px, 55px) rotate(-90deg)';
+  }
+  else if(gameId === 'basketball'){
+    const ball = stage.querySelector('.scene-basketball .ball');
+    if(ball) ball.style.transform = 'translate(-30px, -20px) rotate(-180deg)';
+  }
+  else if(gameId === 'shooting'){
+    const arrow = stage.querySelector('.scene-shooting .arrow');
+    if(arrow) arrow.style.transform = 'translate(120px, -60px) rotate(-35deg)';
+  }
+  else if(gameId === 'hockey'){
+    const puck = stage.querySelector('.scene-hockey .puck');
+    if(puck) puck.style.transform = 'translate(-70px, -30px) rotate(-90deg)';
+  }
+  else if(gameId === 'horse'){
+    const horse = stage.querySelector('.horse-sprite');
+    if(horse){
+      horse.style.transform = 'translateY(-8px) rotate(-6deg)';
+      setTimeout(()=>{ horse.style.transform = ''; }, 500);
+    }
+  }
+}
+
+function handleAnswer(i, el){
+  if(state.locked) return;
+  state.locked = true;
+
+  const q = state.questions[state.qIndex];
+  const ok = (i === q.correct);
+
+  const all = $('gameStage').querySelectorAll('.opt');
+  all.forEach(b => {
+    b.classList.add('disabled');
+    if(+b.dataset.i === q.correct) b.classList.add('correct');
+  });
+  if(!ok && el) el.classList.add('wrong');
+
+  state.log.push({ q: q.text, right: q.options[q.correct], chosen: q.options[i], ok });
+
+  if(ok){
+    state.correct++;
+    animateCorrect(state.game);
+    showFeedback(true, '✅ آفرین! ترجمهٔ درست بود.');
+  } else {
+    state.wrong++;
+    animateWrong(state.game);
+    sfx.wrong();
+    showFeedback(false, `❌ اشتباه بود. ترجمهٔ درست: «${q.options[q.correct]}»`);
+  }
+
+  updateHUD();
+  setTimeout(nextQuestion, ok ? 1500 : 2100);
+}
+
+function nextQuestion(){
+  state.qIndex++;
+  if(state.qIndex >= state.questions.length) endGame();
+  else showQuestion();
+}
+
+/* =========================================================
+   8) کارنامه
+   ========================================================= */
+function endGame(){
+  $('progressFill').style.width = '100%';
+
+  const total = state.questions.length;
+  const c = state.correct;
+  const w = total - c;
+  const pct = Math.round(c / total * 100);
+  const secs = Math.max(1, Math.round((Date.now() - state.startTime) / 1000));
+  const stars = pct >= 90 ? 5 : pct >= 75 ? 4 : pct >= 60 ? 3 : pct >= 40 ? 2 : 1;
+  const game = GAMES.find(g => g.id === state.game);
+
+  let msg;
+  if(pct >= 90)      msg = 'عالی بود! تو استاد فعل‌های عربی هستی 🌟';
+  else if(pct >= 75) msg = 'خیلی خوب بود! کمی تمرین بیشتر و کامل می‌شوی 👏';
+  else if(pct >= 60) msg = 'خوب بود، اما هنوز جای پیشرفت داری 💪';
+  else if(pct >= 40) msg = 'باید بیشتر تمرین کنی. ناامید نشو 🙂';
+  else               msg = 'به بخش آموزش برگرد و فعل‌ها را دوباره مرور کن 📚';
+
+  $('reportBox').innerHTML = `
+    <div class="report-card">
+      <div class="rc-icon">${pct >= 60 ? '🏆' : '📘'}</div>
+      <h3>${game.icon} ${game.name}</h3>
+      <div class="stars">${'★'.repeat(stars)}${'☆'.repeat(5 - stars)}</div>
+      <div class="rc-score">${c} از ${total}</div>
+      <div class="rc-bar"><div style="width:${pct}%"></div></div>
+      <div class="rc-percent">${pct}٪ پاسخ صحیح</div>
+      <div class="rc-grid">
+        <div><b class="g">${c}</b><span>درست</span></div>
+        <div><b class="r">${w}</b><span>غلط</span></div>
+        <div><b>${secs}</b><span>ثانیه</span></div>
+      </div>
+      <p class="rc-msg">${msg}</p>
+    </div>
+  `;
+
+  const wrongs = state.log.filter(x => !x.ok);
+  if(wrongs.length){
+    $('reviewBox').innerHTML = `
+      <div class="sec-title" style="margin-top:18px">مرور اشتباهات</div>
+      ${wrongs.map(x => `
+        <div class="review-item">
+          <div class="rq">${x.q}</div>
+          <div>پاسخ تو: <span class="rw">${x.chosen}</span></div>
+          <div>ترجمهٔ درست: <span class="ra">${x.right}</span></div>
+        </div>
+      `).join('')}
+    `;
+  } else {
+    $('reviewBox').innerHTML = `
+      <div class="review-item" style="text-align:center;color:#16a34a;font-weight:700">
+        🎉 هیچ اشتباهی نداشتی! بی‌نظیر بود.
+      </div>
+    `;
+  }
+
+  if(pct >= 60) sfx.win(); else sfx.lose();
+  if(NAV[NAV.length-1] !== 'report') go('report'); else setScreen('report');
+}
+
+/* =========================================================
+   9) رویدادها
+   ========================================================= */
+function bindEvents(){
+  $('backBtn').onclick = () => { sfx.click(); back(); };
+  $('homeBtn').onclick = () => { sfx.click(); goHome(); };
+  $('goLearn').onclick = () => { sfx.click(); go('learn'); };
+  $('goGames').onclick = () => { sfx.click(); go('games'); };
+
+  $('learnList').addEventListener('click', e => {
+    const c = e.target.closest('[data-group]');
+    if(c){ sfx.click(); openGroup(+c.dataset.group); }
+  });
+
+  $('gamesList').addEventListener('click', e => {
+    const c = e.target.closest('[data-game]');
+    if(c){ sfx.click(); startGame(c.dataset.game); }
+  });
+
+  $('playAll').onclick = () => {
+    sfx.click();
+    const list = [];
+    GROUPS[currentGroup].verbs.forEach(v => { list.push(v.p); list.push(v.m); });
+    speakQueue(list);
+  };
+
+  // کلیک روی کارت فعل → اول ماضی، بعد مضارع
+  document.addEventListener('click', e => {
+    const card = e.target.closest('.verb-card');
+    if(card && card.dataset.p && card.dataset.m){
+      card.classList.add('playing');
+      speakPair(card.dataset.p, card.dataset.m);
+      setTimeout(()=>card.classList.remove('playing'), 1800);
+    }
+  });
+
+  // کلیک داخل صحنهٔ بازی
+  $('gameStage').addEventListener('click', e => {
+    const sp = e.target.closest('.spk-inline');
+    if(sp){ speak(sp.dataset.say); return; }
+    const b = e.target.closest('.opt');
+    if(b) handleAnswer(+b.dataset.i, b);
+  });
+
+  $('reportAgain').onclick = () => { sfx.click(); startGame(state.game); };
+  $('reportBack').onclick  = () => { sfx.click(); NAV = ['home','games']; setScreen('games'); };
+}
+
+/* =========================================================
+   10) راه‌اندازی
+   ========================================================= */
+function init(){
+  $('statVerbs').textContent = ALL.length;
+  $('statGroups').textContent = GROUPS.length;
+  renderLearnList();
+  renderGamesList();
+  bindEvents();
+  setScreen('home');
+}
+document.addEventListener('DOMContentLoaded', init);
+</script>
+</body>
+</html>
