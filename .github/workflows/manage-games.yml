@@ -16,7 +16,7 @@ jobs:
       github.event.issue.pull_request == null &&
       github.actor == github.repository_owner &&
       ((github.event_name == 'issues' && github.event.action == 'opened' && startsWith(github.event.issue.title, '[مدیریت بازی]')) ||
-       (github.event_name == 'issue_comment' && (github.event.comment.body == '/game-apply' || startsWith(github.event.comment.body, '/game-restore '))))
+       (github.event_name == 'issue_comment' && (github.event.comment.body == '/game-preview' || github.event.comment.body == '/game-apply' || startsWith(github.event.comment.body, '/game-restore '))))
     runs-on: ubuntu-latest
     steps:
       - name: Checkout canonical game list
@@ -75,7 +75,7 @@ jobs:
               return path;
             };
 
-            if (context.eventName === 'issues') {
+            if (context.eventName === 'issues' || comment.trim() === '/game-preview') {
               const operation = field('عملیات');
               const oldUrl = normalizeUrl(field('لینک فعلی بازی'));
               const gamesData = JSON.parse(fs.readFileSync(file, 'utf8'));
