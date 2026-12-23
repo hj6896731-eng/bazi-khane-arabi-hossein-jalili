@@ -539,7 +539,7 @@ const gamesListSchool=document.getElementById('gamesListSchool');
 const gamesListCount=document.getElementById('gamesListCount');
 let registeredGames=[];
 let registeredGameHonors={};
-function canonicalManagementUrl(value){try{const u=new URL(String(value||''));if(!['http:','https:'].includes(u.protocol))return '';u.pathname=u.pathname.replace(/\\/+$/,'')||'/';return u.origin+u.pathname+(u.search||'')+(u.hash||'')}catch{return ''}}
+function canonicalManagementUrl(value){try{const u=new URL(String(value||''));if(!['http:','https:'].includes(u.protocol))return '';u.pathname=u.pathname.replace(/\/+$/,'')||'/';return u.origin+u.pathname+(u.search||'')+(u.hash||'')}catch{return ''}}
 function getManagementHonor(value){const key=canonicalManagementUrl(value);if(!key)return null;if(registeredGameHonors[key])return registeredGameHonors[key];for(const [url,honor] of Object.entries(registeredGameHonors)){if(canonicalManagementUrl(url)===key)return honor}return null}
 function openGameManagementRequest(game,operation){
  const gradeLabel=({'7':'هفتم','8':'هشتم','9':'نهم'})[String(game.grade||'')]||'';
