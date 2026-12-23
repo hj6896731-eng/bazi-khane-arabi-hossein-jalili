@@ -112,13 +112,13 @@ body[data-theme="emerald"] .game-card.honor-gold{border-color:#e8bd54}
 /* کارت‌های افتخاری: رنگ متالیک باید تمام سطح کارت را بپوشاند و از تم آبی مستقل باشد */
 body .game-card.honor-gold{
  background:linear-gradient(135deg,#fff3a6 0%,#f8d84b 18%,#e9ad19 42%,#ffe879 62%,#d99708 82%,#ffed91 100%)!important;
- border:2px solid #fff0a0!important;
+ border:3px solid #c58a12!important;
  color:#493000!important;
  box-shadow:0 0 0 1px #b77c0a,0 12px 28px #d49a2670,inset 0 2px 3px #fff9d9,inset 0 -3px 8px #9b650b55!important;
 }
 body .game-card.honor-silver{
  background:linear-gradient(135deg,#ffffff 0%,#dce4ec 17%,#aebbc9 39%,#f7f9fc 58%,#b7c3d0 78%,#eef2f6 100%)!important;
- border:2px solid #ffffff!important;
+ border:3px solid #8795a5!important;
  color:#263445!important;
  box-shadow:0 0 0 1px #8493a3,0 12px 28px #91a4ba77,inset 0 2px 3px #ffffff,inset 0 -3px 8px #77889a55!important;
 }
@@ -231,6 +231,10 @@ function getCreatorGroup(game){
 function sortGames(items){
  const manual=['https://amirexiled1300-star.github.io/arabi-game-new/','https://psh41781-svg.github.io/bazi-khane-arabi-hossein-jalili/games/uploads/hajian-roostaei/ma-mooriyat-arabi/index.html','https://amirhoseynjabbari.github.io/amrsaz/amrsaz.html'];
  return items.sort((a,b)=>{
+  const featured='https://amirexiled1300-star.github.io/arabi-game-new/';
+  const ap=(safeUrl(a.url)||'')===featured?0:1;
+  const bp=(safeUrl(b.url)||'')===featured?0:1;
+  if(ap!==bp)return ap-bp;
   const ah=getGameHonor(a)?.level==='gold'?0:getGameHonor(a)?.level==='silver'?1:2;
   const bh=getGameHonor(b)?.level==='gold'?0:getGameHonor(b)?.level==='silver'?1:2;
   if(ah!==bh)return ah-bh;
