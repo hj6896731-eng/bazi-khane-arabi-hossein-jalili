@@ -37,7 +37,7 @@ button.primary:hover{filter:brightness(1.05)}
 @media(max-width:600px){form{grid-template-columns:1fr}.field.full{grid-column:auto}.panel{padding:18px}.intro{font-size:13px}}
 .management-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:18px 0 16px}
 .management-card{display:block;min-width:0;padding:0;border:1px solid #6ce8bd66;border-radius:13px;background:linear-gradient(145deg,#111b38,#15294a);color:#f7f7ff;transition:border-color .18s,background .18s}
-.management-card:hover,.management-card[open]{border-color:#9af3d5;background:linear-gradient(145deg,#18254a,#17433f)}
+.management-card:hover,.management-card[open]{border-color:#9af3d5;background:linear-gradient(145deg,#18254a,#17433f)}.management-card.primary-management{border:2px solid #32d6a0;background:linear-gradient(145deg,#123d3b,#173b55);box-shadow:0 0 0 2px #32d6a018}.management-card.primary-management summary strong{color:#9af3d5}.management-card.primary-management summary:before{content:"اصلی";font-size:10px;font-weight:800;color:#06251f;background:#8cebd0;border-radius:20px;padding:3px 8px;order:3}
 .management-card summary{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 14px;cursor:pointer;list-style:none}.management-card summary::-webkit-details-marker{display:none}.management-card summary:after{content:"＋";flex:0 0 auto;color:#8cebd0;font-size:18px;font-weight:700}.management-card[open] summary:after{content:"−"}.management-card strong{font-size:14px;line-height:1.8;color:#a8f4dc}.management-card summary small{display:none}
 .management-details{padding:0 14px 14px;display:grid;gap:10px}.management-details span{font-size:12px;line-height:2;color:#c5cce4}.management-details a{justify-self:start;color:#9af3d5;text-decoration:none;font-size:12px;font-weight:800}
 
@@ -98,6 +98,10 @@ textarea{width:100%;min-height:90px;border:1px solid #69739e;border-radius:11px;
 <div id="dashboardView">
 <p class="intro">ابزارهای اصلی بازی‌خانه از همین صفحه در دسترس است: تنظیم مقصد دریافت پیام‌ها، بررسی درخواست‌ها و ثبت بازی جدید.</p>
 <nav class="management-grid" aria-label="بخش‌های مدیریت بازی‌خانه">
+  <details class="management-card primary-management">
+    <summary><strong>۳. ثبت بازی جدید</strong><small>افزودن بازی دبیر یا دانش‌آموز</small></summary>
+    <div class="management-details"><span>بازی را با مشخصات سازنده، پایه، موضوع و لینک اجرا ثبت کن. پیشنهاد مدارس پرتکرار نیز در فرم فعال است.</span><a href="#gameForm" id="openGameForm">رفتن به فرم ثبت بازی ←</a></div>
+  </details>
   <details class="management-card">
     <summary><strong>۱. تنظیم مقصد دریافت پیام‌ها</strong><small>تنظیم ایتا و مسیر دریافت پیام‌ها</small></summary>
     <div class="management-details"><span>شناسه یا لینک گفت‌وگو، گروه یا کانال ایتا را تعیین کن تا پیام بازی‌های ارسالی دانش‌آموزان به مقصد موردنظر هدایت شود.</span><a href="https://github.com/hj6896731-eng/bazi-khane-arabi-hossein-jalili/issues/new?template=change-destination.yml" target="_blank" rel="noopener noreferrer">باز کردن فرم تنظیم مقصد ←</a></div>
@@ -106,10 +110,7 @@ textarea{width:100%;min-height:90px;border:1px solid #69739e;border-radius:11px;
     <summary><strong>۲. بررسی درخواست‌های بازی</strong><small>مشاهده درخواست‌های ثبت‌شده و تأیید بازی‌ها</small></summary>
     <div class="management-details"><span>درخواست‌های ثبت‌شده را ببین و پس از بررسی، برای انتشار بازی مورد تأیید در همان درخواست دستور <bdi dir="ltr">/approve</bdi> را ثبت کن.</span><a href="https://github.com/hj6896731-eng/bazi-khane-arabi-hossein-jalili/issues?q=is%3Aissue+is%3Aopen" target="_blank" rel="noopener noreferrer">مشاهده درخواست‌های باز ←</a></div>
   </details>
-  <details class="management-card">
-    <summary><strong>۳. ثبت بازی جدید</strong><small>افزودن بازی دبیر یا دانش‌آموز</small></summary>
-    <div class="management-details"><span>بازی را با مشخصات سازنده، پایه، موضوع و لینک اجرا ثبت کن. پیشنهاد مدارس پرتکرار نیز در فرم فعال است.</span><a href="#gameForm" id="openGameForm">رفتن به فرم ثبت بازی ←</a></div>
-  </details>
+
   <details class="management-card">
     <summary><strong>۴. نشان بازی‌ها و اولویت مدارس</strong><small>تعیین نشان طلایی یا نقره‌ای برای بازی‌ها</small></summary>
     <div class="management-details"><span>بازی را انتخاب کن، نشان آن را تعیین کن و دلیل‌های دریافت نشان را فقط با تیک‌زدن مشخص کن.</span><a href="#honorForm" id="openHonorForm">مدیریت نشان بازی‌ها ←</a></div>
