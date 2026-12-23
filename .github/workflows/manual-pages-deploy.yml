@@ -37,7 +37,7 @@ jobs:
           import re
           
           root = Path("_site")
-          tag = '<script defer src="https://cloud.umami.is/script.js" data-website-id="a29ba019-f6ef-4f9e-b94b-c3477f4121f6"></script>'
+          tag = '<script defer src="https://cloud.umami.is/script.js" data-website-id="a29ba019-f6ef-4f9e-b94b-c3477f4121f6" data-do-not-track="true"></script>'
           updated = 0
           already = 0
           
