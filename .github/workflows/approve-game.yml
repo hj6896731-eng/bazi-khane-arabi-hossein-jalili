@@ -29,16 +29,22 @@ jobs:
             const { execFileSync } = require('child_process');
             const issue = context.payload.issue;
             const body = issue.body || '';
+            const testMode = issue.title.startsWith('[آزمون امنیتی ثبت بازی]');
             const comment = context.payload.comment?.body?.trim() || '';
+            // GitHub issue-form fields here are single-line inputs/dropdowns.
+            // Read only the first non-empty value line; never absorb trailing Markdown/help text.
             const field = (heading) => {
               const marker = '### ' + heading;
-              const start = body.indexOf(marker);
+              const lines = body.replace(/\r/g, '').split('\n');
+              const start = lines.findIndex(line => line.trim() === marker);
               if (start < 0) return '';
-              const lineEnd = body.indexOf('\n', start + marker.length);
-              if (lineEnd < 0) return '';
-              const nextHeading = body.indexOf('\n### ', lineEnd + 1);
-              const value = body.slice(lineEnd + 1, nextHeading < 0 ? body.length : nextHeading).trim();
-              return ['', 'none', '_no response_'].includes(value.toLowerCase()) ? '' : value;
+              for (let i = start + 1; i < lines.length; i++) {
+                if (/^###\s/.test(lines[i])) break;
+                const value = lines[i].trim();
+                if (!value) continue;
+                return ['', 'none', '_no response_'].includes(value.toLowerCase()) ? '' : value;
+              }
+              return '';
             };
             const authorLabel = field('نوع سازنده بازی');
             const authorType = authorLabel === 'دبیر' ? 'teacher' : authorLabel === 'دانش‌آموز' ? 'student' : '';
@@ -53,8 +59,10 @@ jobs:
             const grade = gradeMap[gradeText];
             let safeUrl = '';
             try {
-              const u = new URL(gameUrl);
-              if (['http:', 'https:'].includes(u.protocol)) safeUrl = u.href;
+              if (gameUrl && !/\s/.test(gameUrl) && /^https?:\/\//i.test(gameUrl)) {
+                const u = new URL(gameUrl);
+                if (['http:', 'https:'].includes(u.protocol) && u.hostname && !u.username && !u.password) safeUrl = u.href;
+              }
             } catch {}
             const invalid = !authorType || !creator || !grade || !name || !topic || !safeUrl || (authorType === 'student' && (!className || !school));
             if (invalid) {
@@ -122,6 +130,12 @@ jobs:
               (latestPreview.body || '').includes('شناسه فهرست بازی‌ها (SHA-256): ' + gamesHash);
             if (!matchingPreview) {
               await github.rest.issues.createComment({ ...context.repo, issue_number: issue.number, body: 'ثبت بازی رد شد؛ پیش‌نمایش معتبر با اطلاعات فعلی درخواست و فهرست بازی‌ها پیدا نشد. ابتدا /game-preview را اجرا کن.' });
+              return;
+            }
+
+            // Security-test issues can exercise the exact approval guard but can never write or deploy.
+            if (testMode) {
+              await github.rest.issues.createComment({ ...context.repo, issue_number: issue.number, body: 'حالت آزمون امنیتی فعال بود: محافظ پیش‌نمایش بررسی شد و هیچ تغییری در games.json یا سایت اعمال نشد.' });
               return;
             }
 
