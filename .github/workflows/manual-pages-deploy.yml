@@ -46,9 +46,9 @@ jobs:
               if "data-website-id=\"a29ba019-f6ef-4f9e-b94b-c3477f4121f6\"" in html:
                   already += 1
                   continue
-              if not re.search(r"</head\\s*>", html, flags=re.IGNORECASE):
+              if not re.search(r"</head\s*>", html, flags=re.IGNORECASE):
                   raise SystemExit(f"Missing closing </head> in {path}; refusing incomplete analytics injection")
-              html = re.sub(r"</head\\s*>", tag + "\\n</head>", html, count=1, flags=re.IGNORECASE)
+              html = re.sub(r"</head\s*>", tag + "\n</head>", html, count=1, flags=re.IGNORECASE)
               path.write_text(html, encoding="utf-8")
               updated += 1
           
