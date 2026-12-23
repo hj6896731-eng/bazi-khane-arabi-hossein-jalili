@@ -16,7 +16,7 @@ jobs:
       github.event.issue.pull_request == null &&
       github.actor == github.repository_owner &&
       ((github.event_name == 'issues' && (github.event.action == 'opened' || github.event.action == 'edited') && startsWith(github.event.issue.title, '[مدیریت بازی]')) ||
-       (github.event_name == 'issue_comment' && (github.event.comment.body == '/game-preview' || github.event.comment.body == '/game-apply' || startsWith(github.event.comment.body, '/game-restore '))))
+       (github.event_name == 'issue_comment' && (github.event.comment.body == '/game-preview' || startsWith(github.event.comment.body, '/game-restore-preview ') || github.event.comment.body == '/game-apply' || startsWith(github.event.comment.body, '/game-restore '))))
     runs-on: ubuntu-latest
     steps:
       - name: Checkout canonical game list
@@ -75,7 +75,39 @@ jobs:
               return path;
             };
 
-            if (context.eventName === 'issues' || comment.trim() === '/game-preview') {
+            if (context.eventName === 'issues' || comment.trim() === '/game-preview' || comment.startsWith('/game-restore-preview ')) {
+              if (comment.startsWith('/game-restore-preview ')) {
+                const backupPath = comment.slice('/game-restore-preview '.length).trim();
+                const validPath = backupPath.startsWith('backups/games-json/backup-issue-' + issue.number + '-') &&
+                  backupPath.endsWith('.json') && backupPath.split('/').length === 3 && !backupPath.includes('..');
+                if (!validPath || !fs.existsSync(backupPath)) {
+                  await github.rest.issues.createComment({ ...context.repo, issue_number: issue.number, body: 'پیش‌نمایش بازگردانی ساخته نشد؛ مسیر نسخه پشتیبان معتبر نیست یا متعلق به همین درخواست نیست.' });
+                  return;
+                }
+                const backupRaw = fs.readFileSync(backupPath, 'utf8');
+                const backup = JSON.parse(backupRaw);
+                if (!backup?.gamesData || !Array.isArray(backup.gamesData.games) || !backup?.honorsData) {
+                  await github.rest.issues.createComment({ ...context.repo, issue_number: issue.number, body: 'پیش‌نمایش بازگردانی ساخته نشد؛ ساختار نسخه پشتیبان معتبر نیست.' });
+                  return;
+                }
+                const gamesRaw = fs.readFileSync(file, 'utf8');
+                const honorsRaw = fs.readFileSync(honorsFile, 'utf8');
+                const preview = [
+                  '### پیش‌نمایش بازگردانی نسخه پشتیبان',
+                  'شناسه محتوای درخواست (SHA-256): ' + crypto.createHash('sha256').update(body).digest('hex'),
+                  'شناسه فهرست بازی‌ها (SHA-256): ' + crypto.createHash('sha256').update(gamesRaw).digest('hex'),
+                  'شناسه نشان‌ها (SHA-256): ' + crypto.createHash('sha256').update(honorsRaw).digest('hex'),
+                  'شناسه نسخه پشتیبان (SHA-256): ' + crypto.createHash('sha256').update(backupRaw).digest('hex'),
+                  'مسیر نسخه پشتیبان: ' + backupPath,
+                  '',
+                  'بازی‌ها و نشان‌ها از این نسخه پشتیبان بازگردانی خواهند شد.',
+                  'هیچ تغییری هنوز اعمال نشده است.',
+                  'برای تأیید، فقط پس از بررسی این پیش‌نمایش فرمان زیر را در همین درخواست ثبت کن:',
+                  '/game-restore ' + backupPath
+                ];
+                await github.rest.issues.createComment({ ...context.repo, issue_number: issue.number, body: preview.join('\\n') });
+                return;
+              }
               const operation = field('عملیات');
               const oldUrl = normalizeUrl(field('لینک فعلی بازی'));
               const gamesRaw = fs.readFileSync(file, 'utf8');
@@ -120,18 +152,42 @@ jobs:
               const backupPath = comment.slice('/game-restore '.length).trim();
               const validPath = backupPath.startsWith('backups/games-json/backup-issue-' + issue.number + '-') &&
                 backupPath.endsWith('.json') && backupPath.split('/').length === 3 && !backupPath.includes('..');
+              const comments = await github.paginate(github.rest.issues.listComments, { ...context.repo, issue_number: issue.number, per_page: 100 });
+              const restoreMarker = 'شناسه اجرای بازگردانی: issue-' + issue.number;
+              if (comments.some(c => c.user?.type === 'Bot' && (c.body || '').includes(restoreMarker))) {
+                await github.rest.issues.createComment({ ...context.repo, issue_number: issue.number, body: 'بازگردانی این درخواست قبلاً اجرا شده است؛ برای جلوگیری از اجرای دوباره، فرمان رد شد.' });
+                return;
+              }
               if (!validPath || !fs.existsSync(backupPath)) {
                 await github.rest.issues.createComment({ ...context.repo, issue_number: issue.number, body: 'مسیر نسخه پشتیبان معتبر نیست یا متعلق به همین درخواست نیست.' });
                 return;
               }
-              const restored = JSON.parse(fs.readFileSync(backupPath, 'utf8'));
+              const backupRaw = fs.readFileSync(backupPath, 'utf8');
+              const restored = JSON.parse(backupRaw);
               if (!restored?.gamesData || !Array.isArray(restored.gamesData.games) || !restored?.honorsData) throw new Error('Backup format is invalid');
+              const currentGamesRaw = fs.readFileSync(file, 'utf8');
+              const currentHonorsRaw = fs.readFileSync(honorsFile, 'utf8');
+              const bodyHash = crypto.createHash('sha256').update(body).digest('hex');
+              const gamesHash = crypto.createHash('sha256').update(currentGamesRaw).digest('hex');
+              const honorsHash = crypto.createHash('sha256').update(currentHonorsRaw).digest('hex');
+              const backupHash = crypto.createHash('sha256').update(backupRaw).digest('hex');
+              const matchingRestorePreview = comments.some(c => c.user?.type === 'Bot' &&
+                (c.body || '').includes('### پیش‌نمایش بازگردانی نسخه پشتیبان') &&
+                (c.body || '').includes('شناسه محتوای درخواست (SHA-256): ' + bodyHash) &&
+                (c.body || '').includes('شناسه فهرست بازی‌ها (SHA-256): ' + gamesHash) &&
+                (c.body || '').includes('شناسه نشان‌ها (SHA-256): ' + honorsHash) &&
+                (c.body || '').includes('شناسه نسخه پشتیبان (SHA-256): ' + backupHash) &&
+                (c.body || '').includes('مسیر نسخه پشتیبان: ' + backupPath));
+              if (!matchingRestorePreview) {
+                await github.rest.issues.createComment({ ...context.repo, issue_number: issue.number, body: 'بازگردانی رد شد؛ پیش‌نمایش معتبر و منطبق با درخواست، فایل‌های فعلی و نسخه پشتیبان پیدا نشد. ابتدا فرمان /game-restore-preview ' + backupPath + ' را اجرا کن.' });
+                return;
+              }
               const safetyBackup = backupCurrent();
-              fs.writeFileSync(file, JSON.stringify(restored.gamesData, null, 2) + '\n');
-              fs.writeFileSync(honorsFile, JSON.stringify(restored.honorsData, null, 2) + '\n');
+              fs.writeFileSync(file, JSON.stringify(restored.gamesData, null, 2) + '\\n');
+              fs.writeFileSync(honorsFile, JSON.stringify(restored.honorsData, null, 2) + '\\n');
               saveCommit('Restore games and honors from backup for issue #' + issue.number, [file, honorsFile, safetyBackup]);
-            await requestPublish();
-              await github.rest.issues.createComment({ ...context.repo, issue_number: issue.number, body: 'فهرست بازی‌ها و نشان‌ها بازگردانی شد. نسخه پیش از بازگردانی نیز ذخیره شد: ' + safetyBackup });
+              await requestPublish();
+              await github.rest.issues.createComment({ ...context.repo, issue_number: issue.number, body: 'فهرست بازی‌ها و نشان‌ها بازگردانی شد. نسخه پیش از بازگردانی نیز ذخیره شد: ' + safetyBackup + '\\n\\n' + restoreMarker });
               return;
             }
 
