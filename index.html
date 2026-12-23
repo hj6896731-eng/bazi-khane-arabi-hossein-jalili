@@ -201,8 +201,9 @@ let teacherDestination="https://eitaa.com/JaliliTakalifarabi";
 const gradeNames={"7":"هفتم","8":"هشتم","9":"نهم"};
 function show(id){document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));document.getElementById(id).classList.add('active');const dock=document.getElementById('gradeBackDock');if(dock)dock.classList.toggle('visible',id==='gradeGames');window.scrollTo({top:0,behavior:'smooth'})}
 function openGrade(g){document.getElementById('gradeTitle').textContent='بازی‌های عربی '+g;renderGrade(g);show('gradeGames')}
-function safeUrl(value){try{const u=new URL(value);return ['http:','https:'].includes(u.protocol)?u.href:null}catch{return null}}
+function safeUrl(value){try{const u=new URL(value);if(!['http:','https:'].includes(u.protocol))return null;u.pathname=u.pathname.replace(/\\/+$/,'')||'/';return u.origin+u.pathname+(u.search||'')+(u.hash||'')}catch{return null}}
 function normalizeSearch(value){return String(value||'').toLocaleLowerCase('fa').replace(/[يى]/g,'ی').replace(/ك/g,'ک').replace(/[\u064B-\u065F\u0670]/g,'').trim()}
+function compactSearch(value){return normalizeSearch(value).replace(/[\\u200c\\sـ\\-‐‑‒–—_.,،؛:!؟?\"“”()\\[\\]{}]+/g,'')}
 function isColleagueGame(game){
  const authorType=String(game.author_type||'').trim();
  if(authorType==='teacher'||authorType==='student'||authorType==='colleague')return false;
@@ -229,9 +230,9 @@ function getCreatorGroup(game){
  return 1;
 }
 function sortGames(items){
- const manual=['https://amirexiled1300-star.github.io/arabi-game-new/','https://psh41781-svg.github.io/bazi-khane-arabi-hossein-jalili/games/uploads/hajian-roostaei/ma-mooriyat-arabi/index.html','https://amirhoseynjabbari.github.io/amrsaz/amrsaz.html'];
+ const manual=['https://amirexiled1300-star.github.io/arabi-game-new','https://psh41781-svg.github.io/bazi-khane-arabi-hossein-jalili/games/uploads/hajian-roostaei/ma-mooriyat-arabi/index.html','https://amirhoseynjabbari.github.io/amrsaz/amrsaz.html'];
  return items.sort((a,b)=>{
-  const featured='https://amirexiled1300-star.github.io/arabi-game-new/';
+  const featured='https://amirexiled1300-star.github.io/arabi-game-new';
   const ap=(safeUrl(a.url)||'')===featured?0:1;
   const bp=(safeUrl(b.url)||'')===featured?0:1;
   if(ap!==bp)return ap-bp;
@@ -246,10 +247,10 @@ function sortGames(items){
  });
 }
 function gameMatches(game,query,topic,grade){
- const q=normalizeSearch(query),t=String(topic||'');
+ const q=compactSearch(query),t=String(topic||'');
  const gradeOk=!grade||String(game.grade)===String(grade);
  const topicOk=!t||String(game.topic||'آموزش جامع')===t;
- const searchable=normalizeSearch([game.name,game.topic,game.creator].join(' '));
+ const searchable=compactSearch([game.name,game.topic,game.creator].join(' '));
  return gradeOk&&topicOk&&(!q||searchable.includes(q));
 }
 function getGameHonor(game){return (honorSettings.games||{})[safeUrl(game.url)||'']||null}
