@@ -34,9 +34,9 @@ jobs:
               const marker = '### ' + heading;
               const start = body.indexOf(marker);
               if (start < 0) return '';
-              const lineEnd = body.indexOf('\\n', start + marker.length);
+              const lineEnd = body.indexOf('\n', start + marker.length);
               if (lineEnd < 0) return '';
-              const nextHeading = body.indexOf('\\n### ', lineEnd + 1);
+              const nextHeading = body.indexOf('\n### ', lineEnd + 1);
               const value = body.slice(lineEnd + 1, nextHeading < 0 ? body.length : nextHeading).trim();
               return ['', 'none', '_no response_'].includes(value.toLowerCase()) ? '' : value;
             };
