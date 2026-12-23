@@ -35,16 +35,16 @@ button.primary:hover{filter:brightness(1.05)}
 .links{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:20px}
 .links a{display:block;text-decoration:none;padding:10px 14px;border:1px solid #6ce8bd88;border-radius:12px;background:#111b38;color:#a8f4dc;font-weight:700;font-size:13px}
 @media(max-width:600px){form{grid-template-columns:1fr}.field.full{grid-column:auto}.panel{padding:18px}.intro{font-size:13px}}
-.management-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:20px 0 22px}
-.management-card{display:flex;flex-direction:column;justify-content:space-between;gap:12px;min-width:0;min-height:184px;padding:17px 15px;border:1px solid #6ce8bd88;border-radius:15px;background:linear-gradient(145deg,#111b38,#15294a);color:#f7f7ff;text-decoration:none;transition:transform .18s,border-color .18s,background .18s}
-.management-card:hover{transform:translateY(-3px);border-color:#9af3d5;background:linear-gradient(145deg,#18254a,#17433f)}
-.management-card strong{font-size:15px;line-height:1.8;color:#a8f4dc}
-.management-card span{font-size:12px;line-height:2;color:#c5cce4}
-.management-card em{font-style:normal;font-size:12px;font-weight:800;color:#fff}
+.management-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:18px 0 16px}
+.management-card{display:block;min-width:0;padding:0;border:1px solid #6ce8bd66;border-radius:13px;background:linear-gradient(145deg,#111b38,#15294a);color:#f7f7ff;transition:border-color .18s,background .18s}
+.management-card:hover,.management-card[open]{border-color:#9af3d5;background:linear-gradient(145deg,#18254a,#17433f)}
+.management-card summary{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 14px;cursor:pointer;list-style:none}.management-card summary::-webkit-details-marker{display:none}.management-card summary:after{content:"＋";flex:0 0 auto;color:#8cebd0;font-size:18px;font-weight:700}.management-card[open] summary:after{content:"−"}.management-card strong{font-size:14px;line-height:1.8;color:#a8f4dc}.management-card summary small{display:none}
+.management-details{padding:0 14px 14px;display:grid;gap:10px}.management-details span{font-size:12px;line-height:2;color:#c5cce4}.management-details a{justify-self:start;color:#9af3d5;text-decoration:none;font-size:12px;font-weight:800}
+
 .management-note{margin-top:0}
 #gameFormView[hidden]{display:none}
 .form-back{margin:0 0 16px;padding:12px 16px;border:1px solid #9af3d5;border-radius:12px;background:#1b3150;color:#fff;font:inherit;font-weight:700;cursor:pointer}
-@media(max-width:760px){.management-grid{grid-template-columns:1fr}.management-card{min-height:0}}
+@media(max-width:600px){.management-grid{grid-template-columns:1fr}.management-card summary{padding:12px}.management-card strong{font-size:13px}}
 
 
 #honorFormView[hidden]{display:none}
@@ -98,37 +98,30 @@ textarea{width:100%;min-height:90px;border:1px solid #69739e;border-radius:11px;
 <div id="dashboardView">
 <p class="intro">ابزارهای اصلی بازی‌خانه از همین صفحه در دسترس است: تنظیم مقصد دریافت پیام‌ها، بررسی درخواست‌ها و ثبت بازی جدید.</p>
 <nav class="management-grid" aria-label="بخش‌های مدیریت بازی‌خانه">
-  <a class="management-card" href="https://github.com/hj6896731-eng/bazi-khane-arabi-hossein-jalili/issues/new?template=change-destination.yml" target="_blank" rel="noopener noreferrer">
-    <strong>۱. تنظیم مقصد دریافت پیام‌ها</strong>
-    <span>شناسه یا لینک گفت‌وگو، گروه یا کانال ایتا را تعیین کن تا پیام بازی‌های ارسالی دانش‌آموزان به مقصد موردنظر هدایت شود.</span>
-    <em>باز کردن فرم تنظیم مقصد ←</em>
-  </a>
-  <a class="management-card" href="https://github.com/hj6896731-eng/bazi-khane-arabi-hossein-jalili/issues?q=is%3Aissue+is%3Aopen" target="_blank" rel="noopener noreferrer">
-    <strong>۲. بررسی درخواست‌های بازی</strong>
-    <span>درخواست‌های ثبت‌شده را ببین و پس از بررسی، برای انتشار بازی مورد تأیید در همان درخواست دستور <bdi dir="ltr">/approve</bdi> را ثبت کن.</span>
-    <em>مشاهده درخواست‌های باز ←</em>
-  </a>
-  <a class="management-card" href="#honorForm" id="openHonorForm">
-    <strong>۴. نشان بازی‌ها و اولویت مدارس</strong>
-    <span>بازی را انتخاب کن، نشان آن را تعیین کن و دلیل‌های دریافت نشان را فقط با تیک‌زدن مشخص کن.</span>
-    <em>مدیریت نشان بازی‌ها ←</em>
-  </a>
-
-  <a class="management-card" href="https://github.com/hj6896731-eng/bazi-khane-arabi-hossein-jalili/issues/new?template=game-management.yml" target="_blank" rel="noopener noreferrer">
-    <strong>۶. ویرایش یا حذف بازی ثبت‌شده</strong>
-    <span>بازی را با لینک فعلی مشخص کن؛ ابتدا پیش‌نمایش تغییرات ساخته می‌شود و فقط پس از تأیید مالک مخزن، ویرایش یا حذف انجام خواهد شد. نسخه پشتیبان نیز نگهداری می‌شود.</span>
-    <em>باز کردن فرم مدیریت بازی ←</em>
-  </a>
-  <a class="management-card" href="#gamesList" id="openGamesList">
-    <strong>۵. فهرست بازی‌های ثبت‌شده</strong>
-    <span>همه بازی‌های موجود در فهرست بازی‌خانه را ببین، جست‌وجو کن و بر اساس پایه مرتب کن.</span>
-    <em>مشاهده فهرست بازی‌ها ←</em>
-  </a>
-  <a class="management-card" href="#gameForm">
-    <strong>۳. ثبت بازی جدید</strong>
-    <span>بازی دبیر یا دانش‌آموز را با مشخصات، پایه، موضوع و لینک اجرا ثبت کن. پیشنهاد مدارس پرتکرار نیز در فرم فعال است.</span>
-    <em>رفتن به فرم ثبت بازی ←</em>
-  </a>
+  <details class="management-card">
+    <summary><strong>۱. تنظیم مقصد دریافت پیام‌ها</strong><small>تنظیم ایتا و مسیر دریافت پیام‌ها</small></summary>
+    <div class="management-details"><span>شناسه یا لینک گفت‌وگو، گروه یا کانال ایتا را تعیین کن تا پیام بازی‌های ارسالی دانش‌آموزان به مقصد موردنظر هدایت شود.</span><a href="https://github.com/hj6896731-eng/bazi-khane-arabi-hossein-jalili/issues/new?template=change-destination.yml" target="_blank" rel="noopener noreferrer">باز کردن فرم تنظیم مقصد ←</a></div>
+  </details>
+  <details class="management-card">
+    <summary><strong>۲. بررسی درخواست‌های بازی</strong><small>مشاهده درخواست‌های ثبت‌شده و تأیید بازی‌ها</small></summary>
+    <div class="management-details"><span>درخواست‌های ثبت‌شده را ببین و پس از بررسی، برای انتشار بازی مورد تأیید در همان درخواست دستور <bdi dir="ltr">/approve</bdi> را ثبت کن.</span><a href="https://github.com/hj6896731-eng/bazi-khane-arabi-hossein-jalili/issues?q=is%3Aissue+is%3Aopen" target="_blank" rel="noopener noreferrer">مشاهده درخواست‌های باز ←</a></div>
+  </details>
+  <details class="management-card">
+    <summary><strong>۳. ثبت بازی جدید</strong><small>افزودن بازی دبیر یا دانش‌آموز</small></summary>
+    <div class="management-details"><span>بازی را با مشخصات سازنده، پایه، موضوع و لینک اجرا ثبت کن. پیشنهاد مدارس پرتکرار نیز در فرم فعال است.</span><a href="#gameForm" id="openGameForm">رفتن به فرم ثبت بازی ←</a></div>
+  </details>
+  <details class="management-card">
+    <summary><strong>۴. نشان بازی‌ها و اولویت مدارس</strong><small>تعیین نشان طلایی یا نقره‌ای برای بازی‌ها</small></summary>
+    <div class="management-details"><span>بازی را انتخاب کن، نشان آن را تعیین کن و دلیل‌های دریافت نشان را فقط با تیک‌زدن مشخص کن.</span><a href="#honorForm" id="openHonorForm">مدیریت نشان بازی‌ها ←</a></div>
+  </details>
+  <details class="management-card">
+    <summary><strong>۵. فهرست بازی‌های ثبت‌شده</strong><small>جست‌وجو، فیلتر، ویرایش و حذف بازی‌ها</small></summary>
+    <div class="management-details"><span>همه بازی‌های موجود در فهرست را ببین، جست‌وجو کن و برای هر بازی درخواست ویرایش، حذف یا مدیریت نشان بفرست.</span><a href="#gamesList" id="openGamesList">مشاهده فهرست بازی‌ها ←</a></div>
+  </details>
+  <details class="management-card">
+    <summary><strong>۶. ویرایش یا حذف بازی ثبت‌شده</strong><small>مدیریت مستقیم اطلاعات بازی با پیش‌نمایش و پشتیبان</small></summary>
+    <div class="management-details"><span>بازی را با لینک فعلی مشخص کن؛ ابتدا پیش‌نمایش تغییرات ساخته می‌شود و فقط پس از تأیید مالک مخزن، ویرایش یا حذف انجام خواهد شد. نسخه پشتیبان نیز نگهداری می‌شود.</span><a href="https://github.com/hj6896731-eng/bazi-khane-arabi-hossein-jalili/issues/new?template=game-management.yml" target="_blank" rel="noopener noreferrer">باز کردن فرم مدیریت بازی ←</a></div>
+  </details>
 </nav>
 <div class="note management-note">پس از ارسال فرم تغییر مقصد، در صفحه درخواست با حساب مالک مخزن عبارت <bdi dir="ltr">/set-destination</bdi> را ثبت کن. برای انتشار بازی تأییدشده از <bdi dir="ltr">/approve</bdi> استفاده کن. برای ویرایش یا حذف بازی، ابتدا پیش‌نمایش را در درخواست بررسی کن و فقط در صورت تأیید، فرمان <bdi dir="ltr">/game-apply</bdi> را در دیدگاه همان درخواست بنویس. نسخه پشتیبان هر تغییر برای بازگردانی نگهداری می‌شود.</div>
 </div>
@@ -236,7 +229,7 @@ const REPO='https://github.com/hj6896731-eng/bazi-khane-arabi-hossein-jalili';
 const form=document.getElementById('gameForm');
 const dashboardView=document.getElementById('dashboardView');
 const gameFormView=document.getElementById('gameFormView');
-document.querySelector('a.management-card[href="#gameForm"]').addEventListener('click',event=>{
+document.getElementById('openGameForm').addEventListener('click',event=>{
  event.preventDefault();
  dashboardView.hidden=true;
  gameFormView.hidden=false;
