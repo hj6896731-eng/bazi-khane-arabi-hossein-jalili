@@ -30,6 +30,32 @@ jobs:
           mkdir -p _site
           cp index.html teacher.html games.json settings.json game-honors.json _site/
           cp -R games _site/games
+      - name: Inject Umami analytics into every HTML page
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          
+          root = Path("_site")
+          tag = '<script defer src="https://cloud.umami.is/script.js" data-website-id="a29ba019-f6ef-4f9e-b94b-c3477f4121f6"></script>'
+          updated = 0
+          already = 0
+          
+          for path in root.rglob("*.html"):
+              html = path.read_text(encoding="utf-8")
+              if "data-website-id=\"a29ba019-f6ef-4f9e-b94b-c3477f4121f6\"" in html:
+                  already += 1
+                  continue
+              if not re.search(r"</head\\s*>", html, flags=re.IGNORECASE):
+                  raise SystemExit(f"Missing closing </head> in {path}; refusing incomplete analytics injection")
+              html = re.sub(r"</head\\s*>", tag + "\\n</head>", html, count=1, flags=re.IGNORECASE)
+              path.write_text(html, encoding="utf-8")
+              updated += 1
+          
+          print(f"Umami added to {updated} HTML files; {already} already had it.")
+          if updated + already == 0:
+              raise SystemExit("No HTML pages found in _site")
+          PY
       - name: Upload website artifact
         uses: actions/upload-pages-artifact@v3
         with:
