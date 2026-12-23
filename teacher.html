@@ -83,6 +83,10 @@ textarea{width:100%;min-height:90px;border:1px solid #69739e;border-radius:11px;
 .game-list-item strong{display:block;color:#a8f4dc;font-size:14px;line-height:1.8}
 .game-list-item small{display:block;color:#c5cce4;font-size:11px;line-height:2;margin-top:3px}
 .game-list-item a{display:inline-block;color:#9af3d5;text-decoration:none;font-size:12px;font-weight:800;white-space:nowrap}
+.game-list-actions{display:flex;gap:7px;flex-wrap:wrap;align-items:center}
+.game-list-actions button{border:1px solid #7185b7;border-radius:9px;padding:8px 11px;background:#202d52;color:#eaf0ff;font:700 11px Vazirmatn,Tahoma,sans-serif;cursor:pointer}
+.game-list-actions button.edit{border-color:#5eaa91;color:#a8f4dc}
+.game-list-actions button.delete{border-color:#b86b78;color:#ffc3cc}
 .games-list-empty{padding:22px;text-align:center;border:1px dashed #69739e;border-radius:12px;color:#c3c9e2;font-size:13px}
 @media(max-width:600px){.games-list-toolbar{grid-template-columns:1fr}.game-list-item{grid-template-columns:1fr}.game-list-item a{justify-self:start}}
 </style>
@@ -504,6 +508,27 @@ const gamesListSearch=document.getElementById('gamesListSearch');
 const gamesListGrade=document.getElementById('gamesListGrade');
 const gamesListCount=document.getElementById('gamesListCount');
 let registeredGames=[];
+function openGameManagementRequest(game,operation){
+ const gradeLabel=({'7':'هفتم','8':'هشتم','9':'نهم'})[String(game.grade||'')]||'';
+ const authorLabel=game.author_type==='teacher'?'دبیر':game.author_type==='student'?'دانش‌آموز':'';
+ const fields=[
+  '### عملیات',operation,
+  '','### لینک فعلی بازی',game.url||'',
+ ];
+ if(operation==='ویرایش'){
+  fields.push('','### نام بازی جدید',game.name||'',
+   '','### نام سازنده جدید',game.creator||'',
+   '','### نوع سازنده',authorLabel,
+   '','### پایه تحصیلی',gradeLabel,
+   '','### کلاس',game.class||'',
+   '','### نام مدرسه',game.school||'',
+   '','### موضوع',game.topic||'',
+   '','### لینک جدید بازی',game.url||'');
+ }
+ const title='[مدیریت بازی] '+operation+' — '+(game.name||'بازی بدون نام');
+ const params=new URLSearchParams({title,body:fields.join('\\n')});
+ window.open(REPO+'/issues/new?'+params.toString(),'_blank','noopener');
+}
 function renderRegisteredGames(){
  const q=normalizeHonorSearch(gamesListSearch.value);
  const grade=gamesListGrade.value;
@@ -524,8 +549,14 @@ function renderRegisteredGames(){
   const gradeLabel=({'7':'هفتم','8':'هشتم','9':'نهم'})[String(g.grade||'')]||'عمومی / ثبت‌نشده';
   meta.textContent='پایه '+gradeLabel+' · سازنده: '+(g.creator||'نامشخص')+' · موضوع: '+(g.topic||'ثبت‌نشده')+(g.school&&g.school!=='.'?' · مدرسه: '+g.school:'');
   info.append(title,meta);
+  const actions=document.createElement('div');actions.className='game-list-actions';
   const link=document.createElement('a');link.href=g.url;link.target='_blank';link.rel='noopener noreferrer';link.textContent='باز کردن بازی ↗';
-  item.append(info,link);gamesListItems.append(item);
+  const editButton=document.createElement('button');editButton.type='button';editButton.className='edit';editButton.textContent='درخواست ویرایش';
+  editButton.addEventListener('click',()=>openGameManagementRequest(g,'ویرایش'));
+  const deleteButton=document.createElement('button');deleteButton.type='button';deleteButton.className='delete';deleteButton.textContent='درخواست حذف';
+  deleteButton.addEventListener('click',()=>openGameManagementRequest(g,'حذف'));
+  actions.append(link,editButton,deleteButton);
+  item.append(info,actions);gamesListItems.append(item);
  });
 }
 async function loadRegisteredGames(){
