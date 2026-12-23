@@ -16,7 +16,7 @@ jobs:
       github.event.issue.pull_request == null &&
       github.actor == github.repository_owner &&
       ((github.event_name == 'issues' && (github.event.action == 'opened' || github.event.action == 'edited') && startsWith(github.event.issue.title, '[مدیریت بازی]')) ||
-       (github.event_name == 'issue_comment' && (github.event.comment.body == '/game-preview' || startsWith(github.event.comment.body, '/game-restore-preview ') || github.event.comment.body == '/game-apply' || startsWith(github.event.comment.body, '/game-restore '))))
+       (github.event_name == 'issue_comment' && startsWith(github.event.issue.title, '[مدیریت بازی]') && (github.event.comment.body == '/game-preview' || startsWith(github.event.comment.body, '/game-restore-preview ') || github.event.comment.body == '/game-apply' || startsWith(github.event.comment.body, '/game-restore '))))
     runs-on: ubuntu-latest
     steps:
       - name: Checkout canonical game list
