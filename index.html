@@ -79,11 +79,6 @@ body[data-theme="violet"] .game-card{background:linear-gradient(145deg,#2d1d49,#
 body[data-theme="emerald"] .game-card{background:linear-gradient(145deg,#173b32,#17483e);border-color:#568d78}
 body[data-theme="cherry"] .game-card{background:linear-gradient(145deg,#581027,#65183c);border-color:#a94363}
 body[data-theme="pink"] .game-card{background:linear-gradient(145deg,#76204f,#87366f);border-color:#d85b9d}
-/* Keep honor treatments visible above every theme card style */
-body .game-card.honor-gold{background:linear-gradient(145deg,#59431c,#302a20)!important;border:2px solid #f0c75e!important;box-shadow:0 0 0 1px #f0c75e66,0 10px 24px #d49a2655,inset 0 1px #fff3!important}
-body .game-card.honor-silver{background:linear-gradient(145deg,#465365,#293443)!important;border:2px solid #d5deea!important;box-shadow:0 0 0 1px #d5deea66,0 10px 24px #91a4ba55,inset 0 1px #fff3!important}
-body[data-theme="violet"] .game-card.honor-gold,body[data-theme="emerald"] .game-card.honor-gold,body[data-theme="cherry"] .game-card.honor-gold,body[data-theme="pink"] .game-card.honor-gold{border-color:#f0c75e!important}
-body[data-theme="violet"] .game-card.honor-silver,body[data-theme="emerald"] .game-card.honor-silver,body[data-theme="cherry"] .game-card.honor-silver,body[data-theme="pink"] .game-card.honor-silver{border-color:#d5deea!important}
 @media(max-width:680px){.game-filters,.grade-filters{grid-template-columns:1fr}.search-panel{padding:16px}.filter-field input,.filter-field select{min-height:44px}}
 @media(max-width:520px){.game-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.game-card{min-height:150px;padding:10px;border-radius:13px;gap:5px}.game-title{font-size:13px}.game-creator{font-size:11px}.game-details{font-size:10px}.game-launch{width:100%;padding:6px 4px;font-size:10px}}
 /* Always-available return control on long grade game lists */
@@ -109,18 +104,18 @@ body[data-theme="violet"] .game-card.honor-gold{border-color:#e8bd54}
 body[data-theme="emerald"] .game-card.honor-gold{border-color:#e8bd54}
 @media(max-width:520px){.honor-label{font-size:9px;padding:2px 7px}.honor-reason{font-size:10px}}
 
-/* کارت‌های افتخاری: رنگ متالیک باید تمام سطح کارت را بپوشاند و از تم آبی مستقل باشد */
+/* کارت‌های افتخاری: هماهنگ با کارت‌های عادی؛ فقط قاب افتخاری */
 body .game-card.honor-gold{
- background:linear-gradient(135deg,#fff3a6 0%,#f8d84b 18%,#e9ad19 42%,#ffe879 62%,#d99708 82%,#ffed91 100%)!important;
- border:3px solid #c58a12!important;
- color:#493000!important;
- box-shadow:0 0 0 1px #b77c0a,0 12px 28px #d49a2670,inset 0 2px 3px #fff9d9,inset 0 -3px 8px #9b650b55!important;
+ background:unset!important;
+ border:2px solid #e8bd54!important;
+ box-shadow:0 0 0 1px #e8bd5433,0 10px 24px #d49a2630!important;
+ color:var(--white)!important;
 }
 body .game-card.honor-silver{
- background:linear-gradient(135deg,#ffffff 0%,#dce4ec 17%,#aebbc9 39%,#f7f9fc 58%,#b7c3d0 78%,#eef2f6 100%)!important;
- border:3px solid #8795a5!important;
- color:#263445!important;
- box-shadow:0 0 0 1px #8493a3,0 12px 28px #91a4ba77,inset 0 2px 3px #ffffff,inset 0 -3px 8px #77889a55!important;
+ background:unset!important;
+ border:2px solid #b9c5d5!important;
+ box-shadow:0 0 0 1px #b9c5d533,0 10px 24px #91a4ba22!important;
+ color:var(--white)!important;
 }
 body .game-card.honor-gold .game-title,
 body .game-card.honor-gold .game-creator,
@@ -133,35 +128,9 @@ body .game-card.honor-silver .game-creator,
 body .game-card.honor-silver .game-creator strong,
 body .game-card.honor-silver .game-details,
 body .game-card.honor-silver .game-grade,
-body .game-card.honor-silver .game-topic{color:#263445!important}
-body .game-card.honor-gold .game-grade,
-body .game-card.honor-gold .game-topic{background:#f7ebce!important;color:#59451f!important}
-body .game-card.honor-silver .game-grade,
-body .game-card.honor-silver .game-topic{background:#e8edf2!important;color:#354657!important}
-body .game-card.honor-gold .honor-label{color:#493000!important;background:linear-gradient(100deg,#fff0a6,#eab62a)!important;border:1px solid #9b6b0c!important}
-body .game-card.honor-silver .honor-label{color:#263445!important;background:linear-gradient(100deg,#fff,#c5d0dc)!important;border:1px solid #8493a3!important}
-body .game-card.honor-gold .honor-reason-toggle{color:#493000!important;background:#fff2b7!important;border-color:#9b6b0c!important}
-body .game-card.honor-silver .honor-reason-toggle{color:#263445!important;background:#f8fafc!important;border-color:#8493a3!important}
-body .game-card.honor-gold .honor-reason{color:#493000!important;background:#fff2b7aa!important;border-color:#9b6b0c!important}
-body .game-card.honor-silver .honor-reason{color:#263445!important;background:#ffffffb8!important;border-color:#8493a3!important}
-body .game-card.honor-gold .game-launch{background:linear-gradient(100deg,#684500,#9a6900)!important;color:#fff!important}
-body .game-card.honor-silver .game-launch{background:linear-gradient(100deg,#465566,#657789)!important;color:#fff!important}
-
-
-/* برچسب نوع سازنده در کارت‌های افتخاری: خوانا و آرام، بدون تغییر قاب متالیک */
-body .game-card.honor-gold .game-author-type{
-  color:#4d3a18!important;
-  background:#fff8df!important;
-  border:1px solid #b88a2d!important;
-  box-shadow:inset 0 1px 2px #ffffffcc;
-}
-body .game-card.honor-silver .game-author-type{
-  color:#344253!important;
-  background:#f7f9fc!important;
-  border:1px solid #8e9baa!important;
-  box-shadow:inset 0 1px 2px #ffffff;
-}
-
+body .game-card.honor-silver .game-topic{color:inherit!important}
+body .game-card.honor-gold .game-launch,
+body .game-card.honor-silver .game-launch{background:linear-gradient(100deg,var(--green),#9af3d5)!important;color:#071b25!important}
 </style></head>
 <body><main class="wrap">
 <header class="brand"><h1>بازی‌خانه عربی</h1><span class="credit">طراح و سازنده: حسین جلیلی</span><p>بازی کن، یاد بگیر، قهرمان شو!</p>
