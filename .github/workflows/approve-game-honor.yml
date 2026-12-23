@@ -2,7 +2,7 @@ name: Apply approved game honor
 
 on:
   issues:
-    types: [opened]
+    types: [opened, edited]
   issue_comment:
     types: [created]
 
@@ -12,20 +12,24 @@ permissions:
 
 jobs:
   apply-honor:
-    if: github.event.issue.pull_request == null && github.actor == github.repository_owner && ((github.event_name == 'issues' && contains(github.event.issue.body || '', '### Approval command') && contains(github.event.issue.body || '', '/honor-approve')) || (github.event_name == 'issue_comment' && github.event.comment.body == '/honor-approve'))
+    if: github.event.issue.pull_request == null && github.actor == github.repository_owner && ((github.event_name == 'issues' && contains(github.event.issue.body || '', '### Approval command') && contains(github.event.issue.body || '', '/honor-approve')) || (github.event_name == 'issue_comment' && (github.event.comment.body == '/honor-preview' || github.event.comment.body == '/honor-approve') && contains(github.event.issue.body || '', '### Approval command')))
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout public website branch
+      - name: Checkout canonical game and honor data
         uses: actions/checkout@v4
         with:
           ref: feature/game-search-topic-filters
-      - name: Validate request and update honor settings
+          persist-credentials: true
+      - name: Preview or apply approved honor
         uses: actions/github-script@v7
         with:
           script: |
             const fs = require('fs');
+            const crypto = require('crypto');
+            const { execFileSync } = require('child_process');
             const issue = context.payload.issue;
             const body = issue.body || '';
+            const comment = context.payload.comment?.body?.trim() || '';
             const field = (name) => {
               const marker = '### ' + name;
               const start = body.indexOf(marker);
@@ -39,19 +43,78 @@ jobs:
             const reasonsBlock = field('Selected reasons');
             const note = field('Teacher note');
             let gameUrl = '';
-            try { const u = new URL(gameUrlText); if (['http:', 'https:'].includes(u.protocol)) gameUrl = u.href; } catch {}
-            const gamesData = JSON.parse(fs.readFileSync('games.json', 'utf8'));
+            try {
+              const u = new URL(gameUrlText);
+              if (['http:', 'https:'].includes(u.protocol)) {
+                u.hash = '';
+                while (u.pathname.length > 1 && u.pathname.endsWith('/')) u.pathname = u.pathname.slice(0, -1);
+                gameUrl = u.href.replace(/\/$/, '');
+              }
+            } catch {}
+            const normalizeUrl = value => {
+              try {
+                const u = new URL(String(value || '').trim());
+                if (!['http:', 'https:'].includes(u.protocol)) return '';
+                u.hash = '';
+                while (u.pathname.length > 1 && u.pathname.endsWith('/')) u.pathname = u.pathname.slice(0, -1);
+                return u.href.replace(/\/$/, '');
+              } catch { return ''; }
+            };
+            const gamesFile = 'games.json';
+            const honorsFile = 'game-honors.json';
+            const gamesRaw = fs.readFileSync(gamesFile, 'utf8');
+            const honorsRaw = fs.readFileSync(honorsFile, 'utf8');
+            const gamesData = JSON.parse(gamesRaw);
             const games = Array.isArray(gamesData.games) ? gamesData.games : (Array.isArray(gamesData) ? gamesData : []);
-            const exists = games.some(game => { try { return new URL(game.url).href === gameUrl; } catch { return false; } });
+            const exists = !!gameUrl && games.some(game => normalizeUrl(game.url) === gameUrl);
             const reasons = reasonsBlock.split('\n').filter(line => /^- \[x\] /.test(line)).map(line => line.replace(/^- \[x\] /, '').trim()).filter(Boolean);
-            if (!gameUrl || !exists || !['gold', 'silver', 'remove'].includes(level) || (level !== 'remove' && reasons.length === 0)) {
-              await github.rest.issues.createComment({ ...context.repo, issue_number: issue.number, body: 'درخواست نشان ثبت نشد؛ لینک بازی باید در بازی‌خانه موجود باشد و برای نشان طلایی/نقره‌ای دست‌کم یک دلیل انتخاب شده باشد.' });
-              core.setFailed('Invalid honor request');
+            const valid = exists && ['gold', 'silver', 'remove'].includes(level) && (level === 'remove' || reasons.length > 0);
+            if (!valid) {
+              await github.rest.issues.createComment({ ...context.repo, issue_number: issue.number, body: 'پیش‌نمایش یا ثبت نشان انجام نشد؛ لینک باید متعلق به یک بازی موجود باشد و برای نشان طلایی/نقره‌ای دست‌کم یک دلیل انتخاب شده باشد.' });
               return;
             }
-            const file = 'game-honors.json';
-            let settings = { version: 1, schools: {}, games: {} };
-            if (fs.existsSync(file)) settings = JSON.parse(fs.readFileSync(file, 'utf8'));
+
+            const requestHash = crypto.createHash('sha256').update(issue.title + '\n' + body).digest('hex');
+            const gamesHash = crypto.createHash('sha256').update(gamesRaw).digest('hex');
+            const honorsHash = crypto.createHash('sha256').update(honorsRaw).digest('hex');
+            const isPreview = context.eventName === 'issues' || comment === '/honor-preview';
+            if (isPreview) {
+              const preview = [
+                '### پیش‌نمایش درخواست نشان',
+                'شناسه درخواست (SHA-256): ' + requestHash,
+                'شناسه فهرست بازی‌ها (SHA-256): ' + gamesHash,
+                'شناسه نشان‌ها (SHA-256): ' + honorsHash,
+                '',
+                '- لینک بازی: ' + gameUrl,
+                '- سطح نشان: ' + level,
+                '- دلایل انتخاب‌شده: ' + (reasons.join('؛ ') || 'حذف نشان'),
+                '- توضیح دبیر: ' + (note || 'ثبت نشده'),
+                '',
+                'این فقط پیش‌نمایش است و هیچ نشانی تغییر نکرده است.',
+                'پس از بررسی، برای تأیید نهایی دستور /honor-approve را در دیدگاه همین درخواست بنویس.',
+                'اگر اطلاعات درخواست یا فهرست بازی‌ها و نشان‌ها تغییر کرد، پیش‌نمایش تازه با /honor-preview بساز.'
+              ];
+              await github.rest.issues.createComment({ ...context.repo, issue_number: issue.number, body: preview.join('\n') });
+              return;
+            }
+
+            const comments = await github.paginate(github.rest.issues.listComments, { ...context.repo, issue_number: issue.number, per_page: 100 });
+            const replayMarker = 'شناسه اجرای تغییر نشان: issue-' + issue.number;
+            if (comments.some(c => c.user?.type === 'Bot' && (c.body || '').includes(replayMarker))) {
+              await github.rest.issues.createComment({ ...context.repo, issue_number: issue.number, body: 'این درخواست نشان قبلاً اجرا شده است؛ برای جلوگیری از اجرای دوباره، فرمان رد شد.' });
+              return;
+            }
+            const matchingPreview = comments.some(c => c.user?.type === 'Bot' &&
+              (c.body || '').includes('### پیش‌نمایش درخواست نشان') &&
+              (c.body || '').includes('شناسه درخواست (SHA-256): ' + requestHash) &&
+              (c.body || '').includes('شناسه فهرست بازی‌ها (SHA-256): ' + gamesHash) &&
+              (c.body || '').includes('شناسه نشان‌ها (SHA-256): ' + honorsHash));
+            if (!matchingPreview) {
+              await github.rest.issues.createComment({ ...context.repo, issue_number: issue.number, body: 'تغییر نشان رد شد؛ پیش‌نمایش معتبر و منطبق با درخواست و فایل‌های فعلی پیدا نشد. ابتدا /honor-preview را اجرا کن.' });
+              return;
+            }
+
+            let settings = JSON.parse(honorsRaw);
             settings.version = 1;
             settings.schools = settings.schools || {};
             settings.games = settings.games || {};
@@ -60,12 +123,12 @@ jobs:
               const reasonText = reasons.join('؛ ') + (note && note !== 'ثبت نشده' ? ' توضیح دبیر: ' + note : '');
               settings.games[gameUrl] = { level, reasons, reason: reasonText };
             }
-            fs.writeFileSync(file, JSON.stringify(settings, null, 2) + '\n');
-            const { execFileSync } = require('child_process');
+            fs.writeFileSync(honorsFile, JSON.stringify(settings, null, 2) + '\n');
             execFileSync('git', ['config', 'user.name', 'github-actions[bot]']);
             execFileSync('git', ['config', 'user.email', '41898282+github-actions[bot]@users.noreply.github.com']);
-            execFileSync('git', ['add', file]);
+            execFileSync('git', ['add', honorsFile]);
             execFileSync('git', ['commit', '-m', 'Update game honor from issue #' + issue.number]);
             execFileSync('git', ['push', 'origin', 'HEAD:feature/game-search-topic-filters']);
-            await github.rest.issues.createComment({ ...context.repo, issue_number: issue.number, body: 'نشان بازی با موفقیت به‌روزرسانی شد. پس از انتشار خودکار، تغییر در کارت بازی نمایش داده می‌شود. 🏅' });
+            await github.rest.repos.createDispatchEvent({ ...context.repo, event_type: 'publish-approved-content', client_payload: { issue: issue.number, action: 'update-honor' } });
+            await github.rest.issues.createComment({ ...context.repo, issue_number: issue.number, body: 'نشان بازی با موفقیت به‌روزرسانی شد و درخواست انتشار سایت ارسال شد. 🏅\n\n' + replayMarker });
             await github.rest.issues.update({ ...context.repo, issue_number: issue.number, state: 'closed', state_reason: 'completed' });
