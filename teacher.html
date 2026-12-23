@@ -213,6 +213,8 @@ textarea{width:100%;min-height:90px;border:1px solid #69739e;border-radius:11px;
 <select id="gamesListGrade" aria-label="فیلتر پایه">
 <option value="">همه پایه‌ها</option><option value="7">پایه هفتم</option><option value="8">پایه هشتم</option><option value="9">پایه نهم</option><option value="other">سایر / عمومی</option>
 </select>
+<select id="gamesListAuthor" aria-label="فیلتر نوع سازنده"><option value="">همه سازندگان</option><option value="teacher">دبیر</option><option value="student">دانش‌آموز</option><option value="colleague">همکار</option><option value="unknown">ثبت‌نشده</option></select>
+<select id="gamesListSchool" aria-label="فیلتر مدرسه"><option value="">همه مدارس</option></select>
 </div>
 <div class="games-list-meta"><span id="gamesListCount">در حال بارگذاری…</span><span>فهرست بازی‌های موجود در games.json</span></div>
 <div id="gamesListItems" class="games-list" aria-live="polite"></div>
@@ -510,6 +512,8 @@ const gamesListView=document.getElementById('gamesListView');
 const gamesListItems=document.getElementById('gamesListItems');
 const gamesListSearch=document.getElementById('gamesListSearch');
 const gamesListGrade=document.getElementById('gamesListGrade');
+const gamesListAuthor=document.getElementById('gamesListAuthor');
+const gamesListSchool=document.getElementById('gamesListSchool');
 const gamesListCount=document.getElementById('gamesListCount');
 let registeredGames=[];
 let registeredGameHonors={};
@@ -537,11 +541,15 @@ function openGameManagementRequest(game,operation){
 function renderRegisteredGames(){
  const q=normalizeHonorSearch(gamesListSearch.value);
  const grade=gamesListGrade.value;
+ const author=gamesListAuthor.value;
+ const school=gamesListSchool.value;
  const filtered=registeredGames.filter(g=>{
   const gGrade=String(g.grade||'');
   const gradeOk=!grade||(grade==='other'?!['7','8','9'].includes(gGrade):gGrade===grade);
+  const authorOk=!author||(author==='unknown'?!(g.author_type):g.author_type===author);
+  const schoolOk=!school||String(g.school||'')===school;
   const textOk=!q||normalizeHonorSearch([g.name,g.creator,g.topic,g.school,g.class,g.grade].join(' ')).includes(q);
-  return gradeOk&&textOk;
+  return gradeOk&&authorOk&&schoolOk&&textOk;
  });
  gamesListCount.textContent='نمایش '+filtered.length+' بازی از '+registeredGames.length+' بازی';
  gamesListItems.replaceChildren();
@@ -590,6 +598,9 @@ async function loadRegisteredGames(){
    const honorsData=await honorsResponse.json();
    registeredGameHonors=honorsData.games&&typeof honorsData.games==='object'?honorsData.games:{};
   }
+  const schools=[...new Set(registeredGames.map(g=>String(g.school||'').trim()).filter(x=>x&&x!=='.'))].sort((a,b)=>a.localeCompare(b,'fa'));
+  gamesListSchool.replaceChildren(new Option('همه مدارس',''));
+  schools.forEach(name=>gamesListSchool.add(new Option(name,name)));
   renderRegisteredGames();
  }catch(error){
   gamesListCount.textContent='بارگذاری فهرست بازی‌ها ناموفق بود.';
@@ -598,6 +609,8 @@ async function loadRegisteredGames(){
 }
 gamesListSearch.addEventListener('input',renderRegisteredGames);
 gamesListGrade.addEventListener('change',renderRegisteredGames);
+gamesListAuthor.addEventListener('change',renderRegisteredGames);
+gamesListSchool.addEventListener('change',renderRegisteredGames);
 document.getElementById('openGamesList').addEventListener('click',async event=>{
  event.preventDefault();dashboardView.hidden=true;gameFormView.hidden=true;honorView.hidden=true;gamesListView.hidden=false;window.scrollTo({top:0,behavior:'smooth'});await loadRegisteredGames();
 });
