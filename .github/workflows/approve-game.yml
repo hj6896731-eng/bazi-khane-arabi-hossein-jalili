@@ -123,8 +123,6 @@ jobs:
             if (!matchingPreview) {
               await github.rest.issues.createComment({ ...context.repo, issue_number: issue.number, body: 'ثبت بازی رد شد؛ پیش‌نمایش معتبر با اطلاعات فعلی درخواست و فهرست بازی‌ها پیدا نشد. ابتدا /game-preview را اجرا کن.' });
               return;
-            }              await github.rest.issues.createComment({ ...context.repo, issue_number: issue.number, body: 'ثبت بازی رد شد؛ پیش‌نمایش معتبر با اطلاعات فعلی درخواست و فهرست بازی‌ها پیدا نشد. ابتدا /game-preview را اجرا کن.' });
-              return;
             }
 
             data.games.push({
