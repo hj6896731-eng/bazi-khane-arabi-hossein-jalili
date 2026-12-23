@@ -330,17 +330,41 @@ function normalizeDuplicateText(value){
 function canonicalGameUrl(value){
  try{const u=new URL(String(value||'').trim());if(!['http:','https:'].includes(u.protocol))return '';u.hash='';return u.href.replace(/\/$/,'');}catch(e){return '';}
 }
+function issueField(body,heading){
+ const marker='### '+heading;
+ const start=String(body||'').indexOf(marker);
+ if(start<0)return '';
+ const rest=String(body||'').slice(start+marker.length).trimStart();
+ const end=rest.indexOf('\\n### ');
+ const value=(end<0?rest:rest.slice(0,end)).trim();
+ return ['', '_no response_', 'none'].includes(value.toLowerCase())?'':value;
+}
 async function checkExistingGames(values){
- const response=await fetch('./games.json?duplicate-check='+Date.now(),{cache:'no-store'});
- if(!response.ok)throw new Error('فهرست بازی‌ها در دسترس نیست.');
- const data=await response.json();
+ const [gamesResponse,issuesResponse]=await Promise.all([
+  fetch('./games.json?duplicate-check='+Date.now(),{cache:'no-store'}),
+  fetch('https://api.github.com/repos/hj6896731-eng/bazi-khane-arabi-hossein-jalili/issues?state=open&per_page=100&duplicate-check='+Date.now(),{cache:'no-store',headers:{'Accept':'application/vnd.github+json'}})
+ ]);
+ if(!gamesResponse.ok)throw new Error('فهرست بازی‌های منتشرشده در دسترس نیست.');
+ if(!issuesResponse.ok)throw new Error('فهرست درخواست‌های در انتظار گیت‌هاب در دسترس نیست.');
+ const data=await gamesResponse.json();
  const games=Array.isArray(data.games)?data.games:(Array.isArray(data)?data:[]);
+ const issues=await issuesResponse.json();
+ const pending=(Array.isArray(issues)?issues:[])
+  .filter(issue=>!issue.pull_request&&issue.state==='open'&&String(issue.title||'').startsWith('[ثبت بازی]'))
+  .map(issue=>({
+   name:issueField(issue.body,'نام بازی'),
+   creator:issueField(issue.body,'نام دبیر یا دانش‌آموز سازنده'),
+   url:issueField(issue.body,'لینک اجرای بازی'),
+   pending:true,
+   issueNumber:issue.number
+  }));
+ const candidates=games.concat(pending);
  const targetUrl=canonicalGameUrl(values.game_url);
- const exact=games.find(game=>canonicalGameUrl(game.url)===targetUrl);
+ const exact=candidates.find(game=>canonicalGameUrl(game.url)===targetUrl);
  if(exact)return {exact};
  const targetName=normalizeDuplicateText(values.game_name);
  const targetCreator=normalizeDuplicateText(values.creator_name);
- const similar=games.filter(game=>
+ const similar=candidates.filter(game=>
   normalizeDuplicateText(game.name)===targetName &&
   normalizeDuplicateText(game.creator)===targetCreator
  );
@@ -372,11 +396,9 @@ form.addEventListener('submit',async event=>{
  try{
   duplicateResult=await checkExistingGames(values);
  }catch(e){
-  errorBox.textContent='نتوانستم فهرست فعلی بازی‌ها را برای بررسی تکراری‌بودن دریافت کنم. اگر ادامه بدهی، بررسی تکراری انجام نشده است.';
+  errorBox.textContent='بررسی تکراری‌بودن کامل نشد؛ فهرست بازی‌های منتشرشده یا درخواست‌های در انتظار گیت‌هاب در دسترس نیست. برای جلوگیری از ثبت تکراری، فعلاً درخواست ارسال نشد. کمی بعد دوباره تلاش کن.';
   errorBox.hidden=false;
-  if(!window.confirm('فهرست بازی‌ها در دسترس نیست. آیا با آگاهی از انجام‌نشدن بررسی تکراری، می‌خواهی فقط پیش‌نمایش را ببینی و ادامه بدهی؟')){
-   if(submitButton)submitButton.disabled=false;return;
-  }
+  if(submitButton)submitButton.disabled=false;return;
  }
  if(duplicateResult?.exact){
   errorBox.textContent='این لینک با یک بازی ثبت‌شده یکسان است: «'+(duplicateResult.exact.name||'بدون نام')+'». از ثبت دوبارهٔ همین لینک جلوگیری شد.';
