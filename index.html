@@ -253,7 +253,7 @@ function gameMatches(game,query,topic,grade){
  const searchable=compactSearch([game.name,game.topic,game.creator].join(' '));
  return gradeOk&&topicOk&&(!q||searchable.includes(q));
 }
-function getGameHonor(game){return (honorSettings.games||{})[safeUrl(game.url)||'']||null}
+function getGameHonor(game){const key=safeUrl(game.url)||'';const games=honorSettings.games||{};if(games[key])return games[key];for(const [url,honor] of Object.entries(games)){if(safeUrl(url)===key)return honor}return null}
 function makeGameCard(game){
  const honor=getGameHonor(game);
  const card=document.createElement('article');card.className='game-card'+(honor?.level==='gold'?' honor-gold':honor?.level==='silver'?' honor-silver':'');
@@ -317,7 +317,7 @@ async function loadTeacherDestination(){
  const a=document.getElementById("teacherDestinationLink");if(a){a.href=teacherDestination;a.textContent="ارتباط با معلم در ایتا";}
 }
 async function loadHonorSettings(){
- try{const r=await fetch('./game-honors.json?updated='+Date.now(),{cache:'no-store'});if(!r.ok)throw new Error('honors');honorSettings=await r.json()}catch(e){honorSettings={schools:{},games:{}}}
+ try{const r=await fetch('./game-honors.json?updated='+Date.now(),{cache:'no-store'});if(!r.ok)throw new Error('honors');honorSettings=await r.json();const canonicalGames={};Object.entries(honorSettings.games||{}).forEach(([url,honor])=>{const key=safeUrl(url);if(key)canonicalGames[key]=honor});honorSettings.games=canonicalGames}catch(e){honorSettings={schools:{},games:{}}}
 }
 async function loadGames(){
  try{await loadHonorSettings();const r=await fetch('./games.json?updated='+Date.now(),{cache:'no-store'});if(!r.ok)throw new Error('load');const data=await r.json();approvedGames=Array.isArray(data.games)?data.games:(Array.isArray(data)?data:[]);approvedGames=approvedGames.filter(x=>x&&x.name&&safeUrl(x.url)&&['7','8','9'].includes(String(x.grade)));populateTopicFilters();renderChampions();renderGlobalSearch();const active=document.getElementById('gradeGames');if(active.classList.contains('active')){const t=document.getElementById('gradeTitle').textContent.replace('بازی‌های عربی ','');renderGrade(t)}}catch(e){document.getElementById('championList').textContent='دریافت فهرست بازی‌ها ممکن نشد. کمی بعد دوباره تلاش کنید.';document.getElementById('gradeGameList').textContent='دریافت بازی‌ها ممکن نشد.'}
