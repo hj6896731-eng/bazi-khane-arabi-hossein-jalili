@@ -30,13 +30,15 @@ jobs:
             const issue = context.payload.issue;
             const body = issue.body || '';
             const comment = context.payload.comment?.body?.trim() || '';
-            const field = (name) => {
-              const marker = '### ' + name;
+            const field = (heading) => {
+              const marker = '### ' + heading;
               const start = body.indexOf(marker);
               if (start < 0) return '';
-              const rest = body.slice(start + marker.length).trimStart();
-              const end = rest.indexOf('\n### ');
-              return (end < 0 ? rest : rest.slice(0, end)).trim();
+              const lineEnd = body.indexOf('\\n', start + marker.length);
+              if (lineEnd < 0) return '';
+              const nextHeading = body.indexOf('\\n### ', lineEnd + 1);
+              const value = body.slice(lineEnd + 1, nextHeading < 0 ? body.length : nextHeading).trim();
+              return ['', 'none', '_no response_'].includes(value.toLowerCase()) ? '' : value;
             };
             const gameUrlText = field('Game URL');
             const level = field('Honor level');
