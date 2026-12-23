@@ -526,7 +526,7 @@ function openGameManagementRequest(game,operation){
    '','### لینک جدید بازی',game.url||'');
  }
  const title='[مدیریت بازی] '+operation+' — '+(game.name||'بازی بدون نام');
- const params=new URLSearchParams({title,body:fields.join('\\n')});
+ const params=new URLSearchParams({title,body:fields.join('\n')});
  window.open(REPO+'/issues/new?'+params.toString(),'_blank','noopener');
 }
 function renderRegisteredGames(){
