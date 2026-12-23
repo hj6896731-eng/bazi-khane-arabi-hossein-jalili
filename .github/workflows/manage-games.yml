@@ -35,11 +35,15 @@ jobs:
             const body = issue.body || '';
             const field = (heading) => {
               const marker = '### ' + heading;
-              const start = body.indexOf(marker);
+              const lines = body.split(/\r?\n/);
+              const start = lines.findIndex(line => line.trim() === marker);
               if (start < 0) return '';
-              const rest = body.slice(start + marker.length).trimStart();
-              const end = rest.indexOf('\n### ');
-              const value = (end < 0 ? rest : rest.slice(0, end)).trim();
+              const valueLines = [];
+              for (let i = start + 1; i < lines.length; i++) {
+                if (/^###\s/.test(lines[i])) break;
+                valueLines.push(lines[i]);
+              }
+              const value = valueLines.join('\n').trim();
               return ['', 'none', '_no response_'].includes(value.toLowerCase()) ? '' : value;
             };
             const normalizeUrl = (value) => {
