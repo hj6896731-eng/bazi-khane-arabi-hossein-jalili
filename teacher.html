@@ -418,6 +418,7 @@ const honorResults=document.getElementById('honorGameResults');
 const honorResultCount=document.getElementById('honorResultCount');
 const honorSelectedBox=document.getElementById('honorSelectedGame');
 let allHonorGames=[];
+let pendingHonorGameUrl='';
 function normalizeHonorSearch(value){return String(value||'').toLocaleLowerCase('fa').replace(/[يى]/g,'ی').replace(/ك/g,'ک').replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[\u064B-\u065F\u0670]/g,'').replace(/\s+/g,' ').trim();}
 function selectHonorGame(game){
  honorGameSelect.value=game.url;
@@ -465,7 +466,18 @@ const honorReasons=[
  'ابتکار در شیوه آموزش و ارزشیابی'
 ];
 honorReasons.forEach((reason,index)=>{const label=document.createElement('label');label.className='reason-option';const input=document.createElement('input');input.type='checkbox';input.value=reason;input.name='honorReason';const span=document.createElement('span');span.textContent=reason;label.append(input,span);honorReasonsBox.append(label)});
-document.getElementById('openHonorForm').addEventListener('click',async event=>{event.preventDefault();dashboard.hidden=true;gameView.hidden=true;honorView.hidden=false;window.scrollTo({top:0,behavior:'smooth'});await loadHonorGames()});
+async function openHonorManagement(game){
+ dashboard.hidden=true;gameView.hidden=true;gamesListView.hidden=true;honorView.hidden=false;
+ pendingHonorGameUrl=game?.url||'';
+ window.scrollTo({top:0,behavior:'smooth'});
+ await loadHonorGames();
+ if(pendingHonorGameUrl){
+  const selected=allHonorGames.find(item=>item.url===pendingHonorGameUrl);
+  if(selected)selectHonorGame(selected);
+  pendingHonorGameUrl='';
+ }
+}
+document.getElementById('openHonorForm').addEventListener('click',async event=>{event.preventDefault();await openHonorManagement(null)});
 document.getElementById('backFromHonor').addEventListener('click',()=>{honorView.hidden=true;dashboard.hidden=false;window.scrollTo({top:0,behavior:'smooth'})});
 async function loadHonorGames(){
  if(honorGameSelect.dataset.loaded==='yes')return;
@@ -555,7 +567,9 @@ function renderRegisteredGames(){
   editButton.addEventListener('click',()=>openGameManagementRequest(g,'ویرایش'));
   const deleteButton=document.createElement('button');deleteButton.type='button';deleteButton.className='delete';deleteButton.textContent='درخواست حذف';
   deleteButton.addEventListener('click',()=>openGameManagementRequest(g,'حذف'));
-  actions.append(link,editButton,deleteButton);
+  const honorButton=document.createElement('button');honorButton.type='button';honorButton.className='edit';honorButton.textContent='مدیریت نشان';
+  honorButton.addEventListener('click',()=>openHonorManagement(g));
+  actions.append(link,editButton,deleteButton,honorButton);
   item.append(info,actions);gamesListItems.append(item);
  });
 }
