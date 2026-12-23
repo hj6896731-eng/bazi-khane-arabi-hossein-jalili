@@ -106,12 +106,14 @@ jobs:
               await github.rest.issues.createComment({ ...context.repo, issue_number: issue.number, body: 'این درخواست نشان قبلاً اجرا شده است؛ برای جلوگیری از اجرای دوباره، فرمان رد شد.' });
               return;
             }
-            const matchingPreview = comments.some(c => c.user?.type === 'Bot' &&
-              (c.body || '').includes('### پیش‌نمایش درخواست نشان') &&
-              (c.body || '').includes('شناسه درخواست (SHA-256): ' + requestHash) &&
-              (c.body || '').includes('شناسه فهرست بازی‌ها (SHA-256): ' + gamesHash) &&
-              (c.body || '').includes('شناسه نشان‌ها (SHA-256): ' + honorsHash));
-            if (!matchingPreview) {
+                        const latestPreview = comments
+              .filter(c => c.user?.type === 'Bot' && (c.body || '').includes('### پیش‌نمایش درخواست نشان'))
+              .sort((a, b) => Date.parse(b.created_at) - Date.parse(a.created_at))[0];
+            const matchingPreview = !!latestPreview &&
+              (latestPreview.body || '').includes('شناسه درخواست (SHA-256): ' + requestHash) &&
+              (latestPreview.body || '').includes('شناسه فهرست بازی‌ها (SHA-256): ' + gamesHash) &&
+              (latestPreview.body || '').includes('شناسه نشان‌ها (SHA-256): ' + honorsHash);
+if (!matchingPreview) {
               await github.rest.issues.createComment({ ...context.repo, issue_number: issue.number, body: 'تغییر نشان رد شد؛ پیش‌نمایش معتبر و منطبق با درخواست و فایل‌های فعلی پیدا نشد. ابتدا /honor-preview را اجرا کن.' });
               return;
             }
