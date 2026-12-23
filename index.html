@@ -108,6 +108,45 @@ body[data-theme="pink"] .back-dock{background:linear-gradient(180deg,transparent
 body[data-theme="violet"] .game-card.honor-gold{border-color:#e8bd54}
 body[data-theme="emerald"] .game-card.honor-gold{border-color:#e8bd54}
 @media(max-width:520px){.honor-label{font-size:9px;padding:2px 7px}.honor-reason{font-size:10px}}
+
+/* کارت‌های افتخاری: رنگ متالیک باید تمام سطح کارت را بپوشاند و از تم آبی مستقل باشد */
+body .game-card.honor-gold{
+ background:linear-gradient(135deg,#fff3a6 0%,#f8d84b 18%,#e9ad19 42%,#ffe879 62%,#d99708 82%,#ffed91 100%)!important;
+ border:2px solid #fff0a0!important;
+ color:#493000!important;
+ box-shadow:0 0 0 1px #b77c0a,0 12px 28px #d49a2670,inset 0 2px 3px #fff9d9,inset 0 -3px 8px #9b650b55!important;
+}
+body .game-card.honor-silver{
+ background:linear-gradient(135deg,#ffffff 0%,#dce4ec 17%,#aebbc9 39%,#f7f9fc 58%,#b7c3d0 78%,#eef2f6 100%)!important;
+ border:2px solid #ffffff!important;
+ color:#263445!important;
+ box-shadow:0 0 0 1px #8493a3,0 12px 28px #91a4ba77,inset 0 2px 3px #ffffff,inset 0 -3px 8px #77889a55!important;
+}
+body .game-card.honor-gold .game-title,
+body .game-card.honor-gold .game-creator,
+body .game-card.honor-gold .game-creator strong,
+body .game-card.honor-gold .game-details,
+body .game-card.honor-gold .game-grade,
+body .game-card.honor-gold .game-topic,
+body .game-card.honor-silver .game-title,
+body .game-card.honor-silver .game-creator,
+body .game-card.honor-silver .game-creator strong,
+body .game-card.honor-silver .game-details,
+body .game-card.honor-silver .game-grade,
+body .game-card.honor-silver .game-topic{color:#263445!important}
+body .game-card.honor-gold .game-grade,
+body .game-card.honor-gold .game-topic{border-color:#9b6b0c!important;background:#fff2b7aa!important}
+body .game-card.honor-silver .game-grade,
+body .game-card.honor-silver .game-topic{border-color:#8795a5!important;background:#ffffffa8!important}
+body .game-card.honor-gold .honor-label{color:#493000!important;background:linear-gradient(100deg,#fff0a6,#eab62a)!important;border:1px solid #9b6b0c!important}
+body .game-card.honor-silver .honor-label{color:#263445!important;background:linear-gradient(100deg,#fff,#c5d0dc)!important;border:1px solid #8493a3!important}
+body .game-card.honor-gold .honor-reason-toggle{color:#493000!important;background:#fff2b7!important;border-color:#9b6b0c!important}
+body .game-card.honor-silver .honor-reason-toggle{color:#263445!important;background:#f8fafc!important;border-color:#8493a3!important}
+body .game-card.honor-gold .honor-reason{color:#493000!important;background:#fff2b7aa!important;border-color:#9b6b0c!important}
+body .game-card.honor-silver .honor-reason{color:#263445!important;background:#ffffffb8!important;border-color:#8493a3!important}
+body .game-card.honor-gold .game-launch{background:linear-gradient(100deg,#684500,#9a6900)!important;color:#fff!important}
+body .game-card.honor-silver .game-launch{background:linear-gradient(100deg,#465566,#657789)!important;color:#fff!important}
+
 </style></head>
 <body><main class="wrap">
 <header class="brand"><h1>بازی‌خانه عربی</h1><span class="credit">طراح و سازنده: حسین جلیلی</span><p>بازی کن، یاد بگیر، قهرمان شو!</p>
