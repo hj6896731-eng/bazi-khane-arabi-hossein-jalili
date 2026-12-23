@@ -12,7 +12,7 @@ permissions:
 
 jobs:
   publish:
-    if: github.event.issue.pull_request == null && github.actor == github.repository_owner && ((github.event_name == 'issues' && startsWith(github.event.issue.title, '[ثبت بازی]')) || (github.event_name == 'issue_comment' && (github.event.comment.body == '/game-preview' || github.event.comment.body == '/approve')))
+    if: github.event.issue.pull_request == null && github.actor == github.repository_owner && ((github.event_name == 'issues' && startsWith(github.event.issue.title, '[ثبت بازی]')) || (github.event_name == 'issue_comment' && startsWith(github.event.issue.title, '[ثبت بازی]') && (github.event.comment.body == '/game-preview' || github.event.comment.body == '/approve')))
     runs-on: ubuntu-latest
     steps:
       - name: Checkout canonical game list
