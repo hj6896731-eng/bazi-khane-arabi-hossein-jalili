@@ -116,8 +116,6 @@ jobs:
             if (!matchingPreview) {
               await github.rest.issues.createComment({ ...context.repo, issue_number: issue.number, body: 'تغییر نشان رد شد؛ پیش‌نمایش معتبر و منطبق با درخواست و فایل‌های فعلی پیدا نشد. ابتدا /honor-preview را اجرا کن.' });
               return;
-            }              await github.rest.issues.createComment({ ...context.repo, issue_number: issue.number, body: 'تغییر نشان رد شد؛ پیش‌نمایش معتبر و منطبق با درخواست و فایل‌های فعلی پیدا نشد. ابتدا /honor-preview را اجرا کن.' });
-              return;
             }
 
             let settings = JSON.parse(honorsRaw);
