@@ -351,7 +351,7 @@ function makeGameCard(game){
   const reason=document.createElement('p');reason.className='honor-reason';reason.hidden=true;reason.textContent=honor.reason||'این بازی به‌دلیل کیفیت آموزشی، خلاقیت و روند تکمیل آن انتخاب شده است.';
   toggle.addEventListener('click',(event)=>{event.preventDefault();event.stopPropagation();reason.hidden=!reason.hidden;toggle.textContent=reason.hidden?'چرا این بازی نشان گرفته؟':'بستن توضیح';toggle.setAttribute('aria-expanded',String(!reason.hidden))});toggle.setAttribute('aria-expanded','false');card.append(toggle,reason);
  }
- const link=document.createElement('a');link.className='game-launch';link.textContent='اجرای بازی ←';link.href=safeUrl(game.url)||'#';link.target='_blank';link.rel='noopener noreferrer';card.append(link);
+ const link=document.createElement('a');link.className='game-launch';link.textContent='اجرای بازی ←';link.href=safeUrl(game.url)||'#';link.target='_blank';link.rel='noopener noreferrer';link.dataset.umamiEvent='game_open';link.dataset.umamiEventGame=String(game.name||'بازی آموزشی');link.dataset.umamiEventGrade=String(game.grade||'');card.append(link);
  return card;
 }
 function renderGameResults(box,items,emptyTitle,emptyText){
