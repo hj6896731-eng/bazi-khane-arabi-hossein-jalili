@@ -101,30 +101,25 @@ textarea{width:100%;min-height:90px;border:1px solid #69739e;border-radius:11px;
 <div id="dashboardView">
 <p class="intro">ابزارهای اصلی بازی‌خانه از همین صفحه در دسترس است: تنظیم مقصد دریافت پیام‌ها، بررسی درخواست‌ها و ثبت بازی جدید.</p>
 <nav class="management-grid" aria-label="بخش‌های مدیریت بازی‌خانه">
-  <details class="management-card primary-management">
+<details class="management-card primary-management">
     <summary><strong>۱. ثبت بازی جدید</strong><small>افزودن بازی دبیر یا دانش‌آموز</small></summary>
     <div class="management-details"><span>بازی را با مشخصات سازنده، پایه، موضوع و لینک اجرا ثبت کن. پیشنهاد مدارس پرتکرار نیز در فرم فعال است.</span><a href="#gameForm" id="openGameForm">رفتن به فرم ثبت بازی ←</a></div>
   </details>
-  <details class="management-card">
-    <summary><strong>۲. تنظیم مقصد دریافت پیام‌ها</strong><small>تنظیم ایتا و مسیر دریافت پیام‌ها</small></summary>
-    <div class="management-details"><span>شناسه یا لینک گفت‌وگو، گروه یا کانال ایتا را تعیین کن تا پیام بازی‌های ارسالی دانش‌آموزان به مقصد موردنظر هدایت شود.</span><a href="https://github.com/hj6896731-eng/bazi-khane-arabi-hossein-jalili/issues/new?template=change-destination.yml" target="_blank" rel="noopener noreferrer">باز کردن فرم تنظیم مقصد ←</a></div>
+<details class="management-card">
+    <summary><strong>۲. فهرست و مدیریت بازی‌ها</strong><small>جست‌وجو، فیلتر و مدیریت همه بازی‌ها</small></summary>
+    <div class="management-details"><span>همه بازی‌ها را یکجا ببین؛ نام، سازنده، موضوع یا پایه را جست‌وجو و فیلتر کن و از همان‌جا درخواست ویرایش، حذف یا تغییر نشان بده.</span><a href="#gamesList" id="openGamesList">مشاهده فهرست بازی‌ها ←</a></div>
   </details>
-  <details class="management-card">
-    <summary><strong>۳. بررسی درخواست‌های بازی</strong><small>مشاهده درخواست‌های ثبت‌شده و تأیید بازی‌ها</small></summary>
+<details class="management-card">
+    <summary><strong>۳. درخواست‌های در انتظار بررسی</strong><small>بررسی و تأیید یا رد درخواست‌های ثبت بازی</small></summary>
     <div class="management-details"><span>درخواست‌های ثبت‌شده را ببین و پس از بررسی، برای انتشار بازی مورد تأیید در همان درخواست دستور <bdi dir="ltr">/approve</bdi> را ثبت کن.</span><a href="https://github.com/hj6896731-eng/bazi-khane-arabi-hossein-jalili/issues?q=is%3Aissue+is%3Aopen" target="_blank" rel="noopener noreferrer">مشاهده درخواست‌های باز ←</a></div>
   </details>
-
-  <details class="management-card">
-    <summary><strong>۴. نشان بازی‌ها و اولویت مدارس</strong><small>تعیین نشان طلایی یا نقره‌ای برای بازی‌ها</small></summary>
+<details class="management-card">
+    <summary><strong>۴. نشان‌ها و اولویت مدارس</strong><small>تعیین نشان طلایی یا نقره‌ای برای بازی‌ها</small></summary>
     <div class="management-details"><span>بازی را انتخاب کن، نشان آن را تعیین کن و دلیل‌های دریافت نشان را فقط با تیک‌زدن مشخص کن.</span><a href="#honorForm" id="openHonorForm">مدیریت نشان بازی‌ها ←</a></div>
   </details>
-  <details class="management-card">
-    <summary><strong>۵. فهرست بازی‌های ثبت‌شده</strong><small>جست‌وجو، فیلتر، ویرایش و حذف بازی‌ها</small></summary>
-    <div class="management-details"><span>همه بازی‌های موجود در فهرست را ببین، جست‌وجو کن و برای هر بازی درخواست ویرایش، حذف یا مدیریت نشان بفرست.</span><a href="#gamesList" id="openGamesList">مشاهده فهرست بازی‌ها ←</a></div>
-  </details>
-  <details class="management-card">
-    <summary><strong>۶. مدیریت درخواست‌های ویرایش و حذف</strong><small>مدیریت مستقیم اطلاعات بازی با پیش‌نمایش و پشتیبان</small></summary>
-    <div class="management-details"><span>بازی را با لینک فعلی مشخص کن؛ ابتدا پیش‌نمایش تغییرات ساخته می‌شود و فقط پس از تأیید مالک مخزن، ویرایش یا حذف انجام خواهد شد. نسخه پشتیبان نیز نگهداری می‌شود.</span><a href="https://github.com/hj6896731-eng/bazi-khane-arabi-hossein-jalili/issues/new?template=game-management.yml" target="_blank" rel="noopener noreferrer">باز کردن فرم مدیریت بازی ←</a></div>
+<details class="management-card">
+    <summary><strong>۵. تنظیم مقصد پیام‌ها</strong><small>تنظیم ایتا و مسیر دریافت پیام‌ها</small></summary>
+    <div class="management-details"><span>شناسه یا لینک گفت‌وگو، گروه یا کانال ایتا را تعیین کن تا پیام بازی‌های ارسالی دانش‌آموزان به مقصد موردنظر هدایت شود.</span><a href="https://github.com/hj6896731-eng/bazi-khane-arabi-hossein-jalili/issues/new?template=change-destination.yml" target="_blank" rel="noopener noreferrer">باز کردن فرم تنظیم مقصد ←</a></div>
   </details>
 </nav>
 <details class="note management-note"><summary style="cursor:pointer;font-weight:800;color:#a8f4dc">راهنمای فرمان‌ها و مراحل تأیید</summary><p>پس از ارسال فرم تغییر مقصد، در صفحه درخواست با حساب مالک مخزن عبارت <bdi dir="ltr">/set-destination</bdi> را ثبت کن. برای انتشار بازی تأییدشده از <bdi dir="ltr">/approve</bdi> استفاده کن. برای ویرایش یا حذف بازی، ابتدا پیش‌نمایش را در درخواست بررسی کن و فقط در صورت تأیید، فرمان <bdi dir="ltr">/game-apply</bdi> را در دیدگاه همان درخواست بنویس. نسخه پشتیبان هر تغییر برای بازگردانی نگهداری می‌شود.</p></details>
