@@ -539,6 +539,8 @@ const gamesListSchool=document.getElementById('gamesListSchool');
 const gamesListCount=document.getElementById('gamesListCount');
 let registeredGames=[];
 let registeredGameHonors={};
+function canonicalManagementUrl(value){try{const u=new URL(String(value||''));if(!['http:','https:'].includes(u.protocol))return '';u.pathname=u.pathname.replace(/\\/+$/,'')||'/';return u.origin+u.pathname+(u.search||'')+(u.hash||'')}catch{return ''}}
+function getManagementHonor(value){const key=canonicalManagementUrl(value);if(!key)return null;if(registeredGameHonors[key])return registeredGameHonors[key];for(const [url,honor] of Object.entries(registeredGameHonors)){if(canonicalManagementUrl(url)===key)return honor}return null}
 function openGameManagementRequest(game,operation){
  const gradeLabel=({'7':'هفتم','8':'هشتم','9':'نهم'})[String(game.grade||'')]||'';
  const authorLabel=game.author_type==='teacher'?'دبیر':game.author_type==='student'?'دانش‌آموز':'';
@@ -580,7 +582,7 @@ function renderRegisteredGames(){
   const item=document.createElement('article');item.className='game-list-item';
   const info=document.createElement('div');
   const title=document.createElement('strong');title.textContent=g.name||'بازی بدون نام';
-  const honor=registeredGameHonors[g.url];
+  const honor=getManagementHonor(g.url);
   if(honor&&['gold','silver'].includes(honor.level)){
    const badge=document.createElement('span');
    badge.className='game-honor-badge '+(honor.level==='gold'?'gold':'silver');
@@ -618,7 +620,7 @@ async function loadRegisteredGames(){
   registeredGameHonors={};
   if(honorsResponse.ok){
    const honorsData=await honorsResponse.json();
-   registeredGameHonors=honorsData.games&&typeof honorsData.games==='object'?honorsData.games:{};
+   registeredGameHonors={};if(honorsData.games&&typeof honorsData.games==='object'){Object.entries(honorsData.games).forEach(([url,honor])=>{const key=canonicalManagementUrl(url);if(key)registeredGameHonors[key]=honor})}
   }
   const schools=[...new Set(registeredGames.map(g=>String(g.school||'').trim()).filter(x=>x&&x!=='.'))].sort((a,b)=>a.localeCompare(b,'fa'));
   gamesListSchool.replaceChildren(new Option('همه مدارس',''));
