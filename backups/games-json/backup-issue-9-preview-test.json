@@ -1,0 +1,807 @@
+{
+  "gamesData": {
+    "games": [
+      {
+        "name": "ماجراجویی در دنیای زبان عربی",
+        "creator": "امیر علی زارع",
+        "grade": "9",
+        "url": "https://amirexiled1300-star.github.io/arabi-game-new",
+        "class": "۹/۱",
+        "school": "آیت الله مشکینی",
+        "topic": "آموزش جامع",
+        "author_type": "student"
+      },
+      {
+        "name": "امر ساز",
+        "creator": "امیر حسین جباری",
+        "grade": "9",
+        "class": "۹/۱",
+        "school": "آیت اللّه مشکینی",
+        "url": "https://amirhoseynjabbari.github.io/amrsaz/amrsaz.html",
+        "source_issue": 2,
+        "topic": "فعل امر"
+      },
+      {
+        "name": "فعل امر (هواپیما)",
+        "creator": "علی غنی پور",
+        "grade": "9",
+        "class": "۹/۳",
+        "school": "آیت اللّه مشکینی",
+        "url": "http://aliflightgame2026.vercel.app/",
+        "source_issue": 3,
+        "topic": "فعل امر"
+      },
+      {
+        "name": "فعل امر",
+        "creator": "حسین یزدیان",
+        "grade": "9",
+        "class": "۹/۱",
+        "school": "آیت اللّه مشکینی",
+        "url": "https://hj6896731-eng.github.io/bazi-khane-arabi-hossein-jalili/games/uploads/yazdian-fel-amr/",
+        "source_issue": 5,
+        "topic": "فعل امر"
+      },
+      {
+        "name": "آکادمی طلایی",
+        "creator": "مهدی جدید اسلامی",
+        "grade": "9",
+        "class": "۹/۱",
+        "school": "آیت‌ اللّه مشکینی",
+        "url": "https://hj6896731-eng.github.io/bazi-khane-arabi-hossein-jalili/games/uploads/jadid-eslami/index.html",
+        "source_issue": 6,
+        "topic": "آموزش جامع"
+      },
+      {
+        "name": "فعل امر",
+        "creator": "رازقی و عابدینی",
+        "grade": "9",
+        "class": "۹/۲",
+        "school": "آیت اللّه مشکینی",
+        "url": "https://mohammadrazeghi1.github.io/Arabic_game_1/",
+        "source_issue": 7,
+        "topic": "فعل امر"
+      },
+      {
+        "name": "نبرد واژه ها",
+        "creator": "محمد یاسین حسن پور",
+        "grade": "9",
+        "class": "۹/۲",
+        "school": "آیت اللّه مشکینی",
+        "url": "https://hj6896731-eng.github.io/bazi-khane-arabi-hossein-jalili/games/uploads/hasan-pour/index.html",
+        "source_issue": 8,
+        "topic": "واژگان"
+      },
+      {
+        "name": "ضمائر منفصل و فعل ماضی",
+        "creator": "امیر علی بهرامی",
+        "grade": "8",
+        "class": "۸/۱",
+        "school": "دانش پژوه ۱",
+        "url": "http://www.wordwall.net/resource/124480037",
+        "source_issue": 11,
+        "topic": "ضمائر و فعل ماضی"
+      },
+      {
+        "name": "اسم اشاره",
+        "creator": "حسین جلیلی",
+        "grade": "7",
+        "class": ".",
+        "school": ".",
+        "url": "https://wordwall.net/resource/101498463",
+        "source_issue": 12,
+        "topic": "اسم اشاره"
+      },
+      {
+        "name": "کلمات پرسشی",
+        "creator": "حسین جلیلی",
+        "grade": "7",
+        "class": ".",
+        "school": ".",
+        "url": "https://wordwall.net/resource/103624639",
+        "source_issue": 13,
+        "topic": "کلمات پرسشی"
+      },
+      {
+        "name": "مکالمه",
+        "creator": "حسین جلیلی",
+        "grade": "7",
+        "class": ".",
+        "school": ".",
+        "url": "https://wordwall.net/resource/92755622/untitled1",
+        "source_issue": 14,
+        "topic": "مکالمه"
+      },
+      {
+        "name": "مکالمه ( حدس کلمات)",
+        "creator": "حسین جلیلی",
+        "grade": "7",
+        "class": ".",
+        "school": ".",
+        "url": "https://wordwall.net/resource/92751276/",
+        "source_issue": 15,
+        "topic": "مکالمه"
+      },
+      {
+        "name": "مذکر و مؤنث",
+        "creator": "زهرا ملکی",
+        "grade": "7",
+        "class": ".",
+        "school": ".",
+        "url": "https://wordwall.net/resource/29863287",
+        "source_issue": 17,
+        "topic": "مذکر و مؤنث",
+        "author_type": "colleague"
+      },
+      {
+        "name": "ضمائر منفصل و فعل ماضی",
+        "creator": "حسین جلیلی",
+        "grade": "7",
+        "class": ".",
+        "school": ".",
+        "url": "https://www.educaplay.com/learning-resources/24099530-learning_resource.html",
+        "source_issue": 18,
+        "topic": "ضمائر و فعل ماضی"
+      },
+      {
+        "name": "ضمائر منفصل و فعل ماضی",
+        "creator": "حسین جلیلی",
+        "grade": "8",
+        "class": ".",
+        "school": ".",
+        "url": "https://www.educaplay.com/learning-resources/24099530-learning_resource.html",
+        "source_issue": 18,
+        "topic": "ضمائر و فعل ماضی"
+      },
+      {
+        "name": "ضمائر منفصل و فعل مضارع",
+        "creator": "حسین جلیلی",
+        "grade": "8",
+        "class": ".",
+        "school": ".",
+        "url": "https://www.educaplay.com/learning-resources/27056577-learning_resource.html",
+        "source_issue": 19,
+        "topic": "ضمائر و فعل مضارع"
+      },
+      {
+        "name": "فعل امر( موش کوب )",
+        "creator": ".",
+        "grade": "9",
+        "class": ".",
+        "school": ".",
+        "url": "https://wordwall.net/resource/28437992",
+        "source_issue": 20,
+        "topic": "فعل امر",
+        "author_type": "colleague"
+      },
+      {
+        "name": "فعل امر (تشخیصی)",
+        "creator": ".",
+        "grade": "9",
+        "class": ".",
+        "school": ".",
+        "url": "https://wordwall.net/resource/28507197",
+        "source_issue": 21,
+        "topic": "فعل امر",
+        "author_type": "colleague"
+      },
+      {
+        "name": "اسم اشاره",
+        "creator": "زهرا ملکی",
+        "grade": "7",
+        "class": ".",
+        "school": ".",
+        "url": "https://wordwall.net/resource/23389160",
+        "source_issue": 22,
+        "topic": "اسم اشاره",
+        "author_type": "colleague"
+      },
+      {
+        "name": "تشخیص فعل مضارع (سرعتی)",
+        "creator": "عسکری نجفی",
+        "grade": "8",
+        "class": ".",
+        "school": ".",
+        "url": "https://wordwall.net/play/99833/516/173",
+        "source_issue": 23,
+        "topic": "فعل مضارع",
+        "author_type": "colleague"
+      },
+      {
+        "name": "مأموریت عربی",
+        "creator": "حاجیان و روستایی",
+        "grade": "9",
+        "class": "۹/۱. &  ۹/۲",
+        "school": "آیت اللّه مشکینی",
+        "url": "https://psh41781-svg.github.io/bazi-khane-arabi-hossein-jalili/games/uploads/hajian-roostaei/ma-mooriyat-arabi/index.html",
+        "source_issue": 24,
+        "topic": "آموزش جامع"
+      },
+      {
+        "name": "ضمائر منفصل و فعل ماضی",
+        "creator": "امیر علی بهرامی",
+        "grade": "7",
+        "class": "۸/۱",
+        "school": "دانش پژوه ۱",
+        "url": "http://www.wordwall.net/resource/124480037",
+        "source_issue": 11,
+        "topic": "ضمائر و فعل ماضی"
+      },
+      {
+        "name": "عملیات فرماندهی",
+        "creator": "محمد حسین مهدی وند",
+        "author_type": "teacher",
+        "grade": "9",
+        "class": "",
+        "school": "",
+        "topic": "فعل امر",
+        "url": "https://muyassir.rozblog.com/11",
+        "source_issue": 3
+      },
+      {
+        "name": "حدس اعداد به عربی",
+        "creator": "سحر یاری",
+        "grade": "7",
+        "url": "https://wordwall.net/resource/67747816",
+        "topic": "اعداد",
+        "author_type": "colleague"
+      },
+      {
+        "name": "لغات درس ۴ عربی هفتم",
+        "creator": "نامشخص",
+        "grade": "7",
+        "url": "https://wordwall.net/play/29622/670/997",
+        "topic": "واژگان",
+        "author_type": "colleague"
+      },
+      {
+        "name": "لغات درس ۵ عربی هفتم",
+        "creator": "نامشخص",
+        "grade": "7",
+        "url": "https://wordwall.net/play/29622/903/613",
+        "topic": "واژگان",
+        "author_type": "colleague"
+      },
+      {
+        "name": "لغات درس ۶ عربی هفتم",
+        "creator": "نامشخص",
+        "grade": "7",
+        "url": "https://wordwall.net/play/29623/015/578",
+        "topic": "واژگان",
+        "author_type": "colleague"
+      },
+      {
+        "name": "لغات درس ۷ عربی هفتم",
+        "creator": "نامشخص",
+        "grade": "7",
+        "url": "https://wordwall.net/play/29623/337/972",
+        "topic": "واژگان",
+        "author_type": "colleague"
+      },
+      {
+        "name": "لغات درس ۸ عربی هفتم",
+        "creator": "نامشخص",
+        "grade": "7",
+        "url": "https://wordwall.net/play/29623/897/218",
+        "topic": "واژگان",
+        "author_type": "colleague"
+      },
+      {
+        "name": "لغات درس ۹ عربی هفتم",
+        "creator": "نامشخص",
+        "grade": "7",
+        "url": "https://wordwall.net/play/29624/110/535",
+        "topic": "واژگان",
+        "author_type": "colleague"
+      },
+      {
+        "name": "لغات درس ۱۰ عربی هفتم",
+        "creator": "نامشخص",
+        "grade": "7",
+        "url": "https://wordwall.net/play/29625/283/235",
+        "topic": "واژگان",
+        "author_type": "colleague"
+      },
+      {
+        "name": "المعجم ۱، درس اول عربی هشتم",
+        "creator": "نامشخص",
+        "grade": "8",
+        "url": "https://wordwall.net/resource/25783339",
+        "topic": "واژگان",
+        "author_type": "colleague"
+      },
+      {
+        "name": "المعجم ۲، درس اول عربی هشتم",
+        "creator": "نامشخص",
+        "grade": "8",
+        "url": "https://wordwall.net/resource/25783758",
+        "topic": "واژگان",
+        "author_type": "colleague"
+      },
+      {
+        "name": "المعجم ۱، درس دوم عربی هشتم",
+        "creator": "نامشخص",
+        "grade": "8",
+        "url": "https://wordwall.net/resource/25785379",
+        "topic": "واژگان",
+        "author_type": "colleague"
+      },
+      {
+        "name": "المعجم ۲، درس دوم عربی هشتم",
+        "creator": "نامشخص",
+        "grade": "8",
+        "url": "https://wordwall.net/resource/25785627",
+        "topic": "واژگان",
+        "author_type": "colleague"
+      },
+      {
+        "name": "المعجم ۱، درس سوم عربی هشتم",
+        "creator": "نامشخص",
+        "grade": "8",
+        "url": "https://wordwall.net/resource/25797157",
+        "topic": "واژگان",
+        "author_type": "colleague"
+      },
+      {
+        "name": "المعجم ۲، درس سوم عربی هشتم",
+        "creator": "نامشخص",
+        "grade": "8",
+        "url": "https://wordwall.net/resource/25797410",
+        "topic": "واژگان",
+        "author_type": "colleague"
+      },
+      {
+        "name": "المعجم ۱، درس چهارم عربی هشتم",
+        "creator": "نامشخص",
+        "grade": "8",
+        "url": "https://wordwall.net/resource/25797616",
+        "topic": "واژگان",
+        "author_type": "colleague"
+      },
+      {
+        "name": "المعجم ۲، درس چهارم عربی هشتم",
+        "creator": "نامشخص",
+        "grade": "8",
+        "url": "https://wordwall.net/resource/25797819",
+        "topic": "واژگان",
+        "author_type": "colleague"
+      },
+      {
+        "name": "المعجم ۱، درس پنجم عربی هشتم",
+        "creator": "نامشخص",
+        "grade": "8",
+        "url": "https://wordwall.net/resource/25797993",
+        "topic": "واژگان",
+        "author_type": "colleague"
+      },
+      {
+        "name": "المعجم ۲، درس پنجم عربی هشتم",
+        "creator": "نامشخص",
+        "grade": "8",
+        "url": "https://wordwall.net/resource/25798184",
+        "topic": "واژگان",
+        "author_type": "colleague"
+      },
+      {
+        "name": "لغات درس ۶ عربی هشتم",
+        "creator": "نامشخص",
+        "grade": "8",
+        "url": "https://wordwall.net/play/28779/529/307",
+        "topic": "واژگان",
+        "author_type": "colleague"
+      },
+      {
+        "name": "لغات درس ۷ عربی هشتم",
+        "creator": "نامشخص",
+        "grade": "8",
+        "url": "https://wordwall.net/play/28779/443/281",
+        "topic": "واژگان",
+        "author_type": "colleague"
+      },
+      {
+        "name": "لغات درس ۸ عربی هشتم",
+        "creator": "نامشخص",
+        "grade": "8",
+        "url": "https://wordwall.net/play/28779/716/166",
+        "topic": "واژگان",
+        "author_type": "colleague"
+      },
+      {
+        "name": "لغات درس ۹ عربی هشتم",
+        "creator": "نامشخص",
+        "grade": "8",
+        "url": "https://wordwall.net/play/28779/829/590",
+        "topic": "واژگان",
+        "author_type": "colleague"
+      },
+      {
+        "name": "بازی عربی هشتم",
+        "creator": "سوده حسنی سعدی",
+        "grade": "8",
+        "url": "https://wordwall.net/play/24654/441/214",
+        "topic": "آموزش جامع",
+        "author_type": "colleague"
+      },
+      {
+        "name": "مرتب‌کردن جملات عربی هشتم",
+        "creator": "ویانا فیروزی",
+        "grade": "8",
+        "url": "https://wordwall.net/resource/67702982",
+        "topic": "ترتیب جمله",
+        "author_type": "colleague"
+      },
+      {
+        "name": "واژه‌های درس هفتم عربی هشتم",
+        "creator": "لیلا منافی",
+        "grade": "8",
+        "url": "https://wordwall.net/play/67082/368/847",
+        "topic": "واژگان",
+        "author_type": "colleague"
+      },
+      {
+        "name": "فعل مضارع؛ حال‌جو (۷ مرحله تشخیص و ترجمه)",
+        "creator": "مهدی‌وند",
+        "grade": "8",
+        "url": "http://rozup.ir/view/4232395/PresentTense8.html",
+        "topic": "فعل مضارع",
+        "author_type": "colleague"
+      },
+      {
+        "name": "بازی شغل‌ها (۱)",
+        "creator": "نامشخص",
+        "grade": "8",
+        "url": "https://wordwall.net/resource/24424283",
+        "topic": "مشاغل",
+        "author_type": "colleague"
+      },
+      {
+        "name": "بازی شغل‌ها (۲)",
+        "creator": "نامشخص",
+        "grade": "8",
+        "url": "https://wordwall.net/resource/24422908",
+        "topic": "مشاغل",
+        "author_type": "colleague"
+      },
+      {
+        "name": "لغات درس ۶ عربی نهم",
+        "creator": "نامشخص",
+        "grade": "9",
+        "url": "https://wordwall.net/play/28636/802/100",
+        "topic": "واژگان",
+        "author_type": "colleague"
+      },
+      {
+        "name": "لغات درس ۷ عربی نهم",
+        "creator": "نامشخص",
+        "grade": "9",
+        "url": "https://wordwall.net/play/28637/197/123",
+        "topic": "واژگان",
+        "author_type": "colleague"
+      },
+      {
+        "name": "لغات درس ۸ عربی نهم",
+        "creator": "نامشخص",
+        "grade": "9",
+        "url": "https://wordwall.net/play/28655/397/865",
+        "topic": "واژگان",
+        "author_type": "colleague"
+      },
+      {
+        "name": "لغات درس ۹ عربی نهم",
+        "creator": "نامشخص",
+        "grade": "9",
+        "url": "https://wordwall.net/play/28650/263/392",
+        "topic": "واژگان",
+        "author_type": "colleague"
+      },
+      {
+        "name": "لغات عربی نهم؛ درس نامشخص",
+        "creator": "نامشخص",
+        "grade": "9",
+        "url": "https://wordwall.net/play/28653/791/373",
+        "topic": "واژگان",
+        "author_type": "colleague"
+      },
+      {
+        "name": "بازی واژگان درس ۶ عربی نهم",
+        "creator": "عذرا مرادی",
+        "grade": "9",
+        "url": "https://www.educaplay.com/learning-resources/17565825-6.html",
+        "topic": "واژگان",
+        "author_type": "colleague"
+      },
+      {
+        "name": "ترکیبات وصفی و اضافی عربی نهم",
+        "creator": "خانم مرادی",
+        "grade": "9",
+        "url": "https://wordwall.net/play/29697/319/316",
+        "topic": "ترکیبات وصفی و اضافی",
+        "author_type": "colleague"
+      },
+      {
+        "name": "تشخیص وزن‌ها، درس دوم عربی نهم",
+        "creator": "نامشخص",
+        "grade": "9",
+        "url": "https://wordwall.net/play/39724/509/985",
+        "topic": "تشخیص وزن",
+        "author_type": "colleague"
+      },
+      {
+        "name": "مکالمه عربی؛ مناسب همه پایه‌ها",
+        "creator": "عذرا مرادی",
+        "grade": "عمومی",
+        "url": "https://wordwall.net/play/64366/794/427",
+        "topic": "مکالمه",
+        "author_type": "colleague"
+      },
+      {
+        "name": "فعل ماضی؛ تشخیص و ترجمه",
+        "creator": "عسکری نجفی",
+        "grade": "عمومی",
+        "url": "https://www.educaplay.com/learning-resources/22197167-learning_resource.html",
+        "topic": "فعل ماضی",
+        "author_type": "colleague"
+      },
+      {
+        "name": "ضمایر منفصل",
+        "creator": "رقیه رضائی چلمه‌سرا",
+        "grade": "عمومی",
+        "url": "https://www.educaplay.com/learning-resources/21631764-learning_resource.html",
+        "topic": "ضمائر",
+        "author_type": "colleague"
+      },
+      {
+        "name": "تطابق ضمایر و فعل ماضی",
+        "creator": "نامشخص",
+        "grade": "عمومی",
+        "url": "https://wordwall.net/play/13858/696/9305",
+        "topic": "ضمائر و فعل ماضی",
+        "author_type": "colleague"
+      },
+      {
+        "name": "تطابق ضمایر و فعل مضارع",
+        "creator": "نامشخص",
+        "grade": "عمومی",
+        "url": "https://wordwall.net/play/14254/102/6599",
+        "topic": "ضمائر و فعل مضارع",
+        "author_type": "colleague"
+      },
+      {
+        "name": "مرور فعل ماضی",
+        "creator": "نامشخص",
+        "grade": "عمومی",
+        "url": "https://wordwall.net/play/66927/743/533",
+        "topic": "فعل ماضی",
+        "author_type": "colleague"
+      },
+      {
+        "name": "فعل نهی",
+        "creator": "ریحانه نصیریان",
+        "grade": "عمومی",
+        "url": "https://wordwall.net/play/66928/779/925",
+        "topic": "فعل نهی",
+        "author_type": "colleague"
+      },
+      {
+        "name": "ضمائر منفصل و متصل",
+        "creator": "ریحانه نصیریان",
+        "grade": "عمومی",
+        "url": "https://wordwall.net/play/27664/869/1618",
+        "topic": "ضمائر",
+        "author_type": "colleague"
+      },
+      {
+        "name": "بازی آموزشی حیوانات",
+        "creator": "سنا صرامی",
+        "grade": "عمومی",
+        "url": "https://wordwall.net/resource/67729938",
+        "topic": "حیوانات",
+        "author_type": "colleague"
+      },
+      {
+        "name": "بازی اعداد (۱)",
+        "creator": "نامشخص",
+        "grade": "7",
+        "url": "https://wordwall.net/play/26169/582/134",
+        "topic": "اعداد",
+        "author_type": "colleague"
+      },
+      {
+        "name": "بازی اعداد (۲)",
+        "creator": "نامشخص",
+        "grade": "7",
+        "url": "https://wordwall.net/play/26169/582/889",
+        "topic": "اعداد",
+        "author_type": "colleague"
+      },
+      {
+        "name": "بازی اعداد (۳)",
+        "creator": "نامشخص",
+        "grade": "7",
+        "url": "https://wordwall.net/play/26169/582/692",
+        "topic": "اعداد",
+        "author_type": "colleague"
+      },
+      {
+        "name": "تشخیص مفرد و جمع مکسر",
+        "creator": "نامشخص",
+        "grade": "7",
+        "url": "https://wordwall.net/resource/103629580",
+        "topic": "مفرد و جمع مکسر",
+        "author_type": "colleague"
+      },
+      {
+        "name": "علامت‌های اسم",
+        "creator": "نامشخص",
+        "grade": "7",
+        "url": "https://wordwall.net/play/26054/824/987",
+        "topic": "قواعد اسم",
+        "author_type": "colleague"
+      },
+      {
+        "name": "انواع اسم (۱)",
+        "creator": "نامشخص",
+        "grade": "7",
+        "url": "https://wordwall.net/play/26054/824/653",
+        "topic": "قواعد اسم",
+        "author_type": "colleague"
+      },
+      {
+        "name": "انواع اسم (۲)",
+        "creator": "نامشخص",
+        "grade": "7",
+        "url": "https://wordwall.net/resource/24332214",
+        "topic": "قواعد اسم",
+        "author_type": "colleague"
+      },
+      {
+        "name": "انواع اسم (۳)",
+        "creator": "نامشخص",
+        "grade": "7",
+        "url": "https://wordwall.net/resource/24332898",
+        "topic": "قواعد اسم",
+        "author_type": "colleague"
+      },
+      {
+        "name": "معنی کلمات",
+        "creator": "نامشخص",
+        "grade": "7",
+        "url": "https://wordwall.net/resource/24333546",
+        "topic": "واژگان",
+        "author_type": "colleague"
+      },
+      {
+        "name": "مرور عربی هشتم، درس‌های ۱ تا ۵",
+        "creator": "نامشخص",
+        "grade": "8",
+        "topic": "مرور و آموزش جامع درس‌های ۱ تا ۵",
+        "url": "https://hj6896731-eng.github.io/bazi-khane-arabi-hossein-jalili/games/uploads/moroor-arabi-hashtom/index.html",
+        "author_type": "colleague"
+      },
+      {
+        "name": "مسابقهٔ قیمةُ العلم – عربی هفتم، درس ۴",
+        "creator": "کاظم مجدیان‌خو",
+        "grade": "7",
+        "topic": "قیمة العلم؛ درس ۴",
+        "url": "https://hj6896731-eng.github.io/bazi-khane-arabi-hossein-jalili/games/uploads/gheymat-ol-elm-7-lesson4/index.html",
+        "author_type": "colleague"
+      },
+      {
+        "name": "بازی آموزشی جامع عربی هشتم – درس ۲",
+        "creator": "کاظم مجدیان‌خو",
+        "grade": "8",
+        "topic": "آموزش جامع درس ۲",
+        "url": "https://hj6896731-eng.github.io/bazi-khane-arabi-hossein-jalili/games/uploads/arabic-8-lesson2/index.html",
+        "author_type": "colleague"
+      },
+      {
+        "name": "مگاگیم چالشی عربی نهم – درس ۲",
+        "creator": "نامشخص",
+        "grade": "9",
+        "topic": "آموزش و تمرین درس ۲",
+        "url": "https://hj6896731-eng.github.io/bazi-khane-arabi-hossein-jalili/games/uploads/mega-game-arabi-9-lesson2/index.html",
+        "author_type": "colleague"
+      },
+      {
+        "name": "بازی آموزشی جامع قیمة العلم – عربی هفتم",
+        "creator": "کاظم مجدیان‌خو",
+        "grade": "7",
+        "topic": "آموزش جامع درس ۴",
+        "url": "https://hj6896731-eng.github.io/bazi-khane-arabi-hossein-jalili/games/uploads/gheymat-ol-elm-7-final/index.html",
+        "author_type": "colleague"
+      },
+      {
+        "name": "پرسش‌های سه‌گزینه‌ای درس اول عربی نهم",
+        "creator": "نامشخص",
+        "grade": "9",
+        "topic": "آزمون و پرسش‌های سه‌گزینه‌ای درس اول",
+        "url": "https://hj6896731-eng.github.io/bazi-khane-arabi-hossein-jalili/games/uploads/arabic-9-exam-lesson1/index.html",
+        "author_type": "colleague"
+      },
+      {
+        "name": "آکادمی بزرگ زبان عربی",
+        "creator": "سید رضا رضایی",
+        "grade": "9",
+        "class": "۹/۴",
+        "school": "مشکینی",
+        "url": "https://hj6896731-eng.github.io/bazi-khane-arabi-hossein-jalili/games/uploads/sayed-reza-rezaei/academy-arabi/",
+        "topic": "آموزش جامع",
+        "author_type": "student"
+      },
+      {
+        "name": "نبردگاه اسرار عربی",
+        "creator": "سید رضا رضایی",
+        "grade": "9",
+        "class": "۹/۴",
+        "school": "مشکینی",
+        "url": "https://hj6896731-eng.github.io/bazi-khane-arabi-hossein-jalili/games/uploads/sayed-reza-rezaei/razgah-arabi/",
+        "topic": "آموزش جامع",
+        "author_type": "student"
+      },
+      {
+        "name": "سرزمین اسرار عربی",
+        "creator": "سید رضا رضایی",
+        "grade": "9",
+        "class": "۹/۴",
+        "school": "مشکینی",
+        "url": "https://hj6896731-eng.github.io/bazi-khane-arabi-hossein-jalili/games/uploads/sayed-reza-rezaei/sarzamin-asrar-arabi/",
+        "topic": "آموزش جامع",
+        "author_type": "student"
+      },
+      {
+        "name": "قهرمانان سرزمین افعال ـ فعل نهی",
+        "creator": "مریم عجم اکرامی",
+        "grade": "9",
+        "topic": "فعل نهی",
+        "url": "https://hj6896731-eng.github.io/bazi-khane-arabi-hossein-jalili/games/uploads/maryam-ajam-ekrami/fel-nahi/",
+        "author_type": "colleague"
+      },
+      {
+        "name": "آموزش و بازی فعل‌های عربی",
+        "creator": "arabi789_ansari",
+        "grade": "8",
+        "topic": "فعل ماضی و مضارع",
+        "url": "https://hj6896731-eng.github.io/bazi-khane-arabi-hossein-jalili/games/uploads/eita-channel-789/arabic-verbs-8/",
+        "author_type": "colleague"
+      }
+    ]
+  },
+  "honorsData": {
+    "version": 1,
+    "schools": {
+      "آیت الله مشکینی": 1,
+      "دانش پژوه ۱": 2
+    },
+    "games": {
+      "https://amirexiled1300-star.github.io/arabi-game-new/": {
+        "level": "gold",
+        "reasons": [
+          "خلاقیت و ایده‌پردازی در طراحی بازی",
+          "ارتباط دقیق با محتوای کتاب درسی",
+          "عمق و کیفیت آموزشی مناسب",
+          "تنوع سؤال‌ها و مراحل بازی",
+          "طراحی گرافیکی و ظاهری جذاب",
+          "تلاش و پیگیری در اصلاح و تکمیل بازی"
+        ],
+        "reason": "خلاقیت و ایده‌پردازی در طراحی بازی؛ ارتباط دقیق با محتوای کتاب درسی؛ عمق و کیفیت آموزشی مناسب؛ تنوع سؤال‌ها و مراحل بازی؛ طراحی گرافیکی و ظاهری جذاب؛ تلاش و پیگیری در اصلاح و تکمیل بازی توضیح دبیر: ثبت نشده\n\nدرخواست از پنل مدیریت دبیر بازی‌خانه عربی ارسال شده است."
+      },
+      "https://psh41781-svg.github.io/bazi-khane-arabi-hossein-jalili/games/uploads/hajian-roostaei/ma-mooriyat-arabi/index.html": {
+        "level": "gold",
+        "reason": "این اثر حاصل طراحی و کار گروهیِ زمان‌بر و پرداخت چندمرحله‌ای است؛ تلاش برای ساخت تجربه‌ای کامل‌تر و اصلاح و تکمیل بازی، دلیل انتخاب آن به‌عنوان اثر برجسته است."
+      },
+      "https://muyassir.rozblog.com/11": {
+        "level": "gold",
+        "reasons": [
+          "خلاقیت و ایده‌پردازی در طراحی بازی",
+          "ارتباط دقیق با محتوای کتاب درسی",
+          "عمق و کیفیت آموزشی مناسب",
+          "تنوع سؤال‌ها و مراحل بازی",
+          "طراحی گرافیکی و ظاهری جذاب",
+          "استفاده از روش‌های جذاب برای یادگیری",
+          "داشتن مراحل چالش‌برانگیز و هدفمند",
+          "ابتکار در شیوه آموزش و ارزشیابی"
+        ],
+        "reason": "خلاقیت و ایده‌پردازی در طراحی بازی؛ ارتباط دقیق با محتوای کتاب درسی؛ عمق و کیفیت آموزشی مناسب؛ تنوع سؤال‌ها و مراحل بازی؛ طراحی گرافیکی و ظاهری جذاب؛ استفاده از روش‌های جذاب برای یادگیری؛ داشتن مراحل چالش‌برانگیز و هدفمند؛ ابتکار در شیوه آموزش و ارزشیابی"
+      }
+    }
+  }
+}
