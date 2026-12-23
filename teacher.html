@@ -335,7 +335,7 @@ function issueField(body,heading){
  const start=String(body||'').indexOf(marker);
  if(start<0)return '';
  const rest=String(body||'').slice(start+marker.length).trimStart();
- const end=rest.indexOf('\\n### ');
+ const end=rest.indexOf(String.fromCharCode(10)+'### ');
  const value=(end<0?rest:rest.slice(0,end)).trim();
  return ['', '_no response_', 'none'].includes(value.toLowerCase())?'':value;
 }
