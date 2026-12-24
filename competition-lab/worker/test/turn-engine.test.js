@@ -115,7 +115,8 @@ test("a timed-out third question passes the turn to the opponent", () => {
   expireTurnQuestion(state, { playerId: "p1", questionId: "a3" });
   assert.equal(state.turnIndex, 1);
   assert.equal(state.questionIndex, 0);
-  assert.equal(turnSnapshotFor(state, "p2").status, "your_turn");
+  assert.equal(state.turnStarted, false);
+  assert.equal(turnSnapshotFor(state, "p2").status, "your_turn_not_started");
 });
 
 test("Worker entrypoint and isolated Durable Object module load in Node", () => {
@@ -130,7 +131,7 @@ test("Durable Object snapshot never sends the active question to the opponent", 
   room.state = {
     code: "ABCDEFGH", grade: "7", status: "playing",
     players: [{ id: "p1", name: "بازیکن یک", connected: true }, { id: "p2", name: "بازیکن دو", connected: true }],
-    match, questionDeadline: Date.now() + 20000, feedback: null
+    match, questionDeadline: null, feedback: null
   };
   const active = room.snapshot("p1");
   const opponent = room.snapshot("p2");
