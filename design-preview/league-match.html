@@ -21,6 +21,25 @@ button{font:inherit;cursor:pointer}.shell{width:min(900px,100%);margin:auto}.top
 .finish{display:none;text-align:center;padding:24px}.finish.show{display:block}.finish h2{color:var(--gold2);font-size:22px;margin:0 0 8px}.finish p{font-size:12px;color:var(--muted)}
 .note{text-align:center;color:#728198;font-size:10px;line-height:1.9;margin:14px 10px 0}
 @media(max-width:540px){body{padding:12px}.top{margin-bottom:18px}.arena{padding:10px}.players{gap:0}.player{padding:10px 8px;border-radius:0}.identity{gap:7px}.avatar{width:37px;height:37px;border-radius:11px;font-size:16px}.player-info b{font-size:11px}.player-info small{font-size:9px}.level{font-size:9px;padding:3px 5px}.turn{font-size:10px;margin:10px 0 8px;min-height:31px}.lamps{gap:8px}.lamp{width:17px;height:17px}.vs{top:43px;width:25px;height:25px}.card-head{padding:12px}.stage-area{padding:12px 10px}.history{padding:9px}.history-row{grid-template-columns:42px 1fr 1fr;gap:4px;padding:7px 4px}.mini-lamp{width:8px;height:8px}.total-score{padding:10px 12px}.total-score strong{font-size:22px}.action-area{align-items:flex-start;flex-direction:column}.controls{width:100%}.answer{flex:1;padding:10px 7px}.reset{width:100%}}
+/* compact single-card layout */
+.top,.title,.card-head,.note,.stage-area,.vs,.turn,.lamp-label{display:none!important}
+body{padding:10px}.shell{width:min(560px,100%);margin:8px auto}
+.match-card{border-radius:19px;padding:12px}.arena{padding:0}
+.players{border:0;border-bottom:1px solid #34445c;border-radius:0;background:transparent;padding:0 3px 12px}
+.player{padding:5px 8px!important;background:transparent!important;box-shadow:none!important}.player+.player{border:0}
+.identity{justify-content:center;gap:8px}.avatar{width:39px;height:39px;border-radius:50%;font-size:16px}
+.player-info b{font-size:11px;text-align:center}.player-info small,.level,.players .lamps{display:none!important}
+.history{margin-top:0;padding:10px 0 0;border:0;background:transparent}.history-head{display:none!important}
+.history-list{max-height:none;overflow:visible;gap:5px}.history-row{grid-template-columns:48px 1fr 1fr;min-height:39px;padding:7px 5px}
+.history-row.current{border-color:#b08a4d;background:#292719}.history-stage{font-size:10px}
+.history-player{gap:7px}.mini-lamp{width:14px;height:14px}
+.history-row.current .turn-inline{grid-column:1/-1;text-align:center;color:#f1d89e;font-size:10px;padding-top:3px}
+.total-score{margin-top:10px;padding:8px 10px;border-radius:10px;justify-content:center;gap:14px}
+.total-score small,.total-score .score-names{display:none!important}.total-score strong{font-size:23px}
+.action-area{padding:10px 0 0;border-top:1px solid #34445c;flex-direction:column;gap:7px}
+.message{text-align:center;font-size:10px}.controls{width:100%}.answer{flex:1}
+.finish{padding:12px 0 0}
+@media(max-width:390px){.match-card{padding:9px}.history-row{grid-template-columns:42px 1fr 1fr}.mini-lamp{width:12px;height:12px}.history-player{gap:5px}}
 </style></head>
 <body><main class="shell">
 <header class="top"><div class="brand"><div class="mark">ع</div><div><b>بازی‌خانه عربی</b><small>لیگ اصلی · مسابقه</small></div></div><span class="tag">مسابقهٔ لیگ</span></header>
@@ -41,7 +60,7 @@ button{font:inherit;cursor:pointer}.shell{width:min(900px,100%);margin:auto}.top
     <p class="lamp-label">وضعیت سه پاسخ این سری</p><div class="lamps" id="lampsB"><i class="lamp"></i><i class="lamp"></i><i class="lamp"></i></div>
    </article>
   </div>
-  <section class="stage-area"><div class="stage-top"><b>پیشرفت مسابقه</b><span id="stageCaption">۰ سری تکمیل شده</span></div><div class="stages" id="stages"></div><div class="stage-numbers" id="stageNumbers"></div></section><section class="history"><div class="history-head"><b>کارنامهٔ سری‌ها</b><span>چراغ‌های پاسخ در تمام سری‌ها باقی می‌مانند</span></div><div class="history-list" id="historyList"></div></section><section class="total-score"><div><small>امتیاز کل مسابقه</small><strong id="totalScore">۰ – ۰</strong></div><div class="score-names">بازیکن اول <span> | </span> بازیکن دوم<br/>مجموع پاسخ‌های درست دو بازیکن</div></section>
+  <section class="stage-area"><div class="stage-top"><b>پیشرفت مسابقه</b><span id="stageCaption">۰ سری تکمیل شده</span></div><div class="stages" id="stages"></div><div class="stage-numbers" id="stageNumbers"></div></section><section class="history"><div class="history-list" id="historyList"></div></section><section class="total-score"><div><small>امتیاز کل مسابقه</small><strong id="totalScore">۰ – ۰</strong></div><div class="score-names">بازیکن اول <span> | </span> بازیکن دوم<br/>مجموع پاسخ‌های درست دو بازیکن</div></section>
  </div>
  <div class="action-area" id="actionArea"><div class="message" id="message"><b>نوبت توئه.</b> سه سؤال این سری را پاسخ بده.</div><div class="controls"><button class="answer good" id="correctBtn">پاسخ درست</button><button class="answer bad" id="wrongBtn">پاسخ غلط</button></div></div>
  <div class="finish" id="finish"><h2>مسابقه به پایان رسید</h2><p>هر هفت سری تکمیل شد. برنده بر اساس تعداد کل پاسخ‌های درست مشخص می‌شود.</p><button class="answer" onclick="restart()">اجرای دوبارهٔ نمونه</button></div>
@@ -68,7 +87,7 @@ function draw(){
   $('turn'+p).innerHTML='<i class="dot"></i><span>'+label+'</span>';
  });
  $('historyList').innerHTML=history.map((h,i)=>'<div class="history-row"><span class="history-stage">سری '+fa(i+1)+'</span><span class="history-player">'+lamps(h.A,true)+'</span><span class="history-player">'+lamps(h.B,true)+'</span></div>').join('')+
- (finished?'':'<div class="history-row current"><span class="history-stage">سری '+fa(stage)+' · جاری</span><span class="history-player">'+lamps(answers.A,true)+'</span><span class="history-player">'+lamps(answers.B,true)+'</span></div>');
+ (finished?'':'<div class="history-row current"><span class="history-stage">سری '+fa(stage)+'</span><span class="history-player">'+lamps(answers.A,true)+'</span><span class="history-player">'+lamps(answers.B,true)+'</span><span class="turn-inline">'+(active==='A'?'نوبت توئه':'نوبت رقیبه')+'</span></div>');
  $('totalScore').textContent=fa(scores.A)+' – '+fa(scores.B);
  $('message').innerHTML=active==='A'?'<b>نوبت توئه.</b> سه سؤال این سری را پاسخ بده.':'<b>نوبت رقیبه.</b> پاسخ‌های تو ثبت شده؛ رقیب سه سؤالش را پاسخ می‌دهد.';
  $('correctBtn').disabled=count>=3;$('wrongBtn').disabled=count>=3;
