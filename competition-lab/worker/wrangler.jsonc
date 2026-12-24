@@ -9,7 +9,7 @@
     "run_worker_first": ["/api/*"]
   },
   "durable_objects": {
-    "bindings": [{ "name": "ROOMS", "class_name": "MatchRoom" }]
+    "bindings": [{ "name": "ROOMS", "class_name": "MatchRoom" }, { "name": "LIMITS", "class_name": "JoinRateLimit" }]
   },
-  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["MatchRoom"] }]
+  "migrations": [\n    { "tag": "v1", "new_sqlite_classes": ["MatchRoom"] },\n    { "tag": "v2", "new_sqlite_classes": ["JoinRateLimit"] }\n  ]
 }
