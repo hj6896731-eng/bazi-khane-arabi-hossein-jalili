@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>پایان مسابقه | جایزه و پیشرفت</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--gold:#e9bf68;--gold2:#ffe3a0;--muted:#9baac0;--line:#2c3b52;--panel:#152236;--green:#80d2ad}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -10%,#34435b 0,transparent 45%),linear-gradient(145deg,#080d17,#111d2e 65%,#080f1b);font-family:Vazirmatn,Tahoma,sans-serif;color:#f5f2ea;display:grid;place-items:center;padding:22px}
+button{font:inherit;cursor:pointer}.shell{width:min(560px,100%)}.brand{text-align:center;margin-bottom:19px;color:#e8d8b2;font-weight:800;font-size:13px}.brand span{display:inline-grid;place-items:center;width:34px;height:34px;border:1px solid #987a43;border-radius:11px;color:var(--gold2);margin-left:8px;vertical-align:middle;background:#332a1d}
+.panel{border:1px solid #34445b;border-radius:23px;background:linear-gradient(150deg,#1b2a40f5,#101a29f7);box-shadow:0 25px 80px #0007;overflow:hidden}.hero{text-align:center;padding:27px 22px 21px;background:radial-gradient(ellipse at 50% 0,#80602c44,transparent 70%);border-bottom:1px solid #2c3a4e}.trophy{width:72px;height:72px;margin:0 auto 10px;border-radius:22px;display:grid;place-items:center;font-size:35px;color:#ffe4a0;border:1px solid #987844;background:linear-gradient(145deg,#594323,#242b35);box-shadow:0 8px 30px #d4a84c22}.eyebrow{font-size:10px;letter-spacing:1px;color:var(--gold);font-weight:800}.hero h1{font-size:26px;margin:5px 0 2px}.hero p{margin:0;color:var(--muted);font-size:12px}.result{display:flex;justify-content:center;align-items:center;gap:14px;margin-top:17px}.player{display:flex;align-items:center;gap:7px;font-size:12px}.avatar{width:29px;height:29px;border-radius:9px;display:grid;place-items:center;background:#33445a;color:#fff;font-weight:800}.score{font-weight:900;color:var(--gold2);font-size:17px}.versus{color:#75869d;font-size:10px}
+.rewards{padding:20px;display:grid;gap:17px}.reward-title{font-size:12px;color:#c9d4e2;font-weight:700;margin-bottom:9px}.wallet{position:relative;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 15px;border:1px solid #705a34;border-radius:15px;background:linear-gradient(110deg,#352c1d,#202a37 75%);overflow:hidden}.wallet-label{display:flex;align-items:center;gap:10px}.coin-icon{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;background:#594522;border:1px solid #c49a4d;color:#ffe39a;font-size:24px;box-shadow:inset 0 0 0 4px #ffffff08}.wallet small{display:block;color:#c4b58e;font-size:10px}.wallet b{display:block;font-size:19px;color:#ffe3a0;font-variant-numeric:tabular-nums}.coin-gain{color:var(--green);font-size:12px;font-weight:900;white-space:nowrap;opacity:0;transform:translateY(7px)}.coin-gain.show{animation:gainPop .55s ease forwards}.coin-rain{position:absolute;inset:0;pointer-events:none;overflow:hidden}.fall-coin{position:absolute;top:-30px;right:var(--x);font-size:19px;color:#ffd56e;text-shadow:0 2px 8px #f4bd4d88;animation:coinFall var(--dur) cubic-bezier(.2,.65,.3,1) var(--delay) forwards;opacity:0}
+@keyframes coinFall{0%{transform:translateY(-15px) rotate(0) scale(.5);opacity:0}12%{opacity:1}78%{opacity:1}100%{transform:translateY(125px) rotate(500deg) scale(.65);opacity:0}}
+@keyframes gainPop{to{opacity:1;transform:translateY(0)}}
+.xp-card{padding:15px;border:1px solid #39475b;border-radius:15px;background:#101b2b}.xp-top{display:flex;align-items:center;justify-content:space-between;gap:10px}.level-pill{border:1px solid #80673b;border-radius:9px;padding:5px 9px;background:#332a1e;color:var(--gold2);font-size:11px;font-weight:800}.xp-caption{color:var(--muted);font-size:10px}.track{height:13px;margin-top:13px;border-radius:20px;background:#091321;border:1px solid #34445a;overflow:hidden;position:relative}.fill{height:100%;width:72%;border-radius:20px;background:linear-gradient(90deg,#9b7335,#f6d789);box-shadow:0 0 15px #e7bd6940;transition:width 1.65s cubic-bezier(.2,.75,.2,1)}.fill.levelup{transition:none;width:0}.fill.second{transition:width .95s cubic-bezier(.2,.75,.2,1)}.level-toast{height:0;overflow:hidden;text-align:center;color:#ffe2a0;font-weight:900;font-size:15px;opacity:0}.level-toast.show{height:28px;padding-top:8px;animation:levelPop .7s ease both}@keyframes levelPop{0%{opacity:0;transform:scale(.75)}65%{opacity:1;transform:scale(1.08)}100%{opacity:1;transform:scale(1)}}
+.actions{display:flex;justify-content:center;padding:0 20px 20px}.replay{border:1px solid #8e713f;background:#332b20;color:#f6d995;border-radius:11px;padding:10px 18px;font-size:11px;font-weight:800}.replay:hover{background:#463820}.foot{text-align:center;color:#728198;font-size:9px;margin-top:13px;line-height:1.9}
+@media(max-width:420px){body{padding:13px}.hero{padding:22px 14px 18px}.rewards{padding:14px}.hero h1{font-size:23px}.wallet{padding:12px}.result{gap:9px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<main class="shell">
+<div class="brand"><span>ع</span>بازی‌خانه عربی</div>
+<section class="panel">
+<header class="hero">
+<div class="trophy">♛</div><div class="eyebrow">MATCH COMPLETE</div><h1>پیروزی!</h1><p>مسابقه با موفقیت به پایان رسید</p>
+<div class="result"><div class="player"><span class="avatar">ح</span><b>بازیکن تو</b></div><div class="score">۳ - ۲</div><div class="versus">در برابر</div><div class="player"><span class="avatar">م</span><b>محمد</b></div></div>
+</header>
+<div class="rewards">
+<section><div class="reward-title">جایزهٔ مسابقه</div><div class="wallet" id="wallet">
+<div class="wallet-label"><div class="coin-icon">◉</div><div><small>موجودی کیف پول</small><b id="balance">۲۴۰</b></div></div><div class="coin-gain" id="coinGain">+۳۵ سکه</div><div class="coin-rain" id="coinRain"></div>
+</div></section>
+<section class="xp-card">
+<div class="xp-top"><span class="reward-title" style="margin:0">پیشرفت سطح</span><span class="level-pill" id="levelLabel">LEVEL ۱۸</span></div>
+<div class="track"><div class="fill" id="xpFill"></div></div>
+<div class="level-toast" id="levelToast">✦ ارتقا به سطح ۱۹ ✦</div>
+</section>
+</div>
+<div class="actions"><button class="replay" id="replay">اجرای دوباره</button></div>
+</section>
+<div class="foot">پیش‌نمایش تعاملی با اعداد فرضی؛ مقدار جایزه و XP در نسخهٔ نهایی از نتیجهٔ واقعی مسابقه محاسبه می‌شود.</div>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const fa=n=>new Intl.NumberFormat('fa-IR').format(n);
+let timers=[];
+function clearTimers(){timers.forEach(clearTimeout);timers=[]}
+function run(){
+ clearTimers();
+ const fill=$('xpFill'),gain=$('coinGain'),toast=$('levelToast'),rain=$('coinRain');
+ fill.className='fill';fill.style.width='72%';$('levelLabel').textContent='LEVEL ۱۸';
+ $('balance').textContent=fa(240);gain.classList.remove('show');toast.classList.remove('show');rain.innerHTML='';
+ // سکه‌ها هم‌زمان با حرکت نوار به سمت کیف پول می‌ریزند.
+ for(let i=0;i<13;i++){
+  const c=document.createElement('span');c.className='fall-coin';c.textContent='●';
+  c.style.setProperty('--x',(5+i*7.4)+'%');c.style.setProperty('--dur',(0.75+(i%4)*0.13)+'s');c.style.setProperty('--delay',(i*0.075)+'s');rain.append(c);
+ }
+ timers.push(setTimeout(()=>{$('balance').textContent=fa(275);gain.classList.add('show')},1050));
+ timers.push(setTimeout(()=>{fill.style.width='100%'},180));
+ // XP از ۷۲٪ به ۱۰۰٪ می‌رسد؛ سپس سطح ارتقا می‌یابد و XP اضافه به نوار سطح تازه منتقل می‌شود.
+ timers.push(setTimeout(()=>{toast.classList.add('show');$('levelLabel').textContent='LEVEL ۱۹';fill.classList.add('levelup');fill.style.width='0%'},2050));
+ timers.push(setTimeout(()=>{toast.classList.remove('show');fill.className='fill second';fill.style.width='0%'},2850));
+ timers.push(setTimeout(()=>{fill.style.width='17%'},3000));
+}
+$('replay').addEventListener('click',run);
+run();
+</script>
+</body></html>
