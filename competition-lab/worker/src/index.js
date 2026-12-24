@@ -25,6 +25,7 @@ export default {
     if (request.method === "POST" && url.pathname === "/api/rooms") {
       let body;
       try { body = await request.json(); } catch { return json({ error: "اطلاعات ارسالی معتبر نیست." }, 400); }
+      if (!body || typeof body !== "object" || Array.isArray(body)) return json({ error: "ساختار اطلاعات ارسالی معتبر نیست." }, 400);
       const grade = safeGrade(body.grade);
       const name = String(body.name || "").trim().slice(0, 30);
       if (!grade || !name) return json({ error: "نام بازیکن و پایهٔ معتبر الزامی است." }, 400);
@@ -47,6 +48,7 @@ export default {
       if (action === "join" && request.method === "POST") {
         let body;
         try { body = await request.json(); } catch { return json({ error: "اطلاعات ارسالی معتبر نیست." }, 400); }
+        if (!body || typeof body !== "object" || Array.isArray(body)) return json({ error: "ساختار اطلاعات ارسالی معتبر نیست." }, 400);
         const grade = safeGrade(body.grade);
         const name = String(body.name || "").trim().slice(0, 30);
         if (!grade || !name) return json({ error: "نام بازیکن و پایهٔ معتبر الزامی است." }, 400);
@@ -60,6 +62,7 @@ export default {
         return stub.fetch("https://room.internal/socket?token=" + encodeURIComponent(token), request);
       }
     }
+    if (url.pathname.startsWith("/api/")) return json({ error: "مسیر API پیدا نشد." }, 404);
     return env.ASSETS.fetch(request);
   }
 };
