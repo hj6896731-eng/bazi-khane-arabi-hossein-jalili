@@ -14,7 +14,7 @@ const random = (n = 24) => {
 };
 const roomCode = () => {
   const alphabet = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
-  const bytes = crypto.getRandomValues(new Uint8Array(6));
+  const bytes = crypto.getRandomValues(new Uint8Array(8));
   return Array.from(bytes, b => alphabet[b % alphabet.length]).join("");
 };
 const safeGrade = g => ["7", "8", "9"].includes(String(g)) ? String(g) : null;
@@ -27,7 +27,7 @@ export default {
       try { body = await request.json(); } catch { return json({ error: "اطلاعات ارسالی معتبر نیست." }, 400); }
       if (!body || typeof body !== "object" || Array.isArray(body)) return json({ error: "ساختار اطلاعات ارسالی معتبر نیست." }, 400);
       const grade = safeGrade(body.grade);
-      const name = String(body.name || "").trim().slice(0, 30);
+      const name = typeof body.name === "string" ? body.name.trim().slice(0, 30) : "";
       if (!grade || !name) return json({ error: "نام بازیکن و پایهٔ معتبر الزامی است." }, 400);
       let code, stub;
       for (let i = 0; i < 5; i++) {
@@ -50,7 +50,7 @@ export default {
         try { body = await request.json(); } catch { return json({ error: "اطلاعات ارسالی معتبر نیست." }, 400); }
         if (!body || typeof body !== "object" || Array.isArray(body)) return json({ error: "ساختار اطلاعات ارسالی معتبر نیست." }, 400);
         const grade = safeGrade(body.grade);
-        const name = String(body.name || "").trim().slice(0, 30);
+        const name = typeof body.name === "string" ? body.name.trim().slice(0, 30) : "";
         if (!grade || !name) return json({ error: "نام بازیکن و پایهٔ معتبر الزامی است." }, 400);
         return stub.fetch("https://room.internal/join", {
           method: "POST", headers: { "content-type": "application/json" },
@@ -121,14 +121,17 @@ export class MatchRoom {
       const player = { id: crypto.randomUUID(), token: random(), name: body.name, score: 0, connected: false, answeredCurrent: false };
       this.state = {
         code: body.code, grade: body.grade, status: "waiting", players: [player],
-        questions: QUESTIONS, questionIndex: 0, deadline: null, durationMs: 20000
+        questions: QUESTIONS, questionIndex: 0, deadline: null, durationMs: 20000,
+        waitingExpiresAt: Date.now() + 10 * 60 * 1000, reconnectUntil: null
       };
       await this.save();
+      await this.ctx.storage.setAlarm(this.state.waitingExpiresAt);
       return json({ code: body.code, token: player.token, playerId: player.id, status: "waiting" }, 201);
     }
     if (request.method === "POST" && url.pathname === "/join") {
       await this.load();
       if (!this.state) return json({ error: "اتاق پیدا نشد." }, 404);
+      if (this.state.status === "expired") return json({ error: "مهلت این اتاق تمام شده است؛ اتاق تازه‌ای بسازید." }, 410);
       if (this.state.status !== "waiting" || this.state.players.length >= 2) return json({ error: "این اتاق دیگر ظرفیت پذیرش ندارد." }, 409);
       const body = await request.json();
       if (String(body.grade) !== this.state.grade) return json({ error: "فقط دانش‌آموزان همان پایه می‌توانند وارد این مسابقه شوند." }, 403);
@@ -153,9 +156,14 @@ export class MatchRoom {
       await this.save();
       if (this.state.players.length === 2 && this.state.players.every(p => p.connected) && this.state.status === "waiting") {
         this.state.status = "playing";
+        this.state.waitingExpiresAt = null;
         this.state.deadline = Date.now() + this.state.durationMs;
         await this.save();
-        await this.ctx.storage.setAlarm(this.state.deadline);
+        await this.scheduleAlarm();
+      } else if (this.state.status === "playing") {
+        this.state.reconnectUntil = null;
+        await this.save();
+        await this.scheduleAlarm();
       }
       this.broadcast();
       return new Response(null, { status: 101, webSocket: client });
@@ -184,6 +192,14 @@ export class MatchRoom {
     else this.broadcast();
   }
 
+  async scheduleAlarm() {
+    if (!this.state) return;
+    const deadlines = [this.state.deadline, this.state.reconnectUntil].filter(Number.isFinite);
+    if (deadlines.length) await this.ctx.storage.setAlarm(Math.min(...deadlines));
+    else if (Number.isFinite(this.state.waitingExpiresAt)) await this.ctx.storage.setAlarm(this.state.waitingExpiresAt);
+    else await this.ctx.storage.deleteAlarm();
+  }
+
   async advance() {
     if (!this.state || this.state.status !== "playing") return;
     this.state.questionIndex++;
@@ -194,17 +210,38 @@ export class MatchRoom {
     } else {
       this.state.players.forEach(p => p.answeredCurrent = false);
       this.state.deadline = Date.now() + this.state.durationMs;
-      await this.ctx.storage.setAlarm(this.state.deadline);
     }
     await this.save();
+    await this.scheduleAlarm();
     this.broadcast();
   }
 
   async alarm() {
     await this.load();
-    if (this.state?.status === "playing" && this.state.deadline && Date.now() >= this.state.deadline) {
-      await this.advance();
+    if (!this.state) return;
+    const now = Date.now();
+    if (this.state.status === "waiting" && this.state.waitingExpiresAt && now >= this.state.waitingExpiresAt) {
+      this.state.status = "expired";
+      this.state.waitingExpiresAt = null;
+      await this.ctx.storage.deleteAlarm();
+      await this.save();
+      this.broadcast();
+      return;
     }
+    if (this.state.status === "playing" && this.state.reconnectUntil && now >= this.state.reconnectUntil) {
+      this.state.status = "abandoned";
+      this.state.deadline = null;
+      this.state.reconnectUntil = null;
+      await this.ctx.storage.deleteAlarm();
+      await this.save();
+      this.broadcast();
+      return;
+    }
+    if (this.state.status === "playing" && this.state.deadline && now >= this.state.deadline) {
+      await this.advance();
+      return;
+    }
+    await this.scheduleAlarm();
   }
 
   async webSocketClose(ws) {
@@ -214,7 +251,9 @@ export class MatchRoom {
     if (player && player.connectionId === attachment.connectionId) {
       player.connected = false;
       player.connectionId = null;
+      if (this.state.status === "playing") this.state.reconnectUntil = Date.now() + 45 * 1000;
       await this.save();
+      await this.scheduleAlarm();
       this.broadcast();
     }
   }
