@@ -161,7 +161,7 @@ export class MatchRoom {
         await this.save();
         await this.scheduleAlarm();
       } else if (this.state.status === "playing") {
-        this.state.reconnectUntil = null;
+        if (this.state.players.every(p => p.connected)) this.state.reconnectUntil = null;
         await this.save();
         await this.scheduleAlarm();
       }
