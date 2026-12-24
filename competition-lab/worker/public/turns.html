@@ -60,6 +60,7 @@ function render(){
  if(!state)return;
  $("players").innerHTML=state.players.map(p=>'<div class="player"><strong>'+escapeHtml(p.name)+(p.id===session.playerId?" (شما)":"")+'</strong><span class="score">'+fa(p.score)+'</span><div class="muted">'+(p.connected?"متصل":"قطع ارتباط")+'</div></div>').join("");
  if(state.status==="waiting"){$("status").textContent="منتظر ورود بازیکن دوم با همین کد هستیم…";$("playPanel").classList.add("hidden");return}
+ if(state.status==="expired"){$("status").textContent="مهلت اتاق آزمایشی تمام شد؛ یک اتاق تازه بساز.";return}
  if(state.status==="playing"){
   $("status").textContent="مسابقه در جریان است · سؤال‌ها فقط به بازیکنِ صاحب نوبت نمایش داده می‌شوند.";
   $("playPanel").classList.remove("hidden");$("result").classList.add("hidden");
