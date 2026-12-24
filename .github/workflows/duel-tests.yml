@@ -24,3 +24,5 @@ jobs:
           node-version: 22
       - name: Run duel room tests
         run: npm test
+
+# Re-run unit tests for the hardened room lifecycle.
