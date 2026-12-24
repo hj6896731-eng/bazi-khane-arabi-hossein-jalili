@@ -1,3 +1,4 @@
+export { TurnMatchRoom } from "./turn-room.js";
 const QUESTIONS = [
   { id: "q1", prompt: "معنی «مَدرَسَة» چیست؟", options: ["مدرسه", "دانش‌آموز", "کتاب", "معلم"], correct: 0 },
   { id: "q2", prompt: "کدام گزینه فعل ماضی است؟", options: ["یَکتُبُ", "اُکتُبْ", "کَتَبَ", "کاتِب"], correct: 2 },
@@ -22,6 +23,49 @@ const safeGrade = g => ["7", "8", "9"].includes(String(g)) ? String(g) : null;
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
+    if (request.method === "POST" && url.pathname === "/api/turn-rooms") {
+      let body;
+      try { body = await request.json(); } catch { return json({ error: "اطلاعات ارسالی معتبر نیست." }, 400); }
+      if (!body || typeof body !== "object" || Array.isArray(body)) return json({ error: "ساختار اطلاعات ارسالی معتبر نیست." }, 400);
+      const grade = safeGrade(body.grade);
+      const name = typeof body.name === "string" ? body.name.trim().slice(0, 30) : "";
+      if (!grade || !name) return json({ error: "نام بازیکن و پایهٔ معتبر الزامی است." }, 400);
+      for (let i = 0; i < 5; i++) {
+        const code = roomCode();
+        const stub = env.TURN_ROOMS.get(env.TURN_ROOMS.idFromName(code));
+        const result = await stub.fetch("https://turn-room.internal/create", {
+          method: "POST", headers: { "content-type": "application/json" },
+          body: JSON.stringify({ code, grade, name })
+        });
+        if (result.status !== 409) return new Response(await result.text(), { status: result.status, headers: { "content-type": "application/json; charset=utf-8" } });
+      }
+      return json({ error: "ساخت اتاق آزمایشی ممکن نشد؛ دوباره تلاش کنید." }, 503);
+    }
+    const turnMatch = url.pathname.match(/^\/api\/turn-rooms\/([A-HJ-NP-Z2-9]{8})\/(join|socket)$/);
+    if (turnMatch) {
+      const [, code, action] = turnMatch;
+      const stub = env.TURN_ROOMS.get(env.TURN_ROOMS.idFromName(code));
+      if (action === "join" && request.method === "POST") {
+        let body;
+        try { body = await request.json(); } catch { return json({ error: "اطلاعات ارسالی معتبر نیست." }, 400); }
+        if (!body || typeof body !== "object" || Array.isArray(body)) return json({ error: "ساختار اطلاعات ارسالی معتبر نیست." }, 400);
+        const grade = safeGrade(body.grade);
+        const name = typeof body.name === "string" ? body.name.trim().slice(0, 30) : "";
+        if (!grade || !name) return json({ error: "نام بازیکن و پایهٔ معتبر الزامی است." }, 400);
+        const clientIp = request.headers.get("CF-Connecting-IP") || "local";
+        const limiter = env.LIMITS.get(env.LIMITS.idFromName(clientIp));
+        const rateCheck = await limiter.fetch("https://limit.internal/check", { method: "POST" });
+        if (!rateCheck.ok) return rateCheck;
+        return stub.fetch("https://turn-room.internal/join", {
+          method: "POST", headers: { "content-type": "application/json" },
+          body: JSON.stringify({ name, grade })
+        });
+      }
+      if (action === "socket" && request.headers.get("Upgrade") === "websocket") {
+        const token = url.searchParams.get("token") || "";
+        return stub.fetch("https://turn-room.internal/socket?token=" + encodeURIComponent(token), request);
+      }
+    }
     if (request.method === "POST" && url.pathname === "/api/rooms") {
       let body;
       try { body = await request.json(); } catch { return json({ error: "اطلاعات ارسالی معتبر نیست." }, 400); }
