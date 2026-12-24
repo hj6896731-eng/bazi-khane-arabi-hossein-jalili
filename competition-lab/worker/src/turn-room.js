@@ -1,4 +1,4 @@
-import { createTurnMatch, turnSnapshotFor, submitTurnAnswer, expireTurnQuestion } from "./turn-engine.js";
+import { createTurnMatch, turnSnapshotFor, startTurn, submitTurnAnswer, expireTurnQuestion } from "./turn-engine.js";
 import { DEMO_TURNS, DEMO_MATCH_SETTINGS } from "./demo-question-bank.js";
 
 const json = (data, status = 200) => new Response(JSON.stringify(data), {
@@ -82,7 +82,7 @@ export class TurnMatchRoom {
         this.state.match = createTurnMatch({ players: this.state.players, turns });
         this.state.status = "playing";
         this.state.waitingExpiresAt = null;
-        this.state.questionDeadline = Date.now() + DEMO_MATCH_SETTINGS.questionDurationMs;
+        this.state.questionDeadline = null;
       }
       await this.save(); await this.scheduleAlarm(); this.broadcast();
       return new Response(null, { status: 101, webSocket: client });
@@ -96,11 +96,18 @@ export class TurnMatchRoom {
     const p = this.state.players.find(x => x.id === a.playerId);
     if (!p || !p.connected || p.connectionId !== a.connectionId) return;
     let data; try { data = JSON.parse(message); } catch { return; }
+    if (this.activePlayerId() !== p.id) return;
+    if (data.type === "start_turn") {
+      try { startTurn(this.state.match, { playerId: p.id }); } catch { return; }
+      this.state.feedback = null;
+      this.state.questionDeadline = Date.now() + DEMO_MATCH_SETTINGS.questionDurationMs;
+      await this.save(); await this.scheduleAlarm(); this.broadcast();
+      return;
+    }
     if (data.type !== "answer" || typeof data.questionId !== "string") return;
-    if (Date.now() >= this.state.questionDeadline) { await this.expireCurrentQuestion(); return; }
-    const activeId = this.activePlayerId();
-    if (activeId !== p.id) return;
+    if (!this.state.questionDeadline || Date.now() >= this.state.questionDeadline) { await this.expireCurrentQuestion(); return; }
     let result;
+    const previousTurnIndex = this.state.match.turnIndex;
     try {
       result = submitTurnAnswer(this.state.match, { playerId: p.id, questionId: data.questionId, optionIndex: Number(data.optionIndex) });
     } catch { return; }
@@ -113,7 +120,9 @@ export class TurnMatchRoom {
       this.state.questionDeadline = null;
       this.state.finishedAt = Date.now();
     } else {
-      this.state.questionDeadline = Date.now() + DEMO_MATCH_SETTINGS.questionDurationMs;
+      this.state.questionDeadline = result.turnIndex === previousTurnIndex
+        ? Date.now() + DEMO_MATCH_SETTINGS.questionDurationMs
+        : null;
     }
     await this.save(); await this.scheduleAlarm(); this.broadcast();
   }
@@ -122,12 +131,15 @@ export class TurnMatchRoom {
     const playerId = this.activePlayerId();
     const turn = this.state.match.turns[this.state.match.turnIndex];
     const question = turn.questions[this.state.match.questionIndex];
+    const previousTurnIndex = this.state.match.turnIndex;
     const result = expireTurnQuestion(this.state.match, { playerId, questionId: question.id });
     this.state.feedback = { playerId, outcome: "wrong", timedOut: true, until: Date.now() + DEMO_MATCH_SETTINGS.feedbackDurationMs };
     if (result.status === "finished") {
       this.state.status = "finished"; this.state.questionDeadline = null; this.state.finishedAt = Date.now();
     } else {
-      this.state.questionDeadline = Date.now() + DEMO_MATCH_SETTINGS.questionDurationMs;
+      this.state.questionDeadline = result.turnIndex === previousTurnIndex
+        ? Date.now() + DEMO_MATCH_SETTINGS.questionDurationMs
+        : null;
     }
     await this.save(); await this.scheduleAlarm(); this.broadcast();
   }
