@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { MatchRoom } from "../src/index.js";
+import { MatchRoom, JoinRateLimit } from "../src/index.js";
 
 function makeHarness() {
   const values = new Map();
@@ -121,4 +121,26 @@ test("a disconnected player who misses the reconnect grace ends the match", asyn
   assert.equal(h.room.state.status, "abandoned");
   assert.equal(h.room.state.deadline, null);
   assert.equal(h.alarms.deleted, true);
+});
+
+
+test("join attempts are throttled after 120 requests in a ten-minute window", async () => {
+  const values = new Map();
+  const alarms = [];
+  const ctx = {
+    storage: {
+      async get(key) { return values.get(key); },
+      async put(key, value) { values.set(key, structuredClone(value)); },
+      async setAlarm(time) { alarms.push(time); },
+      async deleteAll() { values.clear(); }
+    }
+  };
+  const limiter = new JoinRateLimit(ctx, {});
+  for (let i = 0; i < 120; i++) {
+    const response = await limiter.fetch(new Request("https://limit.internal/check", { method: "POST" }));
+    assert.equal(response.status, 200);
+  }
+  const blocked = await limiter.fetch(new Request("https://limit.internal/check", { method: "POST" }));
+  assert.equal(blocked.status, 429);
+  assert.ok(Number(blocked.headers.get("retry-after")) > 0);
 });
