@@ -112,7 +112,7 @@ body{padding:10px}.shell{width:min(560px,100%);margin:8px auto}
 <header class="top"><div class="brand"><div class="mark">ع</div><div><b>بازی‌خانه عربی</b><small>لیگ اصلی · مسابقه</small></div></div><span class="tag">مسابقهٔ لیگ</span></header>
 <nav class="site-nav" aria-label="بخش‌های بازی‌خانه">
 <a href="league-home.html">لیگ اصلی</a><a href="league-match.html" aria-current="page">مسابقهٔ لیگ</a><a href="friendly-match.html">مسابقهٔ دوستانه</a><a href="player-progress.html">پروفایل و پیشرفت</a><a href="../index.html">صفحهٔ بازی‌ها</a>
-</nav>
+<a href="match-reward-animation.html">پاداش لیگ</a></nav>
 <section class="title"><div class="eyebrow">LEAGUE MATCH</div><h1>رقابت رودررو</h1><p>پنج سری تا پایان مسابقه</p></section>
 <section class="match-card">
  <div class="card-head"><strong>وضعیت مسابقه</strong><span class="round-label" id="roundLabel">سری ۱ از ۵</span></div>
@@ -133,7 +133,7 @@ body{padding:10px}.shell{width:min(560px,100%);margin:8px auto}
   <section class="stage-area"><div class="stage-top"><b>پیشرفت مسابقه</b><span id="stageCaption">۰ سری تکمیل شده</span></div><div class="stages" id="stages"></div><div class="stage-numbers" id="stageNumbers"></div></section><section class="history"><div class="history-list" id="historyList"></div></section><section class="total-score"><div><small>امتیاز کل مسابقه</small><strong id="totalScore">۰ – ۰</strong></div><div class="score-names">بازیکن اول <span> | </span> بازیکن دوم<br/>مجموع پاسخ‌های درست دو بازیکن</div></section>
  </div>
  <div class="action-area" id="actionArea"><div class="message" id="message"><b>نوبت توئه.</b> سه سؤال این سری را پاسخ بده.</div><div class="controls"><button class="answer good" id="correctBtn">پاسخ درست</button><button class="answer bad" id="wrongBtn">پاسخ غلط</button></div></div>
- <div class="finish" id="finish"><h2>مسابقه به پایان رسید</h2><button class="answer" onclick="restart()">اجرای دوبارهٔ نمونه</button></div>
+ <div class="finish" id="finish"><h2>مسابقه به پایان رسید</h2><a class="answer" href="match-reward-animation.html" style="display:inline-block;text-decoration:none">مشاهدهٔ نتیجه و پاداش</a><button class="answer" onclick="restart()">اجرای دوبارهٔ نمونه</button></div>
 </section>
 <p class="note">این یک پیش‌نمایش تعاملی از چیدمان مسابقه است. با دکمه‌ها می‌توانی چراغ‌ها، جابه‌جایی نوبت و تکمیل پنج سری را آزمایش کنی؛ داده‌ها و نام‌ها نمونه‌اند.</p>
 </main>
