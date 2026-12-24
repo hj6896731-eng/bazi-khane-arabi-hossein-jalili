@@ -50,16 +50,18 @@ button{font:inherit;cursor:pointer}.shell{width:min(560px,100%)}.brand{text-alig
 </section>
 <div class="foot">پیش‌نمایش تعاملی با اعداد فرضی؛ مقدار جایزه و XP در نسخهٔ نهایی از نتیجهٔ واقعی مسابقه محاسبه می‌شود.</div>
 </main>
+<script src="gamehouse-state.js"></script>
 <script>
 const $=id=>document.getElementById(id);
+const sharedPlayer=window.GamehouseState?.get();
 const fa=n=>new Intl.NumberFormat('fa-IR').format(n);
 let timers=[];
 function clearTimers(){timers.forEach(clearTimeout);timers=[]}
 function run(){
  clearTimers();
  const fill=$('xpFill'),gain=$('coinGain'),toast=$('levelToast'),rain=$('coinRain');
- fill.className='fill';fill.style.width='72%';$('levelLabel').textContent='LEVEL ۱۸';
- $('balance').textContent=fa(240);gain.classList.remove('show');toast.classList.remove('show');rain.innerHTML='';
+ fill.className='fill';fill.style.width='72%';$('levelLabel').textContent='LEVEL '+fa(sharedPlayer?.level??18);
+ $('balance').textContent=fa(sharedPlayer?.coins??240);gain.classList.remove('show');toast.classList.remove('show');rain.innerHTML='';
  // سکه‌ها هم‌زمان با حرکت نوار به سمت کیف پول می‌ریزند.
  for(let i=0;i<13;i++){
   const c=document.createElement('span');c.className='fall-coin';c.textContent='●';
