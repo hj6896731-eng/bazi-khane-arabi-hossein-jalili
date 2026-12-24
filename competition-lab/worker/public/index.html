@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101b33"><title>آزمایش مسابقه دونفره | بازی‌خانه عربی</title>
+<style>
+:root{color-scheme:dark;font-family:Tahoma,Arial,sans-serif;background:#0b1222;color:#edf3ff}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -20%,#263d68 0,#101b33 48%,#0b1222 100%);padding:22px}
+main{max-width:760px;margin:auto}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:12px 0 24px}.tag{font-size:12px;color:#a8c4ff;border:1px solid #405b89;border-radius:30px;padding:7px 12px}
+h1{font-size:25px;margin:0 0 8px}p{color:#afbdd5;line-height:1.9;margin:6px 0}.panel{background:#151f34;border:1px solid #2a3b5d;border-radius:20px;padding:20px;margin:14px 0;box-shadow:0 16px 40px #0003}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}label{display:block;color:#b9c9e5;font-size:13px;margin:8px 0}
+input,select,button{width:100%;border-radius:12px;padding:13px 14px;font:inherit;border:1px solid #3b4e70;background:#0d1729;color:#fff}
+button{cursor:pointer;background:#2765c5;border:0;font-weight:bold;margin-top:12px}button.secondary{background:#263650;border:1px solid #425779}button:disabled{opacity:.45;cursor:not-allowed}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:12px}.muted{font-size:12px;color:#91a4c4}.status{padding:12px 14px;border-radius:12px;background:#0d1729;color:#c5d7f7;margin:12px 0;line-height:1.8}
+.hidden{display:none!important}.code{font-size:30px;letter-spacing:5px;font-weight:bold;color:#f6d77b;direction:ltr;text-align:center;padding:12px}
+.players{display:grid;grid-template-columns:1fr 1fr;gap:10px}.player{background:#0d1729;border:1px solid #304463;border-radius:14px;padding:12px}.player strong{display:block;margin-bottom:8px}.score{font-size:23px;color:#f6d77b}
+.question{font-size:20px;line-height:1.9;margin:16px 0}.options{display:grid;grid-template-columns:1fr 1fr;gap:10px}.option{background:#202f49;border:1px solid #435b80;text-align:right;min-height:56px}.option.chosen{background:#174d42;border:1px solid #46c5a1}.timer{font-size:28px;color:#f6d77b;font-weight:bold;direction:ltr;text-align:center}
+@media(max-width:560px){body{padding:14px}.grid,.actions,.players,.options{grid-template-columns:1fr}h1{font-size:21px}.panel{padding:16px}}
+</style></head>
+<body><main>
+<div class="top"><div><div class="muted">بازی‌خانه عربی · محیط آزمایشی مستقل</div><h1>مسابقهٔ چالشی دونفره</h1></div><span class="tag">نسخهٔ آزمایشی</span></div>
+<section id="entry" class="panel">
+<p>برای شروع، یک اتاق بساز و کد آن را برای رقیبت بفرست؛ یا با کد دعوت وارد اتاق او شو.</p>
+<div class="grid">
+<div><label for="name">نام نمایشی</label><input id="name" maxlength="30" placeholder="نام بازیکن"></div>
+<div><label for="grade">پایه</label><select id="grade"><option value="7">هفتم</option><option value="8">هشتم</option><option value="9">نهم</option></select></div>
+</div>
+<div class="actions"><button id="create">ساخت اتاق و دعوت رقیب</button><div><label for="joinCode">کد دعوت</label><input id="joinCode" maxlength="6" placeholder="مثلاً A7BC2D" dir="ltr"></div></div>
+<button id="join" class="secondary">ورود به اتاق</button>
+<div id="entryStatus" class="status hidden" role="status"></div>
+</section>
+<section id="game" class="hidden">
+<div class="panel"><div class="muted">کد دعوت اتاق</div><div id="roomCode" class="code"></div><div id="status" class="status">در انتظار بازیکن دوم…</div>
+<div class="players" id="players"></div></div>
+<div id="playPanel" class="panel hidden"><div class="timer" id="timer">۲۰</div><div class="muted" id="progress"></div><div class="question" id="question"></div><div class="options" id="options"></div><div id="answerStatus" class="status">پاسخت را انتخاب کن.</div></div>
+<div id="result" class="panel hidden"></div>
+<button id="leave" class="secondary">خروج از این صفحه</button>
+</section>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+let session=null, socket=null, state=null, timerId=null, reconnectTimer=null, manuallyLeft=false, lastAnswer=null;
+const storageKey="baziDuelSessionV1";
+const fa=n=>String(n).replace(/[0-9]/g,d=>"۰۱۲۳۴۵۶۷۸۹"[+d]);
+function message(el,text){el.textContent=text;el.classList.remove("hidden")}
+async function post(path,data){const r=await fetch(path,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(data)});const d=await r.json().catch(()=>({error:"پاسخ سرور قابل خواندن نیست."}));if(!r.ok)throw Error(d.error||"درخواست انجام نشد.");return d}
+function saveSession(s){session=s;localStorage.setItem(storageKey,JSON.stringify(s))}
+function openGame(){ $("entry").classList.add("hidden");$("game").classList.remove("hidden");$("roomCode").textContent=session.code; connect()}
+async function createRoom(){try{$("create").disabled=true;const name=$("name").value.trim(),grade=$("grade").value;if(!name)throw Error("نام نمایشی را وارد کن.");const d=await post("/api/rooms",{name,grade});saveSession({code:d.code,token:d.token,playerId:d.playerId,name,grade});openGame()}catch(e){message($("entryStatus"),e.message)}finally{$("create").disabled=false}}
+async function joinRoom(){try{$("join").disabled=true;const name=$("name").value.trim(),grade=$("grade").value,code=$("joinCode").value.trim().toUpperCase();if(!name||!code)throw Error("نام و کد دعوت را وارد کن.");const d=await post("/api/rooms/"+encodeURIComponent(code)+"/join",{name,grade});saveSession({code:d.code,token:d.token,playerId:d.playerId,name,grade});openGame()}catch(e){message($("entryStatus"),e.message)}finally{$("join").disabled=false}}
+function connect(){if(!session||manuallyLeft)return;clearTimeout(reconnectTimer);const scheme=location.protocol==="https:"?"wss:":"ws:";socket=new WebSocket(scheme+"//"+location.host+"/api/rooms/"+session.code+"/socket?token="+encodeURIComponent(session.token));
+socket.onopen=()=>{ $("status").textContent="اتصال برقرار شد؛ منتظر وضعیت مسابقه…"};
+socket.onmessage=e=>{try{const d=JSON.parse(e.data);if(d.type==="state"){state=d.state;render()}}catch{}};
+socket.onclose=()=>{if(!manuallyLeft){$("status").textContent="ارتباط قطع شد؛ تلاش برای اتصال دوباره…";reconnectTimer=setTimeout(connect,1800)}};
+socket.onerror=()=>{try{socket.close()}catch{}};
+}
+function render(){if(!state)return;const names=state.players.map((p,i)=>'<div class="player"><strong>'+escapeHtml(p.name)+(p.id===session.playerId?" (شما)":"")+'</strong><span class="score">'+fa(p.score)+'</span><div class="muted">'+(p.connected?"متصل":"قطع ارتباط")+'</div></div>').join("");$("players").innerHTML=names;
+if(state.status==="waiting"){$("status").textContent="کد را برای نفر دوم بفرست. مسابقه با اتصال هر دو بازیکن آغاز می‌شود.";$("playPanel").classList.add("hidden");return}
+if(state.status==="playing"){$("status").textContent="مسابقه در جریان است؛ سؤال‌ها برای هر دو نفر یکسان‌اند.";$("playPanel").classList.remove("hidden");$("result").classList.add("hidden");$("progress").textContent="سؤال "+fa(state.questionIndex+1)+" از "+fa(state.totalQuestions);$("question").textContent=state.question?.prompt||"";
+$("options").innerHTML="";(state.question?.options||[]).forEach((opt,i)=>{const b=document.createElement("button");b.className="option";b.textContent=opt;b.disabled=state.myAnswerSubmitted;b.onclick=()=>answer(i);$("options").appendChild(b)});
+$("answerStatus").textContent=state.myAnswerSubmitted?"پاسخ ثبت شد؛ منتظر رقیب یا پایان زمان هستیم.":"یک گزینه را انتخاب کن.";
+if(timerId)clearInterval(timerId);tick();timerId=setInterval(tick,250);return}
+if(state.status==="finished"){$("playPanel").classList.add("hidden");$("status").textContent="مسابقه به پایان رسید.";$("result").classList.remove("hidden");const result=state.result;const winner=result.winner==="draw"?"مسابقه مساوی شد.":(result.winner===session.playerId?"شما برنده شدی!":"رقیب برنده شد.");$("result").innerHTML="<h2>"+winner+"</h2>"+result.scores.map(p=>"<p>"+escapeHtml(p.name)+" : <b>"+fa(p.score)+"</b> امتیاز</p>").join("");}
+}
+function tick(){if(!state?.deadline)return;const left=Math.max(0,Math.ceil((state.deadline-Date.now())/1000));$("timer").textContent=fa(left)}
+function answer(i){if(!socket||socket.readyState!==WebSocket.OPEN||!state?.question||state.myAnswerSubmitted)return;socket.send(JSON.stringify({type:"answer",questionId:state.question.id,optionIndex:i}));state.myAnswerSubmitted=true;render()}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+$("create").onclick=createRoom;$("join").onclick=joinRoom;$("leave").onclick=()=>{manuallyLeft=true;clearTimeout(reconnectTimer);clearInterval(timerId);if(socket)socket.close();localStorage.removeItem(storageKey);location.reload()};
+try{const saved=JSON.parse(localStorage.getItem(storageKey)||"null");if(saved?.code&&saved?.token){session=saved;openGame()}}catch{}
+</script></body></html>
