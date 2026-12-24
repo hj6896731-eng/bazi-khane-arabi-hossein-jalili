@@ -40,6 +40,31 @@ body{padding:10px}.shell{width:min(560px,100%);margin:8px auto}
 .message{text-align:center;font-size:10px}.controls{width:100%}.answer{flex:1}
 .finish{padding:12px 0 0}
 @media(max-width:390px){.match-card{padding:9px}.history-row{grid-template-columns:42px 1fr 1fr}.mini-lamp{width:12px;height:12px}.history-player{gap:5px}}
+
+/* clearer answer lamps and stronger player identity */
+.lamps{gap:16px;padding:7px 0 5px}
+.lamp{width:26px;height:26px;border-width:2px}
+.avatar{width:58px;height:58px;font-size:23px;border-radius:50%;border-width:2px;box-shadow:0 0 0 4px #d6ad5c12,0 5px 16px #0005}
+.identity{gap:11px}
+.player-info b{font-size:13px}
+.history-player{gap:8px}
+.mini-lamp{width:16px;height:16px}
+@media(max-width:540px){
+ .avatar{width:50px;height:50px;font-size:21px;border-radius:50%}
+ .identity{gap:8px}
+ .player-info b{font-size:12px}
+ .lamp{width:22px;height:22px}
+ .lamps{gap:12px;padding:6px 0 4px}
+ .mini-lamp{width:14px;height:14px}
+ .history-player{gap:6px}
+}
+@media(max-width:390px){
+ .avatar{width:46px;height:46px;font-size:19px}
+ .lamp{width:21px;height:21px}
+ .lamps{gap:10px}
+ .mini-lamp{width:13px;height:13px}
+}
+
 </style></head>
 <body><main class="shell">
 <header class="top"><div class="brand"><div class="mark">ع</div><div><b>بازی‌خانه عربی</b><small>لیگ اصلی · مسابقه</small></div></div><span class="tag">مسابقهٔ لیگ</span></header>
