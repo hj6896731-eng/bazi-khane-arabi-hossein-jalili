@@ -75,13 +75,13 @@ export function submitTurnAnswer(state, { playerId, questionId, optionIndex }) {
   assert(state.status === "playing", "مسابقه در حال پاسخ‌گویی نیست.");
   const turn = state.turns[state.turnIndex];
   assert(turn.playerId === playerId, "اکنون نوبت این بازیکن نیست.");
+  assert(!state.answers.some(answer =>
+    answer.turnIndex === state.turnIndex && answer.questionId === questionId),
+  "پاسخ این سؤال قبلاً ثبت شده است.");
   const question = turn.questions[state.questionIndex];
   assert(question && question.id === questionId, "این سؤال مربوط به نوبت فعلی نیست.");
   assert(Number.isInteger(optionIndex) && optionIndex >= 0 && optionIndex < question.options.length,
     "گزینهٔ انتخاب‌شده معتبر نیست.");
-  assert(!state.answers.some(answer =>
-    answer.turnIndex === state.turnIndex && answer.questionIndex === state.questionIndex),
-  "پاسخ این سؤال قبلاً ثبت شده است.");
 
   const isCorrect = optionIndex === question.correct;
   state.answers.push({
