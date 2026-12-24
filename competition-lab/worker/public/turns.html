@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101b33"><title>آزمایش موتور نوبتی | بازی‌خانه عربی</title>
+<style>
+:root{color-scheme:dark;font-family:Tahoma,Arial,sans-serif;background:#0b1222;color:#edf3ff}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -20%,#263d68 0,#101b33 48%,#0b1222 100%);padding:20px}
+main{max-width:760px;margin:auto}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:12px 0 22px}
+h1{font-size:24px;margin:6px 0}.muted{font-size:12px;color:#91a4c4}.tag{font-size:12px;color:#f6d77b;border:1px solid #806c3a;border-radius:30px;padding:7px 12px}
+.panel{background:#151f34;border:1px solid #2a3b5d;border-radius:18px;padding:18px;margin:14px 0}
+p{color:#bdcbe2;line-height:1.9;margin:6px 0 14px}.grid,.players,.options{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+label{display:block;color:#b9c9e5;font-size:13px;margin:8px 0}
+input,select,button{width:100%;border-radius:11px;padding:13px;font:inherit;border:1px solid #3b4e70;background:#0d1729;color:#fff}
+button{cursor:pointer;background:#2765c5;border:0;font-weight:bold;margin-top:12px}button:disabled{opacity:.45;cursor:not-allowed}.secondary{background:#263650!important;border:1px solid #425779!important}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}.status{padding:12px;border-radius:12px;background:#0d1729;color:#c5d7f7;margin:12px 0;line-height:1.9}
+.hidden{display:none!important}.code{font-size:30px;letter-spacing:5px;font-weight:bold;color:#f6d77b;direction:ltr;text-align:center;padding:12px}
+.player{background:#0d1729;border:1px solid #304463;border-radius:12px;padding:12px}.player strong{display:block;margin-bottom:8px}.score{font-size:22px;color:#f6d77b}
+.timer{font-size:28px;color:#f6d77b;font-weight:bold;text-align:center;direction:ltr}.question{font-size:20px;line-height:1.9;margin:14px 0}
+.option{background:#202f49;border:1px solid #435b80;text-align:right;min-height:55px}.option:disabled{opacity:.75}
+.feedback{font-size:22px;font-weight:bold;text-align:center;padding:22px;border-radius:14px;margin:12px 0}
+.feedback.correct{background:#123d32;color:#79e0b5;border:1px solid #2d9c76}.feedback.wrong{background:#4b2029;color:#ff9eaa;border:1px solid #a34a58}
+.notice{font-size:12px;color:#d5c28d;line-height:1.8}
+@media(max-width:560px){body{padding:12px}.grid,.actions,.players,.options{grid-template-columns:1fr}h1{font-size:20px}.panel{padding:14px}}
+</style></head>
+<body><main>
+<header class="top"><div><div class="muted">بازی‌خانه عربی · آزمایشگاه مستقل</div><h1>آزمایش مسابقهٔ نوبتی</h1></div><span class="tag">فقط آزمایشی</span></header>
+<section id="entry" class="panel">
+<p>این صفحه فقط برای آزمایش فنی نوبت‌ها روی دو دستگاه است. فعلاً دعوت با کد آزمایشی انجام می‌شود؛ شیوهٔ دعوت دوستانه و جفت‌سازی خودکار مسابقهٔ اصلی هنوز در این نمونه پیاده نشده است.</p>
+<div class="grid">
+<div><label for="name">نام نمایشی</label><input id="name" maxlength="30" placeholder="نام بازیکن"></div>
+<div><label for="grade">پایه</label><select id="grade"><option value="7">هفتم</option><option value="8">هشتم</option><option value="9">نهم</option></select></div>
+</div>
+<div class="actions"><button id="create">ساخت اتاق آزمایشی</button><div><label for="joinCode">کد اتاق آزمایشی</label><input id="joinCode" maxlength="8" placeholder="کد ۸ نویسه‌ای" dir="ltr"></div></div>
+<button id="join" class="secondary">ورود به اتاق</button><div id="entryStatus" class="status hidden"></div>
+</section>
+<section id="game" class="hidden">
+<div class="panel"><div class="muted">کد اتاق آزمایشی</div><div id="roomCode" class="code"></div><div id="status" class="status">در انتظار بازیکن دوم…</div><div id="players" class="players"></div></div>
+<div id="playPanel" class="panel hidden">
+<div class="timer" id="timer">۲۰</div><div class="muted" id="progress"></div>
+<div id="waiting" class="status hidden"></div><div id="feedback" class="feedback hidden"></div>
+<div id="questionArea"><div id="question" class="question"></div><div id="options" class="options"></div></div>
+</div>
+<div id="result" class="panel hidden"></div>
+<button id="leave" class="secondary">خروج از آزمایش</button>
+</section>
+<script>
+const $=id=>document.getElementById(id);
+let session=null,socket=null,state=null,timerId=null,reconnectTimer=null,manual=false;
+const storageKey="baziTurnLabSessionV1";
+const fa=n=>String(n).replace(/[0-9]/g,d=>"۰۱۲۳۴۵۶۷۸۹"[+d]);
+function show(el,t){el.textContent=t;el.classList.remove("hidden")}
+async function post(path,data){const r=await fetch(path,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(data)});const d=await r.json().catch(()=>({error:"پاسخ سرور خوانده نشد."}));if(!r.ok)throw Error(d.error||"درخواست انجام نشد.");return d}
+function save(s){session=s;localStorage.setItem(storageKey,JSON.stringify(s))}
+function openGame(){$("entry").classList.add("hidden");$("game").classList.remove("hidden");$("roomCode").textContent=session.code;connect()}
+async function createRoom(){try{$("create").disabled=true;const name=$("name").value.trim(),grade=$("grade").value;if(!name)throw Error("نام را وارد کن.");const d=await post("/api/turn-rooms",{name,grade});save({code:d.code,token:d.token,playerId:d.playerId,name,grade});openGame()}catch(e){show($("entryStatus"),e.message)}finally{$("create").disabled=false}}
+async function joinRoom(){try{$("join").disabled=true;const name=$("name").value.trim(),grade=$("grade").value,code=$("joinCode").value.trim().toUpperCase();if(!name||!code)throw Error("نام و کد اتاق را وارد کن.");const d=await post("/api/turn-rooms/"+encodeURIComponent(code)+"/join",{name,grade});save({code:d.code,token:d.token,playerId:d.playerId,name,grade});openGame()}catch(e){show($("entryStatus"),e.message)}finally{$("join").disabled=false}}
+function connect(){if(!session||manual)return;clearTimeout(reconnectTimer);const scheme=location.protocol==="https:"?"wss:":"ws:";socket=new WebSocket(scheme+"//"+location.host+"/api/turn-rooms/"+session.code+"/socket?token="+encodeURIComponent(session.token));socket.onopen=()=>{$("status").textContent="اتصال برقرار شد؛ دریافت وضعیت مسابقه…"};socket.onmessage=e=>{try{const d=JSON.parse(e.data);if(d.type==="state"){state=d.state;render()}}catch{}};socket.onclose=()=>{if(!manual&&state?.status!=="finished"){$("status").textContent="ارتباط قطع شد؛ تلاش برای اتصال دوباره…";reconnectTimer=setTimeout(connect,1500)}};socket.onerror=()=>{try{socket.close()}catch{}}}
+function render(){
+ if(!state)return;
+ $("players").innerHTML=state.players.map(p=>'<div class="player"><strong>'+escapeHtml(p.name)+(p.id===session.playerId?" (شما)":"")+'</strong><span class="score">'+fa(p.score)+'</span><div class="muted">'+(p.connected?"متصل":"قطع ارتباط")+'</div></div>').join("");
+ if(state.status==="waiting"){$("status").textContent="منتظر ورود بازیکن دوم با همین کد هستیم…";$("playPanel").classList.add("hidden");return}
+ if(state.status==="playing"){
+  $("status").textContent="مسابقه در جریان است · سؤال‌ها فقط به بازیکنِ صاحب نوبت نمایش داده می‌شوند.";
+  $("playPanel").classList.remove("hidden");$("result").classList.add("hidden");
+  $("progress").textContent="نوبت "+fa(state.turnNumber)+" از "+fa(state.totalTurns);
+  const turn=state.turn||{};
+  if(state.feedback){
+   $("feedback").className="feedback "+(state.feedback.outcome==="correct"?"correct":"wrong");
+   $("feedback").textContent=state.feedback.timedOut?"⏱ زمان تمام شد · پاسخ غلط":"● "+(state.feedback.outcome==="correct"?"پاسخ درست بود":"پاسخ نادرست بود");
+   $("feedback").classList.remove("hidden");$("questionArea").classList.add("hidden");$("waiting").classList.add("hidden");
+  }else{
+   $("feedback").classList.add("hidden");
+   if(turn.status==="waiting_for_opponent"){
+    $("waiting").textContent="نوبت حریف است؛ تا پایان سه سؤال او منتظر بمان.";
+    $("waiting").classList.remove("hidden");$("questionArea").classList.add("hidden");$("timer").textContent="—";
+   }else if(turn.status==="your_turn"){
+    $("waiting").classList.add("hidden");$("questionArea").classList.remove("hidden");
+    $("progress").textContent+=" · سؤال "+fa(turn.questionNumber)+" از ۳";
+    $("question").textContent=turn.question.prompt;$("options").innerHTML="";
+    turn.question.options.forEach((opt,i)=>{const b=document.createElement("button");b.className="option";b.textContent=opt;b.onclick=()=>answer(turn.question.id,i);$("options").appendChild(b)});
+    tick();
+   }
+  }
+  if(timerId)clearInterval(timerId);timerId=setInterval(tick,250);return;
+ }
+ if(state.status==="finished"){
+  clearInterval(timerId);timerId=null;clearTimeout(reconnectTimer);$("playPanel").classList.add("hidden");$("result").classList.remove("hidden");$("status").textContent="مسابقهٔ آزمایشی به پایان رسید.";
+  const r=state.result,w=r.winner==="draw"?"نتیجه مساوی شد":(r.winner===session.playerId?"شما برنده شدی":"حریف برنده شد");
+  $("result").innerHTML="<h2>"+w+"</h2>"+r.scores.map(p=>"<p>"+escapeHtml(p.name)+" : <b>"+fa(p.score)+"</b> امتیاز</p>").join("")+"<p class='notice'>امتیاز و زمان این صفحه صرفاً تنظیمات آزمایش‌اند و قانون نهایی مسابقه نیستند.</p>";
+ }
+}
+function tick(){if(!state?.questionDeadline)return;const left=Math.max(0,Math.ceil((state.questionDeadline-Date.now())/1000));$("timer").textContent=fa(left)}
+function answer(questionId,optionIndex){if(!socket||socket.readyState!==WebSocket.OPEN)return;socket.send(JSON.stringify({type:"answer",questionId,optionIndex}));$("options").querySelectorAll("button").forEach(b=>b.disabled=true)}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+$("create").onclick=createRoom;$("join").onclick=joinRoom;$("leave").onclick=()=>{manual=true;clearTimeout(reconnectTimer);clearInterval(timerId);if(socket)socket.close();localStorage.removeItem(storageKey);location.reload()};
+try{const saved=JSON.parse(localStorage.getItem(storageKey)||"null");if(saved?.code&&saved?.token){session=saved;openGame()}}catch{}
+</script></main></body></html>
