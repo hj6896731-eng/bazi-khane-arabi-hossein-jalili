@@ -7,11 +7,23 @@ PRAGMA foreign_keys = ON;
 CREATE TABLE IF NOT EXISTS players (
   id TEXT PRIMARY KEY,
   display_name TEXT NOT NULL CHECK (length(trim(display_name)) BETWEEN 1 AND 70),
-  grade TEXT NOT NULL CHECK (grade IN ('7','8','9')),
+  identity_type TEXT NOT NULL DEFAULT 'guest' CHECK (identity_type IN ('guest','registered')),
+  grade TEXT CHECK (grade IN ('7','8','9')),
   class_label TEXT NOT NULL DEFAULT '',
   is_active INTEGER NOT NULL DEFAULT 1 CHECK (is_active IN (0,1)),
+  created_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ','now')),
+  CHECK (identity_type = 'guest' OR grade IS NOT NULL)
+);
+
+CREATE TABLE IF NOT EXISTS guest_sessions (
+  session_hash TEXT PRIMARY KEY,
+  player_id TEXT NOT NULL REFERENCES players(id) ON DELETE CASCADE,
+  expires_at INTEGER NOT NULL,
   created_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ','now'))
 );
+
+CREATE INDEX IF NOT EXISTS idx_guest_sessions_player
+  ON guest_sessions(player_id, expires_at);
 
 CREATE INDEX IF NOT EXISTS idx_players_grade_class
   ON players(grade, class_label, display_name);
