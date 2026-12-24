@@ -17,11 +17,20 @@ button{font:inherit;cursor:pointer}.shell{width:min(560px,100%)}.brand{text-alig
 .actions{display:flex;justify-content:center;padding:0 20px 20px}.replay{border:1px solid #8e713f;background:#332b20;color:#f6d995;border-radius:11px;padding:10px 18px;font-size:11px;font-weight:800}.replay:hover{background:#463820}.foot{text-align:center;color:#728198;font-size:9px;margin-top:13px;line-height:1.9}
 @media(max-width:420px){body{padding:13px}.hero{padding:22px 14px 18px}.rewards{padding:14px}.hero h1{font-size:23px}.wallet{padding:12px}.result{gap:9px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+.site-nav{display:flex;flex-wrap:wrap;justify-content:center;gap:7px;margin:0 auto 22px;padding:9px;border:1px solid #35445b;border-radius:14px;background:#101a29cc}
+.site-nav a{display:inline-flex;align-items:center;justify-content:center;padding:8px 12px;border:1px solid #35445b;border-radius:9px;color:#d9e2ef;text-decoration:none;font:700 11px Vazirmatn,Tahoma,sans-serif;transition:.18s}
+.site-nav a:hover,.site-nav a:focus-visible{border-color:#d6ad61;color:#ffe2a0;background:#332a1e}
+.site-nav a[aria-current="page"]{border-color:#927441;background:#382f20;color:#ffe2a0}
+@media(max-width:520px){.site-nav{gap:5px;padding:7px}.site-nav a{padding:7px 9px;font-size:10px;flex:1 1 28%}}
 </style>
 </head>
 <body>
 <main class="shell">
 <div class="brand"><span>ع</span>بازی‌خانه عربی</div>
+<nav class="site-nav" aria-label="بخش‌های بازی‌خانه">
+<a href="league-home.html">لیگ اصلی</a><a href="league-match.html">مسابقهٔ لیگ</a><a href="friendly-match.html">مسابقهٔ دوستانه</a><a href="player-progress.html">پروفایل و پیشرفت</a><a href="../index.html">صفحهٔ بازی‌ها</a>
+</nav>
 <section class="panel">
 <header class="hero">
 <div class="trophy">♛</div><div class="eyebrow">MATCH COMPLETE</div><h1>پیروزی!</h1><p>مسابقه با موفقیت به پایان رسید</p>
