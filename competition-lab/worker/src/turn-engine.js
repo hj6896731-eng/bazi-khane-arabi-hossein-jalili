@@ -1,0 +1,107 @@
+// Core model for alternating three-question turns.
+// Question content and match settings are supplied by the caller; this module
+// deliberately does not choose stage count, timers, scoring, or replacement costs.
+
+export const QUESTIONS_PER_TURN = 3;
+
+function assert(condition, message) {
+  if (!condition) throw new TypeError(message);
+}
+
+export function createTurnMatch({ players, turns }) {
+  assert(Array.isArray(players) && players.length === 2, "دقیقاً دو بازیکن لازم است.");
+  const ids = players.map(player => player?.id);
+  assert(ids.every(id => typeof id === "string" && id.length > 0), "شناسهٔ هر بازیکن الزامی است.");
+  assert(new Set(ids).size === 2, "شناسهٔ بازیکنان باید متفاوت باشد.");
+  assert(Array.isArray(turns) && turns.length > 0, "فهرست نوبت‌ها الزامی است.");
+
+  turns.forEach((turn, index) => {
+    const expectedPlayerId = ids[index % 2];
+    assert(turn?.playerId === expectedPlayerId, "نوبت‌ها باید به‌ترتیب بین دو بازیکن جابه‌جا شوند.");
+    assert(Array.isArray(turn.questions) && turn.questions.length === QUESTIONS_PER_TURN,
+      "هر نوبت باید دقیقاً سه سؤال داشته باشد.");
+    const questionIds = turn.questions.map(question => question?.id);
+    assert(questionIds.every(id => typeof id === "string" && id.length > 0),
+      "شناسهٔ هر سؤال الزامی است.");
+    assert(new Set(questionIds).size === questionIds.length, "شناسهٔ سؤال‌های هر نوبت باید یکتا باشد.");
+    turn.questions.forEach(question => {
+      assert(Array.isArray(question.options) && question.options.length === 4,
+        "هر سؤال باید چهار گزینه داشته باشد.");
+      assert(Number.isInteger(question.correct) && question.correct >= 0 && question.correct < 4,
+        "پاسخ صحیح سؤال معتبر نیست.");
+    });
+  });
+
+  return {
+    status: "playing",
+    players: players.map(player => ({ id: player.id, name: String(player.name || ""), score: 0 })),
+    turns: turns.map(turn => ({
+      playerId: turn.playerId,
+      questions: turn.questions.map(question => ({
+        id: question.id,
+        prompt: question.prompt,
+        options: [...question.options],
+        correct: question.correct
+      }))
+    })),
+    turnIndex: 0,
+    questionIndex: 0,
+    answers: []
+  };
+}
+
+export function turnSnapshotFor(state, playerId) {
+  if (state.status !== "playing") return { status: state.status };
+  const turn = state.turns[state.turnIndex];
+  if (turn.playerId !== playerId) {
+    return {
+      status: "waiting_for_opponent",
+      turnNumber: state.turnIndex + 1,
+      activePlayerId: turn.playerId,
+      questionIndex: state.questionIndex
+    };
+  }
+  const question = turn.questions[state.questionIndex];
+  return {
+    status: "your_turn",
+    turnNumber: state.turnIndex + 1,
+    questionNumber: state.questionIndex + 1,
+    questionsPerTurn: QUESTIONS_PER_TURN,
+    question: { id: question.id, prompt: question.prompt, options: [...question.options] }
+  };
+}
+
+export function submitTurnAnswer(state, { playerId, questionId, optionIndex }) {
+  assert(state.status === "playing", "مسابقه در حال پاسخ‌گویی نیست.");
+  const turn = state.turns[state.turnIndex];
+  assert(turn.playerId === playerId, "اکنون نوبت این بازیکن نیست.");
+  const question = turn.questions[state.questionIndex];
+  assert(question && question.id === questionId, "این سؤال مربوط به نوبت فعلی نیست.");
+  assert(Number.isInteger(optionIndex) && optionIndex >= 0 && optionIndex < question.options.length,
+    "گزینهٔ انتخاب‌شده معتبر نیست.");
+  assert(!state.answers.some(answer =>
+    answer.turnIndex === state.turnIndex && answer.questionIndex === state.questionIndex),
+  "پاسخ این سؤال قبلاً ثبت شده است.");
+
+  const isCorrect = optionIndex === question.correct;
+  state.answers.push({
+    turnIndex: state.turnIndex,
+    questionIndex: state.questionIndex,
+    playerId,
+    questionId,
+    optionIndex,
+    outcome: isCorrect ? "correct" : "wrong"
+  });
+
+  if (state.questionIndex + 1 < QUESTIONS_PER_TURN) {
+    state.questionIndex++;
+  } else if (state.turnIndex + 1 < state.turns.length) {
+    state.turnIndex++;
+    state.questionIndex = 0;
+  } else {
+    state.status = "finished";
+  }
+
+  return { outcome: isCorrect ? "correct" : "wrong", status: state.status,
+    turnIndex: state.turnIndex, questionIndex: state.questionIndex };
+}
