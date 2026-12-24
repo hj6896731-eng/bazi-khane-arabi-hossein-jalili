@@ -62,7 +62,8 @@ function draw(){
   $('player'+p).classList.toggle('active',p===active);
   const mine=p===active;
   $('turn'+p).className='turn '+(mine?(p==='A'?'mine':'theirs'):'');
-  $('turn'+p).innerHTML='<i class="dot"></i><span>'+(mine?(p==='A'?'نوبت توئه':'نوبت رقیبه'):(p==='A'?'نوبت رقیبه':'نوبت توئه'))+'</span>';
+  const label=mine?(p==='A'?'نوبت توئه':'نوبت رقیبه'):'در انتظار';
+  $('turn'+p).innerHTML='<i class="dot"></i><span>'+label+'</span>';
  });
  $('message').innerHTML=active==='A'?'<b>نوبت توئه.</b> سه سؤال این مرحله را پاسخ بده.':'<b>نوبت رقیبه.</b> پس از پاسخ‌گویی رقیب، مرحلهٔ بعد آغاز می‌شود.';
  $('correctBtn').disabled=count>=3;$('wrongBtn').disabled=count>=3;
