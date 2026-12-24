@@ -24,7 +24,7 @@ export class TurnMatchRoom {
       players: s.players.map(p => ({ id: p.id, name: p.name, score: s.match?.players.find(x => x.id === p.id)?.score || 0, connected: p.connected })),
       demoOnly: true
     };
-    if (s.status === "waiting") return { ...base, waitingExpiresAt: s.waitingExpiresAt };
+    if (s.status === "waiting" || s.status === "expired") return { ...base, waitingExpiresAt: s.waitingExpiresAt };
     if (s.status === "finished") {
       const scores = s.match.players.map(p => ({ id: p.id, name: p.name, score: p.score }));
       const winner = scores[0].score === scores[1].score ? "draw" : (scores[0].score > scores[1].score ? scores[0].id : scores[1].id);
