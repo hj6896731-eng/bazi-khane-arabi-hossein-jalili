@@ -90,7 +90,7 @@ function render(){
   $("result").innerHTML="<h2>"+w+"</h2>"+r.scores.map(p=>"<p>"+escapeHtml(p.name)+" : <b>"+fa(p.score)+"</b> امتیاز</p>").join("")+"<p class='notice'>امتیاز و زمان این صفحه صرفاً تنظیمات آزمایش‌اند و قانون نهایی مسابقه نیستند.</p>";
  }
 }
-function tick(){if(!state?.questionDeadline)return;const left=Math.max(0,Math.ceil((state.questionDeadline-Date.now())/1000));$("timer").textContent=fa(left)}
+function tick(){if(!state?.questionDeadline||state?.turn?.status!=="your_turn"||state?.feedback)return;const left=Math.max(0,Math.ceil((state.questionDeadline-Date.now())/1000));$("timer").textContent=fa(left)}
 function answer(questionId,optionIndex){if(!socket||socket.readyState!==WebSocket.OPEN)return;socket.send(JSON.stringify({type:"answer",questionId,optionIndex}));$("options").querySelectorAll("button").forEach(b=>b.disabled=true)}
 function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 $("create").onclick=createRoom;$("join").onclick=joinRoom;$("leave").onclick=()=>{manual=true;clearTimeout(reconnectTimer);clearInterval(timerId);if(socket)socket.close();localStorage.removeItem(storageKey);location.reload()};
