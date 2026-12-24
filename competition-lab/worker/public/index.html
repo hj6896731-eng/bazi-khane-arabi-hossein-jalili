@@ -25,7 +25,7 @@ button{cursor:pointer;background:#2765c5;border:0;font-weight:bold;margin-top:12
 <div><label for="name">نام نمایشی</label><input id="name" maxlength="30" placeholder="نام بازیکن"></div>
 <div><label for="grade">پایه</label><select id="grade"><option value="7">هفتم</option><option value="8">هشتم</option><option value="9">نهم</option></select></div>
 </div>
-<div class="actions"><button id="create">ساخت اتاق و دعوت رقیب</button><div><label for="joinCode">کد دعوت</label><input id="joinCode" maxlength="6" placeholder="مثلاً A7BC2D" dir="ltr"></div></div>
+<div class="actions"><button id="create">ساخت اتاق و دعوت رقیب</button><div><label for="joinCode">کد دعوت</label><input id="joinCode" maxlength="8" placeholder="مثلاً A7BC2D9K" dir="ltr"></div></div>
 <button id="join" class="secondary">ورود به اتاق</button>
 <div id="entryStatus" class="status hidden" role="status"></div>
 </section>
@@ -51,7 +51,7 @@ async function joinRoom(){try{$("join").disabled=true;const name=$("name").value
 function connect(){if(!session||manuallyLeft)return;clearTimeout(reconnectTimer);const scheme=location.protocol==="https:"?"wss:":"ws:";socket=new WebSocket(scheme+"//"+location.host+"/api/rooms/"+session.code+"/socket?token="+encodeURIComponent(session.token));
 socket.onopen=()=>{ $("status").textContent="اتصال برقرار شد؛ منتظر وضعیت مسابقه…"};
 socket.onmessage=e=>{try{const d=JSON.parse(e.data);if(d.type==="state"){state=d.state;render()}}catch{}};
-socket.onclose=()=>{if(!manuallyLeft&&state?.status!=="finished"){$("status").textContent="ارتباط قطع شد؛ تلاش برای اتصال دوباره…";reconnectTimer=setTimeout(connect,1800)}};
+socket.onclose=()=>{if(!manuallyLeft&&!["finished","abandoned","expired"].includes(state?.status)){$("status").textContent="ارتباط قطع شد؛ تلاش برای اتصال دوباره…";reconnectTimer=setTimeout(connect,1800)}};
 socket.onerror=()=>{try{socket.close()}catch{}};
 }
 function render(){if(!state)return;const names=state.players.map((p,i)=>'<div class="player"><strong>'+escapeHtml(p.name)+(p.id===session.playerId?" (شما)":"")+'</strong><span class="score">'+fa(p.score)+'</span><div class="muted">'+(p.connected?"متصل":"قطع ارتباط")+'</div></div>').join("");$("players").innerHTML=names;
@@ -60,7 +60,7 @@ if(state.status==="playing"){$("status").textContent="مسابقه در جریا
 $("options").innerHTML="";(state.question?.options||[]).forEach((opt,i)=>{const b=document.createElement("button");b.className="option";b.textContent=opt;b.disabled=state.myAnswerSubmitted;b.onclick=()=>answer(i);$("options").appendChild(b)});
 $("answerStatus").textContent=state.myAnswerSubmitted?"پاسخ ثبت شد؛ منتظر رقیب یا پایان زمان هستیم.":"یک گزینه را انتخاب کن.";
 if(timerId)clearInterval(timerId);tick();timerId=setInterval(tick,250);return}
-if(state.status==="finished"){clearInterval(timerId);timerId=null;clearTimeout(reconnectTimer);$("playPanel").classList.add("hidden");$("status").textContent="مسابقه به پایان رسید.";$("result").classList.remove("hidden");const result=state.result;const winner=result.winner==="draw"?"مسابقه مساوی شد.":(result.winner===session.playerId?"شما برنده شدی!":"رقیب برنده شد.");$("result").innerHTML="<h2>"+winner+"</h2>"+result.scores.map(p=>"<p>"+escapeHtml(p.name)+" : <b>"+fa(p.score)+"</b> امتیاز</p>").join("");}
+if(["finished","abandoned","expired"].includes(state.status)){clearInterval(timerId);timerId=null;clearTimeout(reconnectTimer);$("playPanel").classList.add("hidden");$("result").classList.remove("hidden");if(state.status==="expired"){$("status").textContent="مهلت اتاق تمام شد.";$("result").textContent="این اتاق تا ۱۰ دقیقه فرصت ورود بازیکن دوم را داشت. یک اتاق تازه بسازید.";}else if(state.status==="abandoned"){$("status").textContent="مسابقه به دلیل قطع ارتباط پایان یافت.";$("result").textContent="یکی از بازیکنان در مهلت ۴۵ ثانیه‌ای به مسابقه برنگشت.";}else{$("status").textContent="مسابقه به پایان رسید.";const result=state.result;const winner=result.winner==="draw"?"مسابقه مساوی شد.":(result.winner===session.playerId?"شما برنده شدی!":"رقیب برنده شد.");$("result").innerHTML="<h2>"+winner+"</h2>"+result.scores.map(p=>"<p>"+escapeHtml(p.name)+" : <b>"+fa(p.score)+"</b> امتیاز</p>").join("");}}
 }
 function tick(){if(!state?.deadline)return;const left=Math.max(0,Math.ceil((state.deadline-Date.now())/1000));$("timer").textContent=fa(left)}
 function answer(i){if(!socket||socket.readyState!==WebSocket.OPEN||!state?.question||state.myAnswerSubmitted)return;socket.send(JSON.stringify({type:"answer",questionId:state.question.id,optionIndex:i}));state.myAnswerSubmitted=true;render()}
