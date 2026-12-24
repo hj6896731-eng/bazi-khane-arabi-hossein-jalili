@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { createTurnMatch, turnSnapshotFor, submitTurnAnswer } from "../src/turn-engine.js";
+import { createTurnMatch, turnSnapshotFor, submitTurnAnswer, expireTurnQuestion } from "../src/turn-engine.js";
 
 const players = [{ id: "p1", name: "بازیکن یک" }, { id: "p2", name: "بازیکن دو" }];
 const makeQuestions = prefix => [0, 1, 2].map(i => ({
@@ -74,4 +74,24 @@ test("the match finishes after the configured turns without assuming a turn coun
   }
   assert.equal(state.status, "finished");
   assert.equal(state.answers.length, 12);
+});
+
+test("a server timeout records a wrong answer and advances the turn", () => {
+  const state = makeMatch();
+  const result = expireTurnQuestion(state, { playerId: "p1", questionId: "a1" });
+  assert.equal(result.outcome, "wrong");
+  assert.equal(result.timedOut, true);
+  assert.equal(state.answers[0].optionIndex, null);
+  assert.equal(state.answers[0].timedOut, true);
+  assert.equal(state.questionIndex, 1);
+});
+
+test("a timed-out third question passes the turn to the opponent", () => {
+  const state = makeMatch();
+  expireTurnQuestion(state, { playerId: "p1", questionId: "a1" });
+  expireTurnQuestion(state, { playerId: "p1", questionId: "a2" });
+  expireTurnQuestion(state, { playerId: "p1", questionId: "a3" });
+  assert.equal(state.turnIndex, 1);
+  assert.equal(state.questionIndex, 0);
+  assert.equal(turnSnapshotFor(state, "p2").status, "your_turn");
 });
