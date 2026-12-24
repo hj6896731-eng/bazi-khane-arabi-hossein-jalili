@@ -20,11 +20,20 @@ button{font:inherit}.shell{width:min(1120px,94%);margin:auto;padding:28px 0 54px
 .modal-backdrop{position:fixed;inset:0;background:#02050bd9;display:none;place-items:center;padding:18px;z-index:5}.modal-backdrop.open{display:grid}.modal{width:min(420px,100%);background:linear-gradient(145deg,#1b293d,#111a29);border:1px solid #80683b;border-radius:20px;padding:22px;box-shadow:0 24px 80px #0009}.modal-top{display:flex;justify-content:space-between;align-items:center}.close{border:1px solid var(--line);background:#202c3e;color:#fff;border-radius:9px;padding:4px 10px;cursor:pointer}.profile-head{display:flex;align-items:center;gap:13px;margin:17px 0}.profile-face{width:54px;height:54px;border-radius:16px;background:#34465b;display:grid;place-items:center;font-size:23px}.profile-head h3{margin:0;font-size:17px}.profile-head p{margin:3px 0;color:var(--muted);font-size:11px}.profile-level{color:var(--gold2);font-size:12px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.stat{padding:12px 7px;text-align:center;border:1px solid var(--line);border-radius:12px;background:#111b2b}.stat strong{display:block;font-size:20px}.stat span{font-size:10px;color:var(--muted)}.profile-hint{font-size:10px;color:var(--muted);line-height:1.9;margin:13px 0 0}
 @media(max-width:760px){.layout{grid-template-columns:1fr}.side{grid-template-columns:1fr 1fr}.rank-row{padding:10px 7px}.panel-head{padding:15px}.shell{padding-top:18px}}
 @media(max-width:500px){.side{grid-template-columns:1fr}.top{margin-bottom:20px}.brand b{font-size:15px}.user{font-size:11px}.rank-list{padding:7px}.rank-row{grid-template-columns:30px minmax(0,1fr) auto;gap:7px}.face{width:31px;height:31px}.player-name{font-size:12px}.level{font-size:10px;padding:4px 7px}.panel-head h2{font-size:15px}}
+
+.site-nav{display:flex;flex-wrap:wrap;justify-content:center;gap:7px;margin:0 auto 22px;padding:9px;border:1px solid #35445b;border-radius:14px;background:#101a29cc}
+.site-nav a{display:inline-flex;align-items:center;justify-content:center;padding:8px 12px;border:1px solid #35445b;border-radius:9px;color:#d9e2ef;text-decoration:none;font:700 11px Vazirmatn,Tahoma,sans-serif;transition:.18s}
+.site-nav a:hover,.site-nav a:focus-visible{border-color:#d6ad61;color:#ffe2a0;background:#332a1e}
+.site-nav a[aria-current="page"]{border-color:#927441;background:#382f20;color:#ffe2a0}
+@media(max-width:520px){.site-nav{gap:5px;padding:7px}.site-nav a{padding:7px 9px;font-size:10px;flex:1 1 28%}}
 </style>
 </head>
 <body>
 <main class="shell">
 <header class="top"><div class="brand"><div class="brand-mark">ع</div><div><b>بازی‌خانه عربی</b><small>رقابت کن؛ پیشرفتت را ببین</small></div></div><div class="user"><span class="avatar">ح</span><span>حساب بازیکن</span></div></header>
+<nav class="site-nav" aria-label="بخش‌های بازی‌خانه">
+<a href="league-home.html" aria-current="page">لیگ اصلی</a><a href="league-match.html">مسابقهٔ لیگ</a><a href="friendly-match.html">مسابقهٔ دوستانه</a><a href="player-progress.html">پروفایل و پیشرفت</a><a href="../index.html">صفحهٔ بازی‌ها</a>
+</nav>
 <section class="intro"><div class="eyebrow">LEAGUE ARENA · فصل جاری</div><h1>لیگ اصلی</h1><p>جایگاهت را میان بازیکنان ببین و برای صعود تلاش کن.</p></section>
 <div class="layout">
 <section class="panel">
@@ -33,8 +42,8 @@ button{font:inherit}.shell{width:min(1120px,94%);margin:auto;padding:28px 0 54px
 </section>
 <aside class="side">
 <section class="panel action-card"><h3>مسیرهای بازی</h3><div class="actions">
-<button class="action" onclick="demo('ورود به صف مسابقهٔ لیگ')"><span class="action-icon">⚔</span><span><b>شروع مسابقهٔ لیگ</b><small>رقابت رسمی با هم‌پایه‌ها</small></span></button>
-<button class="action" onclick="demo('دعوت از دوست برای مسابقه')"><span class="action-icon">⇄</span><span><b>مسابقهٔ دوستانه</b><small>دعوت مستقیم از یک دوست</small></span></button>
+<button class="action" onclick="location.href='league-match.html'"><span class="action-icon">⚔</span><span><b>شروع مسابقهٔ لیگ</b><small>رقابت رسمی با هم‌پایه‌ها</small></span></button>
+<button class="action" onclick="location.href='friendly-match.html'"><span class="action-icon">⇄</span><span><b>مسابقهٔ دوستانه</b><small>دعوت مستقیم از یک دوست</small></span></button>
 <button class="action" onclick="demo('انتخاب مبحث برای چالش')"><span class="action-icon">◇</span><span><b>چالش‌ها</b><small>تمرین و کسب سکه</small></span></button>
 </div></section>
 </aside>
