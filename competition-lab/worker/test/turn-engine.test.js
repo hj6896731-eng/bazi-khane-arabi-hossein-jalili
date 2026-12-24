@@ -1,6 +1,8 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { createTurnMatch, turnSnapshotFor, submitTurnAnswer, expireTurnQuestion } from "../src/turn-engine.js";
+import { TurnMatchRoom } from "../src/turn-room.js";
+import worker from "../src/index.js";
 
 const players = [{ id: "p1", name: "بازیکن یک" }, { id: "p2", name: "بازیکن دو" }];
 const makeQuestions = prefix => [0, 1, 2].map(i => ({
@@ -94,4 +96,25 @@ test("a timed-out third question passes the turn to the opponent", () => {
   assert.equal(state.turnIndex, 1);
   assert.equal(state.questionIndex, 0);
   assert.equal(turnSnapshotFor(state, "p2").status, "your_turn");
+});
+
+test("Worker entrypoint and isolated Durable Object module load in Node", () => {
+  assert.equal(typeof worker.fetch, "function");
+  const room = new TurnMatchRoom({ storage: {} }, {});
+  assert.equal(typeof room.snapshot, "function");
+});
+
+test("Durable Object snapshot never sends the active question to the opponent", () => {
+  const room = new TurnMatchRoom({ storage: {} }, {});
+  const match = makeMatch();
+  room.state = {
+    code: "ABCDEFGH", grade: "7", status: "playing",
+    players: [{ id: "p1", name: "بازیکن یک", connected: true }, { id: "p2", name: "بازیکن دو", connected: true }],
+    match, questionDeadline: Date.now() + 20000, feedback: null
+  };
+  const active = room.snapshot("p1");
+  const opponent = room.snapshot("p2");
+  assert.equal(active.turn.status, "your_turn");
+  assert.equal(opponent.turn.status, "waiting_for_opponent");
+  assert.equal("question" in opponent.turn, false);
 });
