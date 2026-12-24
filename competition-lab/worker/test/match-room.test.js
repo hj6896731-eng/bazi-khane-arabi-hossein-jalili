@@ -93,3 +93,32 @@ test("closing an old socket does not disconnect the replacement socket", async (
   assert.equal(h.room.state.players[0].connected, true);
   assert.equal(h.room.state.players[0].connectionId, "new-connection");
 });
+
+
+test("a third player cannot join a full room", async () => {
+  const h = makeHarness();
+  const response = await h.room.fetch(new Request("https://room.internal/join", {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({ name: "بازیکن سوم", grade: "7" })
+  }));
+  assert.equal(response.status, 409);
+});
+
+test("an unused waiting room expires after its invitation window", async () => {
+  const h = makeHarness();
+  h.room.state.status = "waiting";
+  h.room.state.waitingExpiresAt = Date.now() - 1;
+  await h.room.alarm();
+  assert.equal(h.room.state.status, "expired");
+  assert.equal(h.alarms.deleted, true);
+});
+
+test("a disconnected player who misses the reconnect grace ends the match", async () => {
+  const h = makeHarness();
+  h.room.state.reconnectUntil = Date.now() - 1;
+  await h.room.alarm();
+  assert.equal(h.room.state.status, "abandoned");
+  assert.equal(h.room.state.deadline, null);
+  assert.equal(h.alarms.deleted, true);
+});
