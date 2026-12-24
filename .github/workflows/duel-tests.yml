@@ -1,0 +1,26 @@
+name: Duel prototype tests
+
+on:
+  push:
+    branches:
+      - experiment/duel-match-prototype
+    paths:
+      - "competition-lab/worker/**"
+      - ".github/workflows/duel-tests.yml"
+  pull_request:
+    paths:
+      - "competition-lab/worker/**"
+
+jobs:
+  unit-tests:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: competition-lab/worker
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Run duel room tests
+        run: npm test
