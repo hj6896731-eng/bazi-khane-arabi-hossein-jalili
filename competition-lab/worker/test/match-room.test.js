@@ -9,6 +9,7 @@ function makeHarness() {
   const storage = {
     async get(key) { return values.get(key); },
     async put(key, value) { values.set(key, structuredClone(value)); },
+    async delete(key) { values.delete(key); },
     async setAlarm(time) { alarms.current = time; alarms.deleted = false; },
     async deleteAlarm() { alarms.current = null; alarms.deleted = true; }
   };
@@ -82,7 +83,7 @@ test("advancing past the final question finishes the match and deletes the alarm
   await h.room.advance();
   assert.equal(h.room.state.status, "finished");
   assert.equal(h.room.state.deadline, null);
-  assert.equal(h.alarms.deleted, true);
+  assert.ok(h.alarms.current > Date.now());
 });
 
 test("closing an old socket does not disconnect the replacement socket", async () => {
@@ -110,7 +111,7 @@ test("an unused waiting room expires after its invitation window", async () => {
   h.room.state.status = "waiting";
   h.room.state.waitingExpiresAt = Date.now() - 1;
   await h.room.alarm();
-  assert.equal(h.room.state.status, "expired");
+  assert.equal(h.room.state, null);
   assert.equal(h.alarms.deleted, true);
 });
 
@@ -118,8 +119,7 @@ test("a disconnected player who misses the reconnect grace ends the match", asyn
   const h = makeHarness();
   h.room.state.reconnectUntil = Date.now() - 1;
   await h.room.alarm();
-  assert.equal(h.room.state.status, "abandoned");
-  assert.equal(h.room.state.deadline, null);
+  assert.equal(h.room.state, null);
   assert.equal(h.alarms.deleted, true);
 });
 
@@ -143,4 +143,14 @@ test("join attempts are throttled after 120 requests in a ten-minute window", as
   const blocked = await limiter.fetch(new Request("https://limit.internal/check", { method: "POST" }));
   assert.equal(blocked.status, 429);
   assert.ok(Number(blocked.headers.get("retry-after")) > 0);
+});
+
+
+test("finished room state is removed after its result retention window", async () => {
+  const h = makeHarness();
+  h.room.state.status = "finished";
+  h.room.state.finishedExpiresAt = Date.now() - 1;
+  await h.room.alarm();
+  assert.equal(h.room.state, null);
+  assert.equal(h.alarms.deleted, true);
 });
