@@ -169,7 +169,8 @@ export class MatchRoom {
     if (data.type !== "answer" || data.questionId !== this.state.questions[this.state.questionIndex]?.id) return;
     if (this.state.deadline && Date.now() >= this.state.deadline) { await this.advance(); return; }
     const player = this.state.players.find(p => p.id === attachment.playerId);
-    if (!player || player.answeredCurrent) return;
+    // Only the latest authenticated socket for this player may submit answers.
+    if (!player || !player.connected || player.connectionId !== attachment.connectionId || player.answeredCurrent) return;
     const index = Number(data.optionIndex);
     if (!Number.isInteger(index) || index < 0 || index > 3) return;
     player.answeredCurrent = true;
