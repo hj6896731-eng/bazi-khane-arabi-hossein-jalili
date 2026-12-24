@@ -52,13 +52,13 @@ export class TurnMatchRoom {
       if (this.state) return json({ error: "کد اتاق تکراری است." }, 409);
       const p = { id: crypto.randomUUID(), token: random(), name: body.name, connected: false, connectionId: null };
       this.state = { code: body.code, grade: body.grade, status: "waiting", players: [p], match: null, feedback: null, questionDeadline: null, waitingExpiresAt: Date.now() + 10 * 60 * 1000, createdAt: Date.now() };
-      await this.save();
-      return json({ code: p ? body.code : null, token: p.token, playerId: p.id, status: "waiting", demoOnly: true }, 201);
+      await this.save(); await this.scheduleAlarm();
+      return json({ code: body.code, token: p.token, playerId: p.id, status: "waiting", demoOnly: true }, 201);
     }
     if (request.method === "POST" && url.pathname === "/join") {
       await this.load();
       if (!this.state) return json({ error: "اتاق پیدا نشد." }, 404);
-      if (this.state.status === "waiting" && Date.now() >= this.state.waitingExpiresAt) { this.state.status = "expired"; await this.ctx.storage.deleteAll(); this.state = null; return json({ error: "مهلت این اتاق آزمایشی تمام شده است." }, 410); }
+      if (this.state.status === "waiting" && Date.now() >= this.state.waitingExpiresAt) { this.state.status = "expired"; await this.save(); this.broadcast(); await this.ctx.storage.deleteAll(); this.state = null; return json({ error: "مهلت این اتاق آزمایشی تمام شده است." }, 410); }
       if (this.state.status !== "waiting" || this.state.players.length !== 1) return json({ error: "این اتاق دیگر ظرفیت پذیرش ندارد." }, 409);
       const body = await request.json();
       if (String(body.grade) !== this.state.grade) return json({ error: "فقط بازیکنان همان پایه می‌توانند وارد شوند." }, 403);
@@ -144,7 +144,7 @@ export class TurnMatchRoom {
     await this.load(); if (!this.state) return;
     const now = Date.now();
     if (this.state.status === "waiting" && this.state.waitingExpiresAt && now >= this.state.waitingExpiresAt) {
-      await this.ctx.storage.deleteAll(); this.state = null; return;
+      this.state.status = "expired"; await this.save(); this.broadcast(); await this.ctx.storage.deleteAll(); this.state = null; return;
     }
     if (this.state.status === "finished" && this.state.finishedAt && now >= this.state.finishedAt + DEMO_MATCH_SETTINGS.finishedRetentionMs) {
       await this.ctx.storage.deleteAll(); this.state = null; return;
