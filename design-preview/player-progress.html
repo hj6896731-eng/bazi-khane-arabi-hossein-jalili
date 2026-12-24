@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>مسیر پیشرفت بازیکن | پیش‌نمایش بازی‌خانه عربی</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#090d18;--panel:#141f31;--panel2:#19263a;--line:#2b3a50;--gold:#e5b95f;--gold2:#f6d990;--muted:#9ba9bd;--text:#f4f1e9;--green:#73c9a5}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 85% 0%,#293750 0,transparent 38%),linear-gradient(145deg,#080d17,#111b2b 62%,#09111d);font-family:Vazirmatn,Tahoma,sans-serif;color:var(--text)}
+.shell{width:min(980px,94%);margin:auto;padding:27px 0 48px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:30px}.brand{display:flex;align-items:center;gap:11px}.mark{width:43px;height:43px;border:1px solid #927441;border-radius:14px;display:grid;place-items:center;color:var(--gold2);font-size:22px;background:linear-gradient(145deg,#382f20,#182235)}.brand b{font-size:17px}.brand small{display:block;color:var(--muted);font-size:10px}.account{border:1px solid var(--line);border-radius:12px;padding:8px 12px;color:#e8dfcb;font-size:12px}
+.eyebrow{font-size:11px;color:var(--gold);font-weight:800;letter-spacing:.5px}.intro{margin-bottom:22px}.intro h1{font-size:clamp(25px,4vw,35px);margin:4px 0}.intro p{font-size:13px;color:var(--muted);margin:0;line-height:2}
+.grid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(250px,.8fr);gap:16px;align-items:start}.panel{background:linear-gradient(145deg,#172338f5,#111a29f5);border:1px solid var(--line);border-radius:19px;overflow:hidden;box-shadow:0 18px 48px #0003}.panel-head{padding:17px 19px;border-bottom:1px solid #29374b}.panel-head h2{margin:0;font-size:16px}.panel-head p{margin:3px 0 0;color:var(--muted);font-size:11px}.content{padding:18px}
+.level-card{position:relative;overflow:hidden;padding:22px;background:radial-gradient(circle at 95% 0,#71572b55,transparent 42%),linear-gradient(140deg,#28271f,#172236 72%);border:1px solid #76613c;border-radius:17px}.level-top{display:flex;justify-content:space-between;align-items:center;gap:12px}.level-label{font-size:11px;color:#d8c28e}.level-number{font-size:42px;font-weight:900;line-height:1.2;color:var(--gold2);text-shadow:0 5px 24px #d4a84c33}.level-sub{font-size:11px;color:#c2c8d1}.level-symbol{width:65px;height:65px;border:1px solid #a9874b;border-radius:20px;display:grid;place-items:center;font-size:28px;color:var(--gold2);background:linear-gradient(145deg,#46371f,#1c2839);box-shadow:inset 0 0 0 5px #ffffff08}
+.progress-block{margin-top:22px}.progress-meta{display:flex;justify-content:space-between;gap:10px;font-size:11px;color:#d9deea;margin-bottom:9px}.progress-meta strong{color:var(--gold2)}.track{height:12px;background:#0b1421;border:1px solid #35445a;border-radius:20px;overflow:hidden}.fill{height:100%;width:68%;border-radius:20px;background:linear-gradient(90deg,#8b6a31,#f3d486);box-shadow:0 0 14px #e6bd6940}.progress-foot{display:flex;justify-content:space-between;gap:8px;margin-top:8px;color:var(--muted);font-size:10px}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:13px}.stat{padding:13px;border:1px solid var(--line);border-radius:12px;background:#111c2c}.stat span{display:block;color:var(--muted);font-size:10px}.stat b{display:block;font-size:19px;color:var(--gold2);margin-top:3px}.stat small{font-size:10px;color:#aab7c9}
+.side{display:grid;gap:15px}.steps{display:grid;gap:0}.step{display:flex;align-items:center;gap:11px;padding:12px 0;border-bottom:1px solid #29374b}.step:last-child{border-bottom:0}.step-mark{width:34px;height:34px;flex:none;border-radius:11px;display:grid;place-items:center;border:1px solid #46536a;background:#202d40;color:#bac5d4;font-weight:800;font-size:12px}.step.active .step-mark{background:#45371f;border-color:#b28b48;color:#ffe1a0;box-shadow:0 0 0 3px #d7ad5520}.step.done .step-mark{background:#1b382f;border-color:#3e795f;color:#9be0c1}.step b{display:block;font-size:12px}.step small{display:block;color:var(--muted);font-size:10px;margin-top:2px}.step-status{margin-right:auto;font-size:10px;color:var(--muted);white-space:nowrap}.step.active .step-status{color:var(--gold2)}
+.note{margin-top:14px;padding:12px;border:1px solid #3c4654;border-radius:12px;background:#202a35;color:#c6d0dc;font-size:10px;line-height:2}.note strong{color:var(--gold2)}
+.tip{padding:17px}.tip h3{margin:0 0 7px;font-size:14px}.tip p{margin:0;color:var(--muted);font-size:11px;line-height:2}.tip .separate{display:flex;align-items:center;justify-content:space-between;margin-top:12px;padding-top:11px;border-top:1px solid var(--line);font-size:11px}.tip .separate b{color:var(--gold2)}
+.foot{color:#758399;font-size:10px;text-align:center;margin-top:18px}
+@media(max-width:700px){.grid{grid-template-columns:1fr}.shell{padding-top:18px}.level-card{padding:18px}.level-number{font-size:37px}}
+@media(max-width:420px){.stats{grid-template-columns:1fr 1fr}.progress-meta{font-size:10px}.level-symbol{width:56px;height:56px}}
+</style>
+</head>
+<body>
+<main class="shell">
+<header class="top"><div class="brand"><div class="mark">ع</div><div><b>بازی‌خانه عربی</b><small>مسیر پیشرفت بازیکن</small></div></div><div class="account">حساب بازیکن</div></header>
+<section class="intro"><div class="eyebrow">PLAYER PROGRESSION</div><h1>مسیر پیشرفت تو</h1><p>اینجا می‌بینی در چه سطحی هستی و چقدر تا رسیدن به سطح بعدی پیشرفت کرده‌ای.</p></section>
+<div class="grid">
+<section class="panel">
+<div class="panel-head"><h2>سطح فعلی تو</h2><p>پیشرفت تجربه‌ای بازیکن در بازی‌خانه</p></div>
+<div class="content">
+<div class="level-card"><div class="level-top"><div><div class="level-label">LEVEL فعلی</div><div class="level-number">۱۸</div><div class="level-sub">در مسیر رسیدن به سطح ۱۹</div></div><div class="level-symbol">✦</div></div>
+<div class="progress-block"><div class="progress-meta"><span>پیشرفت تا سطح بعدی</span><strong>۶۸٪</strong></div><div class="track"><div class="fill"></div></div><div class="progress-foot"><span>مقدار XP کسب‌شده در این مرحله</span><span>۶۸٪ از مسیر</span></div></div></div>
+<div class="stats"><div class="stat"><span>مجموع تجربه (XP)</span><b>۱٬۶۸۰</b><small>از ابتدای فعالیت</small></div><div class="stat"><span>تا سطح بعدی</span><b>۳۲٪</b><small>از مسیر باقی مانده</small></div></div>
+<div class="note"><strong>نکته:</strong> Level میزان پیشرفت خود بازیکن را نشان می‌دهد؛ رتبهٔ لیگ جایگاه او در مقایسه با دیگر بازیکنان است. این دو یکی نیستند.</div>
+</div>
+</section>
+<aside class="side">
+<section class="panel"><div class="panel-head"><h2>مسیر سطح‌ها</h2><p>جایگاه فعلی و قدم بعدی</p></div><div class="content"><div class="steps">
+<div class="step done"><span class="step-mark">✓</span><span><b>سطح ۱۷</b><small>مرحلهٔ قبلی</small></span><span class="step-status">تکمیل شد</span></div>
+<div class="step active"><span class="step-mark">۱۸</span><span><b>سطح ۱۸</b><small>سطح فعلی تو</small></span><span class="step-status">در حال پیشرفت</span></div>
+<div class="step"><span class="step-mark">۱۹</span><span><b>سطح ۱۹</b><small>مرحلهٔ بعدی</small></span><span class="step-status">قفل</span></div>
+</div></div></section>
+<section class="panel tip"><h3>یک نکته دربارهٔ امتیازها</h3><p>XP برای پیشرفت Level است. سکه برای استفاده از امکانات بازی است و رتبهٔ لیگ جایگاه رقابتی تو را مشخص می‌کند.</p><div class="separate"><span>سطح فعلی</span><b>۱۸</b></div></section>
+</aside>
+</div>
+<p class="foot">پیش‌نمایش طراحی با داده‌های فرضی؛ اعداد و میزان XP لازم برای هر سطح هنوز قانون نهایی سیستم نیستند.</p>
+</main>
+</body></html>
