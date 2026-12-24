@@ -9,7 +9,14 @@ const safeGrade = g => ["7", "8", "9"].includes(String(g)) ? String(g) : null;
 
 export class TurnMatchRoom {
   constructor(ctx, env) { this.ctx = ctx; this.env = env; this.state = null; }
-  async load() { if (!this.state) this.state = await this.ctx.storage.get("turn-state") || null; return this.state; }
+  async load() {
+    if (!this.state) this.state = await this.ctx.storage.get("turn-state") || null;
+    // Preserve matches created before manual turn-start was introduced.
+    if (this.state?.match && typeof this.state.match.turnStarted !== "boolean") {
+      this.state.match.turnStarted = Number.isFinite(this.state.questionDeadline);
+    }
+    return this.state;
+  }
   async save() { await this.ctx.storage.put("turn-state", this.state); }
   activePlayerId() {
     if (!this.state?.match || this.state.match.status !== "playing") return null;
@@ -105,7 +112,8 @@ export class TurnMatchRoom {
       return;
     }
     if (data.type !== "answer" || typeof data.questionId !== "string") return;
-    if (!this.state.questionDeadline || Date.now() >= this.state.questionDeadline) { await this.expireCurrentQuestion(); return; }
+    if (!Number.isFinite(this.state.questionDeadline)) return;
+    if (Date.now() >= this.state.questionDeadline) { await this.expireCurrentQuestion(); return; }
     let result;
     const previousTurnIndex = this.state.match.turnIndex;
     try {
@@ -164,7 +172,7 @@ export class TurnMatchRoom {
     }
     let changed = false;
     if (this.state.feedback && now >= this.state.feedback.until) { this.state.feedback = null; changed = true; }
-    if (this.state.status === "playing" && now >= this.state.questionDeadline) {
+    if (this.state.status === "playing" && Number.isFinite(this.state.questionDeadline) && now >= this.state.questionDeadline) {
       await this.expireCurrentQuestion(); return;
     }
     if (changed) { await this.save(); this.broadcast(); }
