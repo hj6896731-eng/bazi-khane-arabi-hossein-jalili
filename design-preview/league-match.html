@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b1220">
+<title>مسابقه لیگ | بازی‌خانه عربی</title>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#090f1b;--panel:#131e30;--panel2:#1a2940;--line:#30415a;--gold:#e8c477;--gold2:#f5dfa8;--muted:#9cabc0;--text:#f4f3ef;--green:#42c58c;--red:#e46d79;--off:#43516a}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -15%,#2b3d59 0,transparent 48%),linear-gradient(145deg,#080d16,#101a2b 62%,#09111d);font-family:Vazirmatn,Tahoma,sans-serif;color:var(--text);padding:22px}
+button{font:inherit;cursor:pointer}.shell{width:min(900px,100%);margin:auto}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 0 24px}.brand{display:flex;align-items:center;gap:10px}.mark{width:42px;height:42px;border:1px solid #927441;border-radius:13px;display:grid;place-items:center;color:var(--gold2);font-size:21px;background:linear-gradient(145deg,#382f20,#182235)}.brand b{font-size:16px}.brand small{display:block;color:var(--muted);font-size:10px}.tag{border:1px solid #76613a;color:var(--gold2);background:#29251d;padding:7px 12px;border-radius:30px;font-size:11px}
+.title{text-align:center;margin:0 0 18px}.eyebrow{font-size:10px;color:var(--gold);font-weight:800;letter-spacing:1px}.title h1{font-size:clamp(22px,4vw,31px);margin:4px 0}.title p{margin:0;color:var(--muted);font-size:11px}
+.match-card{border:1px solid #34445c;border-radius:22px;overflow:hidden;background:linear-gradient(145deg,#18263bfa,#111a29fa);box-shadow:0 22px 65px #0006}
+.card-head{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:15px 19px;border-bottom:1px solid #2b3b52}.card-head strong{font-size:13px}.round-label{color:var(--gold2);font-size:11px;border:1px solid #725d36;background:#2c281f;padding:6px 10px;border-radius:9px;white-space:nowrap}
+.arena{padding:18px}.players{display:grid;grid-template-columns:1fr 1fr;gap:12px;position:relative}.player{min-width:0;border:1px solid #34445b;border-radius:16px;padding:15px;background:linear-gradient(160deg,#1b2a40,#111b2b);transition:border-color .2s,box-shadow .2s}.player.active{border-color:#d6ad5c;box-shadow:inset 0 0 0 1px #d6ad5c35,0 0 24px #d6ad5c12}.identity{display:flex;align-items:center;gap:11px;min-width:0}.avatar{width:49px;height:49px;flex:none;border-radius:15px;display:grid;place-items:center;font-size:20px;font-weight:900;color:#f5e2b6;border:1px solid #826b40;background:linear-gradient(145deg,#51432b,#26364b)}.player-info{min-width:0;flex:1}.player-info b{display:block;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.player-info small{display:block;color:var(--muted);font-size:10px;margin-top:3px}.level{font-size:10px;color:var(--gold2);border:1px solid #665638;border-radius:7px;padding:4px 7px;white-space:nowrap;background:#302a20}
+.turn{display:flex;align-items:center;justify-content:center;gap:7px;min-height:34px;margin:13px 0 10px;border-radius:9px;background:#202b3d;color:#aab8ca;font-size:11px;border:1px solid #35445a}.turn.mine{background:#183a31;border-color:#33745c;color:#9be7c2}.turn.theirs{background:#342d22;border-color:#6d5934;color:#f2d89e}.turn .dot{width:7px;height:7px;border-radius:50%;background:currentColor;box-shadow:0 0 9px currentColor}
+.lamp-label{font-size:10px;color:#aebbd0;margin:0 0 9px;text-align:center}.lamps{display:flex;justify-content:center;gap:13px;padding:4px 0 2px}.lamp{width:20px;height:20px;border-radius:50%;background:#29364a;border:2px solid #52617a;box-shadow:inset 0 2px 4px #0008;transition:.25s}.lamp.correct{background:var(--green);border-color:#8ce5bd;box-shadow:0 0 13px #42c58c70,inset 0 1px 3px #ffffff55}.lamp.wrong{background:var(--red);border-color:#ffabb2;box-shadow:0 0 13px #e46d7970,inset 0 1px 3px #ffffff55}
+.vs{position:absolute;z-index:2;top:51px;left:50%;transform:translateX(-50%);width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:#111b2b;border:1px solid #6e5a36;color:var(--gold2);font-size:9px;font-weight:900;box-shadow:0 4px 12px #0008}
+.stage-area{margin-top:19px;padding:14px 15px 13px;border:1px solid #2e3e55;border-radius:14px;background:#0e1828}.stage-top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}.stage-top b{font-size:12px}.stage-top span{font-size:10px;color:var(--muted)}.stages{display:grid;grid-template-columns:repeat(7,1fr);gap:7px}.stage{height:8px;border-radius:20px;background:#2c394d;border:1px solid #40516a;overflow:hidden}.stage.done{background:linear-gradient(90deg,#4a9e7b,#7ed6aa);border-color:#6bc59b}.stage.current{background:linear-gradient(90deg,#9c763b,#e8c477);border-color:#e8c477;box-shadow:0 0 12px #e8c47735}.stage-numbers{display:grid;grid-template-columns:repeat(7,1fr);gap:7px;margin-top:7px;text-align:center;color:#71819a;font-size:9px}.stage-numbers .now{color:var(--gold2);font-weight:900}.stage-numbers .passed{color:#7ed6aa}
+.action-area{padding:15px 18px 18px;border-top:1px solid #2b3b52;display:flex;align-items:center;justify-content:space-between;gap:12px}.message{font-size:11px;color:#c3cede;line-height:1.8}.message b{color:var(--gold2)}.controls{display:flex;gap:7px;flex:none}.answer{border:1px solid #3c526f;background:#24354e;color:#edf4ff;padding:9px 13px;border-radius:9px;font-size:10px;font-weight:800}.answer.good{background:#174333;border-color:#3a9d74;color:#a5edca}.answer.bad{background:#49262d;border-color:#a34b5b;color:#ffc0c6}.answer:disabled{opacity:.35;cursor:not-allowed}.reset{border:1px solid #46536a;background:transparent;color:#aab8ca;padding:8px 11px;border-radius:9px;font-size:10px}
+.finish{display:none;text-align:center;padding:24px}.finish.show{display:block}.finish h2{color:var(--gold2);font-size:22px;margin:0 0 8px}.finish p{font-size:12px;color:var(--muted)}
+.note{text-align:center;color:#728198;font-size:10px;line-height:1.9;margin:14px 10px 0}
+@media(max-width:540px){body{padding:12px}.top{margin-bottom:18px}.arena{padding:10px}.players{gap:7px}.player{padding:10px 8px;border-radius:13px}.identity{gap:7px}.avatar{width:37px;height:37px;border-radius:11px;font-size:16px}.player-info b{font-size:11px}.player-info small{font-size:9px}.level{font-size:9px;padding:3px 5px}.turn{font-size:10px;margin:10px 0 8px;min-height:31px}.lamps{gap:8px}.lamp{width:17px;height:17px}.vs{top:43px;width:25px;height:25px}.card-head{padding:12px}.stage-area{padding:12px 10px}.action-area{align-items:flex-start;flex-direction:column}.controls{width:100%}.answer{flex:1;padding:10px 7px}.reset{width:100%}}
+</style></head>
+<body><main class="shell">
+<header class="top"><div class="brand"><div class="mark">ع</div><div><b>بازی‌خانه عربی</b><small>لیگ اصلی · مسابقه</small></div></div><span class="tag">مسابقهٔ لیگ</span></header>
+<section class="title"><div class="eyebrow">LEAGUE MATCH</div><h1>رقابت رودررو</h1><p>هفت مرحله تا پایان مسابقه</p></section>
+<section class="match-card">
+ <div class="card-head"><strong>وضعیت مسابقه</strong><span class="round-label" id="roundLabel">مرحلهٔ ۱ از ۷</span></div>
+ <div class="arena" id="arena">
+  <div class="players">
+   <article class="player active" id="playerA">
+    <div class="identity"><div class="avatar">ح</div><div class="player-info"><b>حسین جلیلی</b><small>بازیکن اول</small></div><span class="level">Level ۱۸</span></div>
+    <div class="turn mine" id="turnA"><i class="dot"></i><span>نوبت توئه</span></div>
+    <p class="lamp-label">وضعیت سه پاسخ این مرحله</p><div class="lamps" id="lampsA"><i class="lamp"></i><i class="lamp"></i><i class="lamp"></i></div>
+   </article>
+   <div class="vs">VS</div>
+   <article class="player" id="playerB">
+    <div class="identity"><div class="avatar">م</div><div class="player-info"><b>محمد امیری</b><small>بازیکن رقیب</small></div><span class="level">Level ۱۶</span></div>
+    <div class="turn" id="turnB"><i class="dot"></i><span>نوبت رقیبه</span></div>
+    <p class="lamp-label">وضعیت سه پاسخ این مرحله</p><div class="lamps" id="lampsB"><i class="lamp"></i><i class="lamp"></i><i class="lamp"></i></div>
+   </article>
+  </div>
+  <section class="stage-area"><div class="stage-top"><b>پیشرفت مسابقه</b><span id="stageCaption">۰ مرحله تکمیل شده</span></div><div class="stages" id="stages"></div><div class="stage-numbers" id="stageNumbers"></div></section>
+ </div>
+ <div class="action-area" id="actionArea"><div class="message" id="message"><b>نوبت توئه.</b> سه سؤال این مرحله را پاسخ بده.</div><div class="controls"><button class="answer good" id="correctBtn">پاسخ درست</button><button class="answer bad" id="wrongBtn">پاسخ غلط</button></div></div>
+ <div class="finish" id="finish"><h2>مسابقه به پایان رسید</h2><p>هر هفت مرحله تکمیل شد. نتیجهٔ نهایی در این بخش نمایش داده می‌شود.</p><button class="answer" onclick="restart()">اجرای دوبارهٔ نمونه</button></div>
+</section>
+<p class="note">این یک پیش‌نمایش تعاملی از چیدمان مسابقه است. با دکمه‌ها می‌توانی چراغ‌ها، جابه‌جایی نوبت و تکمیل هفت مرحله را آزمایش کنی؛ داده‌ها و نام‌ها نمونه‌اند.</p>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+let stage=1,active='A',count=0,answers={A:[],B:[]};
+function fa(n){return String(n).replace(/[0-9]/g,d=>'۰۱۲۳۴۵۶۷۸۹'[+d])}
+function draw(){
+ $('roundLabel').textContent='مرحلهٔ '+fa(stage)+' از ۷';
+ $('stageCaption').textContent=fa(stage-1)+' مرحله تکمیل شده';
+ $('stages').innerHTML=Array.from({length:7},(_,i)=>'<div class="stage '+(i<stage-1?'done':i===stage-1?'current':'')+'"></div>').join('');
+ $('stageNumbers').innerHTML=Array.from({length:7},(_,i)=>'<span class="'+(i<stage-1?'passed':i===stage-1?'now':'')+'">'+fa(i+1)+'</span>').join('');
+ ['A','B'].forEach(p=>{
+  $('lamps'+p).innerHTML=Array.from({length:3},(_,i)=>'<i class="lamp '+(answers[p][i]||'')+'"></i>').join('');
+  $('player'+p).classList.toggle('active',p===active);
+  const mine=p===active;
+  $('turn'+p).className='turn '+(mine?(p==='A'?'mine':'theirs'):'');
+  $('turn'+p).innerHTML='<i class="dot"></i><span>'+(mine?(p==='A'?'نوبت توئه':'نوبت رقیبه'):(p==='A'?'نوبت رقیبه':'نوبت توئه'))+'</span>';
+ });
+ $('message').innerHTML=active==='A'?'<b>نوبت توئه.</b> سه سؤال این مرحله را پاسخ بده.':'<b>نوبت رقیبه.</b> پس از پاسخ‌گویی رقیب، مرحلهٔ بعد آغاز می‌شود.';
+ $('correctBtn').disabled=count>=3;$('wrongBtn').disabled=count>=3;
+}
+function answer(kind){
+ if(count>=3)return;
+ answers[active].push(kind);count++;
+ if(count===3){
+  $('correctBtn').disabled=true;$('wrongBtn').disabled=true;
+  $('message').innerHTML='<b>این نوبت کامل شد.</b> سه پاسخ ثبت شد؛ نوبت به '+(active==='A'?'رقیب':'تو')+' می‌رسد.';
+  setTimeout(nextTurn,1100);
+ }else draw();
+}
+function nextTurn(){
+ if(active==='A'){active='B';count=0;draw();return}
+ if(stage===7){finish();return}
+ stage++;active='A';count=0;answers={A:[],B:[]};draw();
+}
+function finish(){
+ $('roundLabel').textContent='۷ مرحله تکمیل شد';
+ $('stageCaption').textContent='مسابقه کامل شد';
+ $('stages').innerHTML=Array.from({length:7},()=>'<div class="stage done"></div>').join('');
+ $('stageNumbers').innerHTML=Array.from({length:7},(_,i)=>'<span class="passed">'+fa(i+1)+'</span>').join('');
+ $('actionArea').style.display='none';$('arena').style.display='none';$('finish').classList.add('show');
+}
+function restart(){stage=1;active='A';count=0;answers={A:[],B:[]};$('arena').style.display='block';$('actionArea').style.display='flex';$('finish').classList.remove('show');draw()}
+$('correctBtn').onclick=()=>answer('correct');$('wrongBtn').onclick=()=>answer('wrong');
+draw();
+</script></body></html>
