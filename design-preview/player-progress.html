@@ -39,9 +39,9 @@
 <section class="panel">
 <div class="panel-head"><h2>سطح فعلی تو</h2><p>پیشرفت تجربه‌ای بازیکن در بازی‌خانه</p></div>
 <div class="content">
-<div class="level-card"><div class="level-top"><div><div class="level-label">LEVEL فعلی</div><div class="level-number">۱۸</div><div class="level-sub">در مسیر رسیدن به سطح ۱۹</div></div><div class="level-symbol">✦</div></div>
-<div class="progress-block"><div class="progress-meta"><span>پیشرفت تا سطح بعدی</span><strong>۶۸٪</strong></div><div class="track"><div class="fill"></div></div><div class="progress-foot"><span>مقدار XP کسب‌شده در این مرحله</span><span>۶۸٪ از مسیر</span></div></div></div>
-<div class="stats"><div class="stat"><span>مجموع تجربه (XP)</span><b>۱٬۶۸۰</b><small>از ابتدای فعالیت</small></div><div class="stat"><span>تا سطح بعدی</span><b>۳۲٪</b><small>از مسیر باقی مانده</small></div></div>
+<div class="level-card"><div class="level-top"><div><div class="level-label">LEVEL فعلی</div><div class="level-number" id="sharedLevel">۱۸</div><div class="level-sub">در مسیر رسیدن به سطح ۱۹</div></div><div class="level-symbol">✦</div></div>
+<div class="progress-block"><div class="progress-meta"><span>پیشرفت تا سطح بعدی</span><strong id="sharedProgress">۶۸٪</strong></div><div class="track"><div class="fill" id="sharedProgressFill"></div></div><div class="progress-foot"><span>مقدار XP کسب‌شده در این مرحله</span><span>۶۸٪ از مسیر</span></div></div></div>
+<div class="stats"><div class="stat"><span>مجموع تجربه (XP)</span><b id="sharedXp">۱٬۶۸۰</b><small>از ابتدای فعالیت</small></div><div class="stat"><span>تا سطح بعدی</span><b>۳۲٪</b><small>از مسیر باقی مانده</small></div></div>
 <div class="note"><strong>نکته:</strong> Level میزان پیشرفت خود بازیکن را نشان می‌دهد؛ رتبهٔ لیگ جایگاه او در مقایسه با دیگر بازیکنان است. این دو یکی نیستند.</div>
 </div>
 </section>
@@ -51,9 +51,13 @@
 <div class="step active"><span class="step-mark">۱۸</span><span><b>سطح ۱۸</b><small>سطح فعلی تو</small></span><span class="step-status">در حال پیشرفت</span></div>
 <div class="step"><span class="step-mark">۱۹</span><span><b>سطح ۱۹</b><small>مرحلهٔ بعدی</small></span><span class="step-status">قفل</span></div>
 </div></div></section>
-<section class="panel tip"><h3>یک نکته دربارهٔ امتیازها</h3><p>XP برای پیشرفت Level است. سکه برای استفاده از امکانات بازی است و رتبهٔ لیگ جایگاه رقابتی تو را مشخص می‌کند.</p><div class="separate"><span>سطح فعلی</span><b>۱۸</b></div></section>
+<section class="panel tip"><h3>یک نکته دربارهٔ امتیازها</h3><p>XP برای پیشرفت Level است. سکه برای استفاده از امکانات بازی است و رتبهٔ لیگ جایگاه رقابتی تو را مشخص می‌کند.</p><div class="separate"><span>سطح فعلی</span><b id="sharedLevelAside">۱۸</b></div></section>
 </aside>
 </div>
 <p class="foot">پیش‌نمایش طراحی با داده‌های فرضی؛ اعداد و میزان XP لازم برای هر سطح هنوز قانون نهایی سیستم نیستند.</p>
 </main>
+<script src="gamehouse-state.js"></script>
+<script>
+(function(){const p=window.GamehouseState?.get();if(!p)return;const f=n=>new Intl.NumberFormat('fa-IR').format(n);document.getElementById('sharedLevel').textContent=f(p.level);document.getElementById('sharedLevelAside').textContent=f(p.level);document.getElementById('sharedXp').textContent=f(p.xp);document.getElementById('sharedProgress').textContent=f(p.xpProgress)+'٪';document.getElementById('sharedProgressFill').style.width=p.xpProgress+'%';document.querySelector('.level-sub').textContent='در مسیر رسیدن به سطح '+f(p.level+1);})();
+</script>
 </body></html>
