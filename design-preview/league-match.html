@@ -83,6 +83,24 @@ body{padding:10px}.shell{width:min(560px,100%);margin:8px auto}
  .history-row.current .history-player{gap:6px}
 }
 
+
+/* Final match UI cleanup */
+.message{display:none!important}
+.history-row{min-height:54px;padding:8px 5px}
+.history-row .history-player{gap:8px}
+.history-row .mini-lamp{width:28px;height:28px;border-width:2px;flex:none}
+.history-row.current{min-height:88px}
+.history-row.current .history-player:has(.turn-inline){background:transparent!important;border-radius:0!important}
+@media(max-width:540px){
+ .history-row{min-height:50px;padding:7px 4px}
+ .history-row .history-player{gap:6px}
+ .history-row .mini-lamp{width:25px;height:25px}
+ .history-row.current{min-height:82px}
+}
+@media(max-width:390px){
+ .history-row .mini-lamp{width:23px;height:23px}
+}
+
 </style></head>
 <body><main class="shell">
 <header class="top"><div class="brand"><div class="mark">ع</div><div><b>بازی‌خانه عربی</b><small>لیگ اصلی · مسابقه</small></div></div><span class="tag">مسابقهٔ لیگ</span></header>
