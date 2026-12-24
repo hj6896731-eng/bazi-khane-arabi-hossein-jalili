@@ -105,3 +105,40 @@ export function submitTurnAnswer(state, { playerId, questionId, optionIndex }) {
   return { outcome: isCorrect ? "correct" : "wrong", status: state.status,
     turnIndex: state.turnIndex, questionIndex: state.questionIndex };
 }
+
+
+function advanceTurnQuestion(state) {
+  if (state.questionIndex + 1 < QUESTIONS_PER_TURN) {
+    state.questionIndex++;
+  } else if (state.turnIndex + 1 < state.turns.length) {
+    state.turnIndex++;
+    state.questionIndex = 0;
+  } else {
+    state.status = "finished";
+  }
+}
+
+// A server-side timeout is recorded as a wrong answer and advances the same
+// state machine as an ordinary answer. Scoring policy remains caller-owned.
+export function expireTurnQuestion(state, { playerId, questionId }) {
+  assert(state.status === "playing", "مسابقه در حال پاسخ‌گویی نیست.");
+  const turn = state.turns[state.turnIndex];
+  assert(turn.playerId === playerId, "اکنون نوبت این بازیکن نیست.");
+  assert(!state.answers.some(answer =>
+    answer.turnIndex === state.turnIndex && answer.questionId === questionId),
+  "برای این سؤال قبلاً پاسخی ثبت شده است.");
+  const question = turn.questions[state.questionIndex];
+  assert(question && question.id === questionId, "این سؤال مربوط به نوبت فعلی نیست.");
+  state.answers.push({
+    turnIndex: state.turnIndex,
+    questionIndex: state.questionIndex,
+    playerId,
+    questionId,
+    optionIndex: null,
+    outcome: "wrong",
+    timedOut: true
+  });
+  advanceTurnQuestion(state);
+  return { outcome: "wrong", timedOut: true, status: state.status,
+    turnIndex: state.turnIndex, questionIndex: state.questionIndex };
+}
