@@ -41,7 +41,7 @@ export default {
       }
       return json({ error: "ساخت اتاق ممکن نشد؛ دوباره تلاش کنید." }, 503);
     }
-    const match = url.pathname.match(/^\/api\/rooms\/([A-HJ-NP-Z2-9]{6})\/(join|socket)$/);
+    const match = url.pathname.match(/^\/api\/rooms\/([A-HJ-NP-Z2-9]{8})\/(join|socket)$/);
     if (match) {
       const [, code, action] = match;
       const stub = env.ROOMS.get(env.ROOMS.idFromName(code));
