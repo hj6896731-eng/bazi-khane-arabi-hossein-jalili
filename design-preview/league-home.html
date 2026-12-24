@@ -50,22 +50,25 @@ button{font:inherit}.shell{width:min(1120px,94%);margin:auto;padding:28px 0 54px
 </div>
 <p class="footnote">این یک پیش‌نمایش تعاملی با داده‌های فرضی است؛ به حساب واقعی یا رتبه‌بندی زنده متصل نیست.</p>
 </main>
-<div class="modal-backdrop" id="profileModal" onclick="if(event.target===this)closeProfile()"><section class="modal" role="dialog" aria-modal="true" aria-labelledby="profileName"><div class="modal-top"><span style="color:#e5b95f;font-size:12px">پروفایل بازیکن</span><button class="close" onclick="closeProfile()">بستن ×</button></div><div class="profile-head"><div class="profile-face" id="profileFace">م</div><div><h3 id="profileName">نام بازیکن</h3><p id="profileRank">رتبهٔ ۸ لیگ</p><div class="profile-level" id="profileLevel">سطح ۳۵</div></div></div><div class="stats"><div class="stat"><strong>۲۴</strong><span>برد</span></div><div class="stat"><strong>۷</strong><span>باخت</span></div><div class="stat"><strong>۳</strong><span>مساوی</span></div></div><p class="profile-hint">آمار این پنجره فقط برای نمونه‌سازی است. در نسخهٔ واقعی، جزئیات علمی و درصد پاسخ‌گویی درس‌ها نیز در پروفایل عمومی قرار می‌گیرد؛ نه در جدول رده‌بندی.</p></section></div>
+<div class="modal-backdrop" id="profileModal" onclick="if(event.target===this)closeProfile()"><section class="modal" role="dialog" aria-modal="true" aria-labelledby="profileName"><div class="modal-top"><span style="color:#e5b95f;font-size:12px">پروفایل بازیکن</span><button class="close" onclick="closeProfile()">بستن ×</button></div><div class="profile-head"><div class="profile-face" id="profileFace">م</div><div><h3 id="profileName">نام بازیکن</h3><p id="profileRank">رتبهٔ ۸ لیگ</p><div class="profile-level" id="profileLevel">سطح ۳۵</div></div></div><div class="stats"><div class="stat"><strong id="publicWins">۲۴</strong><span>برد</span></div><div class="stat"><strong id="publicLosses">۷</strong><span>باخت</span></div><div class="stat"><strong id="publicDraws">۳</strong><span>مساوی</span></div></div><p class="profile-hint">آمار این پنجره فقط برای نمونه‌سازی است. در نسخهٔ واقعی، جزئیات علمی و درصد پاسخ‌گویی درس‌ها نیز در پروفایل عمومی قرار می‌گیرد؛ نه در جدول رده‌بندی.</p></section></div>
+<script src="gamehouse-state.js"></script>
 <script>
 const players=[
  {rank:4,name:'علی رضایی',level:38,face:'ع'},
  {rank:5,name:'محمد امیری',level:37,face:'م'},
  {rank:6,name:'امیر احمدی',level:36,face:'ا'},
  {rank:7,name:'پارسا کریمی',level:36,face:'پ'},
- {rank:8,name:'بازیکن خودت',level:35,face:'ح',me:true},
+ {rank:8,name:'بازیکن خودت',level:18,face:'ح',me:true},
  {rank:9,name:'حسین محمدی',level:34,face:'ح'},
  {rank:10,name:'رضا حسینی',level:33,face:'ر'},
  {rank:11,name:'مهدی جعفری',level:32,face:'م'},
  {rank:12,name:'سینا مرادی',level:31,face:'س'}
 ];
+const shared=window.GamehouseState?.get();
+if(shared){const me=players.find(p=>p.me);if(me){me.name=shared.name;me.rank=shared.rank;me.level=shared.level;me.face=shared.face}}
 const list=document.getElementById('rankList');
 players.forEach(p=>{const b=document.createElement('button');b.className='rank-row'+(p.me?' me':'');b.type='button';b.innerHTML='<span class="rank '+(p.rank<=3?'top'+p.rank:'')+'">'+p.rank+'</span><span class="player"><span class="face">'+p.face+'</span><span class="player-name">'+p.name+'</span></span><span class="level">سطح '+p.level+'</span>';b.addEventListener('click',()=>openProfile(p));list.append(b)});
-function openProfile(p){document.getElementById('profileFace').textContent=p.face;document.getElementById('profileName').textContent=p.name;document.getElementById('profileRank').textContent='رتبهٔ '+p.rank+' در لیگ';document.getElementById('profileLevel').textContent='سطح '+p.level;document.getElementById('profileModal').classList.add('open')}
+function openProfile(p){if(p.me&&window.GamehouseState){const d=window.GamehouseState.get();document.getElementById('publicWins').textContent=d.wins;document.getElementById('publicLosses').textContent=d.losses;document.getElementById('publicDraws').textContent=d.draws;}document.getElementById('profileFace').textContent=p.face;document.getElementById('profileName').textContent=p.name;document.getElementById('profileRank').textContent='رتبهٔ '+p.rank+' در لیگ';document.getElementById('profileLevel').textContent='سطح '+p.level;document.getElementById('profileModal').classList.add('open')}
 function closeProfile(){document.getElementById('profileModal').classList.remove('open')}
 function demo(name){alert(name+'\n\nاین دکمه در پیش‌نمایش فقط برای نمایش چیدمان است.')}
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeProfile()});
