@@ -126,7 +126,7 @@ export class MatchRoom {
       this.state = {
         code: body.code, grade: body.grade, status: "waiting", players: [player],
         questions: QUESTIONS, questionIndex: 0, deadline: null, durationMs: 20000,
-        waitingExpiresAt: Date.now() + 10 * 60 * 1000, reconnectUntil: null
+        waitingExpiresAt: Date.now() + 10 * 60 * 1000, reconnectUntil: null, finishedExpiresAt: null
       };
       await this.save();
       await this.ctx.storage.setAlarm(this.state.waitingExpiresAt);
@@ -135,6 +135,16 @@ export class MatchRoom {
     if (request.method === "POST" && url.pathname === "/join") {
       await this.load();
       if (!this.state) return json({ error: "اتاق پیدا نشد." }, 404);
+      if (this.state.status === "waiting" && this.state.waitingExpiresAt && Date.now() >= this.state.waitingExpiresAt) {
+        this.state.status = "expired";
+        this.state.waitingExpiresAt = null;
+        await this.save();
+        this.broadcast();
+        await this.ctx.storage.delete("state");
+        await this.ctx.storage.deleteAlarm();
+        this.state = null;
+        return json({ error: "مهلت این اتاق تمام شده است؛ اتاق تازه‌ای بسازید." }, 410);
+      }
       if (this.state.status === "expired") return json({ error: "مهلت این اتاق تمام شده است؛ اتاق تازه‌ای بسازید." }, 410);
       if (this.state.status !== "waiting" || this.state.players.length >= 2) return json({ error: "این اتاق دیگر ظرفیت پذیرش ندارد." }, 409);
       const body = await request.json();
@@ -197,10 +207,17 @@ export class MatchRoom {
   }
 
   async scheduleAlarm() {
-    if (!this.state) return;
-    const deadlines = [this.state.deadline, this.state.reconnectUntil].filter(Number.isFinite);
+    if (!this.state || ["expired", "abandoned"].includes(this.state.status)) {
+      await this.ctx.storage.deleteAlarm();
+      return;
+    }
+    if (this.state.status === "finished") {
+      if (Number.isFinite(this.state.finishedExpiresAt)) await this.ctx.storage.setAlarm(this.state.finishedExpiresAt);
+      else await this.ctx.storage.deleteAlarm();
+      return;
+    }
+    const deadlines = [this.state.deadline, this.state.reconnectUntil, this.state.waitingExpiresAt].filter(Number.isFinite);
     if (deadlines.length) await this.ctx.storage.setAlarm(Math.min(...deadlines));
-    else if (Number.isFinite(this.state.waitingExpiresAt)) await this.ctx.storage.setAlarm(this.state.waitingExpiresAt);
     else await this.ctx.storage.deleteAlarm();
   }
 
@@ -210,7 +227,8 @@ export class MatchRoom {
     if (this.state.questionIndex >= this.state.questions.length) {
       this.state.status = "finished";
       this.state.deadline = null;
-      await this.ctx.storage.deleteAlarm();
+      this.state.reconnectUntil = null;
+      this.state.finishedExpiresAt = Date.now() + 30 * 60 * 1000;
     } else {
       this.state.players.forEach(p => p.answeredCurrent = false);
       this.state.deadline = Date.now() + this.state.durationMs;
@@ -230,6 +248,8 @@ export class MatchRoom {
       await this.ctx.storage.deleteAlarm();
       await this.save();
       this.broadcast();
+      await this.ctx.storage.delete("state");
+      this.state = null;
       return;
     }
     if (this.state.status === "playing" && this.state.reconnectUntil && now >= this.state.reconnectUntil) {
@@ -239,6 +259,14 @@ export class MatchRoom {
       await this.ctx.storage.deleteAlarm();
       await this.save();
       this.broadcast();
+      await this.ctx.storage.delete("state");
+      this.state = null;
+      return;
+    }
+    if (this.state.status === "finished" && this.state.finishedExpiresAt && now >= this.state.finishedExpiresAt) {
+      await this.ctx.storage.deleteAlarm();
+      await this.ctx.storage.delete("state");
+      this.state = null;
       return;
     }
     if (this.state.status === "playing" && this.state.deadline && now >= this.state.deadline) {
