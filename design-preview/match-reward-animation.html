@@ -33,48 +33,39 @@ button{font:inherit;cursor:pointer}.shell{width:min(560px,100%)}.brand{text-alig
 <a href="match-reward-animation.html">پاداش لیگ</a></nav>
 <section class="panel">
 <header class="hero">
-<div class="trophy">♛</div><div class="eyebrow">MATCH COMPLETE</div><h1>پیروزی!</h1><p>مسابقه با موفقیت به پایان رسید</p>
-<div class="result"><div class="player"><span class="avatar">ح</span><b>بازیکن تو</b></div><div class="score">۳ - ۲</div><div class="versus">در برابر</div><div class="player"><span class="avatar">م</span><b>محمد</b></div></div>
+<div class="trophy">♛</div><div class="eyebrow">MATCH COMPLETE</div><h1 id="resultTitle">نتیجهٔ مسابقه</h1><p id="resultCaption">گزارش آخرین مسابقهٔ لیگ</p>
+<div class="result"><div class="player"><span class="avatar">ح</span><b>بازیکن تو</b></div><div class="score" id="resultScore">—</div><div class="versus">در برابر</div><div class="player"><span class="avatar">م</span><b>رقیب</b></div></div>
 </header>
 <div class="rewards">
 <section><div class="reward-title">جایزهٔ مسابقه</div><div class="wallet" id="wallet">
-<div class="wallet-label"><div class="coin-icon">◉</div><div><small>موجودی کیف پول</small><b id="balance">۲۴۰</b></div></div><div class="coin-gain" id="coinGain">+۳۵ سکه</div><div class="coin-rain" id="coinRain"></div>
+<div class="wallet-label"><div class="coin-icon">◉</div><div><small>موجودی کیف پول</small><b id="balance">۲۴۰</b></div></div><div class="coin-gain show" id="coinGain" style="opacity:1;transform:none">بدون تغییر</div>
 </div></section>
 <section class="xp-card">
-<div class="xp-top"><span class="reward-title" style="margin:0">پیشرفت سطح</span><span class="level-pill" id="levelLabel">LEVEL ۱۸</span></div>
-<div class="track"><div class="fill" id="xpFill"></div></div>
-<div class="level-toast" id="levelToast">✦ ارتقا به سطح ۱۹ ✦</div>
+<div class="xp-top"><span class="reward-title" style="margin:0">وضعیت پاداش</span><span class="level-pill">در انتظار تعیین قانون</span></div>
+<p style="margin:12px 0 0;color:var(--muted);font-size:11px;line-height:2">سکه و XP این مسابقه هنوز به موجودی اضافه نشده‌اند؛ مقدار و شرایط پاداش پس از نهایی‌شدن قوانین لیگ اعمال می‌شود.</p>
 </section>
 </div>
-<div class="actions"><button class="replay" id="replay">اجرای دوباره</button></div>
+<div class="actions"><a class="replay" href="league-home.html" style="display:inline-block;text-decoration:none">بازگشت به لیگ</a></div>
 </section>
 <div class="foot">پیش‌نمایش تعاملی با اعداد فرضی؛ مقدار جایزه و XP در نسخهٔ نهایی از نتیجهٔ واقعی مسابقه محاسبه می‌شود.</div>
 </main>
 <script src="gamehouse-state.js"></script>
 <script>
-const $=id=>document.getElementById(id);
-const sharedPlayer=window.GamehouseState?.get();
+const p=window.GamehouseState?.get();
 const fa=n=>new Intl.NumberFormat('fa-IR').format(n);
-let timers=[];
-function clearTimers(){timers.forEach(clearTimeout);timers=[]}
-function run(){
- clearTimers();
- const fill=$('xpFill'),gain=$('coinGain'),toast=$('levelToast'),rain=$('coinRain');
- fill.className='fill';fill.style.width='72%';$('levelLabel').textContent='LEVEL '+fa(sharedPlayer?.level??18);
- $('balance').textContent=fa(sharedPlayer?.coins??240);gain.classList.remove('show');toast.classList.remove('show');rain.innerHTML='';
- // سکه‌ها هم‌زمان با حرکت نوار به سمت کیف پول می‌ریزند.
- for(let i=0;i<13;i++){
-  const c=document.createElement('span');c.className='fall-coin';c.textContent='●';
-  c.style.setProperty('--x',(5+i*7.4)+'%');c.style.setProperty('--dur',(0.75+(i%4)*0.13)+'s');c.style.setProperty('--delay',(i*0.075)+'s');rain.append(c);
- }
- timers.push(setTimeout(()=>{$('balance').textContent=fa(275);gain.classList.add('show')},1050));
- timers.push(setTimeout(()=>{fill.style.width='100%'},180));
- // XP از ۷۲٪ به ۱۰۰٪ می‌رسد؛ سپس سطح ارتقا می‌یابد و XP اضافه به نوار سطح تازه منتقل می‌شود.
- timers.push(setTimeout(()=>{toast.classList.add('show');$('levelLabel').textContent='LEVEL ۱۹';fill.classList.add('levelup');fill.style.width='0%'},2050));
- timers.push(setTimeout(()=>{toast.classList.remove('show');fill.className='fill second';fill.style.width='0%'},2850));
- timers.push(setTimeout(()=>{fill.style.width='17%'},3000));
+const match=p?.lastLeagueMatch;
+const title=document.getElementById('resultTitle');
+const caption=document.getElementById('resultCaption');
+const score=document.getElementById('resultScore');
+if(match){
+ title.textContent=match.outcome==='win'?'پیروزی!':match.outcome==='loss'?'این مسابقه را واگذار کردی':'مسابقه مساوی شد';
+ caption.textContent='نتیجهٔ ثبت‌شده در آخرین مسابقهٔ لیگ';
+ score.textContent=fa(match.scoreA)+' - '+fa(match.scoreB);
+}else{
+ title.textContent='هنوز مسابقه‌ای ثبت نشده';
+ caption.textContent='برای دیدن نتیجه، ابتدا یک مسابقهٔ لیگ را کامل کن.';
+ score.textContent='—';
 }
-$('replay').addEventListener('click',run);
-run();
+document.getElementById('balance').textContent=fa(p?.coins??0);
 </script>
 </body></html>
