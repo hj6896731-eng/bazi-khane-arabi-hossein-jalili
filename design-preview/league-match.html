@@ -50,7 +50,7 @@ button{font:inherit;cursor:pointer}.shell{width:min(900px,100%);margin:auto}.top
 </main>
 <script>
 const $=id=>document.getElementById(id);
-let stage=1,active='A',count=0;
+let stage=1,active='A',count=0,finished=false;
 let answers={A:[],B:[]},history=[],scores={A:0,B:0};
 function fa(n){return String(n).replace(/[0-9]/g,d=>'۰۱۲۳۴۵۶۷۸۹'[+d])}
 function lamps(items,mini=false){return Array.from({length:3},(_,i)=>'<i class="'+(mini?'mini-lamp':'lamp')+' '+(items[i]||'')+'"></i>').join('')}
@@ -68,7 +68,7 @@ function draw(){
   $('turn'+p).innerHTML='<i class="dot"></i><span>'+label+'</span>';
  });
  $('historyList').innerHTML=history.map((h,i)=>'<div class="history-row"><span class="history-stage">مرحله '+fa(i+1)+'</span><span class="history-player">'+lamps(h.A,true)+'</span><span class="history-player">'+lamps(h.B,true)+'</span><span class="history-score">'+fa(h.A.filter(x=>x==='correct').length)+' – '+fa(h.B.filter(x=>x==='correct').length)+'</span></div>').join('')+
- '<div class="history-row current"><span class="history-stage">مرحله '+fa(stage)+' · جاری</span><span class="history-player">'+lamps(answers.A,true)+'</span><span class="history-player">'+lamps(answers.B,true)+'</span><span class="history-score">'+fa(answers.A.filter(x=>x==='correct').length)+' – '+fa(answers.B.filter(x=>x==='correct').length)+'</span></div>';
+ (finished?'':'<div class="history-row current"><span class="history-stage">مرحله '+fa(stage)+' · جاری</span><span class="history-player">'+lamps(answers.A,true)+'</span><span class="history-player">'+lamps(answers.B,true)+'</span><span class="history-score">'+fa(answers.A.filter(x=>x==='correct').length)+' – '+fa(answers.B.filter(x=>x==='correct').length)+'</span></div>');
  $('totalScore').textContent=fa(scores.A)+' – '+fa(scores.B);
  $('message').innerHTML=active==='A'?'<b>نوبت توئه.</b> سه سؤال این مرحله را پاسخ بده.':'<b>نوبت رقیبه.</b> پاسخ‌های تو ثبت شده؛ رقیب سه سؤالش را پاسخ می‌دهد.';
  $('correctBtn').disabled=count>=3;$('wrongBtn').disabled=count>=3;
@@ -90,6 +90,7 @@ function nextTurn(){
  stage++;active='A';count=0;answers={A:[],B:[]};draw();
 }
 function finish(){
+ finished=true;
  $('roundLabel').textContent='۷ مرحله تکمیل شد';
  $('stageCaption').textContent='مسابقه کامل شد';
  $('stages').innerHTML=Array.from({length:7},()=>'<div class="stage done"></div>').join('');
@@ -99,7 +100,7 @@ function finish(){
  $('correctBtn').disabled=true;$('wrongBtn').disabled=true;
  $('finish').classList.add('show');
 }
-function restart(){stage=1;active='A';count=0;answers={A:[],B:[]};history=[];scores={A:0,B:0};$('finish').classList.remove('show');draw()}
+function restart(){stage=1;active='A';count=0;finished=false;answers={A:[],B:[]};history=[];scores={A:0,B:0};$('finish').classList.remove('show');draw()}
 $('correctBtn').onclick=()=>answer('correct');$('wrongBtn').onclick=()=>answer('wrong');
 draw();
 </script></body></html>
