@@ -101,9 +101,18 @@ body{padding:10px}.shell{width:min(560px,100%);margin:8px auto}
  .history-row .mini-lamp{width:23px;height:23px}
 }
 
+
+.site-nav{display:flex;flex-wrap:wrap;justify-content:center;gap:7px;margin:0 auto 22px;padding:9px;border:1px solid #35445b;border-radius:14px;background:#101a29cc}
+.site-nav a{display:inline-flex;align-items:center;justify-content:center;padding:8px 12px;border:1px solid #35445b;border-radius:9px;color:#d9e2ef;text-decoration:none;font:700 11px Vazirmatn,Tahoma,sans-serif;transition:.18s}
+.site-nav a:hover,.site-nav a:focus-visible{border-color:#d6ad61;color:#ffe2a0;background:#332a1e}
+.site-nav a[aria-current="page"]{border-color:#927441;background:#382f20;color:#ffe2a0}
+@media(max-width:520px){.site-nav{gap:5px;padding:7px}.site-nav a{padding:7px 9px;font-size:10px;flex:1 1 28%}}
 </style></head>
 <body><main class="shell">
 <header class="top"><div class="brand"><div class="mark">ع</div><div><b>بازی‌خانه عربی</b><small>لیگ اصلی · مسابقه</small></div></div><span class="tag">مسابقهٔ لیگ</span></header>
+<nav class="site-nav" aria-label="بخش‌های بازی‌خانه">
+<a href="league-home.html">لیگ اصلی</a><a href="league-match.html" aria-current="page">مسابقهٔ لیگ</a><a href="friendly-match.html">مسابقهٔ دوستانه</a><a href="player-progress.html">پروفایل و پیشرفت</a><a href="../index.html">صفحهٔ بازی‌ها</a>
+</nav>
 <section class="title"><div class="eyebrow">LEAGUE MATCH</div><h1>رقابت رودررو</h1><p>پنج سری تا پایان مسابقه</p></section>
 <section class="match-card">
  <div class="card-head"><strong>وضعیت مسابقه</strong><span class="round-label" id="roundLabel">سری ۱ از ۵</span></div>
