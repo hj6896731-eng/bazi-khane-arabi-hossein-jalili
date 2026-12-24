@@ -38,7 +38,9 @@ button{cursor:pointer;background:#2765c5;border:0;font-weight:bold;margin-top:12
 <div class="panel"><div class="muted">کد اتاق آزمایشی</div><div id="roomCode" class="code"></div><div id="status" class="status">در انتظار بازیکن دوم…</div><div id="players" class="players"></div></div>
 <div id="playPanel" class="panel hidden">
 <div class="timer" id="timer">۲۰</div><div class="muted" id="progress"></div>
-<div id="waiting" class="status hidden"></div><div id="feedback" class="feedback hidden"></div>
+<div id="waiting" class="status hidden"></div>
+<div id="turnStartArea" class="hidden"><div id="turnReport" class="status"></div><button id="startTurn">شروع نوبت من</button></div>
+<div id="feedback" class="feedback hidden"></div>
 <div id="questionArea"><div id="question" class="question"></div><div id="options" class="options"></div></div>
 </div>
 <div id="result" class="panel hidden"></div>
@@ -72,9 +74,17 @@ function render(){
    $("feedback").classList.remove("hidden");$("questionArea").classList.add("hidden");$("waiting").classList.add("hidden");
   }else{
    $("feedback").classList.add("hidden");
+   $("turnStartArea").classList.add("hidden");
    if(turn.status==="waiting_for_opponent"){
-    $("waiting").textContent="نوبت حریف است؛ تا پایان سه سؤال او منتظر بمان.";
+    $("waiting").textContent="نوبت حریف است؛ پس از پایان سه سؤال، گزارش پاسخ‌های او را می‌بینی.";
     $("waiting").classList.remove("hidden");$("questionArea").classList.add("hidden");$("timer").textContent="—";
+   }else if(turn.status==="your_turn_not_started"){
+    $("waiting").classList.add("hidden");$("questionArea").classList.add("hidden");$("timer").textContent="—";
+    const report=turn.previousTurnReport;
+    $("turnReport").textContent=report
+      ? "گزارش پاسخ‌های حریف: "+report.answers.map(a=>"سؤال "+fa(a.questionNumber)+": "+(a.outcome==="correct"?"درست":a.outcome==="wrong"?(a.timedOut?"بدون پاسخ":"غلط"):"ثبت‌نشده")).join(" · ")
+      : "نوبت اول مسابقه است. برای شروع پاسخ‌گویی دکمه را بزن.";
+    $("turnStartArea").classList.remove("hidden");
    }else if(turn.status==="your_turn"){
     $("waiting").classList.add("hidden");$("questionArea").classList.remove("hidden");
     $("progress").textContent+=" · سؤال "+fa(turn.questionNumber)+" از ۳";
@@ -92,8 +102,9 @@ function render(){
  }
 }
 function tick(){if(!state?.questionDeadline||state?.turn?.status!=="your_turn"||state?.feedback)return;const left=Math.max(0,Math.ceil((state.questionDeadline-Date.now())/1000));$("timer").textContent=fa(left)}
+function startMyTurn(){if(!socket||socket.readyState!==WebSocket.OPEN)return;$("startTurn").disabled=true;socket.send(JSON.stringify({type:"start_turn"}));setTimeout(()=>$("startTurn").disabled=false,1200)}
 function answer(questionId,optionIndex){if(!socket||socket.readyState!==WebSocket.OPEN)return;socket.send(JSON.stringify({type:"answer",questionId,optionIndex}));$("options").querySelectorAll("button").forEach(b=>b.disabled=true)}
 function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-$("create").onclick=createRoom;$("join").onclick=joinRoom;$("leave").onclick=()=>{manual=true;clearTimeout(reconnectTimer);clearInterval(timerId);if(socket)socket.close();localStorage.removeItem(storageKey);location.reload()};
+$("create").onclick=createRoom;$("join").onclick=joinRoom;$("startTurn").onclick=startMyTurn;$("leave").onclick=()=>{manual=true;clearTimeout(reconnectTimer);clearInterval(timerId);if(socket)socket.close();localStorage.removeItem(storageKey);location.reload()};
 try{const saved=JSON.parse(localStorage.getItem(storageKey)||"null");if(saved?.code&&saved?.token){session=saved;openGame()}}catch{}
 </script></main></body></html>
