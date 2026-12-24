@@ -52,6 +52,10 @@ export default {
         const grade = safeGrade(body.grade);
         const name = typeof body.name === "string" ? body.name.trim().slice(0, 30) : "";
         if (!grade || !name) return json({ error: "نام بازیکن و پایهٔ معتبر الزامی است." }, 400);
+        const clientIp = request.headers.get("CF-Connecting-IP") || "local";
+        const limiter = env.LIMITS.get(env.LIMITS.idFromName(clientIp));
+        const rateCheck = await limiter.fetch("https://limit.internal/check", { method: "POST" });
+        if (!rateCheck.ok) return rateCheck;
         return stub.fetch("https://room.internal/join", {
           method: "POST", headers: { "content-type": "application/json" },
           body: JSON.stringify({ name, grade })
@@ -260,5 +264,41 @@ export class MatchRoom {
 
   async webSocketError(ws) {
     await this.webSocketClose(ws);
+  }
+}
+
+
+export class JoinRateLimit {
+  constructor(ctx, env) {
+    this.ctx = ctx;
+    this.env = env;
+  }
+
+  async fetch(request) {
+    if (request.method !== "POST" || new URL(request.url).pathname !== "/check") {
+      return json({ error: "مسیر پیدا نشد." }, 404);
+    }
+    const now = Date.now();
+    const windowMs = 10 * 60 * 1000;
+    const limit = 120;
+    let state = await this.ctx.storage.get("rate-window");
+    if (!state || now - state.startedAt >= windowMs) {
+      state = { startedAt: now, count: 0 };
+    }
+    if (state.count >= limit) {
+      const retryAfter = Math.max(1, Math.ceil((state.startedAt + windowMs - now) / 1000));
+      return new Response(JSON.stringify({ error: "تعداد تلاش‌های ورود از این اینترنت زیاد شده است؛ کمی بعد دوباره تلاش کنید." }), {
+        status: 429,
+        headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store", "retry-after": String(retryAfter) }
+      });
+    }
+    state.count++;
+    await this.ctx.storage.put("rate-window", state);
+    await this.ctx.storage.setAlarm(state.startedAt + windowMs);
+    return json({ allowed: true });
+  }
+
+  async alarm() {
+    await this.ctx.storage.deleteAll();
   }
 }
