@@ -60,7 +60,7 @@ export default {
         return stub.fetch("https://room.internal/socket?token=" + encodeURIComponent(token), request);
       }
     }
-    return json({ error: "مسیر پیدا نشد." }, 404);
+    return env.ASSETS.fetch(request);
   }
 };
 
@@ -142,8 +142,10 @@ export class MatchRoom {
       if (!player) return json({ error: "کد ورود معتبر نیست." }, 401);
       const pair = new WebSocketPair();
       const client = pair[0], server = pair[1];
-      server.serializeAttachment({ playerId: player.id });
+      const connectionId = random(8);
+      server.serializeAttachment({ playerId: player.id, connectionId });
       this.ctx.acceptWebSocket(server);
+      player.connectionId = connectionId;
       player.connected = true;
       await this.save();
       if (this.state.players.length === 2 && this.state.players.every(p => p.connected) && this.state.status === "waiting") {
@@ -165,6 +167,7 @@ export class MatchRoom {
     let data;
     try { data = JSON.parse(message); } catch { return; }
     if (data.type !== "answer" || data.questionId !== this.state.questions[this.state.questionIndex]?.id) return;
+    if (this.state.deadline && Date.now() >= this.state.deadline) { await this.advance(); return; }
     const player = this.state.players.find(p => p.id === attachment.playerId);
     if (!player || player.answeredCurrent) return;
     const index = Number(data.optionIndex);
@@ -204,8 +207,9 @@ export class MatchRoom {
     await this.load();
     const attachment = ws.deserializeAttachment();
     const player = this.state?.players.find(p => p.id === attachment.playerId);
-    if (player) {
+    if (player && player.connectionId === attachment.connectionId) {
       player.connected = false;
+      player.connectionId = null;
       await this.save();
       this.broadcast();
     }
