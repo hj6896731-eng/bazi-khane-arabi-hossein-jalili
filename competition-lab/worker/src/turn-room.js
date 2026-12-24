@@ -63,7 +63,7 @@ export class TurnMatchRoom {
       const body = await request.json();
       if (String(body.grade) !== this.state.grade) return json({ error: "فقط بازیکنان همان پایه می‌توانند وارد شوند." }, 403);
       const p = { id: crypto.randomUUID(), token: random(), name: body.name, connected: false, connectionId: null };
-      this.state.players.push(p); this.state.waitingExpiresAt = null; await this.save();
+      this.state.players.push(p); await this.save();
       return json({ code: this.state.code, token: p.token, playerId: p.id, status: "waiting", demoOnly: true }, 201);
     }
     if (url.pathname === "/socket" && request.headers.get("Upgrade") === "websocket") {
@@ -81,6 +81,7 @@ export class TurnMatchRoom {
         const turns = DEMO_TURNS.map((questions, i) => ({ playerId: ids[i % 2], questions }));
         this.state.match = createTurnMatch({ players: this.state.players, turns });
         this.state.status = "playing";
+        this.state.waitingExpiresAt = null;
         this.state.questionDeadline = Date.now() + DEMO_MATCH_SETTINGS.questionDurationMs;
       }
       await this.save(); await this.scheduleAlarm(); this.broadcast();
