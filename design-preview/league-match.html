@@ -65,6 +65,24 @@ body{padding:10px}.shell{width:min(560px,100%);margin:8px auto}
  .mini-lamp{width:13px;height:13px}
 }
 
+
+/* Larger lamps and turn labels aligned with each player's own answers */
+.history-row.current{min-height:88px;padding:12px 7px}
+.history-row.current .history-player{display:flex;flex-direction:row;flex-wrap:wrap;align-content:center;align-items:center;justify-content:center;gap:10px}
+.history-row.current .mini-lamp{width:28px;height:28px;border-width:2px;flex:none}
+.history-row.current .turn-inline{flex-basis:100%;text-align:center;color:#f1d89e;font-size:12px;font-weight:800;padding-top:5px;white-space:nowrap}
+.history-row.current .history-player:has(.turn-inline){background:#d6ad5c0b;border-radius:10px}
+@media(max-width:540px){
+ .history-row.current{min-height:82px;padding:10px 4px}
+ .history-row.current .history-player{gap:8px}
+ .history-row.current .mini-lamp{width:25px;height:25px}
+ .history-row.current .turn-inline{font-size:11px;padding-top:4px}
+}
+@media(max-width:390px){
+ .history-row.current .mini-lamp{width:23px;height:23px}
+ .history-row.current .history-player{gap:6px}
+}
+
 </style></head>
 <body><main class="shell">
 <header class="top"><div class="brand"><div class="mark">ع</div><div><b>بازی‌خانه عربی</b><small>لیگ اصلی · مسابقه</small></div></div><span class="tag">مسابقهٔ لیگ</span></header>
@@ -112,7 +130,7 @@ function draw(){
   $('turn'+p).innerHTML='<i class="dot"></i><span>'+label+'</span>';
  });
  $('historyList').innerHTML=history.map((h,i)=>'<div class="history-row"><span class="history-stage">سری '+fa(i+1)+'</span><span class="history-player">'+lamps(h.A,true)+'</span><span class="history-player">'+lamps(h.B,true)+'</span></div>').join('')+
- (finished?'':'<div class="history-row current"><span class="history-stage">سری '+fa(stage)+'</span><span class="history-player">'+lamps(answers.A,true)+'</span><span class="history-player">'+lamps(answers.B,true)+'</span><span class="turn-inline">'+(active==='A'?'نوبت توئه':'نوبت رقیبه')+'</span></div>');
+ (finished?'':'<div class="history-row current"><span class="history-stage">سری '+fa(stage)+'</span><span class="history-player">'+lamps(answers.A,true)+(active==='A'?'<span class="turn-inline">نوبت تو</span>':'')+'</span><span class="history-player">'+lamps(answers.B,true)+(active==='B'?'<span class="turn-inline">نوبت رقیب</span>':'')+'</span></div>');
  $('totalScore').textContent=fa(scores.A)+' – '+fa(scores.B);
  $('message').innerHTML=active==='A'?'<b>نوبت توئه.</b> سه سؤال این سری را پاسخ بده.':'<b>نوبت رقیبه.</b> پاسخ‌های تو ثبت شده؛ رقیب سه سؤالش را پاسخ می‌دهد.';
  $('correctBtn').disabled=count>=3;$('wrongBtn').disabled=count>=3;
