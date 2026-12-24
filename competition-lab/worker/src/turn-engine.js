@@ -46,6 +46,7 @@ export function createTurnMatch({ players, turns }) {
     })),
     turnIndex: 0,
     questionIndex: 0,
+    turnStarted: false,
     answers: []
   };
 }
@@ -61,6 +62,20 @@ export function turnSnapshotFor(state, playerId) {
       questionIndex: state.questionIndex
     };
   }
+  if (!state.turnStarted) {
+    const previousTurn = state.turnIndex > 0 ? state.turns[state.turnIndex - 1] : null;
+    const previousTurnReport = previousTurn ? {
+      playerId: previousTurn.playerId,
+      answers: previousTurn.questions.map((q, index) => {
+        const answer = state.answers.find(item =>
+          item.turnIndex === state.turnIndex - 1 && item.questionId === q.id
+        );
+        return { questionNumber: index + 1, outcome: answer?.outcome || "missing", timedOut: !!answer?.timedOut };
+      })
+    } : null;
+    return { status: "your_turn_not_started", turnNumber: state.turnIndex + 1,
+      questionsPerTurn: QUESTIONS_PER_TURN, previousTurnReport };
+  }
   const question = turn.questions[state.questionIndex];
   return {
     status: "your_turn",
@@ -71,10 +86,20 @@ export function turnSnapshotFor(state, playerId) {
   };
 }
 
+export function startTurn(state, { playerId }) {
+  assert(state.status === "playing", "مسابقه در حال پاسخ‌گویی نیست.");
+  const turn = state.turns[state.turnIndex];
+  assert(turn.playerId === playerId, "اکنون نوبت این بازیکن نیست.");
+  assert(!state.turnStarted, "این نوبت قبلاً شروع شده است.");
+  state.turnStarted = true;
+  return { status: state.status, turnIndex: state.turnIndex, questionIndex: state.questionIndex };
+}
+
 export function submitTurnAnswer(state, { playerId, questionId, optionIndex }) {
   assert(state.status === "playing", "مسابقه در حال پاسخ‌گویی نیست.");
   const turn = state.turns[state.turnIndex];
   assert(turn.playerId === playerId, "اکنون نوبت این بازیکن نیست.");
+  assert(state.turnStarted, "ابتدا باید نوبت خود را شروع کنید.");
   assert(!state.answers.some(answer =>
     answer.turnIndex === state.turnIndex && answer.questionId === questionId),
   "پاسخ این سؤال قبلاً ثبت شده است.");
@@ -113,6 +138,7 @@ function advanceTurnQuestion(state) {
   } else if (state.turnIndex + 1 < state.turns.length) {
     state.turnIndex++;
     state.questionIndex = 0;
+    state.turnStarted = false;
   } else {
     state.status = "finished";
   }
@@ -124,6 +150,7 @@ export function expireTurnQuestion(state, { playerId, questionId }) {
   assert(state.status === "playing", "مسابقه در حال پاسخ‌گویی نیست.");
   const turn = state.turns[state.turnIndex];
   assert(turn.playerId === playerId, "اکنون نوبت این بازیکن نیست.");
+  assert(state.turnStarted, "ابتدا باید نوبت خود را شروع کنید.");
   assert(!state.answers.some(answer =>
     answer.turnIndex === state.turnIndex && answer.questionId === questionId),
   "برای این سؤال قبلاً پاسخی ثبت شده است.");
