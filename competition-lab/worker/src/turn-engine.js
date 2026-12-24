@@ -123,6 +123,7 @@ export function submitTurnAnswer(state, { playerId, questionId, optionIndex }) {
   } else if (state.turnIndex + 1 < state.turns.length) {
     state.turnIndex++;
     state.questionIndex = 0;
+    state.turnStarted = false;
   } else {
     state.status = "finished";
   }
