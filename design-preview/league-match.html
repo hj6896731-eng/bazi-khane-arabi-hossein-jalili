@@ -137,10 +137,11 @@ body{padding:10px}.shell{width:min(560px,100%);margin:8px auto}
 </section>
 <p class="note">این یک پیش‌نمایش تعاملی از چیدمان مسابقه است. با دکمه‌ها می‌توانی چراغ‌ها، جابه‌جایی نوبت و تکمیل پنج سری را آزمایش کنی؛ داده‌ها و نام‌ها نمونه‌اند.</p>
 </main>
+<script src="gamehouse-state.js"></script>
 <script>
 const $=id=>document.getElementById(id);
 let stage=1,active='A',count=0,finished=false;
-let answers={A:[],B:[]},history=[],scores={A:0,B:0};
+let answers={A:[],B:[]},history=[],scores={A:0,B:0},resultRecorded=false;
 function fa(n){return String(n).replace(/[0-9]/g,d=>'۰۱۲۳۴۵۶۵۸۹'[+d])}
 function lamps(items,mini=false){return Array.from({length:3},(_,i)=>'<i class="'+(mini?'mini-lamp':'lamp')+' '+(items[i]||'')+'"></i>').join('')}
 function draw(){
@@ -179,6 +180,7 @@ function nextTurn(){
  stage++;active='A';count=0;answers={A:[],B:[]};draw();
 }
 function finish(){
+ if(!resultRecorded&&window.GamehouseState){window.GamehouseState.recordLeagueResult(scores.A,scores.B);resultRecorded=true;}
  finished=true;
  $('roundLabel').textContent='۵ سری تکمیل شد';
  $('stageCaption').textContent='مسابقه کامل شد';
@@ -189,7 +191,7 @@ function finish(){
  $('correctBtn').disabled=true;$('wrongBtn').disabled=true;
  $('finish').classList.add('show');
 }
-function restart(){stage=1;active='A';count=0;finished=false;answers={A:[],B:[]};history=[];scores={A:0,B:0};$('finish').classList.remove('show');draw()}
+function restart(){stage=1;active='A';count=0;finished=false;resultRecorded=false;answers={A:[],B:[]};history=[];scores={A:0,B:0};$('finish').classList.remove('show');draw()}
 $('correctBtn').onclick=()=>answer('correct');$('wrongBtn').onclick=()=>answer('wrong');
 draw();
 </script></body></html>
