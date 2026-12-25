@@ -48,7 +48,7 @@
 
 ## راه‌اندازی
 1. در Cloudflare یک D1 با نام `bazi-khane-arabi` بسازید.
-2. محتوای `schema.sql` را در D1 Console اجرا کنید.
+2. شناسهٔ پایگاه داده را در `wrangler.jsonc` تنظیم کنید؛ سپس migrationها را با دستور `npx wrangler d1 migrations apply bazi-khane-arabi --remote` اجرا کنید. فایل `schema.sql` نسخهٔ یکپارچهٔ همان ساختار برای بررسی یا اجرای دستی است.
 3. شناسهٔ پایگاه داده را در `wrangler.jsonc` جایگزین مقدار نمونه کنید.
 4. این مخزن را به Cloudflare Workers Builds متصل کنید و دستور انتشار Wrangler را تنظیم کنید.
 5. در Worker دو Secret با نام‌های `ADMIN_PASSWORD` و `SESSION_SECRET` تنظیم کنید. رمز مدیر را قوی انتخاب کنید و برای SESSION_SECRET یک رشتهٔ تصادفی بلند (حداقل ۳۲ بایت تصادفی) قرار دهید.
