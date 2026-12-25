@@ -105,3 +105,5 @@
 
 
 <!-- Cloudflare preview refresh: contest entry confirmation and green CTA 2026-12-25 -->
+
+<!-- Cloudflare preview refresh: contest entry wording 2026-12-25 -->
