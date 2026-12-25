@@ -98,3 +98,5 @@
 <!-- cloudflare-build-trigger: 2026-12-25-grade-persistence-1905 -->
 
 <!-- cloudflare-build-trigger: 2026-12-25-remove-legacy-links-1836 -->
+
+<!-- cloudflare-build-trigger: 2026-12-25-restore-main-links-1840 -->
