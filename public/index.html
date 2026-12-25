@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0b1024">
-<title>بازی‌خانه عربی (حسین جلیلی)</title>
+<title>بازی‌خانه عربی</title>
 <style>
 :root{color-scheme:dark;--bg:#090e20;--panel:#151d39;--line:#34436d;--cyan:#32e2dc;--purple:#9670ff;--ink:#f5f7ff;--muted:#aab6d5}
 *{box-sizing:border-box}body{margin:0;min-height:100vh;color:var(--ink);font-family:Tahoma,"Segoe UI",sans-serif;background:radial-gradient(ellipse at 12% 0%,#38256c88,transparent 35%),radial-gradient(ellipse at 90% 15%,#087e8980,transparent 32%),linear-gradient(145deg,#080d1e,#111631 55%,#090f23)}
@@ -34,7 +34,7 @@ footer{text-align:center;color:#7785a8;font-size:11px;padding:5px 12px 25px}foot
 <section class="guest-gate" id="guestGate" aria-modal="true" role="dialog" aria-labelledby="guestTitle">
 <div class="guest-box"><h2 id="guestTitle">به بازی‌خانه خوش آمدی</h2><p>برای ورود، یک نام نمایشی برای خودت انتخاب کن.</p><form id="guestForm"><input id="guestName" name="displayName" maxlength="70" autocomplete="nickname" placeholder="نام دلخواهت را بنویس" required aria-label="نام نمایشی"><select id="guestGrade" name="grade" required aria-label="پایهٔ تحصیلی"><option value="">انتخاب پایهٔ تحصیلی</option><option value="7">هفتم</option><option value="8">هشتم</option><option value="9">نهم</option></select><button class="btn primary" id="guestEnter" type="submit">ورود به بازی‌خانه</button><div class="guest-error" id="guestError" role="alert"></div></form></div>
 </section>
-<header class="wrap"><div class="brand">✦ کلاس استاد جلیلی</div><h1>بازی‌خانه عربی</h1><p class="subtitle">بازی کن، یاد بگیر، قهرمان شو!</p></header>
+<header class="wrap"><h1>بازی‌خانه عربی</h1><p class="subtitle">بازی کن، یاد بگیر، قهرمان شو!</p></header>
 <main class="wrap">
 <section class="hero">
 <div class="hero-content"><span class="eyebrow">ARABIC GAME ZONE</span><h2>وقتشه مهارتت رو<br>به چالش بکشی!</h2><p>بازی‌های هیجان‌انگیز عربی رو انتخاب کن، رکورد بزن و مرحله‌به‌مرحله قوی‌تر شو.</p><div class="hero-actions"><a class="btn primary" href="#game-list">ورود به بازی‌ها <span aria-hidden="true">←</span></a><a class="btn ghost" href="#side-cards">بیشتر ببین</a></div></div>
@@ -69,7 +69,7 @@ function setAdmin(v){admin=v;$('editor').classList.toggle('hidden',!v);$('loginB
 function clearForm(){editingId=null;['name','creator','url'].forEach(x=>$(x).value='');$('grade').value='7';$('saveBtn').textContent='افزودن بازی'}
 function beginEdit(g){editingId=g.id;$('name').value=g.name;$('creator').value=g.creator||'';$('url').value=g.url;$('grade').value=String(g.grade);$('saveBtn').textContent='ذخیره تغییرات';$('name').focus()}
 async function removeGame(id){if(!confirm('این بازی از فهرست مشترک حذف شود؟'))return;try{await api('/games/'+encodeURIComponent(id),{method:'DELETE'});await load()}catch(e){alert(e.message)}}
-$('gradeFilter').onchange=render;
+$('gradeFilter').onchange=async()=>{const previous=String(document.documentElement.dataset.playerGrade||'');const selected=$('gradeFilter').value;if(!['7','8','9'].includes(selected))return;try{await api('/me/grade',{method:'PATCH',body:JSON.stringify({grade:selected})});document.documentElement.dataset.playerGrade=selected;render()}catch(e){$('gradeFilter').value=previous||'all';render();alert('ذخیرهٔ پایه انجام نشد: '+e.message)}};
 $('championsToggle').onclick=()=>{$('champions').classList.toggle('open');if($('champions').classList.contains('open'))$('champions').scrollIntoView({behavior:'smooth',block:'nearest'})};
 $('teacherToggle').onclick=()=>{$('teacherPanel').classList.toggle('visible');$('teacherPanel').scrollIntoView({behavior:'smooth',block:'nearest'})};
 $('loginToggle').onclick=()=>$('loginBox').classList.toggle('hidden');
@@ -78,7 +78,7 @@ $('password').onkeydown=e=>{if(e.key==='Enter')$('loginBtn').click()};
 $('logoutBtn').onclick=async()=>{try{await api('/logout',{method:'POST',body:'{}'})}finally{clearForm();setAdmin(false)}};
 $('cancelBtn').onclick=clearForm;
 $('saveBtn').onclick=async()=>{const name=$('name').value.trim(),creator=$('creator').value.trim(),grade=$('grade').value,url=validUrl($('url').value);if(!name||!url){alert('نام بازی و لینک معتبر http یا https را وارد کنید.');return}const data={name,creator,grade,url};try{if(editingId)await api('/games/'+encodeURIComponent(editingId),{method:'PUT',body:JSON.stringify(data)});else await api('/games',{method:'POST',body:JSON.stringify(data)});clearForm();await load()}catch(e){$('editorMsg').textContent=e.message}};
-function activateGuest(player){$('guestGate').hidden=true;document.documentElement.dataset.playerId=player.id;document.documentElement.dataset.playerName=player.display_name;document.documentElement.dataset.playerGrade=player.grade;document.dispatchEvent(new CustomEvent('gamehouse:guest-ready',{detail:player}))}
+function activateGuest(player){$('guestGate').hidden=true;$('gradeFilter').value=String(player.grade);document.documentElement.dataset.playerId=player.id;document.documentElement.dataset.playerName=player.display_name;document.documentElement.dataset.playerGrade=String(player.grade);render();document.dispatchEvent(new CustomEvent('gamehouse:guest-ready',{detail:player}))}
 async function restoreGuest(){try{const d=await api('/me');activateGuest(d.player)}catch(e){$('guestGate').hidden=false;if(!String(e.message).includes('نشست مهمان معتبر نیست'))$('guestError').textContent=e.message}}
 async function enterAsGuest(event){event.preventDefault();const name=$('guestName').value.trim(),grade=$('guestGrade').value;if(!name){$('guestError').textContent='ابتدا نامت را وارد کن.';$('guestName').focus();return}if(!['7','8','9'].includes(grade)){$('guestError').textContent='پایهٔ تحصیلی را انتخاب کن.';$('guestGrade').focus();return}const button=$('guestEnter');button.disabled=true;button.textContent='در حال ورود…';$('guestError').textContent='';try{const d=await api('/guest/start',{method:'POST',body:JSON.stringify({displayName:name,grade})});activateGuest(d.player)}catch(e){$('guestError').textContent=e.message||'ورود انجام نشد؛ دوباره تلاش کن.'}finally{button.disabled=false;button.textContent='ورود به بازی‌خانه'}}
 $('guestForm').addEventListener('submit',enterAsGuest);
