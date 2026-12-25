@@ -16,6 +16,7 @@ async function getOrCreateGuest(request,env,displayName,grade){
    const hash=await hashText(token);
    const row=await env.DB.prepare("SELECT p.id,p.display_name,p.grade FROM guest_sessions s JOIN players p ON p.id=s.player_id WHERE s.session_hash=? AND s.expires_at>? AND p.is_active=1").bind(hash,Math.floor(Date.now()/1000)).first();
    if(row){await env.DB.prepare("UPDATE players SET display_name=?,grade=? WHERE id=? AND identity_type='guest'").bind(displayName,grade,row.id).run();return{player:{...row,display_name,grade},cookie:null};}
+   await env.DB.prepare("DELETE FROM guest_sessions WHERE session_hash=?").bind(hash).run();
   }
  }catch{}}
  const id=crypto.randomUUID();
