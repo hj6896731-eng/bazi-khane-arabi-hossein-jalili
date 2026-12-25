@@ -32,7 +32,7 @@ footer{text-align:center;color:#7785a8;font-size:11px;padding:5px 12px 25px}foot
 </head>
 <body>
 <section class="guest-gate" id="guestGate" aria-modal="true" role="dialog" aria-labelledby="guestTitle">
-<div class="guest-box"><h2 id="guestTitle">به بازی‌خانه خوش آمدی</h2><p>برای ورود، یک نام نمایشی برای خودت انتخاب کن.</p><form id="guestForm"><input id="guestName" name="displayName" maxlength="70" autocomplete="nickname" placeholder="نام دلخواهت را بنویس" required aria-label="نام نمایشی"><button class="btn primary" id="guestEnter" type="submit">ورود به بازی‌خانه</button><div class="guest-error" id="guestError" role="alert"></div></form></div>
+<div class="guest-box"><h2 id="guestTitle">به بازی‌خانه خوش آمدی</h2><p>برای ورود، یک نام نمایشی برای خودت انتخاب کن.</p><form id="guestForm"><input id="guestName" name="displayName" maxlength="70" autocomplete="nickname" placeholder="نام دلخواهت را بنویس" required aria-label="نام نمایشی"><select id="guestGrade" name="grade" required aria-label="پایهٔ تحصیلی"><option value="">انتخاب پایهٔ تحصیلی</option><option value="7">هفتم</option><option value="8">هشتم</option><option value="9">نهم</option></select><button class="btn primary" id="guestEnter" type="submit">ورود به بازی‌خانه</button><div class="guest-error" id="guestError" role="alert"></div></form></div>
 </section>
 <header class="wrap"><div class="brand">✦ کلاس استاد جلیلی</div><h1>بازی‌خانه عربی</h1><p class="subtitle">بازی کن، یاد بگیر، قهرمان شو!</p></header>
 <main class="wrap">
@@ -78,9 +78,11 @@ $('password').onkeydown=e=>{if(e.key==='Enter')$('loginBtn').click()};
 $('logoutBtn').onclick=async()=>{try{await api('/logout',{method:'POST',body:'{}'})}finally{clearForm();setAdmin(false)}};
 $('cancelBtn').onclick=clearForm;
 $('saveBtn').onclick=async()=>{const name=$('name').value.trim(),creator=$('creator').value.trim(),grade=$('grade').value,url=validUrl($('url').value);if(!name||!url){alert('نام بازی و لینک معتبر http یا https را وارد کنید.');return}const data={name,creator,grade,url};try{if(editingId)await api('/games/'+encodeURIComponent(editingId),{method:'PUT',body:JSON.stringify(data)});else await api('/games',{method:'POST',body:JSON.stringify(data)});clearForm();await load()}catch(e){$('editorMsg').textContent=e.message}};
-async function enterAsGuest(event){event.preventDefault();const name=$('guestName').value.trim();if(!name){$('guestError').textContent='ابتدا نامت را وارد کن.';$('guestName').focus();return}const button=$('guestEnter');button.disabled=true;button.textContent='در حال ورود…';$('guestError').textContent='';try{const player=await api('/guest/start',{method:'POST',body:JSON.stringify({displayName:name})});$('guestGate').hidden=true;document.documentElement.dataset.playerId=player.player.id;document.documentElement.dataset.playerName=player.player.display_name;document.dispatchEvent(new CustomEvent('gamehouse:guest-ready',{detail:player.player}));}catch(e){$('guestError').textContent=e.message||'ورود انجام نشد؛ دوباره تلاش کن.'}finally{button.disabled=false;button.textContent='ورود به بازی‌خانه'}}
+function activateGuest(player){$('guestGate').hidden=true;document.documentElement.dataset.playerId=player.id;document.documentElement.dataset.playerName=player.display_name;document.documentElement.dataset.playerGrade=player.grade;document.dispatchEvent(new CustomEvent('gamehouse:guest-ready',{detail:player}))}
+async function restoreGuest(){try{const d=await api('/me');activateGuest(d.player)}catch(e){$('guestGate').hidden=false;if(!String(e.message).includes('نشست مهمان معتبر نیست'))$('guestError').textContent=e.message}}
+async function enterAsGuest(event){event.preventDefault();const name=$('guestName').value.trim(),grade=$('guestGrade').value;if(!name){$('guestError').textContent='ابتدا نامت را وارد کن.';$('guestName').focus();return}if(!['7','8','9'].includes(grade)){$('guestError').textContent='پایهٔ تحصیلی را انتخاب کن.';$('guestGrade').focus();return}const button=$('guestEnter');button.disabled=true;button.textContent='در حال ورود…';$('guestError').textContent='';try{const d=await api('/guest/start',{method:'POST',body:JSON.stringify({displayName:name,grade})});activateGuest(d.player)}catch(e){$('guestError').textContent=e.message||'ورود انجام نشد؛ دوباره تلاش کن.'}finally{button.disabled=false;button.textContent='ورود به بازی‌خانه'}}
 $('guestForm').addEventListener('submit',enterAsGuest);
-load();
+load();restoreGuest();
 })();
 </script>
 </body></html>
