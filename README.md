@@ -92,3 +92,5 @@
 - `src/index.js`: API و نشست امن مدیر
 - `schema.sql`: ساختار D1
 - `wrangler.jsonc`: تنظیمات Worker
+
+<!-- cloudflare-build-trigger: 2026-12-25 -->
