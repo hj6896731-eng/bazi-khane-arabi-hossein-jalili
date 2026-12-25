@@ -93,4 +93,4 @@
 - `schema.sql`: ساختار D1
 - `wrangler.jsonc`: تنظیمات Worker
 
-<!-- cloudflare-build-trigger: 2026-12-25 -->
+<!-- cloudflare-build-trigger: 2026-12-25-session-secret-redeploy-1745 -->
