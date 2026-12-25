@@ -54,15 +54,6 @@ body[data-theme="pink"] .small-card,body[data-theme="pink"] .grade{background:li
 body[data-theme="pink"] .small-card:hover,body[data-theme="pink"] .grade:hover{border-color:#ff8acb}
 /* Compact block layout for approved games */
 
-/* Official game registration guide on the home page */
-.registration-guide{margin:18px 0;padding:20px 22px;border:1px solid #6c79a5;border-radius:20px;background:linear-gradient(145deg,#151b3b,#142c38);box-shadow:0 12px 30px #02061744}
-.registration-guide h2{margin:0 0 8px;color:#a7f3d9;font-size:19px;font-weight:900}
-.registration-guide p{margin:0 0 10px;color:#d4d9ec;font-size:13px;line-height:2}
-.registration-guide ol{margin:8px 0 12px;padding-right:22px;color:#e7e8fb;font-size:13px;line-height:2.05}
-.registration-guide li{padding-right:3px}
-.registration-guide .source-path{display:block;margin:8px 0;padding:10px 12px;border:1px solid #32d6a055;border-radius:11px;background:#0d1532;color:#9af3d5;font-size:12px;line-height:1.9;overflow-wrap:anywhere}
-.registration-guide .guide-note{margin:8px 0 0;padding-top:9px;border-top:1px solid #58618d88;color:#c0c6df;font-size:12px}
-
 .search-panel{margin-top:22px;padding:22px;border:1px solid #65619a;border-radius:22px;background:linear-gradient(145deg,#151b3b,#142c38);box-shadow:0 12px 30px #02061744}
 .game-filters{display:grid;grid-template-columns:minmax(0,2fr) minmax(130px,1fr) minmax(150px,1fr);gap:12px;margin:0 0 16px}
 .filter-field{display:grid;gap:6px;color:#e7e8fb;font-size:13px;font-weight:700}
@@ -240,19 +231,7 @@ body .game-card.honor-silver:hover{
 <div class="theme-picker" role="group" aria-label="انتخاب تم ظاهری"><span>رنگ‌بندی:</span><button class="theme-choice" type="button" data-theme-choice="default" aria-pressed="true">اصلی</button><button class="theme-choice" type="button" data-theme-choice="violet" aria-pressed="false">بنفش</button><button class="theme-choice" type="button" data-theme-choice="emerald" aria-pressed="false">زمردی</button><button class="theme-choice" type="button" data-theme-choice="cherry" aria-pressed="false">آلبالویی</button><button class="theme-choice" type="button" data-theme-choice="pink" aria-pressed="false">صورتی</button></div></header>
 <section id="home" class="view active">
   <div class="main-card"><div class="hero-layout"><div class="main-content"><div class="eyebrow">یادگیری، این بار با بازی</div><h2>بازی‌های آموزشی</h2><p>چالش‌های جذاب عربی؛ مهارتت رو محک بزن و مرحله‌به‌مرحله قوی‌تر شو.</p><button class="enter" onclick="show('grades')">ورود به بازی‌ها <span class="arrow">←</span></button></div><div class="visual" aria-hidden="true"><div class="orbit"></div><div class="orbit two"></div><div class="core"><span>ع</span></div><i class="spark"></i><i class="spark s2"></i></div></div></div>
-  <section class="registration-guide" aria-labelledby="registrationGuideTitle">
-    <h2 id="registrationGuideTitle">راهنمای رسمی ثبت بازی در بازی‌خانه عربی</h2>
-    <p>فهرست بازی‌هایی که در سایت نمایش داده می‌شود از فایل زیر خوانده می‌شود؛ بنابراین ثبت هر بازی جدید باید در همین منبع انجام شود:</p>
-    <span class="source-path">مخزن: hj6896731-eng/bazi-khane-arabi-hossein-jalili<br>شاخهٔ ثبت و توسعه: feature/game-search-topic-filters<br>فایل فهرست بازی‌ها: games.json<br>صفحهٔ اصلی سایت: index.html در همین شاخه</span>
-    <ol>
-      <li>لینک مستقیم بازی و مشخصات آن شامل نام بازی، سازنده، نوع سازنده، پایه و موضوع ارسال می‌شود؛ برای بازی دانش‌آموزی، نام مدرسه و کلاس هم لازم است.</li>
-      <li>بازی از نظر اجرا، ارتباط با درس عربی و تکراری‌نبودن بررسی می‌شود.</li>
-      <li>مشخصات و محل ثبت برای تأیید مسئول بازی‌خانه اعلام می‌شود.</li>
-      <li>پس از تأیید، رکورد بازی در <b>games.json</b> ثبت و فایل آن در پوشهٔ گروه مربوط قرار می‌گیرد.</li>
-    </ol>
-    <p>بازی‌های دانش‌آموزان در بخش «بازی‌های دانش‌آموزان خودم» و پیش از بازی‌های همکاران نمایش داده می‌شوند؛ بازی‌های دبیران و همکاران فرهنگی در بخش «بازی‌های همکاران» قرار می‌گیرند.</p>
-    <p class="guide-note">ثبت محتوا در games.json به‌خودی‌خود نیاز به اجرای Run ندارد. انتشار عمومی سایت مرحله‌ای جدا از ثبت بازی است. ارسال‌کننده فقط لینک و مشخصات بازی را می‌فرستد و لازم نیست خودش فایل‌های مخزن را تغییر دهد.</p>
-  </section>
+
   <div class="bottom">
     <button class="small-card" type="button" onclick="show('submission')"><div class="ico">↗</div><div><strong>ارسال بازی</strong><span>مشخصات و لینک بازی‌ات را برای معلم بفرست</span></div></button>
     <button class="small-card" onclick="show('champions')"><div class="ico">✦</div><div><strong>قهرمانان بازی</strong><span>سازندگان بازی‌های برتر</span></div></button>
