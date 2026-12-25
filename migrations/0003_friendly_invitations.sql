@@ -1,5 +1,4 @@
 ALTER TABLE players ADD COLUMN last_seen_at INTEGER NOT NULL DEFAULT 0;
-UPDATE players SET last_seen_at=CAST(strftime('%s','now') AS INTEGER) WHERE last_seen_at=0;
 CREATE INDEX IF NOT EXISTS idx_players_grade_seen ON players(grade,last_seen_at DESC);
 
 CREATE TABLE IF NOT EXISTS invitations (
