@@ -100,3 +100,5 @@
 <!-- cloudflare-build-trigger: 2026-12-25-remove-legacy-links-1836 -->
 
 <!-- cloudflare-build-trigger: 2026-12-25-restore-main-links-1840 -->
+
+<!-- Cloudflare preview refresh: tournament CTA placement 2026-12-25 -->
