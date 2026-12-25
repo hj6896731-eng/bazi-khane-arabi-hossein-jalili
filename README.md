@@ -102,3 +102,6 @@
 <!-- cloudflare-build-trigger: 2026-12-25-restore-main-links-1840 -->
 
 <!-- Cloudflare preview refresh: tournament CTA placement 2026-12-25 -->
+
+
+<!-- Cloudflare preview refresh: contest entry confirmation and green CTA 2026-12-25 -->
