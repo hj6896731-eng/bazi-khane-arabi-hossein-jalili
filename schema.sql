@@ -26,6 +26,7 @@ CREATE TABLE IF NOT EXISTS guest_sessions (
 CREATE INDEX IF NOT EXISTS idx_guest_sessions_player ON guest_sessions(player_id);
 CREATE INDEX IF NOT EXISTS idx_guest_sessions_expiry ON guest_sessions(expires_at);
 
+CREATE INDEX IF NOT EXISTS idx_players_grade_seen ON players(grade,last_seen_at DESC);
 CREATE TABLE IF NOT EXISTS invitations (
  id TEXT PRIMARY KEY,
  from_player TEXT NOT NULL REFERENCES players(id) ON DELETE CASCADE,
