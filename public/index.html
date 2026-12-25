@@ -70,39 +70,23 @@ body[data-theme="cherry"] .game-card{background:linear-gradient(145deg,#581027,#
 body[data-theme="pink"] .game-card{background:linear-gradient(145deg,#76204f,#87366f);border-color:#d85b9d}
 @media(max-width:520px){.game-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.game-card{min-height:150px;padding:10px;border-radius:13px;gap:5px}.game-title{font-size:13px}.game-creator{font-size:11px}.game-details{font-size:10px}.game-launch{width:100%;padding:6px 4px;font-size:10px}}
 
-/* مسیر مستقل مسابقات و پنل مدیریت معلم */
-.bottom{grid-template-columns:repeat(3,minmax(0,1fr))}
-.contest-card .ico{background:#9a6b252b;color:#ffe0a0}
-@media(max-width:760px){.bottom{grid-template-columns:1fr}}
-.teacher-footer button{border:0;background:none;color:#8291b5;text-decoration:underline;cursor:pointer;font-size:11px}
-.panel{display:none;background:linear-gradient(145deg,#191e3b,#14182f);border:1px solid #46557e;border-radius:18px;padding:18px;margin:18px 0}
-.panel.visible{display:block}.panel h2{margin:0;font-size:18px}
-.formgrid{display:grid;grid-template-columns:1fr 1fr 1fr 1.5fr auto;gap:9px;align-items:end}
-.field label{display:block;color:#aab6d5;font-size:12px;margin:0 0 7px}
-.field input,.field select{width:100%}
-.loginrow{display:flex;gap:9px;flex-wrap:wrap}.loginrow input{flex:1;min-width:190px}
-.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
-button.secondary{background:#ffffff12;color:#d8e6ff;border:1px solid #ffffff1b;border-radius:10px;padding:10px 14px;cursor:pointer}
-.admin{background:linear-gradient(120deg,#6e50c8,#8b68e9);color:white;border:0;border-radius:10px;padding:10px 14px;cursor:pointer}
-.danger{background:#5b263c;color:#ffd9e0;border:0;border-radius:10px;padding:8px 12px;cursor:pointer}
-.hidden{display:none!important}.admin-games{display:grid;gap:8px;margin-top:16px}
-.admin-game{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:11px 13px;border:1px solid #34436d;border-radius:12px;background:#101831}
-.admin-game strong{display:block}.admin-game small{color:#aab6d5}
-@media(max-width:760px){.formgrid{grid-template-columns:1fr 1fr}.formgrid button{grid-column:1/-1}}
-@media(max-width:480px){.formgrid{grid-template-columns:1fr}.formgrid button{grid-column:auto}}
-
+.hero-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.contest-enter{background:linear-gradient(105deg,#8c68e9,#c4a4ff);color:#140d2d;box-shadow:0 9px 28px #936cf966}
+.contest-enter:hover{box-shadow:0 14px 34px #936cf988}
+@media(max-width:560px){.hero-actions{align-items:stretch}.hero-actions .enter{flex:1 1 100%;width:100%}}
 </style></head>
 <body><main class="wrap">
 <header class="brand"><h1>بازی‌خانه عربی</h1><span class="credit">طراح و سازنده: حسین جلیلی</span><p>بازی کن، یاد بگیر، قهرمان شو!</p>
 <div class="theme-picker" role="group" aria-label="انتخاب تم ظاهری"><span>رنگ‌بندی:</span><button class="theme-choice" type="button" data-theme-choice="default" aria-pressed="true">اصلی</button><button class="theme-choice" type="button" data-theme-choice="violet" aria-pressed="false">بنفش</button><button class="theme-choice" type="button" data-theme-choice="emerald" aria-pressed="false">زمردی</button><button class="theme-choice" type="button" data-theme-choice="cherry" aria-pressed="false">آلبالویی</button><button class="theme-choice" type="button" data-theme-choice="pink" aria-pressed="false">صورتی</button></div></header>
 <section id="home" class="view active">
-  <div class="main-card"><div class="hero-layout"><div class="main-content"><div class="eyebrow">یادگیری، این بار با بازی</div><h2>بازی‌های آموزشی</h2><p>چالش‌های جذاب عربی؛ مهارتت رو محک بزن و مرحله‌به‌مرحله قوی‌تر شو.</p><button class="enter" onclick="show('grades')">ورود به بازی‌ها <span class="arrow">←</span></button></div><div class="visual" aria-hidden="true"><div class="orbit"></div><div class="orbit two"></div><div class="core"><span>ع</span></div><i class="spark"></i><i class="spark s2"></i></div></div></div>
+  <div class="main-card"><div class="hero-layout"><div class="main-content"><div class="eyebrow">یادگیری، این بار با بازی</div><h2>بازی‌های آموزشی</h2><p>چالش‌های جذاب عربی؛ مهارتت رو محک بزن و مرحله‌به‌مرحله قوی‌تر شو.</p><div class="hero-actions">
+      <button class="enter" type="button" onclick="show('grades')">ورود به بازی‌ها <span class="arrow">←</span></button>
+      <button class="enter contest-enter" type="button" onclick="window.location.href='./gamehouse-preview.html'">ورود به مسابقات <span class="arrow">←</span></button>
+    </div></div><div class="visual" aria-hidden="true"><div class="orbit"></div><div class="orbit two"></div><div class="core"><span>ع</span></div><i class="spark"></i><i class="spark s2"></i></div></div></div>
   <div class="bottom">
     <button class="small-card" type="button" onclick="show('submission')"><div class="ico">↗</div><div><strong>ارسال بازی</strong><span>مشخصات و لینک بازی‌ات را برای معلم بفرست</span></div></button>
     <button class="small-card" type="button" onclick="show('champions')"><div class="ico">✦</div><div><strong>قهرمانان بازی</strong><span>سازندگان بازی‌های برتر</span></div></button>
-    <button class="small-card contest-card" type="button" onclick="window.location.href='./gamehouse-preview.html'"><div class="ico">⚔️</div><div><strong>ورود به مسابقات</strong><span>مسابقهٔ فردی، دوستانه و چالش آزاد</span></div></button>
-  </div>
-</section>
+  </div></section>
 <section id="submission" class="view">
   <button class="back" onclick="show('home')">→ بازگشت به صفحهٔ اول</button>
   <div class="page-head"><h2>ارسال بازی ساخته‌شده</h2><p>مشخصاتت را بنویس تا برای بررسی به معلم فرستاده شود.</p></div>
@@ -123,24 +107,9 @@ button.secondary{background:#ffffff12;color:#d8e6ff;border:1px solid #ffffff1b;b
 </div></section>
 <section id="gradeGames" class="view"><button class="back" onclick="show('grades')">→ بازگشت به انتخاب پایه</button><div class="page-head"><h2 id="gradeTitle">بازی‌های عربی</h2></div><div id="gradeGameList" class="empty"><strong>در حال دریافت بازی‌ها…</strong></div></section>
 <section id="champions" class="view"><button class="back" onclick="show('home')">→ بازگشت به صفحهٔ اول</button><div class="page-head"><h2>قهرمانان بازی</h2><p>دانش‌آموزانی که با خلاقیت خود بازی آموزشی ساخته‌اند</p></div><div id="championList" class="empty"><strong>در حال دریافت سازندگان…</strong></div></section>
-<section class="panel" id="teacherPanel">
-  <div class="toolbar"><h2>مدیریت بازی‌خانه</h2><button class="secondary" id="loginToggle" type="button">ورود معلم</button></div>
-  <div id="loginBox"><div class="loginrow"><input id="password" type="password" autocomplete="current-password" placeholder="رمز مدیریت"><button class="admin" id="loginBtn" type="button">ورود</button></div><p class="muted" id="loginMsg">این بخش مخصوص معلم است.</p></div>
-  <div id="editor" class="hidden">
-    <div class="formgrid">
-      <div class="field"><label for="name">نام بازی</label><input id="name" maxlength="70" placeholder="نام بازی"></div>
-      <div class="field"><label for="creator">سازنده بازی</label><input id="creator" maxlength="70" placeholder="نام سازنده"></div>
-      <div class="field"><label for="grade">پایه</label><select id="grade"><option value="7">هفتم</option><option value="8">هشتم</option><option value="9">نهم</option></select></div>
-      <div class="field"><label for="url">لینک اجرای بازی</label><input id="url" type="url" placeholder="https://..."></div>
-      <button class="admin" id="saveBtn" type="button">افزودن بازی</button>
-    </div>
-    <div class="actions"><button class="secondary" id="cancelBtn" type="button">انصراف از ویرایش</button><button class="secondary" id="logoutBtn" type="button">خروج معلم</button></div>
-    <p class="muted" id="editorMsg">فقط بازی‌های انتخاب‌شده توسط معلم در فهرست عمومی نمایش داده می‌شوند.</p>
-    <div id="adminGames" class="admin-games"></div>
-  </div>
-</section>
+
 </main>
-<footer class="wrap teacher-footer" style="text-align:center;padding-top:0;color:#7783aa;font-size:11px"><button id="teacherToggle" type="button">ورود معلم</button></footer>
+<footer class="wrap" style="text-align:center;padding-top:0;color:#7783aa;font-size:11px"></footer>
 <script>
 let approvedGames=[];
 let teacherDestination="https://eitaa.com/JaliliTakalifarabi";
@@ -225,34 +194,6 @@ function applyTheme(theme){
 }
 document.querySelectorAll('[data-theme-choice]').forEach(button=>button.addEventListener('click',()=>applyTheme(button.dataset.themeChoice)));
 try{applyTheme(localStorage.getItem('baziKhaneTheme')||'default')}catch(e){applyTheme('default')}
-
-const $=id=>document.getElementById(id);
-const api=async(path,opt={})=>{const r=await fetch('/api'+path,{credentials:'same-origin',...opt,headers:{'Content-Type':'application/json',...(opt.headers||{})}});let d={};try{d=await r.json()}catch{}if(!r.ok)throw Error(d.error||'درخواست انجام نشد.');return d};
-let editingId=null,admin=false;
-function renderAdminGames(){
- const root=$('adminGames');if(!root)return;root.replaceChildren();if(!admin)return;
- if(!approvedGames.length){const p=document.createElement('p');p.className='muted';p.textContent='هنوز بازی‌ای ثبت نشده است.';root.append(p);return}
- for(const game of approvedGames){
-  const row=document.createElement('div');row.className='admin-game';const info=document.createElement('div');
-  const title=document.createElement('strong');title.textContent=game.name;
-  const meta=document.createElement('small');meta.textContent='سازنده: '+(game.creator||'مشخص نشده')+' · پایه '+(gradeNames[String(game.grade)]||game.grade);
-  info.append(title,meta);const actions=document.createElement('div');actions.className='actions';
-  const edit=document.createElement('button');edit.type='button';edit.className='secondary';edit.textContent='ویرایش';edit.onclick=()=>beginEdit(game);
-  const remove=document.createElement('button');remove.type='button';remove.className='danger';remove.textContent='حذف';remove.onclick=()=>removeGame(game.id);
-  actions.append(edit,remove);row.append(info,actions);root.append(row);
- }
-}
-function setAdmin(value){admin=value;$('editor').classList.toggle('hidden',!value);$('loginBox').classList.toggle('hidden',value);$('loginToggle').textContent=value?'مدیریت فعال است':'ورود معلم';renderAdminGames()}
-function clearForm(){editingId=null;['name','creator','url'].forEach(id=>$(id).value='');$('grade').value='7';$('saveBtn').textContent='افزودن بازی'}
-function beginEdit(game){editingId=game.id;$('name').value=game.name;$('creator').value=game.creator||'';$('url').value=game.url;$('grade').value=String(game.grade);$('saveBtn').textContent='ذخیره تغییرات';$('name').focus()}
-async function removeGame(id){if(!confirm('این بازی از فهرست مشترک حذف شود؟'))return;try{await api('/games/'+encodeURIComponent(id),{method:'DELETE'});await loadGames()}catch(e){alert(e.message)}}
-$('teacherToggle').onclick=()=>{$('teacherPanel').classList.toggle('visible');$('teacherPanel').scrollIntoView({behavior:'smooth',block:'nearest'})};
-$('loginToggle').onclick=()=>$('loginBox').classList.toggle('hidden');
-$('loginBtn').onclick=async()=>{try{await api('/login',{method:'POST',body:JSON.stringify({password:$('password').value})});$('password').value='';$('loginMsg').textContent='ورود موفق بود.';setAdmin(true);await loadGames()}catch(e){$('loginMsg').textContent='ورود ناموفق بود؛ رمز را بررسی کنید.'}};
-$('password').onkeydown=e=>{if(e.key==='Enter')$('loginBtn').click()};
-$('logoutBtn').onclick=async()=>{try{await api('/logout',{method:'POST',body:'{}'})}finally{clearForm();setAdmin(false)}};
-$('cancelBtn').onclick=clearForm;
-$('saveBtn').onclick=async()=>{const name=$('name').value.trim(),creator=$('creator').value.trim(),grade=$('grade').value,url=safeUrl($('url').value);if(!name||!url){alert('نام بازی و لینک معتبر http یا https را وارد کنید.');return}const data={name,creator,grade,url};try{if(editingId)await api('/games/'+encodeURIComponent(editingId),{method:'PUT',body:JSON.stringify(data)});else await api('/games',{method:'POST',body:JSON.stringify(data)});clearForm();await loadGames()}catch(e){$('editorMsg').textContent=e.message}};
 
 loadTeacherDestination();
 loadGames();
