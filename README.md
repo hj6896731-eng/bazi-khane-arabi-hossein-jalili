@@ -94,3 +94,5 @@
 - `wrangler.jsonc`: تنظیمات Worker
 
 <!-- cloudflare-build-trigger: 2026-12-25-runtime-secrets-1800 -->
+
+<!-- cloudflare-build-trigger: 2026-12-25-grade-persistence-1905 -->
