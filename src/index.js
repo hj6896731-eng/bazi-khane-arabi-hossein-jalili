@@ -15,7 +15,7 @@ async function getOrCreateGuest(request,env,displayName,grade){
   if(token&&sig&&await verifyHmac("guest:"+token,sig,env.SESSION_SECRET)){
    const hash=await hashText(token);
    const row=await env.DB.prepare("SELECT p.id,p.display_name,p.grade FROM guest_sessions s JOIN players p ON p.id=s.player_id WHERE s.session_hash=? AND s.expires_at>? AND p.is_active=1").bind(hash,Math.floor(Date.now()/1000)).first();
-   if(row){await env.DB.prepare("UPDATE players SET display_name=?,grade=? WHERE id=? AND identity_type='guest'").bind(displayName,grade,row.id).run();return{player:{...row,display_name,grade},cookie:null};}
+   if(row){await env.DB.prepare("UPDATE players SET display_name=?,grade=?,last_seen_at=? WHERE id=? AND identity_type='guest'").bind(displayName,grade,Math.floor(Date.now()/1000),row.id).run();return{player:{...row,display_name,grade},cookie:null};}
    await env.DB.prepare("DELETE FROM guest_sessions WHERE session_hash=?").bind(hash).run();
   }
  }catch{}}
@@ -28,7 +28,7 @@ async function getOrCreateGuest(request,env,displayName,grade){
  if(!safeName||safeName.length>70)throw Error("نام نمایشی باید بین ۱ تا ۷۰ نویسه باشد.");
  const display_name=safeName;
  const expires=Math.floor(Date.now()/1000)+GUEST_SECONDS;
- await env.DB.prepare("INSERT INTO players(id,display_name,grade,identity_type) VALUES(?,?,?,'guest')").bind(id,display_name,grade).run();
+ await env.DB.prepare("INSERT INTO players(id,display_name,grade,identity_type,last_seen_at) VALUES(?,?,?,'guest',?)").bind(id,display_name,grade,Math.floor(Date.now()/1000)).run();
  await env.DB.prepare("INSERT INTO guest_sessions(session_hash,player_id,expires_at) VALUES(?,?,?)").bind(hash,id,expires).run();
  return{player:{id,display_name,grade},cookie:guestCookie(token+"."+sig,GUEST_SECONDS)};
 }
