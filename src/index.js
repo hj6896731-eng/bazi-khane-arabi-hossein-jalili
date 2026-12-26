@@ -190,6 +190,26 @@ function validateQuestion(b){
  if(!Number.isInteger(correctIndex)||correctIndex<0||correctIndex>=options.length)throw Error("پاسخ صحیح را از میان گزینه‌ها مشخص کنید.");
  return{grade,lesson,section,prompt,options,correctIndex};
 }
+
+if(m==="GET"&&p==="/api/challenge/questions"){
+ try{
+  const me=await getGuestPlayer(request,env);if(!me)return json({error:"ابتدا وارد بازی‌خانه شو."},401);
+  const settings=await env.DB.prepare("SELECT academic_year FROM curriculum_settings WHERE id=1").first();
+  const year=settings?.academic_year||"1405-1406";
+  const progress=await env.DB.prepare("SELECT activated_through FROM curriculum_progress WHERE grade=? AND school_year=?").bind(me.grade,year).first();
+  const gradeNumber=Number(me.grade),reviewGrades=Array.from({length:gradeNumber-7},(_,i)=>String(gradeNumber-1-i));
+  const through=Number(progress?.activated_through||0);
+  const allowed=[];
+  if(through>0)allowed.push({grade:me.grade,maxLesson:through});
+  for(const g of reviewGrades)allowed.push({grade:g,maxLesson:questionLessonCounts[g]|| (g==="7"?17:10)});
+  if(!allowed.length)return json({ok:true,grade:me.grade,questions:[],currentThrough:through,reviewGrades});
+  const clauses=allowed.map(()=>"(grade=? AND lesson_no<=?)").join(" OR ");
+  const binds=allowed.flatMap(x=>[x.grade,x.maxLesson]);
+  const {results=[]}=await env.DB.prepare("SELECT id,grade,lesson_no AS lessonNo,section,prompt,options_json AS optionsJson,correct_index AS correctIndex FROM question_bank WHERE "+clauses+" ORDER BY grade,lesson_no,section,created_at").bind(...binds).all();
+  return json({ok:true,grade:me.grade,currentThrough:through,reviewGrades,questions:results.map(q=>({...q,options:JSON.parse(q.optionsJson)}))});
+ }catch(e){return json({error:e.message||"دریافت سؤال‌های چالش ممکن نشد."},503)}
+}
+
 if(p.startsWith("/api/teacher/question-bank")){
  if(!await authorized(request,env.SESSION_SECRET))return json({error:"ابتدا وارد مدیریت معلم شوید."},401);
  if(m==="GET"&&p==="/api/teacher/question-bank"){
