@@ -71,6 +71,72 @@ if(m==="GET"&&p==="/api/league/leaderboard"){try{
  rows.sort((a,b)=>b.leaguePoints-a.leaguePoints||b.xp-a.xp||a.name.localeCompare(b.name,"fa"));
  return json({ok:true,grade:me.grade,players:rows,asOf:Math.floor(Date.now()/1000)});
  }catch(e){return json({error:e.message||"دریافت رده‌بندی لیگ انجام نشد."},503)}}
+
+if((m==="POST"||m==="GET")&&p==="/api/league/queue"){
+ if(m==="POST"&&!originOK(request))return json({error:"درخواست نامعتبر است."},403);
+ let me;
+ try{me=await getGuestPlayer(request,env)}catch(e){return json({error:e.message||"بررسی نشست انجام نشد."},503)}
+ if(!me)return json({error:"ابتدا وارد بازی‌خانه شو."},401);
+ const now=Math.floor(Date.now()/1000),grade=String(me.grade||"");
+ if(!["7","8","9"].includes(grade))return json({error:"پایهٔ تحصیلی حساب معتبر نیست؛ دوباره وارد شو."},400);
+ if(m==="GET"){
+  try{
+   await env.DB.prepare("UPDATE league_match_queue SET expires_at=? WHERE player_id=? AND grade=? AND status='queued' AND expires_at>?").bind(now+120,me.id,grade,now).run();
+   const active=await env.DB.prepare("SELECT m.id,m.status,m.grade,m.player_a,m.player_b,m.started_at,m.deadline_at,a.display_name AS player_a_name,b.display_name AS player_b_name FROM matches m JOIN players a ON a.id=m.player_a JOIN players b ON b.id=m.player_b WHERE m.mode='league' AND m.status='active' AND (m.player_a=? OR m.player_b=?) ORDER BY m.created_at DESC LIMIT 1").bind(me.id,me.id).first();
+   if(active)return json({ok:true,status:"matched",match:{id:active.id,grade:active.grade,startedAt:active.started_at,deadlineAt:active.deadline_at,opponentId:active.player_a===me.id?active.player_b:active.player_a,opponentName:active.player_a===me.id?active.player_b_name:active.player_a_name}});
+   const queued=await env.DB.prepare("SELECT grade,queued_at,expires_at FROM league_match_queue WHERE player_id=? AND status='queued' AND expires_at>?").bind(me.id,now).first();
+   return json({ok:true,status:queued?"waiting":"not_queued",grade,queuedAt:queued?.queued_at||null,expiresAt:queued?.expires_at||null});
+  }catch(e){return json({error:e.message||"وضعیت صف دریافت نشد."},503)}
+ }
+ const lockToken=crypto.randomUUID();
+ let locked=false,opponentId=null,createdMatchId=null,opponentMarked=false;
+ try{
+  const lock=await env.DB.prepare("INSERT INTO league_match_locks(grade,lock_token,locked_until) VALUES(?,?,?) ON CONFLICT(grade) DO UPDATE SET lock_token=excluded.lock_token,locked_until=excluded.locked_until WHERE league_match_locks.locked_until<=? RETURNING lock_token").bind(grade,lockToken,now+15,now).first();
+  if(!lock)return json({error:"صف این پایه در حال پردازش است؛ چند لحظهٔ دیگر دوباره تلاش کن."},409);
+  locked=true;
+  await env.DB.prepare("UPDATE league_match_queue SET status='cancelled' WHERE grade=? AND status='queued' AND expires_at<=?").bind(grade,now).run();
+  const active=await env.DB.prepare("SELECT m.id,m.grade,m.player_a,m.player_b,m.started_at,m.deadline_at,a.display_name AS player_a_name,b.display_name AS player_b_name FROM matches m JOIN players a ON a.id=m.player_a JOIN players b ON b.id=m.player_b WHERE m.mode='league' AND m.status='active' AND (m.player_a=? OR m.player_b=?) ORDER BY m.created_at DESC LIMIT 1").bind(me.id,me.id).first();
+  if(active)return json({ok:true,status:"matched",match:{id:active.id,grade:active.grade,startedAt:active.started_at,deadlineAt:active.deadline_at,opponentId:active.player_a===me.id?active.player_b:active.player_a,opponentName:active.player_a===me.id?active.player_b_name:active.player_a_name}});
+  const existing=await env.DB.prepare("SELECT grade,queued_at,expires_at FROM league_match_queue WHERE player_id=? AND status='queued' AND expires_at>?").bind(me.id,now).first();
+  if(existing){
+   await env.DB.prepare("UPDATE league_match_queue SET expires_at=? WHERE player_id=? AND status='queued'").bind(now+120,me.id).run();
+   return json({ok:true,status:"waiting",grade,queuedAt:existing.queued_at,expiresAt:now+120});
+  }
+  const opponent=await env.DB.prepare("SELECT q.player_id FROM league_match_queue q JOIN players p ON p.id=q.player_id WHERE q.grade=? AND q.status='queued' AND q.expires_at>? AND q.player_id<>? AND p.grade=q.grade AND p.is_active=1 AND NOT EXISTS(SELECT 1 FROM matches m WHERE m.mode='league' AND m.status='active' AND (m.player_a=q.player_id OR m.player_b=q.player_id)) ORDER BY q.queued_at ASC LIMIT 1").bind(grade,now,me.id).first();
+  if(!opponent){
+   await env.DB.prepare("INSERT INTO league_match_queue(player_id,grade,status,queued_at,expires_at,match_id) VALUES(?,?,'queued',?,?,NULL) ON CONFLICT(player_id) DO UPDATE SET grade=excluded.grade,status='queued',queued_at=excluded.queued_at,expires_at=excluded.expires_at,match_id=NULL").bind(me.id,grade,now,now+120).run();
+   return json({ok:true,status:"waiting",grade,queuedAt:now,expiresAt:now+120},202);
+  }
+  opponentId=opponent.player_id;
+  const update=await env.DB.prepare("UPDATE league_match_queue SET status='matched',match_id=? WHERE player_id=? AND grade=? AND status='queued' AND expires_at>?").bind("pending",opponentId,grade,now).run();
+  if(Number(update.meta?.changes||0)!==1)return json({error:"بازیکن دیگری هم‌زمان از صف خارج شد؛ دوباره تلاش کن."},409);
+  opponentMarked=true;
+  createdMatchId=crypto.randomUUID();
+  await env.DB.prepare("UPDATE league_match_queue SET match_id=? WHERE player_id=? AND status='matched' AND match_id='pending'").bind(createdMatchId,opponentId).run();
+  const playerA=opponentId,playerB=me.id,deadline=now+600;
+  await env.DB.prepare("INSERT INTO matches(id,mode,status,grade,player_a,player_b,created_at,started_at,deadline_at) VALUES(?,'league','active',?,?,?,?,?,?)").bind(createdMatchId,grade,playerA,playerB,now,now,deadline).run();
+  const totals=await env.DB.batch([
+   env.DB.prepare("SELECT COALESCE(SUM(amount),0) AS total FROM xp_transactions WHERE player_id=?").bind(playerA),
+   env.DB.prepare("SELECT COALESCE(SUM(amount),0) AS total FROM xp_transactions WHERE player_id=?").bind(playerB),
+   env.DB.prepare("SELECT COALESCE(SUM(amount),0) AS total FROM league_point_transactions WHERE player_id=?").bind(playerA),
+   env.DB.prepare("SELECT COALESCE(SUM(amount),0) AS total FROM league_point_transactions WHERE player_id=?").bind(playerB)
+  ]);
+  const snap=[0,1,2,3].map(i=>Number(totals[i].results?.[0]?.total||0));
+  await env.DB.prepare("INSERT INTO league_match_snapshots(match_id,player_a_xp,player_b_xp,player_a_league_points,player_b_league_points,captured_at) VALUES(?,?,?,?,?,?)").bind(createdMatchId,snap[0],snap[1],snap[2],snap[3],now).run();
+  await env.DB.prepare("INSERT INTO league_match_queue(player_id,grade,status,queued_at,expires_at,match_id) VALUES(?,?,'matched',?,?,?) ON CONFLICT(player_id) DO UPDATE SET grade=excluded.grade,status='matched',queued_at=excluded.queued_at,expires_at=excluded.expires_at,match_id=excluded.match_id").bind(me.id,grade,now,deadline,createdMatchId).run();
+  const rival=await env.DB.prepare("SELECT display_name FROM players WHERE id=?").bind(opponentId).first();
+  return json({ok:true,status:"matched",match:{id:createdMatchId,grade,startedAt:now,deadlineAt:deadline,opponentId,opponentName:rival?.display_name||"حریف"}},201);
+ }catch(e){
+  if(opponentMarked&&opponentId){
+   try{await env.DB.prepare("UPDATE league_match_queue SET status='queued',match_id=NULL WHERE player_id=? AND status='matched' AND (match_id='pending' OR match_id=?)").bind(opponentId,createdMatchId||"").run()}catch{}
+  }
+  if(createdMatchId){try{await env.DB.prepare("DELETE FROM matches WHERE id=? AND mode='league'").bind(createdMatchId).run()}catch{}}
+  return json({error:e.message||"ورود به صف مسابقه انجام نشد."},503);
+ }finally{
+  if(locked){try{await env.DB.prepare("DELETE FROM league_match_locks WHERE grade=? AND lock_token=?").bind(grade,lockToken).run()}catch{}}
+ }
+}
+
 if(m==="GET"&&p==="/api/players"){try{const me=await getGuestPlayer(request,env);if(!me)return json({error:"ابتدا وارد بازی‌خانه شو."},401);const q=String(u.searchParams.get("search")||"").trim().slice(0,40),now=Math.floor(Date.now()/1000);const {results=[]}=await env.DB.prepare("SELECT id,display_name,grade,last_seen_at FROM players WHERE is_active=1 AND grade=? AND id<>? AND last_seen_at>? AND (?='' OR display_name LIKE ?) ORDER BY last_seen_at DESC,display_name COLLATE NOCASE LIMIT 30").bind(me.grade,me.id,now-604800,q,"%"+q+"%").all();return json({players:results.map(x=>({id:x.id,name:x.display_name,grade:x.grade,lastSeenAt:x.last_seen_at}))})}catch(e){return json({error:e.message||"فهرست بازیکنان دریافت نشد."},503)}}
 if(m==="POST"&&p==="/api/friendly/invitations"){if(!originOK(request))return json({error:"درخواست نامعتبر است."},403);try{const me=await getGuestPlayer(request,env);if(!me)return json({error:"ابتدا وارد بازی‌خانه شو."},401);const b=await readBody(request),to=String(b.playerId||"");if(!/^[0-9a-f-]{36}$/i.test(to)||to===me.id)return json({error:"بازیکن انتخاب‌شده معتبر نیست."},400);const now=Math.floor(Date.now()/1000),target=await env.DB.prepare("SELECT id,grade,is_active,last_seen_at FROM players WHERE id=?").bind(to).first();if(!target||target.is_active!==1||target.grade!==me.grade||Number(target.last_seen_at||0)<now-604800)return json({error:"این بازیکن در دسترس نیست یا پایهٔ تحصیلی‌اش با تو یکی نیست."},404);const active=await env.DB.prepare("SELECT id FROM invitations WHERE from_player=? AND to_player=? AND status='pending' AND expires_at>?").bind(me.id,to,now).first();if(active)return json({error:"برای این بازیکن دعوت در انتظار پاسخ داری."},409);const reverse=await env.DB.prepare("SELECT id FROM invitations WHERE from_player=? AND to_player=? AND status='pending' AND expires_at>?").bind(to,me.id,now).first();if(reverse)return json({error:"این بازیکن قبلاً برایت دعوت فرستاده است؛ دعوت دریافتی را بررسی کن."},409);const id=crypto.randomUUID(),expires=now+86400;await env.DB.prepare("INSERT INTO invitations(id,from_player,to_player,status,created_at,expires_at) VALUES(?,?,?,'pending',?,?)").bind(id,me.id,to,now,expires).run();return json({ok:true,id,status:"pending",expiresAt:expires},201)}catch(e){if(String(e.message||"").includes("UNIQUE"))return json({error:"دعوت تکراری است."},409);return json({error:e.message||"ارسال دعوت انجام نشد."},503)}}
 if(m==="GET"&&p==="/api/friendly/invitations"){try{const me=await getGuestPlayer(request,env);if(!me)return json({error:"ابتدا وارد بازی‌خانه شو."},401);const now=Math.floor(Date.now()/1000);await env.DB.prepare("UPDATE invitations SET status='expired' WHERE status='pending' AND expires_at<=? AND (from_player=? OR to_player=?)").bind(now,me.id,me.id).run();const {results=[]}=await env.DB.prepare("SELECT i.id,i.status,i.created_at,i.expires_at,i.responded_at,i.match_id,CASE WHEN i.from_player=? THEN 'sent' ELSE 'received' END AS direction,CASE WHEN i.from_player=? THEN t.id ELSE f.id END AS other_id,CASE WHEN i.from_player=? THEN t.display_name ELSE f.display_name END AS other_name,CASE WHEN i.from_player=? THEN t.grade ELSE f.grade END AS other_grade FROM invitations i JOIN players f ON f.id=i.from_player JOIN players t ON t.id=i.to_player WHERE i.from_player=? OR i.to_player=? ORDER BY i.created_at DESC LIMIT 60").bind(me.id,me.id,me.id,me.id,me.id,me.id).all();return json({invitations:results})}catch(e){return json({error:e.message||"دعوت‌ها دریافت نشدند."},503)}}
