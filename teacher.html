@@ -2,28 +2,53 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>مدیریت معلم | بازی‌خانه عربی</title>
+<title>مدیریت دبیر | بازی‌خانه عربی</title>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;700;800;900&display=swap');
-*{box-sizing:border-box}body{margin:0;min-height:100vh;padding:28px 16px;font-family:Vazirmatn,Tahoma,sans-serif;color:#f7f7ff;background:radial-gradient(ellipse at 10% 5%,#38246c88,transparent 35%),linear-gradient(145deg,#070b20,#101431 60%,#090f27)}
-main{max-width:760px;margin:auto}.panel{margin-top:35px;padding:clamp(24px,5vw,46px);border:1px solid #8271ce77;border-radius:26px;background:linear-gradient(130deg,#171d49,#173b40);box-shadow:0 25px 70px #02061799}
-h1{margin:0;text-align:center;font-size:clamp(28px,6vw,43px);background:linear-gradient(90deg,#d9caff,#8cf0cf);-webkit-background-clip:text;background-clip:text;color:transparent}
-p{color:#c3c9e2;line-height:2;text-align:center}.actions{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:28px 0}
-a{display:block;text-align:center;text-decoration:none;padding:17px 12px;border:1px solid #6ce8bd88;border-radius:15px;background:#111b38;color:#a8f4dc;font-weight:800}
-a:hover{background:#1d3150;border-color:#9af3d5}
-.note{padding:14px;border:1px solid #8e78d866;border-radius:14px;background:#11152f;color:#c5c9e2;font-size:13px;line-height:2}
-.back{display:block;margin:20px auto 0;width:max-content;border:0;background:transparent;color:#9af3d5;text-decoration:underline}
-@media(max-width:560px){.actions{grid-template-columns:1fr}}
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap');
+*{box-sizing:border-box}body{margin:0;min-height:100vh;padding:24px 14px 40px;font-family:Vazirmatn,Tahoma,sans-serif;color:#f5f4ed;background:radial-gradient(ellipse at 10% 0,#244b3b 0,transparent 42%),linear-gradient(145deg,#071b17,#10291f 58%,#081d18)}
+main{width:min(760px,100%);margin:auto}.head{text-align:center;margin:10px 0 24px}.mark{width:48px;height:48px;margin:0 auto 10px;border:1px solid #c9a34b;border-radius:15px;display:grid;place-items:center;color:#ffdf86;background:#1a3b2b;font-size:25px;font-weight:900}.head h1{font-size:clamp(23px,5vw,32px);margin:0;color:#ffe4a0}.head p{font-size:12px;color:#b9c9bd;margin:5px 0}
+.panel{padding:clamp(18px,4vw,28px);margin:14px 0;border:1px solid #3b7055;border-radius:19px;background:linear-gradient(145deg,#143b2c,#102d23);box-shadow:0 16px 42px #0004}
+h2{font-size:17px;margin:0 0 7px;color:#f8df9c}.muted{color:#b7c8bc;font-size:12px;line-height:2;margin:0 0 15px}
+label{display:block;color:#e3e9df;font-size:12px;font-weight:700;margin:12px 0 6px}
+input,select{width:100%;padding:12px 13px;border:1px solid #4d705d;border-radius:11px;background:#091f18;color:#f8f6ec;font:inherit;font-size:14px}
+button{font:inherit;cursor:pointer}.primary{border:1px solid #d6b458;border-radius:11px;background:linear-gradient(110deg,#725622,#b18a37);color:#fff3c9;padding:11px 17px;font-weight:800}.secondary{border:1px solid #52735e;border-radius:11px;background:#173c2c;color:#dce9df;padding:10px 15px;font-weight:700}.danger{border-color:#9c654f;background:#452b23;color:#ffd9c5}
+.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:16px}.row button{flex:1}
+.status{min-height:22px;margin-top:12px;font-size:12px;color:#ffdf86}.hidden{display:none!important}
+.grade-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:16px 0}.grade-tabs button{border:1px solid #456b55;border-radius:10px;padding:10px;background:#0d281e;color:#d9e8dc;font-weight:800}.grade-tabs button.active{border-color:#d6b458;background:#493c22;color:#ffe5a0}
+.summary{padding:13px;border:1px solid #4d705a;border-radius:13px;background:#0d291f;margin-top:14px}.summary strong{font-size:14px;color:#ffdf86}.track{height:9px;border-radius:10px;background:#294637;overflow:hidden;margin:10px 0 6px}.track span{display:block;height:100%;background:linear-gradient(90deg,#43b78c,#e1bc5d);width:0}
+.note{font-size:11px;color:#aebfb2;line-height:2;margin-top:12px}
+@media(max-width:420px){.row{display:grid;grid-template-columns:1fr}.grade-tabs button{font-size:12px}}
 </style></head>
 <body><main>
-<section class="panel">
-<h1>مدیریت معلم</h1>
-<p>از این صفحه درخواست‌های بازی دانش‌آموزان را بررسی و بازی‌های تأییدشده را منتشر کن.</p>
-<div class="actions">
-<a href="https://github.com/psh41781-svg/bazi-khane-arabi-hossein-jalili/issues/new?template=change-destination.yml" target="_blank" rel="noopener">تنظیم مقصد دریافت بازی‌ها</a>
-<a href="https://github.com/psh41781-svg/bazi-khane-arabi-hossein-jalili/issues" target="_blank" rel="noopener">بررسی درخواست‌های بازی</a>
-<a href="https://github.com/psh41781-svg/bazi-khane-arabi-hossein-jalili/issues/new?template=game-submission.yml" target="_blank" rel="noopener">ثبت بازی جدید</a>
-</div>
-<div class="note">برای تأیید نهایی بازی، با حساب مالک مخزن وارد شو و در درخواست بازی عبارت <bdi dir="ltr">/approve</bdi> را ثبت کن. برای تغییر مقصد ایتا، فرم «تنظیم مقصد دریافت بازی‌ها» را تکمیل کن و در همان درخواست عبارت <bdi dir="ltr">/set-destination</bdi> را ثبت کن. این تغییر فقط با حساب مالک پذیرفته می‌شود.</div>
-<a class="back" href="./index.html">بازگشت به صفحهٔ اصلی بازی‌خانه</a>
-</section></main></body></html>
+<header class="head"><div class="mark">ع</div><h1>مدیریت دبیر</h1><p>کنترل پیشرفت تدریس و فعال‌سازی تجمعی درس‌ها</p></header>
+<section class="panel" id="loginPanel"><h2>ورود دبیر</h2><p class="muted">برای تغییر برنامهٔ درسی، رمز مدیریت را وارد کن.</p>
+<form id="loginForm"><label for="password">رمز مدیریت</label><input id="password" type="password" autocomplete="current-password" required maxlength="256"><div class="row"><button class="primary" type="submit">ورود به پنل</button></div></form><div class="status" id="loginStatus" role="status"></div></section>
+<div id="dashboard" class="hidden">
+<section class="panel"><h2>پیشرفت تدریس پایه‌ها</h2><p class="muted">فعال‌سازی برای هر پایه سراسری است؛ لازم نیست آن را برای کلاس‌های مختلف جداگانه تنظیم کنی. با انتخاب درس ۸، درس‌های ۱ تا ۸ در مسیر پایهٔ جاری فعال می‌شوند.</p>
+<div class="grade-tabs" id="gradeTabs"><button type="button" data-grade="7" class="active">هفتم</button><button type="button" data-grade="8">هشتم</button><button type="button" data-grade="9">نهم</button></div>
+<label for="lessonSelect">آخرین درس تدریس‌شده و فعال</label><select id="lessonSelect"></select>
+<div class="summary"><strong id="summaryTitle">عربی هفتم</strong><div class="track"><span id="progressFill"></span></div><div class="muted" id="summaryText">هنوز درسی فعال نشده است.</div></div>
+<div class="row"><button type="button" class="primary" id="saveProgress">ذخیرهٔ پیشرفت این پایه</button><button type="button" class="secondary" id="refresh">بازخوانی وضعیت</button></div>
+<div class="status" id="progressStatus" role="status"></div>
+<p class="note">عدد صفر یعنی هنوز هیچ درسی فعال نشده است. فعال‌کردن هر درس، تمام درس‌های پیش از آن را نیز برای تمرین و مسابقهٔ پایهٔ جاری فعال می‌کند.</p></section>
+<section class="panel"><h2>شروع سال تحصیلی جدید</h2><p class="muted">با ثبت سال جدید، فقط شمارهٔ درس فعال‌شدهٔ هر سه پایه به صفر برمی‌گردد. بانک سؤال، پروفایل‌ها، امتیازها و سوابق مسابقات دانش‌آموزان حذف نمی‌شوند.</p>
+<label for="academicYear">سال تحصیلی جدید (با رقم انگلیسی)</label><input id="academicYear" inputmode="numeric" placeholder="1406-1407" pattern="[0-9]{4}-[0-9]{4}" maxlength="9">
+<div class="row"><button type="button" class="primary danger" id="newYear">شروع سال تحصیلی جدید و صفرکردن فعال‌سازی‌ها</button></div><div class="status" id="yearStatus" role="status"></div></section>
+<div class="row"><button type="button" class="secondary" id="logout">خروج از مدیریت</button></div>
+</div></main>
+<script>
+const $=id=>document.getElementById(id);
+const names={"7":"هفتم","8":"هشتم","9":"نهم"},counts={"7":17,"8":10,"9":10};
+let selectedGrade="7",curriculum=null;
+async function api(url,options={}){const r=await fetch(url,{credentials:"same-origin",cache:"no-store",...options,headers:{"content-type":"application/json",...(options.headers||{})}});let d={};try{d=await r.json()}catch{}if(!r.ok)throw Error(d.error||"ارتباط با سرور برقرار نشد.");return d}
+function buildLessonOptions(){const s=$("lessonSelect");s.replaceChildren();for(let i=0;i<=counts[selectedGrade];i++){const o=document.createElement("option");o.value=String(i);o.textContent=i===0?"هیچ درسی فعال نشود":("درس "+i+" (فعال‌سازی درس‌های ۱ تا "+i+")");s.append(o)}}
+function paint(){if(!curriculum)return;const row=curriculum.grades.find(x=>x.grade===selectedGrade)||{activatedThrough:0,totalLessons:counts[selectedGrade]};buildLessonOptions();$("lessonSelect").value=String(row.activatedThrough);$("summaryTitle").textContent="عربی "+names[selectedGrade];const n=Number(row.activatedThrough)||0,total=counts[selectedGrade];$("progressFill").style.width=(n/total*100)+"%";$("summaryText").textContent=n===0?"هنوز هیچ درسی فعال نشده است.":("درس‌های ۱ تا "+n+" از "+total+" درس فعال هستند.");$("academicYear").placeholder=curriculum.academicYear||"1405-1406"}
+async function load(){const d=await api("/api/teacher/curriculum");curriculum=d;$("loginPanel").classList.add("hidden");$("dashboard").classList.remove("hidden");paint()}
+$("gradeTabs").addEventListener("click",e=>{const b=e.target.closest("[data-grade]");if(!b)return;selectedGrade=b.dataset.grade;document.querySelectorAll("[data-grade]").forEach(x=>x.classList.toggle("active",x===b));$("progressStatus").textContent="";paint()});
+$("loginForm").addEventListener("submit",async e=>{e.preventDefault();$("loginStatus").textContent="در حال ورود…";try{await api("/api/login",{method:"POST",body:JSON.stringify({password:$("password").value})});$("password").value="";await load()}catch(err){$("loginStatus").textContent=err.message}});
+$("saveProgress").onclick=async()=>{const through=Number($("lessonSelect").value);$("progressStatus").textContent="در حال ذخیره…";try{await api("/api/teacher/curriculum/progress",{method:"POST",body:JSON.stringify({grade:selectedGrade,activatedThrough:through})});$("progressStatus").textContent="پیشرفت عربی "+names[selectedGrade]+" ذخیره شد.";await load()}catch(e){$("progressStatus").textContent=e.message}};
+$("refresh").onclick=async()=>{try{await load();$("progressStatus").textContent="وضعیت از سرور بازخوانی شد."}catch(e){$("progressStatus").textContent=e.message}};
+$("newYear").onclick=async()=>{const year=$("academicYear").value.trim();if(!/^[0-9]{4}-[0-9]{4}$/.test(year)){$("yearStatus").textContent="سال را با قالبی مانند 1406-1407 و رقم انگلیسی وارد کن.";return}if(!confirm("با شروع سال "+year+"، فعال‌سازی درس‌های هر سه پایه صفر می‌شود. سوابق و امتیازهای دانش‌آموزان باقی می‌ماند. ادامه می‌دهی؟"))return;$("yearStatus").textContent="در حال ثبت سال تحصیلی…";try{await api("/api/teacher/curriculum/new-year",{method:"POST",body:JSON.stringify({academicYear:year})});$("yearStatus").textContent="سال تحصیلی "+year+" آغاز شد؛ فعال‌سازی هر سه پایه صفر شد و سوابق حفظ شدند.";await load()}catch(e){$("yearStatus").textContent=e.message}};
+$("logout").onclick=async()=>{try{await api("/api/logout",{method:"POST",body:"{}"})}catch{}$("dashboard").classList.add("hidden");$("loginPanel").classList.remove("hidden");$("loginStatus").textContent="از مدیریت خارج شدی."};
+(async()=>{try{await load()}catch(e){if(!String(e.message).includes("مدیریت"))$("loginStatus").textContent=e.message}})();
+</script></body></html>
