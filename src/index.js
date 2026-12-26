@@ -176,6 +176,76 @@ if(m==="GET"&&p==="/api/curriculum/status"){
   return json({ok:true,grade:me.grade,academicYear:settings?.academic_year||"1405-1406",currentGrade:{grade:me.grade,totalLessons:lessonCounts[me.grade],activatedThrough:Number(row?.activated_through||0)},reviewGrades:reviewGrades.map(g=>({grade:g,totalLessons:lessonCounts[g],availableFromStart:true}))});
  }catch(e){return json({error:e.message||"وضعیت درس‌ها دریافت نشد."},503)}
 }
+
+const questionSectionValues=["vocab_translation","grammar"];
+const questionLessonCounts={"7":17,"8":10,"9":10};
+function validateQuestion(b){
+ const grade=String(b.grade||""),lesson=Number(b.lessonNo),section=String(b.section||"");
+ const prompt=String(b.prompt||"").trim(),options=Array.isArray(b.options)?b.options.map(x=>String(x).trim()):[];
+ const correctIndex=Number(b.correctIndex);
+ if(!questionLessonCounts[grade]||!Number.isInteger(lesson)||lesson<1||lesson>questionLessonCounts[grade])throw Error("پایه یا شمارهٔ درس معتبر نیست.");
+ if(!questionSectionValues.includes(section))throw Error("بخش سؤال باید واژگان و ترجمه یا قواعد باشد.");
+ if(!prompt||prompt.length>1200)throw Error("متن سؤال باید بین ۱ تا ۱۲۰۰ نویسه باشد.");
+ if(options.length<2||options.length>6||options.some(x=>!x||x.length>300))throw Error("تعداد گزینه‌ها باید ۲ تا ۶ باشد و هیچ گزینه‌ای خالی یا بیش از حد طولانی نباشد.");
+ if(!Number.isInteger(correctIndex)||correctIndex<0||correctIndex>=options.length)throw Error("پاسخ صحیح را از میان گزینه‌ها مشخص کنید.");
+ return{grade,lesson,section,prompt,options,correctIndex};
+}
+if(p.startsWith("/api/teacher/question-bank")){
+ if(!await authorized(request,env.SESSION_SECRET))return json({error:"ابتدا وارد مدیریت معلم شوید."},401);
+ if(m==="GET"&&p==="/api/teacher/question-bank"){
+  try{
+   const grade=String(u.searchParams.get("grade")||"7"),lessonRaw=u.searchParams.get("lesson"),section=String(u.searchParams.get("section")||"");
+   if(!questionLessonCounts[grade])return json({error:"پایه معتبر نیست."},400);
+   if(section&&!questionSectionValues.includes(section))return json({error:"بخش سؤال معتبر نیست."},400);
+   let sql="SELECT id,grade,lesson_no AS lessonNo,section,prompt,options_json AS optionsJson,correct_index AS correctIndex,created_at AS createdAt,updated_at AS updatedAt FROM question_bank WHERE grade=?";
+   const args=[grade];
+   if(lessonRaw!==null){const lesson=Number(lessonRaw);if(!Number.isInteger(lesson)||lesson<1||lesson>questionLessonCounts[grade])return json({error:"شمارهٔ درس معتبر نیست."},400);sql+=" AND lesson_no=?";args.push(lesson);}
+   if(section){sql+=" AND section=?";args.push(section);}
+   sql+=" ORDER BY lesson_no,CASE section WHEN 'vocab_translation' THEN 0 ELSE 1 END,created_at,id";
+   const {results=[]}=await env.DB.prepare(sql).bind(...args).all();
+   return json({ok:true,grade,questions:results.map(q=>({...q,options:JSON.parse(q.optionsJson)}))});
+  }catch(e){return json({error:e.message||"دریافت بانک سؤال انجام نشد."},503)}
+ }
+ if(m==="GET"&&p==="/api/teacher/question-bank/summary"){
+  try{
+   const grade=String(u.searchParams.get("grade")||"7");
+   if(!questionLessonCounts[grade])return json({error:"پایه معتبر نیست."},400);
+   const rows=await env.DB.prepare("SELECT l.lesson_no AS lessonNo,l.section,COUNT(q.id) AS questionCount,COALESCE(s.is_complete,0) AS isComplete,s.updated_at AS updatedAt FROM (SELECT 1 AS lesson_no UNION ALL SELECT 2 UNION ALL SELECT 3 UNION ALL SELECT 4 UNION ALL SELECT 5 UNION ALL SELECT 6 UNION ALL SELECT 7 UNION ALL SELECT 8 UNION ALL SELECT 9 UNION ALL SELECT 10 UNION ALL SELECT 11 UNION ALL SELECT 12 UNION ALL SELECT 13 UNION ALL SELECT 14 UNION ALL SELECT 15 UNION ALL SELECT 16 UNION ALL SELECT 17) l CROSS JOIN (SELECT 'vocab_translation' AS section UNION ALL SELECT 'grammar') t LEFT JOIN question_bank q ON q.grade=? AND q.lesson_no=l.lesson_no AND q.section=t.section LEFT JOIN question_bank_lesson_status s ON s.grade=? AND s.lesson_no=l.lesson_no AND s.section=t.section WHERE l.lesson_no<=? GROUP BY l.lesson_no,t.section ORDER BY l.lesson_no,CASE t.section WHEN 'vocab_translation' THEN 0 ELSE 1 END").bind(grade,grade,questionLessonCounts[grade]).all();
+   return json({ok:true,grade,sections:rows});
+  }catch(e){return json({error:e.message||"خلاصهٔ بانک سؤال دریافت نشد."},503)}
+ }
+ if(m==="POST"&&p==="/api/teacher/question-bank"){
+  if(!originOK(request))return json({error:"درخواست نامعتبر است."},403);
+  try{
+   const q=validateQuestion(await readBody(request)),id=crypto.randomUUID(),now=Math.floor(Date.now()/1000);
+   await env.DB.prepare("INSERT INTO question_bank(id,grade,lesson_no,section,prompt,options_json,correct_index,created_at,updated_at) VALUES(?,?,?,?,?,?,?,?,?)").bind(id,q.grade,q.lesson,q.section,q.prompt,JSON.stringify(q.options),q.correctIndex,now,now).run();
+   return json({ok:true,id},201);
+  }catch(e){return json({error:e.message||"ثبت سؤال انجام نشد."},400)}
+ }
+ if(m==="POST"&&p==="/api/teacher/question-bank/lesson-status"){
+  if(!originOK(request))return json({error:"درخواست نامعتبر است."},403);
+  try{
+   const b=await readBody(request),grade=String(b.grade||""),lesson=Number(b.lessonNo),section=String(b.section||""),complete=b.isComplete;
+   if(!questionLessonCounts[grade]||!Number.isInteger(lesson)||lesson<1||lesson>questionLessonCounts[grade]||!questionSectionValues.includes(section)||typeof complete!=="boolean")return json({error:"پایه، درس، بخش یا وضعیت تکمیل معتبر نیست."},400);
+   const now=Math.floor(Date.now()/1000);
+   await env.DB.prepare("INSERT INTO question_bank_lesson_status(grade,lesson_no,section,is_complete,updated_at) VALUES(?,?,?,?,?) ON CONFLICT(grade,lesson_no,section) DO UPDATE SET is_complete=excluded.is_complete,updated_at=excluded.updated_at").bind(grade,lesson,section,complete?1:0,now).run();
+   return json({ok:true,grade,lessonNo:lesson,section,isComplete:complete,updatedAt:now});
+  }catch(e){return json({error:e.message||"وضعیت تکمیل ذخیره نشد."},503)}
+ }
+ const qMatch=p.match(/^\/api\/teacher\/question-bank\/([0-9a-f-]{36})$/i);
+ if(qMatch&&(m==="PUT"||m==="DELETE")){
+  if(!originOK(request))return json({error:"درخواست نامعتبر است."},403);
+  try{
+   const id=qMatch[1];
+   if(m==="DELETE"){const result=await env.DB.prepare("DELETE FROM question_bank WHERE id=?").bind(id).run();return Number(result.meta?.changes||0)?json({ok:true}):json({error:"سؤال پیدا نشد."},404);}
+   const q=validateQuestion(await readBody(request)),now=Math.floor(Date.now()/1000);
+   const result=await env.DB.prepare("UPDATE question_bank SET grade=?,lesson_no=?,section=?,prompt=?,options_json=?,correct_index=?,updated_at=? WHERE id=?").bind(q.grade,q.lesson,q.section,q.prompt,JSON.stringify(q.options),q.correctIndex,now,id).run();
+   return Number(result.meta?.changes||0)?json({ok:true,id}):json({error:"سؤال پیدا نشد."},404);
+  }catch(e){return json({error:e.message||"ویرایش سؤال انجام نشد."},400)}
+ }
+ return json({error:"مسیر بانک سؤال پیدا نشد."},404);
+}
+
 if(p.startsWith("/api/teacher/curriculum")){
  if(!await authorized(request,env.SESSION_SECRET))return json({error:"ابتدا وارد مدیریت معلم شوید."},401);
  if(m==="GET"&&p==="/api/teacher/curriculum"){
