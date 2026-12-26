@@ -155,6 +155,58 @@ const invitePrefix="/api/friendly/invitations/",inviteSuffix="/respond",inviteId
 const matchPrefix="/api/matches/",matchPathId=p.startsWith(matchPrefix)?p.slice(matchPrefix.length):"";if(m==="GET"&&matchPathId){if(!/^[0-9a-f-]{36}$/i.test(matchPathId))return json({error:"شناسهٔ مسابقه معتبر نیست."},400);try{const me=await getGuestPlayer(request,env);if(!me)return json({error:"ابتدا وارد بازی‌خانه شو."},401);const row=await env.DB.prepare("SELECT m.id,m.mode,m.status,m.grade,m.player_a,m.player_b,m.created_at,m.started_at,m.deadline_at,m.finished_at,a.display_name AS player_a_name,b.display_name AS player_b_name FROM matches m JOIN players a ON a.id=m.player_a JOIN players b ON b.id=m.player_b WHERE m.id=? AND (m.player_a=? OR m.player_b=?)").bind(matchPathId,me.id,me.id).first();return row?json({match:row}):json({error:"مسابقه پیدا نشد."},404)}catch(e){return json({error:e.message||"اطلاعات مسابقه دریافت نشد."},503)}}
 
 if(m==="GET"&&p==="/api/games"){const {results=[]}=await env.DB.prepare("SELECT id,name,creator,grade,url,created_at FROM games ORDER BY created_at DESC").all();return json({games:results})}
+
+// Teacher-controlled curriculum activation. The teacher controls one shared cursor per grade.
+const lessonCounts={"7":17,"8":10,"9":10};
+if(m==="GET"&&p==="/api/curriculum/status"){
+ try{
+  const me=await getGuestPlayer(request,env);if(!me)return json({error:"ابتدا وارد بازی‌خانه شو."},401);
+  const settings=await env.DB.prepare("SELECT academic_year FROM curriculum_settings WHERE id=1").first();
+  const row=await env.DB.prepare("SELECT activated_through FROM curriculum_progress WHERE grade=? AND school_year=?").bind(me.grade,settings?.academic_year||"1405-1406").first();
+  const grade=Number(me.grade),reviewGrades=Array.from({length:grade-7},(_,i)=>String(grade-1-i));
+  return json({ok:true,grade:me.grade,academicYear:settings?.academic_year||"1405-1406",currentGrade:{grade:me.grade,totalLessons:lessonCounts[me.grade],activatedThrough:Number(row?.activated_through||0)},reviewGrades:reviewGrades.map(g=>({grade:g,totalLessons:lessonCounts[g],availableFromStart:true}))});
+ }catch(e){return json({error:e.message||"وضعیت درس‌ها دریافت نشد."},503)}
+}
+if(p.startsWith("/api/teacher/curriculum")){
+ if(!await authorized(request,env.SESSION_SECRET))return json({error:"ابتدا وارد مدیریت معلم شوید."},401);
+ if(m==="GET"&&p==="/api/teacher/curriculum"){
+  try{
+   const settings=await env.DB.prepare("SELECT academic_year,updated_at FROM curriculum_settings WHERE id=1").first();
+   const year=settings?.academic_year||"1405-1406";
+   const {results=[]}=await env.DB.prepare("SELECT grade,activated_through,updated_at FROM curriculum_progress WHERE school_year=? ORDER BY grade").bind(year).all();
+   const grades=["7","8","9"].map(grade=>{const row=results.find(x=>x.grade===grade);return{grade,totalLessons:lessonCounts[grade],activatedThrough:Number(row?.activated_through||0),updatedAt:row?.updated_at||null}});
+   return json({ok:true,academicYear:year,grades});
+  }catch(e){return json({error:e.message||"وضعیت برنامهٔ درسی دریافت نشد."},503)}
+ }
+ if(m==="POST"&&p==="/api/teacher/curriculum/progress"){
+  if(!originOK(request))return json({error:"درخواست نامعتبر است."},403);
+  try{
+   const b=await readBody(request),grade=String(b.grade||""),through=Number(b.activatedThrough);
+   if(!lessonCounts[grade]||!Number.isInteger(through)||through<0||through>lessonCounts[grade])return json({error:"پایه یا شمارهٔ درس معتبر نیست."},400);
+   const settings=await env.DB.prepare("SELECT academic_year FROM curriculum_settings WHERE id=1").first();
+   const year=settings?.academic_year||"1405-1406",now=Math.floor(Date.now()/1000);
+   await env.DB.prepare("INSERT INTO curriculum_progress(grade,school_year,activated_through,updated_at) VALUES(?,?,?,?) ON CONFLICT(grade) DO UPDATE SET school_year=excluded.school_year,activated_through=excluded.activated_through,updated_at=excluded.updated_at").bind(grade,year,through,now).run();
+   return json({ok:true,grade,academicYear:year,activatedThrough:through,totalLessons:lessonCounts[grade]});
+  }catch(e){return json({error:e.message||"ذخیرهٔ پیشرفت درس‌ها انجام نشد."},503)}
+ }
+ if(m==="POST"&&p==="/api/teacher/curriculum/new-year"){
+  if(!originOK(request))return json({error:"درخواست نامعتبر است."},403);
+  try{
+   const b=await readBody(request),year=String(b.academicYear||"").trim();
+   if(!/^[0-9]{4}-[0-9]{4}$/.test(year))return json({error:"سال تحصیلی را با قالبی مانند ۱۴۰۶-۱۴۰۷ و به رقم انگلیسی وارد کنید."},400);
+   const old=await env.DB.prepare("SELECT academic_year FROM curriculum_settings WHERE id=1").first();
+   if(old?.academic_year===year)return json({error:"این سال تحصیلی از قبل فعال است."},409);
+   const now=Math.floor(Date.now()/1000);
+   await env.DB.batch([
+    env.DB.prepare("INSERT INTO curriculum_settings(id,academic_year,updated_at) VALUES(1,?,?) ON CONFLICT(id) DO UPDATE SET academic_year=excluded.academic_year,updated_at=excluded.updated_at").bind(year,now),
+    ...["7","8","9"].map(grade=>env.DB.prepare("INSERT INTO curriculum_progress(grade,school_year,activated_through,updated_at) VALUES(?,?,0,?) ON CONFLICT(grade) DO UPDATE SET school_year=excluded.school_year,activated_through=0,updated_at=excluded.updated_at").bind(grade,year,now))
+   ]);
+   return json({ok:true,academicYear:year,resetGrades:["7","8","9"],historyPreserved:true});
+  }catch(e){return json({error:e.message||"شروع سال تحصیلی جدید انجام نشد."},503)}
+ }
+ return json({error:"مسیر مدیریت برنامهٔ درسی پیدا نشد."},404);
+}
+
 if(m==="POST"&&p==="/api/login"){if(!originOK(request))return json({error:"درخواست نامعتبر است."},403);if(!env.ADMIN_PASSWORD||!env.SESSION_SECRET)return json({error:"تنظیمات مدیر هنوز کامل نشده است."},503);const b=await readBody(request);if(typeof b.password!=="string"||b.password.length>256)return json({error:"رمز نادرست است."},401);const a=new Uint8Array(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(b.password))),z=new Uint8Array(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(env.ADMIN_PASSWORD)));let diff=0;for(let i=0;i<a.length;i++)diff|=a[i]^z[i];if(diff)return json({error:"رمز نادرست است."},401);return json({ok:true},200,{"set-cookie":cookie(await issue(env.SESSION_SECRET),SESSION_SECONDS)})}
 if(m==="POST"&&p==="/api/logout")return json({ok:true},200,{"set-cookie":cookie("",0)});
 if(["POST","PUT","DELETE"].includes(m)&&p.startsWith("/api/games")){if(!originOK(request))return json({error:"درخواست نامعتبر است."},403);if(!await authorized(request,env.SESSION_SECRET))return json({error:"ابتدا وارد مدیریت شوید."},401);
