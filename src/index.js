@@ -108,11 +108,11 @@ if((m==="POST"||m==="GET")&&p==="/api/league/queue"){
    return json({ok:true,status:"waiting",grade,queuedAt:now,expiresAt:now+120},202);
   }
   opponentId=opponent.player_id;
-  const update=await env.DB.prepare("UPDATE league_match_queue SET status='matched',match_id=? WHERE player_id=? AND grade=? AND status='queued' AND expires_at>?").bind("pending",opponentId,grade,now).run();
+  const update=await env.DB.prepare("UPDATE league_match_queue SET status='matched',match_id=NULL WHERE player_id=? AND grade=? AND status='queued' AND expires_at>?").bind(opponentId,grade,now).run();
   if(Number(update.meta?.changes||0)!==1)return json({error:"بازیکن دیگری هم‌زمان از صف خارج شد؛ دوباره تلاش کن."},409);
   opponentMarked=true;
   createdMatchId=crypto.randomUUID();
-  await env.DB.prepare("UPDATE league_match_queue SET match_id=? WHERE player_id=? AND status='matched' AND match_id='pending'").bind(createdMatchId,opponentId).run();
+  await env.DB.prepare("UPDATE league_match_queue SET match_id=? WHERE player_id=? AND status='matched' AND match_id IS NULL").bind(createdMatchId,opponentId).run();
   const playerA=opponentId,playerB=me.id,deadline=now+600;
   await env.DB.prepare("INSERT INTO matches(id,mode,status,grade,player_a,player_b,created_at,started_at,deadline_at) VALUES(?,'league','active',?,?,?,?,?,?)").bind(createdMatchId,grade,playerA,playerB,now,now,deadline).run();
   const totals=await env.DB.batch([
@@ -128,7 +128,7 @@ if((m==="POST"||m==="GET")&&p==="/api/league/queue"){
   return json({ok:true,status:"matched",match:{id:createdMatchId,grade,startedAt:now,deadlineAt:deadline,opponentId,opponentName:rival?.display_name||"حریف"}},201);
  }catch(e){
   if(opponentMarked&&opponentId){
-   try{await env.DB.prepare("UPDATE league_match_queue SET status='queued',match_id=NULL WHERE player_id=? AND status='matched' AND (match_id='pending' OR match_id=?)").bind(opponentId,createdMatchId||"").run()}catch{}
+   try{await env.DB.prepare("UPDATE league_match_queue SET status='queued',match_id=NULL WHERE player_id=? AND status='matched' AND (match_id IS NULL OR match_id=?)").bind(opponentId,createdMatchId||"").run()}catch{}
   }
   if(createdMatchId){try{await env.DB.prepare("DELETE FROM matches WHERE id=? AND mode='league'").bind(createdMatchId).run()}catch{}}
   return json({error:e.message||"ورود به صف مسابقه انجام نشد."},503);
