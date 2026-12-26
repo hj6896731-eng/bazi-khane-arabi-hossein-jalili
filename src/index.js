@@ -72,6 +72,14 @@ if(m==="GET"&&p==="/api/league/leaderboard"){try{
  return json({ok:true,grade:me.grade,players:rows,asOf:Math.floor(Date.now()/1000)});
  }catch(e){return json({error:e.message||"دریافت رده‌بندی لیگ انجام نشد."},503)}}
 
+if(m==="POST"&&p==="/api/league/queue/cancel"){
+ if(!originOK(request))return json({error:"درخواست نامعتبر است."},403);
+ try{
+  const me=await getGuestPlayer(request,env);if(!me)return json({error:"ابتدا وارد بازی‌خانه شو."},401);
+  const result=await env.DB.prepare("UPDATE league_match_queue SET status='cancelled' WHERE player_id=? AND status='queued'").bind(me.id).run();
+  return json({ok:true,cancelled:Number(result.meta?.changes||0)===1});
+ }catch(e){return json({error:e.message||"خروج از صف انجام نشد."},503)}
+}
 if((m==="POST"||m==="GET")&&p==="/api/league/queue"){
  if(m==="POST"&&!originOK(request))return json({error:"درخواست نامعتبر است."},403);
  let me;
