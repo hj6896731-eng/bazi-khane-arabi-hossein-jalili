@@ -81,10 +81,11 @@ if((m==="POST"||m==="GET")&&p==="/api/league/queue"){
  if(!["7","8","9"].includes(grade))return json({error:"پایهٔ تحصیلی حساب معتبر نیست؛ دوباره وارد شو."},400);
  if(m==="GET"){
   try{
+   await env.DB.prepare("UPDATE league_match_queue SET status='cancelled' WHERE player_id=? AND status='queued' AND grade<>?").bind(me.id,grade).run();
    await env.DB.prepare("UPDATE league_match_queue SET expires_at=? WHERE player_id=? AND grade=? AND status='queued' AND expires_at>?").bind(now+120,me.id,grade,now).run();
    const active=await env.DB.prepare("SELECT m.id,m.status,m.grade,m.player_a,m.player_b,m.started_at,m.deadline_at,a.display_name AS player_a_name,b.display_name AS player_b_name FROM matches m JOIN players a ON a.id=m.player_a JOIN players b ON b.id=m.player_b WHERE m.mode='league' AND m.status='active' AND (m.player_a=? OR m.player_b=?) ORDER BY m.created_at DESC LIMIT 1").bind(me.id,me.id).first();
    if(active)return json({ok:true,status:"matched",match:{id:active.id,grade:active.grade,startedAt:active.started_at,deadlineAt:active.deadline_at,opponentId:active.player_a===me.id?active.player_b:active.player_a,opponentName:active.player_a===me.id?active.player_b_name:active.player_a_name}});
-   const queued=await env.DB.prepare("SELECT grade,queued_at,expires_at FROM league_match_queue WHERE player_id=? AND status='queued' AND expires_at>?").bind(me.id,now).first();
+   const queued=await env.DB.prepare("SELECT grade,queued_at,expires_at FROM league_match_queue WHERE player_id=? AND grade=? AND status='queued' AND expires_at>?").bind(me.id,grade,now).first();
    return json({ok:true,status:queued?"waiting":"not_queued",grade,queuedAt:queued?.queued_at||null,expiresAt:queued?.expires_at||null});
   }catch(e){return json({error:e.message||"وضعیت صف دریافت نشد."},503)}
  }
@@ -95,6 +96,7 @@ if((m==="POST"||m==="GET")&&p==="/api/league/queue"){
   if(!lock)return json({error:"صف این پایه در حال پردازش است؛ چند لحظهٔ دیگر دوباره تلاش کن."},409);
   locked=true;
   await env.DB.prepare("UPDATE league_match_queue SET status='cancelled' WHERE grade=? AND status='queued' AND expires_at<=?").bind(grade,now).run();
+  await env.DB.prepare("UPDATE league_match_queue SET status='cancelled' WHERE player_id=? AND status='queued' AND grade<>?").bind(me.id,grade).run();
   const active=await env.DB.prepare("SELECT m.id,m.grade,m.player_a,m.player_b,m.started_at,m.deadline_at,a.display_name AS player_a_name,b.display_name AS player_b_name FROM matches m JOIN players a ON a.id=m.player_a JOIN players b ON b.id=m.player_b WHERE m.mode='league' AND m.status='active' AND (m.player_a=? OR m.player_b=?) ORDER BY m.created_at DESC LIMIT 1").bind(me.id,me.id).first();
   if(active)return json({ok:true,status:"matched",match:{id:active.id,grade:active.grade,startedAt:active.started_at,deadlineAt:active.deadline_at,opponentId:active.player_a===me.id?active.player_b:active.player_a,opponentName:active.player_a===me.id?active.player_b_name:active.player_a_name}});
   const existing=await env.DB.prepare("SELECT grade,queued_at,expires_at FROM league_match_queue WHERE player_id=? AND status='queued' AND expires_at>?").bind(me.id,now).first();
