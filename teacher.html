@@ -18,12 +18,16 @@ button{font:inherit;cursor:pointer}.primary{border:1px solid #d6b458;border-radi
 .summary{padding:13px;border:1px solid #4d705a;border-radius:13px;background:#0d291f;margin-top:14px}.summary strong{font-size:14px;color:#ffdf86}.track{height:9px;border-radius:10px;background:#294637;overflow:hidden;margin:10px 0 6px}.track span{display:block;height:100%;background:linear-gradient(90deg,#43b78c,#e1bc5d);width:0}
 .note{font-size:11px;color:#aebfb2;line-height:2;margin-top:12px}
 @media(max-width:420px){.row{display:grid;grid-template-columns:1fr}.grade-tabs button{font-size:12px}}
-</style></head>
+textarea{resize:vertical;min-height:82px}.qitem{padding:13px;border:1px solid #456b55;border-radius:13px;background:#0d291f;margin:10px 0}.qitem p{line-height:2}.qitem .row{margin-top:8px}.qitem button{flex:0 0 auto}.qmeta{font-size:11px;color:#b7c8bc}.qopts{font-size:12px;line-height:2;color:#d9e8dc}.bank-count{display:inline-block;margin:4px 8px;padding:4px 8px;border-radius:8px;background:#193d2d;color:#ffe4a0}</style></head>
 <body><main>
 <header class="head"><div class="mark">ع</div><h1>مدیریت دبیر</h1><p>کنترل پیشرفت تدریس و فعال‌سازی تجمعی درس‌ها</p></header>
 <section class="panel" id="loginPanel"><h2>ورود دبیر</h2><p class="muted">برای تغییر برنامهٔ درسی، رمز مدیریت را وارد کن.</p>
 <form id="loginForm"><label for="password">رمز مدیریت</label><input id="password" type="password" autocomplete="current-password" required maxlength="256"><div class="row"><button class="primary" type="submit">ورود به پنل</button></div></form><div class="status" id="loginStatus" role="status"></div></section>
-<div id="dashboard" class="hidden">
+<div id="dashboard" class="hidden"><div id="competitionHome">
+<section class="panel"><h2>مسابقات</h2><p class="muted">مدیریت بانک سؤال و محدودهٔ درس‌های فعال مسابقات.</p>
+<div class="row"><button type="button" class="primary" id="openQuestionBank">بانک سؤال</button><button type="button" class="secondary" id="openCurriculum">مدیریت درس‌ها و فعال‌سازی</button></div>
+</section></div>
+<div id="curriculumView" class="hidden">
 <section class="panel"><h2>پیشرفت تدریس پایه‌ها</h2><p class="muted">فعال‌سازی برای هر پایه سراسری است؛ لازم نیست آن را برای کلاس‌های مختلف جداگانه تنظیم کنی. با انتخاب درس ۸، درس‌های ۱ تا ۸ در مسیر پایهٔ جاری فعال می‌شوند.</p>
 <div class="grade-tabs" id="gradeTabs"><button type="button" data-grade="7" class="active">هفتم</button><button type="button" data-grade="8">هشتم</button><button type="button" data-grade="9">نهم</button></div>
 <label for="lessonSelect">آخرین درس تدریس‌شده و فعال</label><select id="lessonSelect"></select>
@@ -34,8 +38,26 @@ button{font:inherit;cursor:pointer}.primary{border:1px solid #d6b458;border-radi
 <section class="panel"><h2>شروع سال تحصیلی جدید</h2><p class="muted">با ثبت سال جدید، فقط شمارهٔ درس فعال‌شدهٔ هر سه پایه به صفر برمی‌گردد. بانک سؤال، پروفایل‌ها، امتیازها و سوابق مسابقات دانش‌آموزان حذف نمی‌شوند.</p>
 <label for="academicYear">سال تحصیلی جدید (با رقم انگلیسی)</label><input id="academicYear" inputmode="numeric" placeholder="1406-1407" pattern="[0-9]{4}-[0-9]{4}" maxlength="9">
 <div class="row"><button type="button" class="primary danger" id="newYear">شروع سال تحصیلی جدید و صفرکردن فعال‌سازی‌ها</button></div><div class="status" id="yearStatus" role="status"></div></section>
-<div class="row"><button type="button" class="secondary" id="logout">خروج از مدیریت</button></div>
-</div></main>
+</div>
+<div id="questionBankView" class="hidden">
+<section class="panel"><div class="row" style="margin-top:0"><button type="button" class="secondary" id="backCompetition">بازگشت به مسابقات</button></div>
+<h2>بانک سؤال</h2><p class="muted">سؤال‌ها بر اساس پایه، درس و بخش نگهداری می‌شوند. سؤال‌های آزمایشی داخل صفحهٔ چالش وارد این بانک نشده‌اند.</p>
+<div class="grade-tabs" id="bankGradeTabs"><button type="button" data-bank-grade="7" class="active">هفتم</button><button type="button" data-bank-grade="8">هشتم</button><button type="button" data-bank-grade="9">نهم</button></div>
+<div class="summary"><strong>وضعیت بانک سؤال</strong><div id="bankSummary" class="muted">در حال بارگذاری…</div></div>
+<label for="bankLesson">درس</label><select id="bankLesson"></select>
+<label for="bankSection">بخش</label><select id="bankSection"><option value="vocab_translation">واژگان و ترجمه</option><option value="grammar">قواعد</option></select>
+<div class="row"><button type="button" class="secondary" id="bankFilter">نمایش سؤال‌های این بخش</button><button type="button" class="secondary" id="bankComplete">علامت‌گذاری تکمیل این بخش</button></div>
+<div class="status" id="bankStatus" role="status"></div>
+</section>
+<section class="panel"><h2 id="questionFormTitle">افزودن سؤال</h2>
+<label for="questionPrompt">متن سؤال</label><textarea id="questionPrompt" rows="3" style="width:100%;padding:12px;border:1px solid #4d705d;border-radius:11px;background:#091f18;color:#f8f6ec;font:inherit"></textarea>
+<div id="questionOptionFields"></div>
+<label for="correctOption">پاسخ صحیح</label><select id="correctOption"><option value="0">گزینهٔ ۱</option><option value="1">گزینهٔ ۲</option><option value="2">گزینهٔ ۳</option><option value="3">گزینهٔ ۴</option><option value="4">گزینهٔ ۵</option><option value="5">گزینهٔ ۶</option></select>
+<div class="row"><button type="button" class="primary" id="saveQuestion">ثبت سؤال</button><button type="button" class="secondary" id="cancelQuestionEdit">پاک‌کردن فرم</button></div>
+</section>
+<section class="panel"><h2>سؤال‌های ثبت‌شده</h2><div id="questionList" class="muted">در حال بارگذاری…</div></section>
+</div><div class="row"><button type="button" class="secondary" id="logout">خروج از مدیریت</button></div>
+</main>
 <script>
 const $=id=>document.getElementById(id);
 const names={"7":"هفتم","8":"هشتم","9":"نهم"},counts={"7":17,"8":10,"9":10};
@@ -49,6 +71,30 @@ $("loginForm").addEventListener("submit",async e=>{e.preventDefault();$("loginSt
 $("saveProgress").onclick=async()=>{const through=Number($("lessonSelect").value);$("progressStatus").textContent="در حال ذخیره…";try{await api("/api/teacher/curriculum/progress",{method:"POST",body:JSON.stringify({grade:selectedGrade,activatedThrough:through})});$("progressStatus").textContent="پیشرفت عربی "+names[selectedGrade]+" ذخیره شد.";await load()}catch(e){$("progressStatus").textContent=e.message}};
 $("refresh").onclick=async()=>{try{await load();$("progressStatus").textContent="وضعیت از سرور بازخوانی شد."}catch(e){$("progressStatus").textContent=e.message}};
 $("newYear").onclick=async()=>{const year=$("academicYear").value.trim();if(!/^[0-9]{4}-[0-9]{4}$/.test(year)){$("yearStatus").textContent="سال را با قالبی مانند 1406-1407 و رقم انگلیسی وارد کن.";return}if(!confirm("با شروع سال "+year+"، فعال‌سازی درس‌های هر سه پایه صفر می‌شود. سوابق و امتیازهای دانش‌آموزان باقی می‌ماند. ادامه می‌دهی؟"))return;$("yearStatus").textContent="در حال ثبت سال تحصیلی…";try{await api("/api/teacher/curriculum/new-year",{method:"POST",body:JSON.stringify({academicYear:year})});$("yearStatus").textContent="سال تحصیلی "+year+" آغاز شد؛ فعال‌سازی هر سه پایه صفر شد و سوابق حفظ شدند.";await load()}catch(e){$("yearStatus").textContent=e.message}};
+
+let bankGrade="7",editingQuestionId=null,bankRows=[],bankSummaryRows=[];
+const sectionLabels={vocab_translation:"واژگان و ترجمه",grammar:"قواعد"};
+function buildBankLessons(){const s=$("bankLesson");s.replaceChildren();for(let i=1;i<=counts[bankGrade];i++){const o=document.createElement("option");o.value=String(i);o.textContent="درس "+i;s.append(o)}}
+function selectedBankScope(){return{grade:bankGrade,lessonNo:Number($("bankLesson").value),section:$("bankSection").value}}
+function renderBankSummary(){const sections=["vocab_translation","grammar"];let total=0,done=0,html="";for(let lesson=1;lesson<=counts[bankGrade];lesson++){const row=bankSummaryRows.filter(x=>Number(x.lessonNo)===lesson);const parts=sections.map(sec=>{const x=row.find(y=>y.section===sec)||{};total+=Number(x.questionCount||0);if(Number(x.isComplete)===1)done++;return sectionLabels[sec]+": "+(Number(x.questionCount||0))+" سؤال"+(Number(x.isComplete)===1?" · تکمیل‌شده":"")}).join(" | ");html+='<div class="qmeta">درس '+lesson+' — '+parts+'</div>'} $("bankSummary").innerHTML='<div class="qmeta">مجموع سؤال‌ها: '+total+' · بخش‌های تأییدشده: '+done+'</div>'+html}
+async function loadBankSummary(){const d=await api("/api/teacher/question-bank/summary?grade="+bankGrade);bankSummaryRows=d.sections||[];renderBankSummary();const scope=selectedBankScope(),r=bankSummaryRows.find(x=>Number(x.lessonNo)===scope.lessonNo&&x.section===scope.section);$("bankComplete").textContent=Number(r?.isComplete)===1?"لغو تأیید تکمیل این بخش":"تأیید تکمیل این بخش"}
+function renderQuestionList(){const host=$("questionList");host.replaceChildren();if(!bankRows.length){host.textContent="برای این درس و بخش هنوز سؤالی ثبت نشده است.";return}for(const q of bankRows){const card=document.createElement("article");card.className="qitem";const title=document.createElement("b");title.textContent=q.prompt;const meta=document.createElement("div");meta.className="qmeta";meta.textContent="درس "+q.lessonNo+" · "+sectionLabels[q.section];const opts=document.createElement("div");opts.className="qopts";q.options.forEach((v,i)=>{const line=document.createElement("div");line.textContent=(i+1)+". "+v+(i===Number(q.correctIndex)?" ✓ پاسخ صحیح":"");opts.append(line)});const actions=document.createElement("div");actions.className="row";const edit=document.createElement("button");edit.type="button";edit.className="secondary";edit.textContent="ویرایش";edit.onclick=()=>fillQuestionForm(q);const del=document.createElement("button");del.type="button";del.className="secondary danger";del.textContent="حذف";del.onclick=()=>deleteQuestion(q);actions.append(edit,del);card.append(title,meta,opts,actions);host.append(card)}}
+async function loadBankQuestions(){const scope=selectedBankScope();const d=await api("/api/teacher/question-bank?grade="+bankGrade+"&lesson="+scope.lessonNo+"&section="+encodeURIComponent(scope.section));bankRows=d.questions||[];renderQuestionList();await loadBankSummary()}
+function resetQuestionForm(){editingQuestionId=null;$("questionFormTitle").textContent="افزودن سؤال";$("questionPrompt").value="";document.querySelectorAll("[data-option]").forEach(x=>x.value="");$("correctOption").value="0";$("saveQuestion").textContent="ثبت سؤال"}
+function fillQuestionForm(q){editingQuestionId=q.id;$("questionFormTitle").textContent="ویرایش سؤال";$("questionPrompt").value=q.prompt;document.querySelectorAll("[data-option]").forEach((x,i)=>x.value=q.options[i]||"");$("correctOption").value=String(q.correctIndex);$("saveQuestion").textContent="ذخیرهٔ ویرایش";$("questionPrompt").focus()}
+async function deleteQuestion(q){if(!confirm("این سؤال حذف شود؟"))return;try{await api("/api/teacher/question-bank/"+q.id,{method:"DELETE"});$("bankStatus").textContent="سؤال حذف شد.";if(editingQuestionId===q.id)resetQuestionForm();await loadBankQuestions()}catch(e){$("bankStatus").textContent=e.message}}
+async function saveQuestion(){const options=[...document.querySelectorAll("[data-option]")].map(x=>x.value.trim()).filter(Boolean);const scope=selectedBankScope();const payload={...scope,prompt:$("questionPrompt").value,options,correctIndex:Number($("correctOption").value)};if(options.length<2){$("bankStatus").textContent="حداقل دو گزینه وارد کن.";return}const index=payload.correctIndex;if(index>=options.length){$("bankStatus").textContent="پاسخ صحیح باید یکی از گزینه‌های واردشده باشد.";return}try{if(editingQuestionId){await api("/api/teacher/question-bank/"+editingQuestionId,{method:"PUT",body:JSON.stringify(payload)});$("bankStatus").textContent="ویرایش سؤال ذخیره شد."}else{await api("/api/teacher/question-bank",{method:"POST",body:JSON.stringify(payload)});$("bankStatus").textContent="سؤال ثبت شد."}resetQuestionForm();await loadBankQuestions()}catch(e){$("bankStatus").textContent=e.message}}
+$("questionOptionFields").innerHTML=Array.from({length:6},(_,i)=>'<label for="option'+i+'">گزینهٔ '+(i+1)+'</label><input id="option'+i+'" data-option maxlength="300" placeholder="'+(i<2?"الزامی":"اختیاری")+'">').join("");
+$("openQuestionBank").onclick=async()=>{ $("competitionHome").classList.add("hidden");$("questionBankView").classList.remove("hidden");buildBankLessons();$("bankStatus").textContent="";resetQuestionForm();try{await loadBankQuestions()}catch(e){$("bankStatus").textContent=e.message}};
+$("openCurriculum").onclick=()=>{$("competitionHome").classList.add("hidden");$("curriculumView").classList.remove("hidden")};
+$("backCompetition").onclick=()=>{$("questionBankView").classList.add("hidden");$("competitionHome").classList.remove("hidden")};
+$("bankGradeTabs").onclick=e=>{const b=e.target.closest("[data-bank-grade]");if(!b)return;bankGrade=b.dataset.bankGrade;document.querySelectorAll("[data-bank-grade]").forEach(x=>x.classList.toggle("active",x===b));buildBankLessons();resetQuestionForm();loadBankQuestions().catch(err=>$("bankStatus").textContent=err.message)};
+$("bankFilter").onclick=()=>{resetQuestionForm();loadBankQuestions().catch(e=>$("bankStatus").textContent=e.message)};
+$("bankComplete").onclick=async()=>{const scope=selectedBankScope(),r=bankSummaryRows.find(x=>Number(x.lessonNo)===scope.lessonNo&&x.section===scope.section),next=Number(r?.isComplete)!==1;if(!confirm(next?"این بخش از بانک سؤال به‌عنوان تکمیل‌شده تأیید شود؟":"تأیید تکمیل این بخش لغو شود؟"))return;try{await api("/api/teacher/question-bank/lesson-status",{method:"POST",body:JSON.stringify({...scope,isComplete:next})});await loadBankSummary();$("bankStatus").textContent=next?"تکمیل این بخش تأیید شد.":"تأیید تکمیل این بخش لغو شد."}catch(e){$("bankStatus").textContent=e.message}};
+$("saveQuestion").onclick=saveQuestion;$("cancelQuestionEdit").onclick=resetQuestionForm;
+$("bankLesson").onchange=()=>{resetQuestionForm();loadBankQuestions().catch(e=>$("bankStatus").textContent=e.message)};
+$("bankSection").onchange=()=>{resetQuestionForm();loadBankQuestions().catch(e=>$("bankStatus").textContent=e.message)};
+
 $("logout").onclick=async()=>{try{await api("/api/logout",{method:"POST",body:"{}"})}catch{}$("dashboard").classList.add("hidden");$("loginPanel").classList.remove("hidden");$("loginStatus").textContent="از مدیریت خارج شدی."};
 (async()=>{try{await load()}catch(e){if(!String(e.message).includes("مدیریت"))$("loginStatus").textContent=e.message}})();
 </script></body></html>
