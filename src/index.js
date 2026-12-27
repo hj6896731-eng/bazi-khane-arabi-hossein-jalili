@@ -295,8 +295,7 @@ if(p.startsWith("/api/challenge/")){
    let sql="SELECT q.id,q.lesson_no AS lessonNo,q.section,q.prompt,q.options_json AS optionsJson,q.correct_index AS correctIndex FROM question_bank q WHERE q.grade=? AND q.lesson_no IN ("+placeholders+")";
    const args=[grade,...lessons];
    if(section!=="mixed"){sql+=" AND q.section=?";args.push(section);}
-   if(mode==="main"){sql+=" AND NOT EXISTS(SELECT 1 FROM challenge_question_mastery m WHERE m.player_id=? AND m.question_id=q.id AND m.is_mastered=1)";args.push(player.id);}
-   else{sql+=" AND EXISTS(SELECT 1 FROM challenge_question_mastery m WHERE m.player_id=? AND m.question_id=q.id AND m.is_mastered=1)";args.push(player.id);}
+   if(mode==="review"){sql+=" AND EXISTS(SELECT 1 FROM challenge_question_mastery m WHERE m.player_id=? AND m.question_id=q.id AND m.is_mastered=1)";args.push(player.id);}
    sql+=" ORDER BY q.lesson_no,q.section,q.id";
    const questionDB=env.QUESTION_DB||env.DB;
    const pool=await questionDB.prepare(sql).bind(...args).all();
