@@ -103,7 +103,6 @@
 
 <!-- Cloudflare preview refresh: tournament CTA placement 2026-12-25 -->
 
-
 <!-- Cloudflare preview refresh: contest entry confirmation and green CTA 2026-12-25 -->
 
 <!-- Cloudflare preview refresh: contest entry wording 2026-12-25 -->
@@ -111,4 +110,4 @@
 <!-- Cloudflare preview refresh: tournament home icon dashboard 2026-12-25 -->
 
 
-
+<!-- cloudflare-build-trigger: 2026-12-27-challenge-global-rules -->
