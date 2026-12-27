@@ -358,9 +358,12 @@ if(p.startsWith("/api/challenge/")){
      recordUpdates.push({scope:"global",best:newStreak});
      for(const milestone of challengeMilestones){
       if(milestone.at>previousGlobal&&milestone.at<=newStreak){
-       const key="challenge:"+player.id+":global:"+milestone.at;
-       const tx=await env.DB.prepare("INSERT INTO wallet_transactions(id,player_id,amount,reason,match_id,idempotency_key,created_at) VALUES(?,?,?,'challenge_free',NULL,?,?) ON CONFLICT(idempotency_key) DO NOTHING").bind(crypto.randomUUID(),player.id,milestone.coins,key,now).run();
-       if(Number(tx.meta?.changes||0)===1)paidCoins+=milestone.coins;
+       const legacy=await env.DB.prepare("SELECT COUNT(*) AS total FROM wallet_transactions WHERE player_id=? AND reason='challenge_free' AND idempotency_key LIKE ?").bind(player.id,"challenge:"+player.id+":lesson:%:"+milestone.at).first();
+       if(Number(legacy?.total||0)===0){
+        const key="challenge:"+player.id+":global:"+milestone.at;
+        const tx=await env.DB.prepare("INSERT INTO wallet_transactions(id,player_id,amount,reason,match_id,idempotency_key,created_at) VALUES(?,?,?,'challenge_free',NULL,?,?) ON CONFLICT(idempotency_key) DO NOTHING").bind(crypto.randomUUID(),player.id,milestone.coins,key,now).run();
+        if(Number(tx.meta?.changes||0)===1)paidCoins+=milestone.coins;
+       }
       }
      }
     }
