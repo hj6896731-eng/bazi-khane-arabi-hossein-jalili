@@ -323,6 +323,7 @@ if(p.startsWith("/api/challenge/")){
    if(!runId||!Number.isInteger(questionNo)||questionNo<1||!questionId||!Number.isInteger(answerIndex)||answerIndex<0||answerIndex>5)return json({error:"پاسخ ارسالی معتبر نیست."},400);
    const run=await env.DB.prepare("SELECT * FROM challenge_runs WHERE id=? AND player_id=?").bind(runId,player.id).first();
    if(!run||run.status!=="active")return json({error:"این نوبت فعال نیست."},409);
+   if(questionNo!==Number(run.answered_count||0)+1)return json({error:"باید به سؤال بعدی همین نوبت پاسخ بدهی."},409);
    const q=await env.DB.prepare("SELECT * FROM challenge_run_questions WHERE run_id=? AND question_no=? AND question_id=?").bind(runId,questionNo,questionId).first();
    if(!q||q.answered_at!==null&&q.answered_at!==undefined)return json({error:"این سؤال معتبر نیست یا قبلاً پاسخ داده شده است."},409);
    const opts=JSON.parse(q.options_json);
