@@ -280,28 +280,31 @@ if(p.startsWith("/api/challenge/")){
  if(m==="POST"&&p==="/api/challenge/start"){
   if(!originOK(request))return json({error:"درخواست نامعتبر است."},403);
   try{
-   const b=await readBody(request),section=String(b.section||"mixed"),mode=String(b.mode||"main");
+   const b=await readBody(request),section=String(b.section||"mixed"),mode=String(b.mode||"main"),grade=String(b.grade||player.grade);
    if(!["mixed",...challengeSections].includes(section)||!["main","review"].includes(mode))return json({error:"نوع سؤال یا حالت تمرین معتبر نیست."},400);
+   const allowedGrades=Array.from({length:Number(player.grade)-6},(_,i)=>String(Number(player.grade)-i));
+   if(!allowedGrades.includes(grade))return json({error:"دسترسی به این پایه مجاز نیست."},403);
    const settings=await env.DB.prepare("SELECT academic_year FROM curriculum_settings WHERE id=1").first();
    const curriculum=await env.DB.prepare("SELECT activated_through FROM curriculum_progress WHERE grade=? AND school_year=?").bind(player.grade,settings?.academic_year||"1405-1406").first();
-   const through=Number(curriculum?.activated_through||0);
+   const through=grade===player.grade?Number(curriculum?.activated_through||0):(questionLessonCounts[grade]||0);
    if(through<1)return json({error:"هنوز درسی برای این پایه فعال نشده است."},409);
    let lessons=Array.isArray(b.lessons)?[...new Set(b.lessons.map(Number))]:[];
    if(b.allLessons===true)lessons=Array.from({length:through},(_,i)=>i+1);
    if(!lessons.length||lessons.some(n=>!Number.isInteger(n)||n<1||n>through))return json({error:"درس‌های انتخاب‌شده معتبر نیستند."},400);
    const placeholders=lessons.map(()=>"?").join(",");
    let sql="SELECT q.id,q.lesson_no AS lessonNo,q.section,q.prompt,q.options_json AS optionsJson,q.correct_index AS correctIndex FROM question_bank q WHERE q.grade=? AND q.lesson_no IN ("+placeholders+")";
-   const args=[player.grade,...lessons];
+   const args=[grade,...lessons];
    if(section!=="mixed"){sql+=" AND q.section=?";args.push(section);}
    if(mode==="main"){sql+=" AND NOT EXISTS(SELECT 1 FROM challenge_question_mastery m WHERE m.player_id=? AND m.question_id=q.id AND m.is_mastered=1)";args.push(player.id);}
    else{sql+=" AND EXISTS(SELECT 1 FROM challenge_question_mastery m WHERE m.player_id=? AND m.question_id=q.id AND m.is_mastered=1)";args.push(player.id);}
    sql+=" ORDER BY q.lesson_no,q.section,q.id";
-   const pool=await env.DB.prepare(sql).bind(...args).all();
+   const questionDB=env.QUESTION_DB||env.DB;
+   const pool=await questionDB.prepare(sql).bind(...args).all();
    const available=pool.results||[];
    if(!available.length)return json({error:mode==="main"?"در این محدوده سؤال تمرین‌نشده‌ای باقی نمانده است. از بخش مرور آموخته‌ها استفاده کن.":"در محدودهٔ انتخاب‌شده سؤالی وجود ندارد."},409);
    for(let i=available.length-1;i>0;i--){const j=crypto.getRandomValues(new Uint32Array(1))[0]%(i+1);[available[i],available[j]]=[available[j],available[i]];}
    const runId=crypto.randomUUID(),now=Math.floor(Date.now()/1000);
-   await env.DB.prepare("INSERT INTO challenge_runs(id,player_id,grade,lessons_json,section_filter,mode,status,current_streak,answered_count,lesson_counts_json,created_at,updated_at) VALUES(?,?,?,?,?,?,'active',0,0,'{}',?,?)").bind(runId,player.id,player.grade,JSON.stringify(lessons),section,mode,now,now).run();
+   await env.DB.prepare("INSERT INTO challenge_runs(id,player_id,grade,lessons_json,section_filter,mode,status,current_streak,answered_count,lesson_counts_json,created_at,updated_at) VALUES(?,?,?,?,?,?,'active',0,0,'{}',?,?)").bind(runId,player.id,grade,JSON.stringify(lessons),section,mode,now,now).run();
    const inserts=available.map((q,i)=>env.DB.prepare("INSERT INTO challenge_run_questions(run_id,question_no,question_id,lesson_no,section,prompt,options_json,correct_index) VALUES(?,?,?,?,?,?,?,?)").bind(runId,i+1,q.id,q.lessonNo,q.section,q.prompt,q.optionsJson,q.correctIndex));
    if(inserts.length)await env.DB.batch(inserts);
    const first=available[0];
