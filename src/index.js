@@ -257,6 +257,132 @@ function validateQuestion(b){
  return{grade,lesson,section,prompt,options,correctIndex};
 }
 
+
+if(p.startsWith("/api/challenge/")){
+ const challengeMilestones=[{at:5,coins:30},{at:10,coins:50},{at:15,coins:70},{at:20,coins:90},{at:25,coins:110},{at:30,coins:130},{at:35,coins:150},{at:40,coins:170},{at:45,coins:190},{at:50,coins:220}];
+ const challengeSections=["vocab_translation","grammar"];
+ const challengeLessons={"7":17,"8":10,"9":10};
+ const player=await getGuestPlayer(request,env);
+ if(!player)return json({error:"ابتدا وارد بازی‌خانه شو."},401);
+ if(m==="GET"&&p==="/api/challenge/options"){
+  try{
+   const settings=await env.DB.prepare("SELECT academic_year FROM curriculum_settings WHERE id=1").first();
+   const curriculum=await env.DB.prepare("SELECT activated_through FROM curriculum_progress WHERE grade=? AND school_year=?").bind(player.grade,settings?.academic_year||"1405-1406").first();
+   const through=Number(curriculum?.activated_through||0);
+   const lessons=through?await env.DB.prepare("SELECT lesson_no AS lessonNo,section,COUNT(*) AS total FROM question_bank WHERE grade=? AND lesson_no BETWEEN 1 AND ? GROUP BY lesson_no,section ORDER BY lesson_no,section").bind(player.grade,through).all():{results:[]};
+   const records=await env.DB.prepare("SELECT scope_key,best_record FROM challenge_records WHERE player_id=? ORDER BY scope_key").bind(player.id).all();
+   const mastered=await env.DB.prepare("SELECT COUNT(*) AS total FROM challenge_question_mastery WHERE player_id=? AND is_mastered=1").bind(player.id).first();
+   const coins=await env.DB.prepare("SELECT COALESCE(SUM(amount),0) AS total FROM wallet_transactions WHERE player_id=?").bind(player.id).first();
+   return json({ok:true,grade:player.grade,activatedThrough:through,lessons:lessons.results||[],records:records.results||[],masteredCount:Number(mastered?.total||0),coins:Number(coins?.total||0),milestones:challengeMilestones});
+  }catch(e){return json({error:e.message||"دریافت تنظیمات چالش ممکن نشد."},503)}
+ }
+ if(m==="POST"&&p==="/api/challenge/start"){
+  if(!originOK(request))return json({error:"درخواست نامعتبر است."},403);
+  try{
+   const b=await readBody(request),section=String(b.section||"mixed"),mode=String(b.mode||"main");
+   if(!["mixed",...challengeSections].includes(section)||!["main","review"].includes(mode))return json({error:"نوع سؤال یا حالت تمرین معتبر نیست."},400);
+   const settings=await env.DB.prepare("SELECT academic_year FROM curriculum_settings WHERE id=1").first();
+   const curriculum=await env.DB.prepare("SELECT activated_through FROM curriculum_progress WHERE grade=? AND school_year=?").bind(player.grade,settings?.academic_year||"1405-1406").first();
+   const through=Number(curriculum?.activated_through||0);
+   if(through<1)return json({error:"هنوز درسی برای این پایه فعال نشده است."},409);
+   let lessons=Array.isArray(b.lessons)?[...new Set(b.lessons.map(Number))]:[];
+   if(b.allLessons===true)lessons=Array.from({length:through},(_,i)=>i+1);
+   if(!lessons.length||lessons.some(n=>!Number.isInteger(n)||n<1||n>through))return json({error:"درس‌های انتخاب‌شده معتبر نیستند."},400);
+   const placeholders=lessons.map(()=>"?").join(",");
+   let sql="SELECT q.id,q.lesson_no AS lessonNo,q.section,q.prompt,q.options_json AS optionsJson,q.correct_index AS correctIndex FROM question_bank q WHERE q.grade=? AND q.lesson_no IN ("+placeholders+")";
+   const args=[player.grade,...lessons];
+   if(section!=="mixed"){sql+=" AND q.section=?";args.push(section);}
+   if(mode==="main")sql+=" AND NOT EXISTS(SELECT 1 FROM challenge_question_mastery m WHERE m.player_id=? AND m.question_id=q.id AND m.is_mastered=1)";
+   if(mode==="main")args.push(player.id);
+   sql+=" ORDER BY q.lesson_no,q.section,q.id";
+   const pool=await env.DB.prepare(sql).bind(...args).all();
+   const available=pool.results||[];
+   if(!available.length)return json({error:mode==="main"?"در این محدوده سؤال تمرین‌نشده‌ای باقی نمانده است. از بخش مرور آموخته‌ها استفاده کن.":"در محدودهٔ انتخاب‌شده سؤالی وجود ندارد."},409);
+   for(let i=available.length-1;i>0;i--){const j=crypto.getRandomValues(new Uint32Array(1))[0]%(i+1);[available[i],available[j]]=[available[j],available[i]];}
+   const runId=crypto.randomUUID(),now=Math.floor(Date.now()/1000);
+   await env.DB.prepare("INSERT INTO challenge_runs(id,player_id,grade,lessons_json,section_filter,mode,status,current_streak,answered_count,lesson_counts_json,created_at,updated_at) VALUES(?,?,?,?,?,?,'active',0,0,'{}',?,?)").bind(runId,player.id,player.grade,JSON.stringify(lessons),section,mode,now,now).run();
+   const inserts=available.map((q,i)=>env.DB.prepare("INSERT INTO challenge_run_questions(run_id,question_no,question_id,lesson_no,section,prompt,options_json,correct_index) VALUES(?,?,?,?,?,?,?,?)").bind(runId,i+1,q.id,q.lessonNo,q.section,q.prompt,q.optionsJson,q.correctIndex));
+   if(inserts.length)await env.DB.batch(inserts);
+   const first=available[0];
+   return json({ok:true,run:{id:runId,mode,lessons,section,total:available.length,streak:0},question:{number:1,id:first.id,lessonNo:first.lessonNo,section:first.section,prompt:first.prompt,options:JSON.parse(first.optionsJson)}},201);
+  }catch(e){return json({error:e.message||"شروع چالش انجام نشد."},503)}
+ }
+ if(m==="GET"&&p==="/api/challenge/run"){
+  try{
+   const runId=String(u.searchParams.get("runId")||"");
+   const run=await env.DB.prepare("SELECT id,grade,lessons_json,section_filter,mode,status,current_streak,answered_count,lesson_counts_json FROM challenge_runs WHERE id=? AND player_id=?").bind(runId,player.id).first();
+   if(!run)return json({error:"نوبت چالش پیدا نشد."},404);
+   const next=await env.DB.prepare("SELECT question_no,question_id,lesson_no,section,prompt,options_json FROM challenge_run_questions WHERE run_id=? AND answered_at IS NULL ORDER BY question_no LIMIT 1").bind(runId).first();
+   return json({ok:true,run:{id:run.id,status:run.status,mode:run.mode,lessons:JSON.parse(run.lessons_json),section:run.section_filter,streak:Number(run.current_streak||0),answered:Number(run.answered_count||0),total:Number((await env.DB.prepare("SELECT COUNT(*) AS total FROM challenge_run_questions WHERE run_id=?").bind(runId).first())?.total||0)},question:next?{number:Number(next.question_no),id:next.question_id,lessonNo:Number(next.lesson_no),section:next.section,prompt:next.prompt,options:JSON.parse(next.options_json)}:null});
+  }catch(e){return json({error:e.message||"دریافت نوبت چالش انجام نشد."},503)}
+ }
+ if(m==="POST"&&p==="/api/challenge/answer"){
+  if(!originOK(request))return json({error:"درخواست نامعتبر است."},403);
+  try{
+   const b=await readBody(request),runId=String(b.runId||""),questionNo=Number(b.questionNo),questionId=String(b.questionId||""),answerIndex=Number(b.answerIndex);
+   if(!runId||!Number.isInteger(questionNo)||questionNo<1||!questionId||!Number.isInteger(answerIndex)||answerIndex<0||answerIndex>5)return json({error:"پاسخ ارسالی معتبر نیست."},400);
+   const run=await env.DB.prepare("SELECT * FROM challenge_runs WHERE id=? AND player_id=?").bind(runId,player.id).first();
+   if(!run||run.status!=="active")return json({error:"این نوبت فعال نیست."},409);
+   const q=await env.DB.prepare("SELECT * FROM challenge_run_questions WHERE run_id=? AND question_no=? AND question_id=?").bind(runId,questionNo,questionId).first();
+   if(!q||q.answered_at!==null&&q.answered_at!==undefined)return json({error:"این سؤال معتبر نیست یا قبلاً پاسخ داده شده است."},409);
+   const opts=JSON.parse(q.options_json);
+   if(answerIndex>=opts.length)return json({error:"گزینهٔ انتخاب‌شده معتبر نیست."},400);
+   const now=Math.floor(Date.now()/1000),correct=answerIndex===Number(q.correct_index),newStreak=correct?Number(run.current_streak||0)+1:0;
+   const update=await env.DB.prepare("UPDATE challenge_run_questions SET answer_index=?,is_correct=?,answered_at=? WHERE run_id=? AND question_no=? AND answered_at IS NULL").bind(answerIndex,correct?1:0,now,runId,questionNo).run();
+   if(Number(update.meta?.changes||0)!==1)return json({error:"پاسخ این سؤال قبلاً ثبت شده است."},409);
+   const lessonCounts=JSON.parse(run.lesson_counts_json||"{}");
+   if(correct)lessonCounts[String(q.lesson_no)]=Number(lessonCounts[String(q.lesson_no)]||0)+1;
+   const answeredCount=Number(run.answered_count||0)+1;
+   const remaining=await env.DB.prepare("SELECT COUNT(*) AS total FROM challenge_run_questions WHERE run_id=? AND answered_at IS NULL").bind(runId).first();
+   const exhausted=Number(remaining?.total||0)===0;
+   const finished=!correct||exhausted;
+   await env.DB.prepare("UPDATE challenge_runs SET current_streak=?,answered_count=?,lesson_counts_json=?,status=?,updated_at=? WHERE id=? AND status='active'").bind(newStreak,answeredCount,JSON.stringify(lessonCounts),finished?"completed":"active",now,runId).run();
+   let mastery=null,paidCoins=0,recordUpdates=[];
+   if(run.mode==="main"){
+    if(correct){
+     await env.DB.prepare("INSERT INTO challenge_question_mastery(player_id,question_id,correct_runs,last_run_id,is_mastered,updated_at) VALUES(?,?,1,?,0,?) ON CONFLICT(player_id,question_id) DO UPDATE SET correct_runs=CASE WHEN challenge_question_mastery.last_run_id=excluded.last_run_id THEN challenge_question_mastery.correct_runs ELSE challenge_question_mastery.correct_runs+1 END,last_run_id=excluded.last_run_id,is_mastered=CASE WHEN challenge_question_mastery.is_mastered=1 THEN 1 WHEN challenge_question_mastery.last_run_id=excluded.last_run_id THEN challenge_question_mastery.is_mastered WHEN challenge_question_mastery.correct_runs+1>=5 THEN 1 ELSE 0 END,updated_at=excluded.updated_at").bind(player.id,q.question_id,runId,now).run();
+    }else{
+     await env.DB.prepare("INSERT INTO challenge_question_mastery(player_id,question_id,correct_runs,last_run_id,is_mastered,updated_at) VALUES(?,?,0,?,0,?) ON CONFLICT(player_id,question_id) DO UPDATE SET correct_runs=0,last_run_id=excluded.last_run_id,is_mastered=0,updated_at=excluded.updated_at").bind(player.id,q.question_id,runId,now).run();
+    }
+   }
+   if(correct){
+    const globalBest=await env.DB.prepare("SELECT best_record FROM challenge_records WHERE player_id=? AND scope_key='global'").bind(player.id).first();
+    const previousGlobal=Number(globalBest?.best_record||0);
+    if(newStreak>previousGlobal){
+     await env.DB.prepare("INSERT INTO challenge_records(player_id,scope_key,best_record,updated_at) VALUES(?,'global',?,?) ON CONFLICT(player_id,scope_key) DO UPDATE SET best_record=MAX(challenge_records.best_record,excluded.best_record),updated_at=excluded.updated_at").bind(player.id,newStreak,now).run();
+     recordUpdates.push({scope:"global",best:newStreak});
+    }
+    const lessonKey="lesson:"+q.lesson_no,lessonBest=await env.DB.prepare("SELECT best_record FROM challenge_records WHERE player_id=? AND scope_key=?").bind(player.id,lessonKey).first();
+    const previousLesson=Number(lessonBest?.best_record||0),lessonCurrent=Number(lessonCounts[String(q.lesson_no)]||0);
+    if(lessonCurrent>previousLesson){
+     await env.DB.prepare("INSERT INTO challenge_records(player_id,scope_key,best_record,updated_at) VALUES(?,?,?,?) ON CONFLICT(player_id,scope_key) DO UPDATE SET best_record=MAX(challenge_records.best_record,excluded.best_record),updated_at=excluded.updated_at").bind(player.id,lessonKey,lessonCurrent,now).run();
+     recordUpdates.push({scope:lessonKey,best:lessonCurrent});
+     for(const milestone of challengeMilestones){
+      if(milestone.at>previousLesson&&milestone.at<=lessonCurrent){
+       const key="challenge:"+player.id+":lesson:"+q.lesson_no+":"+milestone.at;
+       const tx=await env.DB.prepare("INSERT INTO wallet_transactions(id,player_id,amount,reason,match_id,idempotency_key,created_at) VALUES(?,?,?,'challenge_free',NULL,?,?) ON CONFLICT(idempotency_key) DO NOTHING").bind(crypto.randomUUID(),player.id,milestone.coins,key,now).run();
+       if(Number(tx.meta?.changes||0)===1)paidCoins+=milestone.coins;
+      }
+     }
+    }
+   }
+   const next=correct&&!exhausted?await env.DB.prepare("SELECT question_no,question_id,lesson_no,section,prompt,options_json FROM challenge_run_questions WHERE run_id=? AND answered_at IS NULL ORDER BY question_no LIMIT 1").bind(runId).first():null;
+   const wallet=await env.DB.prepare("SELECT COALESCE(SUM(amount),0) AS total FROM wallet_transactions WHERE player_id=?").bind(player.id).first();
+   const masteryRow=run.mode==="main"?await env.DB.prepare("SELECT correct_runs,is_mastered FROM challenge_question_mastery WHERE player_id=? AND question_id=?").bind(player.id,q.question_id).first():null;
+   return json({ok:true,correct,streak:newStreak,finished,finishReason:!correct?"wrong":exhausted?"exhausted":null,paidCoins,totalCoins:Number(wallet?.total||0),mastery:masteryRow?{correctRuns:Number(masteryRow.correct_runs||0),isMastered:Number(masteryRow.is_mastered||0)===1}:null,records:recordUpdates,nextQuestion:next?{number:Number(next.question_no),id:next.question_id,lessonNo:Number(next.lesson_no),section:next.section,prompt:next.prompt,options:JSON.parse(next.options_json)}:null});
+  }catch(e){return json({error:e.message||"ثبت پاسخ چالش انجام نشد."},503)}
+ }
+ if(m==="GET"&&p==="/api/challenge/summary"){
+  try{
+   const records=await env.DB.prepare("SELECT scope_key,best_record FROM challenge_records WHERE player_id=? ORDER BY scope_key").bind(player.id).all();
+   const mastered=await env.DB.prepare("SELECT COUNT(*) AS total FROM challenge_question_mastery WHERE player_id=? AND is_mastered=1").bind(player.id).first();
+   const coins=await env.DB.prepare("SELECT COALESCE(SUM(amount),0) AS total FROM wallet_transactions WHERE player_id=?").bind(player.id).first();
+   return json({ok:true,records:records.results||[],masteredCount:Number(mastered?.total||0),coins:Number(coins?.total||0)});
+  }catch(e){return json({error:e.message||"دریافت خلاصهٔ چالش انجام نشد."},503)}
+ }
+ return json({error:"مسیر چالش آزاد پیدا نشد."},404);
+}
+
 if(m==="GET"&&p==="/api/challenge/questions"){
  try{
   const me=await getGuestPlayer(request,env);if(!me)return json({error:"ابتدا وارد بازی‌خانه شو."},401);
