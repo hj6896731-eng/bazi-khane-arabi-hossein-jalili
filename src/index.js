@@ -365,10 +365,10 @@ if(p.startsWith("/api/challenge/")){
      }
     }
    }
-   const next=!exhausted?await env.DB.prepare("SELECT question_no,question_id,lesson_no,section,prompt,options_json FROM challenge_run_questions WHERE run_id=? AND answered_at IS NULL ORDER BY question_no LIMIT 1").bind(runId).first():null;
+   const next=!exhausted?await env.DB.prepare("SELECT question_no,question_id,lesson_no,section,prompt,options_json,correct_index FROM challenge_run_questions WHERE run_id=? AND answered_at IS NULL ORDER BY question_no LIMIT 1").bind(runId).first():null;
    const wallet=await env.DB.prepare("SELECT COALESCE(SUM(amount),0) AS total FROM wallet_transactions WHERE player_id=?").bind(player.id).first();
    const masteryRow=run.mode==="main"?await env.DB.prepare("SELECT correct_runs,is_mastered FROM challenge_question_mastery WHERE player_id=? AND question_id=?").bind(player.id,q.question_id).first():null;
-   return json({ok:true,correct,streak:newStreak,finished,finishReason:exhausted?"exhausted":null,paidCoins,totalCoins:Number(wallet?.total||0),mastery:masteryRow?{correctRuns:Number(masteryRow.correct_runs||0),isMastered:Number(masteryRow.is_mastered||0)===1}:null,records:recordUpdates,nextQuestion:next?{number:Number(next.question_no),id:next.question_id,lessonNo:Number(next.lesson_no),section:next.section,prompt:next.prompt,options:JSON.parse(next.options_json)}:null});
+   return json({ok:true,correct,streak:newStreak,finished,finishReason:exhausted?"exhausted":null,paidCoins,totalCoins:Number(wallet?.total||0),mastery:masteryRow?{correctRuns:Number(masteryRow.correct_runs||0),isMastered:Number(masteryRow.is_mastered||0)===1}:null,records:recordUpdates,nextQuestion:next?{number:Number(next.question_no),id:next.question_id,lessonNo:Number(next.lesson_no),section:next.section,prompt:next.prompt,correctIndex:Number(next.correct_index),options:JSON.parse(next.options_json)}:null});
   }catch(e){return json({error:e.message||"ثبت پاسخ چالش انجام نشد."},503)}
  }
  if(m==="GET"&&p==="/api/challenge/summary"){
