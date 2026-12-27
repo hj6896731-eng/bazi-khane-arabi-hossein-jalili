@@ -308,7 +308,7 @@ if(p.startsWith("/api/challenge/")){
    const inserts=available.map((q,i)=>env.DB.prepare("INSERT INTO challenge_run_questions(run_id,question_no,question_id,lesson_no,section,prompt,options_json,correct_index) VALUES(?,?,?,?,?,?,?,?)").bind(runId,i+1,q.id,q.lessonNo,q.section,q.prompt,q.optionsJson,q.correctIndex));
    if(inserts.length)await env.DB.batch(inserts);
    const first=available[0];
-   return json({ok:true,run:{id:runId,mode,lessons,section,total:available.length,streak:0},question:{number:1,id:first.id,lessonNo:first.lessonNo,section:first.section,prompt:first.prompt,options:JSON.parse(first.optionsJson)}},201);
+   return json({ok:true,run:{id:runId,mode,lessons,section,total:available.length,streak:0},question:{number:1,id:first.id,lessonNo:first.lessonNo,section:first.section,prompt:first.prompt,correctIndex:Number(first.correctIndex),options:JSON.parse(first.optionsJson)}},201);
   }catch(e){return json({error:e.message||"شروع چالش انجام نشد."},503)}
  }
  if(m==="GET"&&p==="/api/challenge/run"){
@@ -316,8 +316,8 @@ if(p.startsWith("/api/challenge/")){
    const runId=String(u.searchParams.get("runId")||"");
    const run=await env.DB.prepare("SELECT id,grade,lessons_json,section_filter,mode,status,current_streak,answered_count,lesson_counts_json FROM challenge_runs WHERE id=? AND player_id=?").bind(runId,player.id).first();
    if(!run)return json({error:"نوبت چالش پیدا نشد."},404);
-   const next=await env.DB.prepare("SELECT question_no,question_id,lesson_no,section,prompt,options_json FROM challenge_run_questions WHERE run_id=? AND answered_at IS NULL ORDER BY question_no LIMIT 1").bind(runId).first();
-   return json({ok:true,run:{id:run.id,status:run.status,mode:run.mode,lessons:JSON.parse(run.lessons_json),section:run.section_filter,streak:Number(run.current_streak||0),answered:Number(run.answered_count||0),total:Number((await env.DB.prepare("SELECT COUNT(*) AS total FROM challenge_run_questions WHERE run_id=?").bind(runId).first())?.total||0)},question:next?{number:Number(next.question_no),id:next.question_id,lessonNo:Number(next.lesson_no),section:next.section,prompt:next.prompt,options:JSON.parse(next.options_json)}:null});
+   const next=await env.DB.prepare("SELECT question_no,question_id,lesson_no,section,prompt,options_json,correct_index FROM challenge_run_questions WHERE run_id=? AND answered_at IS NULL ORDER BY question_no LIMIT 1").bind(runId).first();
+   return json({ok:true,run:{id:run.id,status:run.status,mode:run.mode,lessons:JSON.parse(run.lessons_json),section:run.section_filter,streak:Number(run.current_streak||0),answered:Number(run.answered_count||0),total:Number((await env.DB.prepare("SELECT COUNT(*) AS total FROM challenge_run_questions WHERE run_id=?").bind(runId).first())?.total||0)},question:next?{number:Number(next.question_no),id:next.question_id,lessonNo:Number(next.lesson_no),section:next.section,prompt:next.prompt,correctIndex:Number(next.correct_index),options:JSON.parse(next.options_json)}:null});
   }catch(e){return json({error:e.message||"دریافت نوبت چالش انجام نشد."},503)}
  }
  if(m==="POST"&&p==="/api/challenge/answer"){
