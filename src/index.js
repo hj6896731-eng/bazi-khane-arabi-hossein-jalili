@@ -394,7 +394,8 @@ if(p.startsWith("/api/challenge/")){
    if(!allowed.length)return json({ok:true,grade:player.grade,questions:[],currentThrough:through,reviewGrades});
    const clauses=allowed.map(()=>"(grade=? AND lesson_no<=?)").join(" OR ");
    const binds=allowed.flatMap(x=>[x.grade,x.maxLesson]);
-   const {results=[]}=await env.DB.prepare("SELECT id,grade,lesson_no AS lessonNo,section,prompt,options_json AS optionsJson,correct_index AS correctIndex FROM question_bank WHERE "+clauses+" ORDER BY grade,lesson_no,section,created_at").bind(...binds).all();
+   const questionDB=env.QUESTION_DB||env.DB;
+   const {results=[]}=await questionDB.prepare("SELECT id,grade,lesson_no AS lessonNo,section,prompt,options_json AS optionsJson,correct_index AS correctIndex FROM question_bank WHERE "+clauses+" ORDER BY grade,lesson_no,section,created_at").bind(...binds).all();
    return json({ok:true,grade:player.grade,currentThrough:through,reviewGrades,questions:results.map(q=>({...q,options:JSON.parse(q.optionsJson)}))});
   }catch(e){return json({error:e.message||"دریافت سؤال‌های چالش ممکن نشد."},503)}
  }
