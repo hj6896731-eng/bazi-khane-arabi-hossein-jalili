@@ -72,6 +72,61 @@ if(m==="GET"&&p==="/api/league/leaderboard"){try{
  return json({ok:true,grade:me.grade,players:rows,asOf:Math.floor(Date.now()/1000)});
  }catch(e){return json({error:e.message||"دریافت رده‌بندی لیگ انجام نشد."},503)}}
 
+function selectLeagueQuestions(rows,seed){
+ let h=2166136261;
+ for(let i=0;i<seed.length;i++)h=Math.imul(h^seed.charCodeAt(i),16777619);
+ const random=()=>{h^=h<<13;h^=h>>>17;h^=h<<5;return(h>>>0)/4294967296};
+ const list=[...rows];
+ for(let i=list.length-1;i>0;i--){const j=Math.floor(random()*(i+1));[list[i],list[j]]=[list[j],list[i]];}
+ return list.slice(0,15);
+}
+
+if(m==="GET"&&p==="/api/league/match"){
+ try{
+  const me=await getGuestPlayer(request,env);if(!me)return json({error:"ابتدا وارد بازی‌خانه شو."},401);
+  const matchId=String(u.searchParams.get("matchId")||"");
+  if(!matchId||matchId.length>80)return json({error:"شناسهٔ مسابقه معتبر نیست."},400);
+  const match=await env.DB.prepare("SELECT m.id,m.grade,m.status,m.player_a,m.player_b,m.started_at,m.deadline_at,a.display_name AS player_a_name,b.display_name AS player_b_name FROM matches m JOIN players a ON a.id=m.player_a JOIN players b ON b.id=m.player_b WHERE m.id=? AND m.mode='league' AND (m.player_a=? OR m.player_b=?)").bind(matchId,me.id,me.id).first();
+  if(!match)return json({error:"این مسابقه برای حساب شما پیدا نشد."},404);
+  if(match.status!=="active")return json({ok:true,status:match.status});
+  const now=Math.floor(Date.now()/1000);
+  if(Number(match.deadline_at||0)<=now)return json({ok:true,status:"expired",deadlineAt:match.deadline_at});
+  const opponentId=match.player_a===me.id?match.player_b:match.player_a;
+  const rows=await env.DB.batch([
+   env.DB.prepare("SELECT question_no,question_id,lesson_no,section,prompt,options_json FROM league_match_questions WHERE match_id=? ORDER BY question_no").bind(matchId),
+   env.DB.prepare("SELECT question_no,is_correct FROM league_match_answers WHERE match_id=? AND player_id=? ORDER BY question_no").bind(matchId,me.id),
+   env.DB.prepare("SELECT COUNT(*) AS total FROM league_match_answers WHERE match_id=? AND player_id=?").bind(matchId,opponentId)
+  ]);
+  const questions=rows[0].results||[],answers=rows[1].results||[],opponentCount=Number(rows[2].results?.[0]?.total||0);
+  if(questions.length!==15)return json({error:"مجموعهٔ سؤال‌های این مسابقه کامل نیست."},503);
+  const nextNo=answers.length+1,question=questions.find(q=>Number(q.question_no)===nextNo);
+  return json({ok:true,status:"active",match:{id:match.id,grade:match.grade,startedAt:match.started_at,deadlineAt:match.deadline_at,opponentName:match.player_a===me.id?match.player_b_name:match.player_a_name},progress:{answered:answers.length,total:15,correct:answers.reduce((n,a)=>n+Number(a.is_correct||0),0),opponentAnswered:opponentCount},question:question?{number:Number(question.question_no),id:question.question_id,lessonNo:Number(question.lesson_no),section:question.section,prompt:question.prompt,options:JSON.parse(question.options_json)}:null});
+ }catch(e){return json({error:e.message||"دریافت وضعیت مسابقه انجام نشد."},503)}
+}
+
+if(m==="POST"&&p==="/api/league/match/answer"){
+ if(!originOK(request))return json({error:"درخواست نامعتبر است."},403);
+ try{
+  const me=await getGuestPlayer(request,env);if(!me)return json({error:"ابتدا وارد بازی‌خانه شو."},401);
+  const body=await readBody(request),matchId=String(body.matchId||""),questionId=String(body.questionId||"");
+  const questionNo=Number(body.questionNo),answerIndex=Number(body.answerIndex);
+  if(!matchId||matchId.length>80||!questionId||questionId.length>80||!Number.isInteger(questionNo)||questionNo<1||questionNo>15||!Number.isInteger(answerIndex)||answerIndex<0||answerIndex>5)return json({error:"پاسخ ارسالی معتبر نیست."},400);
+  const match=await env.DB.prepare("SELECT id,deadline_at,status FROM matches WHERE id=? AND mode='league' AND (player_a=? OR player_b=?)").bind(matchId,me.id,me.id).first();
+  if(!match)return json({error:"این مسابقه برای حساب شما پیدا نشد."},404);
+  if(match.status!=="active"||Number(match.deadline_at||0)<=Math.floor(Date.now()/1000))return json({error:"زمان پاسخ‌گویی این مسابقه به پایان رسیده است."},409);
+  const question=await env.DB.prepare("SELECT question_id,options_json,correct_index FROM league_match_questions WHERE match_id=? AND question_no=?").bind(matchId,questionNo).first();
+  if(!question||question.question_id!==questionId)return json({error:"این سؤال متعلق به مسابقهٔ شما نیست."},400);
+  const options=JSON.parse(question.options_json);
+  if(answerIndex>=options.length)return json({error:"گزینهٔ انتخاب‌شده معتبر نیست."},400);
+  const count=await env.DB.prepare("SELECT COUNT(*) AS total FROM league_match_answers WHERE match_id=? AND player_id=?").bind(matchId,me.id).first();
+  if(Number(count?.total||0)!==questionNo-1)return json({error:"پاسخ سؤال قبلی هنوز ثبت نشده یا این سؤال قبلاً پاسخ داده شده است."},409);
+  const inserted=await env.DB.prepare("INSERT INTO league_match_answers(match_id,player_id,question_no,question_id,answer_value,is_correct,answered_at) VALUES(?,?,?,?,?,?,?) ON CONFLICT(match_id,player_id,question_no) DO NOTHING").bind(matchId,me.id,questionNo,questionId,String(answerIndex),answerIndex===Number(question.correct_index)?1:0,Math.floor(Date.now()/1000)).run();
+  if(Number(inserted.meta?.changes||0)!==1)return json({error:"پاسخ این سؤال قبلاً ثبت شده است."},409);
+  const progress=await env.DB.prepare("SELECT COUNT(*) AS answered,SUM(is_correct) AS correct FROM league_match_answers WHERE match_id=? AND player_id=?").bind(matchId,me.id).first();
+  return json({ok:true,recorded:true,progress:{answered:Number(progress?.answered||0),total:15,correct:Number(progress?.correct||0)}});
+ }catch(e){return json({error:e.message||"ثبت پاسخ انجام نشد."},503)}
+}
+
 if(m==="POST"&&p==="/api/league/queue/cancel"){
  if(!originOK(request))return json({error:"درخواست نامعتبر است."},403);
  try{
@@ -97,6 +152,9 @@ if((m==="POST"||m==="GET")&&p==="/api/league/queue"){
    const settings=await env.DB.prepare("SELECT academic_year FROM curriculum_settings WHERE id=1").first();
    const curriculum=await env.DB.prepare("SELECT activated_through FROM curriculum_progress WHERE grade=? AND school_year=?").bind(grade,settings?.academic_year||"1405-1406").first();
    curriculumThrough=Number(curriculum?.activated_through||0);
+   const bankCount=await env.DB.prepare("SELECT COUNT(*) AS total FROM question_bank WHERE grade=? AND lesson_no BETWEEN 1 AND ?").bind(grade,curriculumThrough).first();
+   const questionCount=Number(bankCount?.total||0);
+   if(curriculumThrough>0&&questionCount<15)return json({ok:true,status:"questions_missing",grade,curriculumThrough,questionCount,requiredQuestions:15,error:"برای شروع مسابقه، دست‌کم ۱۵ سؤال واقعی از درس‌های فعال این پایه لازم است."});
    const queued=await env.DB.prepare("SELECT grade,queued_at,expires_at FROM league_match_queue WHERE player_id=? AND grade=? AND status='queued' AND expires_at>?").bind(me.id,grade,now).first();
    if(curriculumThrough<1){if(queued)await env.DB.prepare("UPDATE league_match_queue SET status='cancelled' WHERE player_id=? AND status='queued'").bind(me.id).run();return json({ok:true,status:"locked",grade,curriculumThrough:0,error:"هنوز هیچ درسی برای مسابقات این پایه فعال نشده است."})}
    return json({ok:true,status:queued?"waiting":"not_queued",grade,curriculumThrough,queuedAt:queued?.queued_at||null,expiresAt:queued?.expires_at||null});
@@ -116,6 +174,9 @@ if((m==="POST"||m==="GET")&&p==="/api/league/queue"){
   const curriculum=await env.DB.prepare("SELECT activated_through FROM curriculum_progress WHERE grade=? AND school_year=?").bind(grade,settings?.academic_year||"1405-1406").first();
   curriculumThrough=Number(curriculum?.activated_through||0);
   if(curriculumThrough<1){await env.DB.prepare("UPDATE league_match_queue SET status='cancelled' WHERE player_id=? AND status='queued'").bind(me.id).run();return json({error:"هنوز هیچ درسی برای مسابقات این پایه فعال نشده است."},403)}
+  const questionPoolResult=await env.DB.prepare("SELECT id,lesson_no,section,prompt,options_json,correct_index FROM question_bank WHERE grade=? AND lesson_no BETWEEN 1 AND ? ORDER BY lesson_no,section,id").bind(grade,curriculumThrough).all();
+  const availableQuestions=questionPoolResult.results||[];
+  if(availableQuestions.length<15)return json({error:"برای شروع مسابقه، دست‌کم ۱۵ سؤال واقعی از درس‌های فعال این پایه لازم است. تعداد فعلی: "+availableQuestions.length},409);
   const existing=await env.DB.prepare("SELECT grade,queued_at,expires_at FROM league_match_queue WHERE player_id=? AND status='queued' AND expires_at>?").bind(me.id,now).first();
   if(existing){
    await env.DB.prepare("UPDATE league_match_queue SET expires_at=? WHERE player_id=? AND status='queued'").bind(now+120,me.id).run();
@@ -141,7 +202,12 @@ if((m==="POST"||m==="GET")&&p==="/api/league/queue"){
    env.DB.prepare("SELECT COALESCE(SUM(amount),0) AS total FROM league_point_transactions WHERE player_id=?").bind(playerB)
   ]);
   const snap=[0,1,2,3].map(i=>Number(totals[i].results?.[0]?.total||0));
-  await env.DB.prepare("INSERT INTO league_match_snapshots(match_id,player_a_xp,player_b_xp,player_a_league_points,player_b_league_points,captured_at) VALUES(?,?,?,?,?,?)").bind(createdMatchId,snap[0],snap[1],snap[2],snap[3],now).run();
+  const selectedQuestions=selectLeagueQuestions(availableQuestions,createdMatchId);
+  const snapshotStatements=[
+   env.DB.prepare("INSERT INTO league_match_snapshots(match_id,player_a_xp,player_b_xp,player_a_league_points,player_b_league_points,captured_at) VALUES(?,?,?,?,?,?)").bind(createdMatchId,snap[0],snap[1],snap[2],snap[3],now),
+   ...selectedQuestions.map((q,index)=>env.DB.prepare("INSERT INTO league_match_questions(match_id,question_no,question_id,lesson_no,section,prompt,options_json,correct_index) VALUES(?,?,?,?,?,?,?,?)").bind(createdMatchId,index+1,q.id,Number(q.lesson_no),q.section,q.prompt,q.options_json,Number(q.correct_index)))
+  ];
+  await env.DB.batch(snapshotStatements);
   await env.DB.prepare("INSERT INTO league_match_queue(player_id,grade,status,queued_at,expires_at,match_id) VALUES(?,?,'matched',?,?,?) ON CONFLICT(player_id) DO UPDATE SET grade=excluded.grade,status='matched',queued_at=excluded.queued_at,expires_at=excluded.expires_at,match_id=excluded.match_id").bind(me.id,grade,now,deadline,createdMatchId).run();
   const rival=await env.DB.prepare("SELECT display_name FROM players WHERE id=?").bind(opponentId).first();
   return json({ok:true,status:"matched",match:{id:createdMatchId,grade,startedAt:now,deadlineAt:deadline,opponentId,opponentName:rival?.display_name||"حریف"}},201);
