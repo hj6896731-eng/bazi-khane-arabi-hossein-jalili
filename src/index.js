@@ -346,7 +346,7 @@ if(p.startsWith("/api/challenge/")){
      await env.DB.prepare("INSERT INTO challenge_question_mastery(player_id,question_id,correct_runs,last_run_id,is_mastered,updated_at) VALUES(?,?,0,?,0,?) ON CONFLICT(player_id,question_id) DO UPDATE SET correct_runs=0,last_run_id=excluded.last_run_id,is_mastered=0,updated_at=excluded.updated_at").bind(player.id,q.question_id,runId,now).run();
     }
    }
-   if(correct){
+   if(run.mode==="main"&&correct){
     const globalBest=await env.DB.prepare("SELECT best_record FROM challenge_records WHERE player_id=? AND scope_key='global'").bind(player.id).first();
     const previousGlobal=Number(globalBest?.best_record||0);
     if(newStreak>previousGlobal){
