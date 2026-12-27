@@ -13,8 +13,8 @@
   "d1_databases": [
     {
       "binding": "DB",
-      "database_name": "bazi-khane-arabi",
-      "database_id": "6b2bfd33-9952-47a7-b78d-015926eae7c8"
+      "database_name": "bazi-khane-test-db",
+      "database_id": "e1b24b4c-15b9-4223-a320-a12ded0c112e"
     }
   ]
 }
