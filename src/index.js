@@ -269,7 +269,8 @@ if(p.startsWith("/api/challenge/")){
    const settings=await env.DB.prepare("SELECT academic_year FROM curriculum_settings WHERE id=1").first();
    const curriculum=await env.DB.prepare("SELECT activated_through FROM curriculum_progress WHERE grade=? AND school_year=?").bind(player.grade,settings?.academic_year||"1405-1406").first();
    const through=Number(curriculum?.activated_through||0);
-   const lessons=through?await env.DB.prepare("SELECT lesson_no AS lessonNo,section,COUNT(*) AS total FROM question_bank WHERE grade=? AND lesson_no BETWEEN 1 AND ? GROUP BY lesson_no,section ORDER BY lesson_no,section").bind(player.grade,through).all():{results:[]};
+   const questionDB=env.QUESTION_DB||env.DB;
+   const lessons=through?await questionDB.prepare("SELECT lesson_no AS lessonNo,section,COUNT(*) AS total FROM question_bank WHERE grade=? AND lesson_no BETWEEN 1 AND ? GROUP BY lesson_no,section ORDER BY lesson_no,section").bind(player.grade,through).all():{results:[]};
    const records=await env.DB.prepare("SELECT scope_key,best_record FROM challenge_records WHERE player_id=? ORDER BY scope_key").bind(player.id).all();
    const mastered=await env.DB.prepare("SELECT COUNT(*) AS total FROM challenge_question_mastery WHERE player_id=? AND is_mastered=1").bind(player.id).first();
    const coins=await env.DB.prepare("SELECT COALESCE(SUM(amount),0) AS total FROM wallet_transactions WHERE player_id=?").bind(player.id).first();
